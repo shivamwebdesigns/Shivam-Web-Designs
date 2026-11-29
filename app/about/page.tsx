@@ -1,14 +1,17 @@
+
 import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
+
 import {
   ArrowRightSymbol,
   CheckSealSymbol,
   CreditCard3DSymbol,
   ChatBubbleSymbol,
 } from '@/components/ui/StudioSymbols';
+
 import { founderData } from '@/data/founder';
 import { InquiryCTA } from '@/components/InquiryCTA';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
@@ -28,34 +31,77 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
+  const connections = [
+    {
+      label: 'LinkedIn',
+      href: founderData.social.linkedin,
+      icon: <Linkedin className="w-4 h-4" />,
+      external: true,
+    },
+    {
+      label: 'GitHub',
+      href: founderData.social.github,
+      icon: <Github className="w-4 h-4" />,
+      external: true,
+    },
+    {
+      label: 'Instagram',
+      href: founderData.social.instagram,
+      icon: <Instagram className="w-4 h-4" />,
+      external: true,
+    },
+    {
+      label: 'WhatsApp',
+      href: founderData.social.whatsapp,
+      icon: <ChatBubbleSymbol className="w-4 h-4" />,
+      external: true,
+    },
+    {
+      label: 'Email',
+      href: `mailto:${founderData.social.email}`,
+      icon: <Mail className="w-4 h-4" />,
+      external: false,
+    },
+  ];
+
   return (
     <div className="flex flex-col bg-[#0f0f10]">
-      {/* Story + Mission & Vision Compact Grid */}
+
+      {/* Story + Mission & Vision */}
       <section className="pt-28 sm:pt-36 pb-12 sm:pb-16 border-b border-white/[0.08] bg-[#0f0f10]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+
             <div className="lg:col-span-5">
               <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-tight mb-3">
                 The story behind SWD
               </h2>
+
               <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
                 Most websites rely on cookie-cutter templates that look identical and feel sluggish. SWD builds bespoke digital flagships engineered from scratch for speed, distinction, and full ownership.
               </p>
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
+
+              {/* Mission */}
               <div className="p-6 rounded-2xl border border-white/[0.08] bg-[#19191b] space-y-4">
                 <div>
-                  <h3 className="text-lg font-medium text-[#ededed] mb-2">Our mission</h3>
+                  <h3 className="text-lg font-medium text-[#ededed] mb-2">
+                    Our mission
+                  </h3>
+
                   <p className="text-sm text-[#a1a1a6] leading-relaxed">
                     Engineer <span className="text-[#34d399] font-medium">lightning-fast</span>, custom-designed websites that build immediate authority and drive real inquiries.
                   </p>
                 </div>
+
                 <ul className="space-y-2 pt-3 border-t border-white/[0.06] text-xs font-mono text-[#a1a1a6]">
                   <li className="flex items-center gap-2">
                     <CheckSealSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
                     <span>Bespoke code for every build</span>
                   </li>
+
                   <li className="flex items-center gap-2">
                     <CheckSealSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
                     <span>Sub-second mobile performance</span>
@@ -63,33 +109,45 @@ export default function AboutPage() {
                 </ul>
               </div>
 
+              {/* Vision */}
               <div className="p-6 rounded-2xl border border-white/[0.08] bg-[#19191b] space-y-4">
                 <div>
-                  <h3 className="text-lg font-medium text-[#ededed] mb-2">Our vision</h3>
+                  <h3 className="text-lg font-medium text-[#ededed] mb-2">
+                    Our vision
+                  </h3>
+
                   <p className="text-sm text-[#a1a1a6] leading-relaxed">
                     Set a clear independent standard for refined design craft, transparent pricing, and direct technical accountability.
                   </p>
                 </div>
+
                 <ul className="space-y-2 pt-3 border-t border-white/[0.06] text-xs font-mono text-[#a1a1a6]">
                   <li className="flex items-center gap-2">
                     <CheckSealSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
                     <span>Long-term technical partnerships</span>
                   </li>
+
                   <li className="flex items-center gap-2">
                     <CheckSealSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
                     <span>100% source code ownership</span>
                   </li>
                 </ul>
               </div>
+
             </div>
           </div>
         </div>
       </section>
 
-      {/* Combined Founder Profile & Direct Connection */}
-      <section id="founder" className="py-12 sm:py-16 border-b border-white/[0.08] bg-[#141415] scroll-mt-20">
+      {/* Founder Profile */}
+      <section
+        id="founder"
+        className="py-12 sm:py-16 border-b border-white/[0.08] bg-[#141415] scroll-mt-20"
+      >
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+
+            {/* Founder Image */}
             <div className="lg:col-span-4 max-w-sm mx-auto lg:max-w-none w-full">
               <div className="relative aspect-[3/4] w-full rounded-2xl border border-white/[0.08] bg-[#19191b] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
                 <Image
@@ -103,11 +161,14 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-8 space-y-5">
+            {/* Founder Details */}
+            <div className="lg:col-span-8 space-y-6">
+
               <div>
                 <h2 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#ededed] mb-1">
                   {founderData.name}
                 </h2>
+
                 <p className="text-xs sm:text-sm font-mono text-[#34d399]">
                   {founderData.role} · {founderData.company}
                 </p>
@@ -123,87 +184,89 @@ export default function AboutPage() {
                 {founderData.intro} {founderData.story.paragraphs[0]}
               </p>
 
-              {/* Action & Social Buttons */}
-              <div className="pt-2 flex flex-wrap items-center gap-2.5">
-                <Link
-                  href="/founder"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-xs font-medium active:scale-[0.98]"
-                >
-                  <span>Founder profile</span>
-                  <ArrowRightSymbol className="w-4 h-4" />
-                </Link>
+              {/* Three Main Options */}
+              <div className="pt-2 space-y-4">
 
-                <Link
-                  href="/contact"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium active:scale-[0.98]"
-                >
-                  <span>Contact &amp; reviews</span>
-                </Link>
+                <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#85858b]">
+                  Explore
+                </p>
 
-                <Link
-                  href="/businesscard"
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium active:scale-[0.98]"
-                >
-                  <CreditCard3DSymbol className="w-4 h-4 text-[#34d399]" />
-                  <span>3D card</span>
-                </Link>
+                <div className="flex flex-wrap items-center gap-2.5">
 
-                <div className="flex items-center gap-2 w-full sm:w-auto pt-1 sm:pt-0">
-                  <a
-                    href={founderData.social.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Shivam Purohit on LinkedIn"
-                    className="w-11 h-11 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#232325] inline-flex items-center justify-center transition-colors"
+                  <Link
+                    href="/founder"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-xs font-medium active:scale-[0.98]"
                   >
-                    <Linkedin className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={founderData.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Shivam Purohit on GitHub"
-                    className="w-11 h-11 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#232325] inline-flex items-center justify-center transition-colors"
+                    <span>Founder Profile</span>
+                    <ArrowRightSymbol className="w-4 h-4" />
+                  </Link>
+
+                  <Link
+                    href="/contact"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium active:scale-[0.98]"
                   >
-                    <Github className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={founderData.social.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Shivam Purohit on Instagram"
-                    className="w-11 h-11 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#232325] inline-flex items-center justify-center transition-colors"
+                    <span>Contact &amp; Reviews</span>
+                  </Link>
+
+                  <Link
+                    href="/businesscard"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium active:scale-[0.98]"
                   >
-                    <Instagram className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={founderData.social.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="WhatsApp Shivam Purohit"
-                    className="w-11 h-11 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#34d399] hover:bg-[#232325] inline-flex items-center justify-center transition-colors"
-                  >
-                    <ChatBubbleSymbol className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={`mailto:${founderData.social.email}`}
-                    aria-label="Email Shivam Purohit"
-                    className="w-11 h-11 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#232325] inline-flex items-center justify-center transition-colors"
-                  >
-                    <Mail className="w-4 h-4" />
-                  </a>
+                    <CreditCard3DSymbol className="w-4 h-4 text-[#34d399]" />
+                    <span>3D Business Card</span>
+                  </Link>
+
                 </div>
               </div>
+
+              {/* Others / Connect */}
+              <div className="pt-5 border-t border-white/[0.08] space-y-4">
+
+                <div>
+                  <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#ededed]">
+                    Others / Connect
+                  </p>
+
+                  <p className="text-xs text-[#85858b] mt-1">
+                    Find and connect with the founder.
+                  </p>
+                </div>
+
+                <div className="flex flex-wrap gap-2">
+
+                  {connections.map((item) => (
+                    <a
+                      key={item.label}
+                      href={item.href}
+                      {...(item.external
+                        ? {
+                          target: '_blank',
+                          rel: 'noopener noreferrer',
+                        }
+                        : {})}
+                      aria-label={item.label}
+                      className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#19191b] px-3.5 text-xs text-[#a1a1a6] transition-colors hover:border-white/[0.16] hover:bg-[#232325] hover:text-[#ededed]"
+                    >
+                      {item.icon}
+                      <span>{item.label}</span>
+                      <span className="text-[#85858b]">↗</span>
+                    </a>
+                  ))}
+
+                </div>
+              </div>
+
             </div>
           </div>
         </div>
       </section>
 
-      {/* Live Client Reviews Section */}
+      {/* Live Client Reviews */}
       <LiveReviewsSection />
 
       {/* Direct Contact CTA */}
       <InquiryCTA />
+
     </div>
   );
 }
