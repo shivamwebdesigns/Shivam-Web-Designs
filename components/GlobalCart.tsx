@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import {
   PlusSymbol as Plus,
@@ -9,9 +9,7 @@ import {
   OrdersBagSymbol as ShoppingCart,
   ArrowRightSymbol as ArrowRight,
   TrashSymbol as Trash2,
-  ChevronDownSymbol as ChevronDown,
   CheckSymbol as Check,
-  BespokeDiamondSymbol as Sparkles,
   OfferTagSymbol as Tag,
 } from '@/components/ui/StudioSymbols';
 import { PACKAGES, ADDONS, AddonItem } from '@/data/packages';
@@ -42,7 +40,6 @@ export function GlobalCart() {
   const [orderModalStatus, setOrderModalStatus] = useState<'loading' | 'success' | 'cancelled'>('loading');
   const [waOrderUrl, setWaOrderUrl] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [canScrollDown, setCanScrollDown] = useState(false);
   const [rememberDetails, setRememberDetails] = useState(true);
   const [reviewDiscount, setReviewDiscount] = useState<ReviewDiscountInfo | null>(null);
   const scrollBodyRef = useRef<HTMLDivElement>(null);
@@ -159,32 +156,6 @@ export function GlobalCart() {
       lenis?.start?.();
     };
   }, [cartOpen]);
-
-  /* ── Detect scroll clearance for "Scroll down for details" prompt ── */
-  const checkScroll = useCallback(() => {
-    const el = scrollBodyRef.current;
-    if (!el) return;
-    const hasMore = el.scrollHeight - (el.scrollTop + el.clientHeight) > 20;
-    setCanScrollDown(hasMore);
-  }, []);
-
-  useEffect(() => {
-    if (!cartOpen) return;
-    const el = scrollBodyRef.current;
-    if (!el) return;
-
-    checkScroll();
-    const timer1 = setTimeout(checkScroll, 60);
-    const timer2 = setTimeout(checkScroll, 200);
-    el.addEventListener('scroll', checkScroll, { passive: true });
-    window.addEventListener('resize', checkScroll);
-    return () => {
-      clearTimeout(timer1);
-      clearTimeout(timer2);
-      el.removeEventListener('scroll', checkScroll);
-      window.removeEventListener('resize', checkScroll);
-    };
-  }, [cartOpen, checkScroll, selectedPkg, addons]);
 
   /* ── Calculations (with 10% Review Discount) ── */
   const calc = useMemo(() => {
@@ -576,18 +547,13 @@ export function GlobalCart() {
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-[#141415] border border-white/[0.08] flex items-center justify-center flex-shrink-0 text-[#34d399]">
-                        <Sparkles className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="text-xs font-medium text-[#ededed] block">
-                          Get <span className="text-[#34d399]">10% OFF</span> instantly
-                        </span>
-                        <span className="text-[10px] font-mono text-[#85858b] block truncate mt-0.5">
-                          Submit a quick review with your Email ID
-                        </span>
-                      </div>
+                    <div className="min-w-0">
+                      <span className="text-xs font-medium text-[#ededed] block">
+                        Get <span className="text-[#34d399]">10% OFF</span> instantly
+                      </span>
+                      <span className="text-[10px] font-mono text-[#85858b] block truncate mt-0.5">
+                        Submit a quick review with your Email ID
+                      </span>
                     </div>
                     <Link
                       href="/review-us"
@@ -757,24 +723,6 @@ export function GlobalCart() {
             {/* Generous bottom clearance so all inputs and status indicators clear the fixed footer */}
             <div className="h-20" aria-hidden="true" />
           </div>
-
-          {/* ── Floating 'Scroll down for details' pill whenever more content is below ── */}
-          {canScrollDown && (
-            <div className="absolute bottom-3 left-0 right-0 flex justify-center pointer-events-none z-30 transition-all duration-300">
-              <button
-                type="button"
-                onClick={() => {
-                  const el = scrollBodyRef.current;
-                  if (!el) return;
-                  el.scrollBy({ top: 220, behavior: 'smooth' });
-                }}
-                className="pointer-events-auto inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-900/95 hover:bg-neutral-800 border border-neutral-700/80 hover:border-neutral-500 text-[11px] font-mono text-neutral-200 hover:text-white shadow-2xl backdrop-blur-md transition-all active:scale-95"
-              >
-                <span>Scroll down for details</span>
-                <ChevronDown className="w-3.5 h-3.5 animate-bounce text-emerald-400" />
-              </button>
-            </div>
-          )}
         </div>
 
         {/* ── Drawer Footer — always visible ── */}
