@@ -14,6 +14,7 @@ import {
   Send,
 } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
+import { StarRadioRating } from '@/components/StarRadioRating';
 
 /**
  * Locks background page scroll while `locked` is true.
@@ -266,26 +267,10 @@ export function OrderStatusModal({
                 </div>
               ) : (
                 <div className="space-y-3 pt-1">
-                  {/* Star Rating Selection */}
-                  <div className="flex items-center gap-1.5">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button
-                        type="button"
-                        key={star}
-                        onClick={() => setReviewRating(star)}
-                        className="p-1 text-emerald-400 hover:scale-110 transition-transform"
-                        title={`${star} Star`}
-                      >
-                        <Star
-                          className={`w-5 h-5 ${
-                            star <= reviewRating
-                              ? 'fill-emerald-400 text-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.4)]'
-                              : 'fill-neutral-900 text-neutral-800'
-                          }`}
-                        />
-                      </button>
-                    ))}
-                    <span className="text-xs font-mono text-neutral-400 ml-2">
+                  {/* Star Rating Selection (Interactive CSS Star Radio Pattern) */}
+                  <div className="flex items-center gap-3">
+                    <StarRadioRating value={reviewRating} onChange={setReviewRating} name="order-rate" />
+                    <span className="text-xs font-mono text-neutral-400">
                       {reviewRating} of 5 Stars
                     </span>
                   </div>

@@ -436,3 +436,51 @@ textarea {
 .drawer-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(255, 255, 255, 0.55);
 }
+
+/* ── Interactive 5-Star Radio Rating (Uiverse.io CSS Pattern) ── */
+.rating {
+  display: inline-block;
+}
+
+.rating:not(:checked) > input {
+  position: absolute;
+  appearance: none;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rating:not(:checked) > label {
+  float: right;
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+  color: #555555;
+  padding: 0 2px;
+  transition: color 0.15s ease-in-out, transform 0.15s ease-in-out;
+}
+
+.rating:not(:checked) > label:before {
+  content: '★';
+}
+
+.rating > input:checked + label:hover,
+.rating > input:checked + label:hover ~ label,
+.rating > input:checked ~ label:hover,
+.rating > input:checked ~ label:hover ~ label,
+.rating > label:hover ~ input:checked ~ label {
+  color: #e58e09;
+}
+
+.rating:not(:checked) > label:hover,
+.rating:not(:checked) > label:hover ~ label {
+  color: #ff9e0b;
+}
+
+.rating > input:checked ~ label {
+  color: #ffa723;
+}
+
+.rating:not(:checked) > label:hover {
+  transform: scale(1.15);
+}
+

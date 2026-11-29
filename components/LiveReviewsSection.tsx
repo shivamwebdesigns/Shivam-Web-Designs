@@ -13,6 +13,7 @@ import {
   Send,
 } from 'lucide-react';
 import type { ClientReview } from '@/lib/review-store';
+import { StarRadioRating } from '@/components/StarRadioRating';
 
 export function LiveReviewsSection() {
   const [reviews, setReviews] = useState<ClientReview[]>([]);
@@ -331,29 +332,14 @@ export function LiveReviewsSection() {
                   </div>
                 )}
 
-                {/* Rating Stars Selection */}
+                {/* Rating Stars Selection (Interactive CSS Star Radio Pattern) */}
                 <div>
                   <label className="block text-xs font-mono text-neutral-400 uppercase tracking-wider mb-2">
                     Rating (1–5 Stars)
                   </label>
-                  <div className="flex items-center gap-2">
-                    {[1, 2, 3, 4, 5].map((star) => (
-                      <button
-                        type="button"
-                        key={star}
-                        onClick={() => setRating(star)}
-                        className="p-1 text-emerald-400 hover:scale-110 transition-transform"
-                      >
-                        <Star
-                          className={`w-6 h-6 ${
-                            star <= rating
-                              ? 'fill-emerald-400 text-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.5)]'
-                              : 'fill-neutral-900 text-neutral-800'
-                          }`}
-                        />
-                      </button>
-                    ))}
-                    <span className="text-xs font-mono text-neutral-400 ml-2">
+                  <div className="flex items-center gap-3">
+                    <StarRadioRating value={rating} onChange={setRating} name="modal-rate" />
+                    <span className="text-xs font-mono text-neutral-400">
                       {rating} of 5 Stars
                     </span>
                   </div>

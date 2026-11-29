@@ -22,7 +22,6 @@ type LenisInstance = {
  *    - Immediate check on load to prevent any initial blank state.
  */
 export function ScrollAnimationProvider() {
-  const [scrollProgress, setScrollProgress] = useState(0);
   const pathname = usePathname();
   const lenisRef = useRef<LenisInstance | null>(null);
 
@@ -62,20 +61,7 @@ export function ScrollAnimationProvider() {
       });
     }
 
-    // 2. Scroll Progress Bar Tracking (Desktop only, hidden on mobile)
-    const updateProgress = () => {
-      if (window.innerWidth < 768) return;
-      const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalScroll > 0) {
-        const current = window.scrollY;
-        setScrollProgress(Math.min(Math.max(current / totalScroll, 0), 1));
-      }
-    };
-
-    window.addEventListener('scroll', updateProgress, { passive: true });
-    updateProgress();
-
-    // 3. Section Reveal IntersectionObserver (Hero is excluded for instant LCP)
+    // Section Reveal IntersectionObserver (Hero is excluded for instant LCP)
     let observer: IntersectionObserver | null = null;
 
     if (!prefersReducedMotion) {
@@ -85,10 +71,8 @@ export function ScrollAnimationProvider() {
         (entries) => {
           entries.forEach((entry) => {
             if (entry.isIntersecting) {
-              // Reveal section as soon as it enters view
               entry.target.setAttribute('data-revealed', 'true');
             } else if (entry.boundingClientRect.top > window.innerHeight) {
-              // Only reset when user scrolls back UP above the section
               entry.target.setAttribute('data-revealed', 'false');
             }
           });
@@ -102,7 +86,6 @@ export function ScrollAnimationProvider() {
       sections.forEach((section) => {
         section.setAttribute('data-reveal-section', 'true');
 
-        // Immediately reveal any section in view on mount (no flash or blank space)
         const rect = section.getBoundingClientRect();
         if (rect.top < window.innerHeight * 1.05 && rect.bottom > 0) {
           section.setAttribute('data-revealed', 'true');
@@ -119,23 +102,9 @@ export function ScrollAnimationProvider() {
       lenisRef.current?.destroy();
       lenisRef.current = null;
       (window as unknown as { lenis?: unknown | null }).lenis = null;
-      window.removeEventListener('scroll', updateProgress);
       observer?.disconnect();
     };
   }, []);
 
-  return (
-    <div
-      aria-hidden="true"
-      className="hidden md:block fixed top-0 left-0 right-0 h-[2px] z-[9999] pointer-events-none bg-transparent"
-    >
-      <div
-        className="h-full bg-white origin-left shadow-[0_0_8px_rgba(255,255,255,0.7)]"
-        style={{
-          transform: `scaleX(${scrollProgress})`,
-          willChange: 'transform',
-        }}
-      />
-    </div>
-  );
+  return null;
 }
