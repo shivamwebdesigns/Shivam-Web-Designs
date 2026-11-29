@@ -292,11 +292,10 @@ export function ContactReviewHub({
                       role="tab"
                       aria-selected={activeTab === 'contact'}
                       onClick={() => setActiveTab('contact')}
-                      className={`h-10 rounded-lg text-xs font-medium transition-[background-color,color] duration-150 ${
-                        activeTab === 'contact'
-                          ? 'bg-[#ededed] text-[#0f0f10]'
-                          : 'text-[#a1a1a6] hover:text-[#ededed]'
-                      }`}
+                      className={`h-10 rounded-lg text-xs font-medium transition-[background-color,color] duration-150 ${activeTab === 'contact'
+                        ? 'bg-[#ededed] text-[#0f0f10]'
+                        : 'text-[#a1a1a6] hover:text-[#ededed]'
+                        }`}
                     >
                       Send a message
                     </button>
@@ -305,17 +304,15 @@ export function ContactReviewHub({
                       role="tab"
                       aria-selected={activeTab === 'review'}
                       onClick={() => setActiveTab('review')}
-                      className={`h-10 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${
-                        activeTab === 'review'
-                          ? 'bg-[#ededed] text-[#0f0f10]'
-                          : 'text-[#a1a1a6] hover:text-[#ededed]'
-                      }`}
+                      className={`h-10 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${activeTab === 'review'
+                        ? 'bg-[#ededed] text-[#0f0f10]'
+                        : 'text-[#a1a1a6] hover:text-[#ededed]'
+                        }`}
                     >
                       <StarSymbol
                         filled={activeTab === 'review'}
-                        className={`w-3.5 h-3.5 ${
-                          activeTab === 'review' ? 'text-[#0f0f10]' : 'text-[#34d399]'
-                        }`}
+                        className={`w-3.5 h-3.5 ${activeTab === 'review' ? 'text-[#0f0f10]' : 'text-[#34d399]'
+                          }`}
                       />
                       <span>Write a Review</span>
                     </button>
@@ -549,9 +546,6 @@ export function ContactReviewHub({
                             name="hub-rate"
                             size={28}
                           />
-                          <span className={`text-xs font-mono font-medium ${ratingMeta.tone}`}>
-                            {revRating} {revRating === 1 ? 'star' : 'stars'} · {ratingMeta.label}
-                          </span>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -579,7 +573,7 @@ export function ContactReviewHub({
                               required
                               value={revEmail}
                               onChange={(e) => setRevEmail(e.target.value)}
-                              placeholder="you@company.com"
+                              placeholder="your@company.com"
                               className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399]"
                             />
                           </div>
@@ -595,7 +589,7 @@ export function ContactReviewHub({
                               type="text"
                               value={revCompany}
                               onChange={(e) => setRevCompany(e.target.value)}
-                              placeholder="e.g. Acme Co."
+                              placeholder="e.g. YourBrandName"
                               className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399]"
                             />
                           </div>
