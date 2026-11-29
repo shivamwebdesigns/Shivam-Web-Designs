@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
-import { ResetArcSymbol, BespokeDiamondSymbol } from '@/components/ui/StudioSymbols';
 
 interface ProcessStep {
   step: string;
@@ -37,15 +36,43 @@ const PROCESS_STEPS: ProcessStep[] = [
   },
 ];
 
+interface ConfettiPiece {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  size: number;
+  aspect: number;
+  color: string;
+  rotation: number;
+  vRot: number;
+  tiltAngle: number;
+  tiltSpeed: number;
+  opacity: number;
+  shape: 'rect' | 'streamer' | 'circle';
+}
+
+const CONFETTI_COLORS = [
+  '#34d399', // signature emerald
+  '#6ee7b7',
+  '#ededed', // silver-white
+  '#fbbf24', // champagne gold
+  '#f59e0b',
+  '#ffffff',
+];
+
 export const WorkingProcess: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
+  const confettiCanvasRef = useRef<HTMLCanvasElement | null>(null);
+
   const isDrawingRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
   const strokeCountRef = useRef(0);
+  const celebrationTriggeredRef = useRef(false);
 
   const [revealed, setRevealed] = useState(false);
-  const [scratchPercent, setScratchPercent] = useState(0);
+  const [showPartyOverlay, setShowPartyOverlay] = useState(false);
 
   const drawFoilLayer = useCallback(() => {
     const canvas = canvasRef.current;
@@ -65,16 +92,16 @@ export const WorkingProcess: React.FC = () => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
 
-    // Graphite Metallic Scratch Surface
+    // Brushed Graphite Metallic Scratch Foil
     const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-    grad.addColorStop(0, '#1c1c1f');
-    grad.addColorStop(0.5, '#252529');
-    grad.addColorStop(1, '#18181b');
+    grad.addColorStop(0, '#1a1a1d');
+    grad.addColorStop(0.5, '#242429');
+    grad.addColorStop(1, '#17171a');
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, rect.width, rect.height);
 
-    // Subtle brushed diagonal texture lines
-    ctx.strokeStyle = 'rgba(255, 255, 255, 0.035)';
+    // Subtle metallic sheen grain lines
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.lineWidth = 1;
     for (let x = -rect.height; x < rect.width + rect.height; x += 14) {
       ctx.beginPath();
@@ -83,24 +110,12 @@ export const WorkingProcess: React.FC = () => {
       ctx.stroke();
     }
 
-    // Center minimalist prompt on scratch foil
-    const cx = rect.width / 2;
-    const cy = rect.height / 2;
-
+    // Minimal clean scratch label (no clutter lines)
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-
-    ctx.fillStyle = '#34d399';
-    ctx.font = '500 12px ui-monospace, SFMono-Regular, Menlo, monospace';
-    ctx.fillText('INTERACTIVE SCRATCH CARD', cx, cy - 22);
-
     ctx.fillStyle = '#ededed';
-    ctx.font = '500 20px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Scratch here to see the steps', cx, cy + 6);
-
-    ctx.fillStyle = '#85858b';
-    ctx.font = '400 13px system-ui, -apple-system, sans-serif';
-    ctx.fillText('Drag cursor or finger across this card', cx, cy + 32);
+    ctx.font = '500 18px system-ui, -apple-system, sans-serif';
+    ctx.fillText('Scratch to reveal', rect.width / 2, rect.height / 2);
   }, []);
 
   useEffect(() => {
@@ -114,16 +129,129 @@ export const WorkingProcess: React.FC = () => {
     return () => window.removeEventListener('resize', onResize);
   }, [revealed, drawFoilLayer]);
 
+  // Full-Screen Animated Party Bomber Confetti Burst upon Reveal
+  useEffect(() => {
+    if (!showPartyOverlay) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) {
+      setShowPartyOverlay(false);
+      return;
+    }
+
+    const canvas = confettiCanvasRef.current;
+    if (!canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const updateSize = () => {
+      canvas.width = Math.floor(window.innerWidth * dpr);
+      canvas.height = Math.floor(window.innerHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+    updateSize();
+    window.addEventListener('resize', updateSize);
+
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const pieces: ConfettiPiece[] = [];
+
+    const spawnCannon = (originX: number, originY: number, angleMin: number, angleMax: number, count: number) => {
+      for (let i = 0; i < count; i++) {
+        const angle = angleMin + Math.random() * (angleMax - angleMin);
+        const speed = 10 + Math.random() * 14;
+        const shapes: ConfettiPiece['shape'][] = ['rect', 'streamer', 'circle'];
+        pieces.push({
+          x: originX,
+          y: originY,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 3,
+          size: 5 + Math.random() * 6,
+          aspect: 0.45 + Math.random() * 0.55,
+          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.18,
+          tiltAngle: Math.random() * Math.PI,
+          tiltSpeed: 0.06 + Math.random() * 0.08,
+          opacity: 1,
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+        });
+      }
+    };
+
+    // Dual Side Party Cannons + Overhead Top Popper Burst
+    spawnCannon(w * 0.06, h * 0.86, -Math.PI * 0.46, -Math.PI * 0.18, 65);
+    spawnCannon(w * 0.94, h * 0.86, -Math.PI * 0.82, -Math.PI * 0.54, 65);
+    spawnCannon(w * 0.5, h * 0.08, Math.PI * 0.15, Math.PI * 0.85, 50);
+
+    const startTime = performance.now();
+    const duration = 3600;
+    let rafId: number;
+
+    const render = (now: number) => {
+      const elapsed = now - startTime;
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+
+      let aliveCount = 0;
+      for (const p of pieces) {
+        p.vx *= 0.985;
+        p.vy = p.vy * 0.985 + 0.34; // gentle gravity
+        p.x += p.vx;
+        p.y += p.vy;
+        p.rotation += p.vRot;
+        p.tiltAngle += p.tiltSpeed;
+
+        if (elapsed > 2200) {
+          p.opacity = Math.max(0, 1 - (elapsed - 2200) / 1400);
+        }
+
+        if (p.opacity > 0.01 && p.y < window.innerHeight + 60) {
+          aliveCount++;
+          ctx.save();
+          ctx.globalAlpha = p.opacity;
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.rotation);
+          ctx.scale(1, Math.cos(p.tiltAngle));
+          ctx.fillStyle = p.color;
+
+          if (p.shape === 'circle') {
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
+            ctx.fill();
+          } else if (p.shape === 'streamer') {
+            ctx.fillRect(-p.size * 0.9, -p.size * 0.25, p.size * 1.8, p.size * 0.5);
+          } else {
+            ctx.fillRect(-p.size / 2, (-p.size * p.aspect) / 2, p.size, p.size * p.aspect);
+          }
+          ctx.restore();
+        }
+      }
+
+      if (elapsed < duration && aliveCount > 0) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        setShowPartyOverlay(false);
+      }
+    };
+
+    rafId = requestAnimationFrame(render);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      window.removeEventListener('resize', updateSize);
+    };
+  }, [showPartyOverlay]);
+
   const computeScratchRatio = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return 0;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return 0;
 
-    // Sample alpha channel on a lightweight stride for instant 60fps performance
     const { width, height } = canvas;
     const data = ctx.getImageData(0, 0, width, height).data;
-    const stride = 32;
+    const stride = 28;
     let total = 0;
     let cleared = 0;
 
@@ -133,6 +261,14 @@ export const WorkingProcess: React.FC = () => {
     }
 
     return total > 0 ? Math.round((cleared / total) * 100) : 0;
+  }, []);
+
+  const triggerRevealWithParty = useCallback(() => {
+    setRevealed(true);
+    if (!celebrationTriggeredRef.current) {
+      celebrationTriggeredRef.current = true;
+      setShowPartyOverlay(true);
+    }
   }, []);
 
   const scratchAt = (clientX: number, clientY: number) => {
@@ -150,7 +286,7 @@ export const WorkingProcess: React.FC = () => {
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = rect.width < 520 ? 54 : 68;
+    ctx.lineWidth = rect.width < 520 ? 60 : 76;
 
     ctx.beginPath();
     if (lastPointRef.current) {
@@ -166,11 +302,11 @@ export const WorkingProcess: React.FC = () => {
     lastPointRef.current = { x, y };
     strokeCountRef.current += 1;
 
-    if (strokeCountRef.current % 8 === 0) {
+    // A quick light scratch (>= 10%) cleanly unveils all 4 steps + triggers full-screen party burst
+    if (strokeCountRef.current % 3 === 0) {
       const pct = computeScratchRatio();
-      setScratchPercent(pct);
-      if (pct >= 45) {
-        setRevealed(true);
+      if (pct >= 10) {
+        triggerRevealWithParty();
       }
     }
   };
@@ -192,59 +328,22 @@ export const WorkingProcess: React.FC = () => {
     isDrawingRef.current = false;
     lastPointRef.current = null;
     const pct = computeScratchRatio();
-    setScratchPercent(pct);
-    if (pct >= 45) {
-      setRevealed(true);
+    if (pct >= 8) {
+      triggerRevealWithParty();
     }
-  };
-
-  const handleReset = () => {
-    strokeCountRef.current = 0;
-    setScratchPercent(0);
-    setRevealed(false);
-    setTimeout(() => drawFoilLayer(), 20);
   };
 
   return (
     <section className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#141415]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        {/* Minimal Title + Description + Accessible Action */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.025em] text-[#ededed] mb-3">
-              Our working process
-            </h2>
-            <p className="text-[#a1a1a6] text-sm sm:text-base leading-relaxed">
-              Scratch the foil card below to reveal each stage of how we bring your website from idea to live launch.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 self-start sm:self-auto">
-            {!revealed ? (
-              <button
-                type="button"
-                onClick={() => {
-                  setScratchPercent(100);
-                  setRevealed(true);
-                }}
-                className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] text-xs font-medium text-[#ededed] transition-[background-color,transform] duration-150 active:scale-[0.98]"
-              >
-                <BespokeDiamondSymbol className="w-3.5 h-3.5 text-[#34d399]" />
-                <span>
-                  {scratchPercent > 0 ? `Reveal all (${scratchPercent}%)` : 'Reveal steps'}
-                </span>
-              </button>
-            ) : (
-              <button
-                type="button"
-                onClick={handleReset}
-                className="inline-flex items-center justify-center gap-2 min-h-[42px] px-4 py-2 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] text-xs font-medium text-[#a1a1a6] hover:text-[#ededed] transition-[background-color,color,transform] duration-150 active:scale-[0.98]"
-              >
-                <ResetArcSymbol className="w-3.5 h-3.5 text-[#34d399]" />
-                <span>Cover card again</span>
-              </button>
-            )}
-          </div>
+        {/* Clean Header: Title & Description Only */}
+        <div className="max-w-2xl mb-10 sm:mb-12">
+          <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.025em] text-[#ededed] mb-3">
+            Our working process
+          </h2>
+          <p className="text-[#a1a1a6] text-sm sm:text-base leading-relaxed">
+            Every project follows four focused stages from kickoff to live launch.
+          </p>
         </div>
 
         {/* Interactive Scratch Foil Container holding all 4 Process Steps */}
@@ -252,7 +351,7 @@ export const WorkingProcess: React.FC = () => {
           ref={containerRef}
           className="relative rounded-2xl border border-white/[0.1] bg-[#0f0f10] p-5 sm:p-8 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]"
         >
-          {/* Underlying Process Steps (Strictly Title & Description inside Scratch Card) */}
+          {/* Underlying Process Steps */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
             {PROCESS_STEPS.map((item) => (
               <Spatial3DCard
@@ -286,12 +385,21 @@ export const WorkingProcess: React.FC = () => {
               onPointerMove={handlePointerMove}
               onPointerUp={handlePointerUp}
               onPointerCancel={handlePointerUp}
-              aria-label="Interactive scratch card covering working process steps. Drag across or press Reveal steps button."
+              aria-label="Scratch across card to reveal the working process steps"
               className="absolute inset-0 w-full h-full z-30 cursor-crosshair touch-none transition-opacity duration-500"
             />
           )}
         </div>
       </div>
+
+      {/* Full-Screen Animated Party Bomber Confetti Layer */}
+      {showPartyOverlay && (
+        <canvas
+          ref={confettiCanvasRef}
+          aria-hidden="true"
+          className="fixed inset-0 z-[99999] pointer-events-none w-screen h-screen"
+        />
+      )}
     </section>
   );
 };

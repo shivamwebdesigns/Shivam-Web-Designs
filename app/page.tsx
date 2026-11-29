@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { Hero } from '@/components/Hero';
 import { StudioManifesto } from '@/components/StudioManifesto';
 import { PackagesSection } from '@/components/PackagesSection';
-import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { WorkingProcess } from '@/components/WorkingProcess';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { InquiryCTA } from '@/components/InquiryCTA';
@@ -44,7 +43,6 @@ export default function HomePage() {
       <Hero />
       <StudioManifesto />
       <PackagesSection />
-      <WhyChooseUs />
       <WorkingProcess />
       <LiveReviewsSection />
       <InquiryCTA />
