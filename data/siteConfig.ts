@@ -93,7 +93,7 @@ export const siteConfig: SiteConfig = {
     { label: 'Home', href: '/' },
     { label: 'Packages', href: '/packages' },
     { label: 'About', href: '/about' },
-    { label: 'Reviews', href: '/review-us' },
+    { label: 'Founder', href: '/founder' },
     { label: 'Contact', href: '/contact' },
   ],
 };

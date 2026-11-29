@@ -92,57 +92,48 @@ export function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         scrolled
-          ? 'bg-neutral-950/85 backdrop-blur-xl border-b border-neutral-800/80 pb-3 sm:pb-3.5 shadow-2xl shadow-black/60'
-          : 'bg-transparent pb-4 sm:pb-5'
+          ? 'bg-[#0f0f10]/90 backdrop-blur-xl border-b border-white/[0.08] pb-3 sm:pb-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.55)]'
+          : 'bg-transparent border-b border-transparent pb-3.5 sm:pb-4'
       }`}
       style={{
         paddingTop: 'max(0.85rem, env(safe-area-inset-top, 0px))',
       }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          {/* Brand Identity */}
-          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
-            <Link
-              href="/"
-              className="flex items-center gap-2 sm:gap-2.5 group transition-transform duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-neutral-950 rounded-lg p-0.5 min-w-0"
-              aria-label="ShivamWebDesigns — Home"
-            >
-              <div className="relative flex items-center flex-shrink-0">
-                <Image
-                  src={siteConfig.assets.logoPng}
-                  alt="ShivamWebDesigns Bespoke Monogram"
-                  width={66}
-                  height={44}
-                  className="h-8 sm:h-10 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
-                  priority
-                />
-              </div>
-              <div className="flex flex-col min-w-0">
-                <span className="font-bold text-xs sm:text-sm text-white tracking-tight leading-tight group-hover:text-neutral-200 transition-colors truncate">
-                  ShivamWebDesigns
-                </span>
-                <span className="text-[9px] font-mono text-neutral-400 uppercase tracking-widest leading-none mt-0.5 hidden min-[360px]:block">
-                  Web Agency
-                </span>
-              </div>
-            </Link>
-          </div>
+        <div className="flex items-center justify-between gap-4">
+          {/* Clean Single-Line Brand Identity */}
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2.5 group transition-transform duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded-lg p-0.5 min-w-0"
+            aria-label="ShivamWebDesigns — Home"
+          >
+            <Image
+              src={siteConfig.assets.logoPng}
+              alt="ShivamWebDesigns Monogram"
+              width={60}
+              height={40}
+              className="h-8 sm:h-9 w-auto object-contain flex-shrink-0 transition-opacity duration-150 group-hover:opacity-90"
+              priority
+            />
+            <span className="font-medium text-sm text-[#ededed] tracking-tight group-hover:text-white transition-colors truncate">
+              ShivamWebDesigns
+            </span>
+          </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-1 lg:space-x-2" aria-label="Primary Navigation">
+          {/* Centered Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
             {siteConfig.navigation.map((item) => {
               const isActive = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3.5 py-2 text-sm font-medium transition-all duration-200 rounded-lg ${
+                  className={`h-10 px-3.5 inline-flex items-center text-sm font-medium transition-[background-color,color,border-color] duration-150 rounded-xl border ${
                     isActive
-                      ? 'text-white bg-neutral-900 border border-neutral-700/70 shadow-sm'
-                      : 'text-neutral-400 hover:text-white hover:bg-neutral-900/60'
+                      ? 'text-[#ededed] bg-[#19191b] border-white/[0.1]'
+                      : 'text-[#a1a1a6] border-transparent hover:text-[#ededed] hover:bg-[#19191b]/60'
                   }`}
                 >
                   {item.label}
@@ -265,7 +256,7 @@ export function Navbar() {
             <a href={siteConfig.social.email} className="min-h-[40px] inline-flex items-center hover:text-[#ededed] transition-colors">
               Email
             </a>
-            <Link href="/review-us" className="min-h-[40px] inline-flex items-center text-[#34d399] hover:text-[#4cc38a] transition-colors">
+            <Link href="/contact?tab=review" className="min-h-[40px] inline-flex items-center text-[#34d399] hover:text-[#4cc38a] transition-colors">
               Review Us →
             </Link>
             <Link href="/businesscard" className="min-h-[40px] inline-flex items-center hover:text-[#ededed] transition-colors">

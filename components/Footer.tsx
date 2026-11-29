@@ -10,9 +10,10 @@ export function Footer() {
   const navigationLinks = [
     { label: 'Home', href: '/' },
     { label: 'Packages', href: '/packages' },
-    { label: 'About & Founder', href: '/about' },
+    { label: 'About', href: '/about' },
+    { label: 'Founder', href: '/founder' },
     { label: '3D Business Card', href: '/businesscard' },
-    { label: 'Contact', href: '/contact' },
+    { label: 'Contact & Review', href: '/contact' },
   ];
 
   const socialLinks = [
@@ -108,7 +109,7 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-4 sm:gap-6">
             <Link
-              href="/review-us"
+              href="/contact?tab=review"
               className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] text-[#34d399] hover:text-[#4cc38a] transition-[background-color,color,transform] duration-150 font-medium active:scale-[0.98]"
             >
               <StarSymbol filled className="w-3.5 h-3.5 text-[#34d399]" />

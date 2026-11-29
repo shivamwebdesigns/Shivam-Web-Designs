@@ -172,11 +172,18 @@ export default function AboutPage() {
               {/* Action & Social Buttons */}
               <div className="pt-2 flex flex-wrap items-center gap-2.5">
                 <Link
-                  href="/start-project"
+                  href="/founder"
                   className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-xs font-medium active:scale-[0.98]"
                 >
-                  <span>Work with Shivam</span>
+                  <span>Founder profile</span>
                   <ArrowRightSymbol className="w-4 h-4" />
+                </Link>
+
+                <Link
+                  href="/contact"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium active:scale-[0.98]"
+                >
+                  <span>Contact &amp; reviews</span>
                 </Link>
 
                 <Link

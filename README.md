@@ -271,6 +271,10 @@ npm run build
 ## 9. Changelog
 
 ### Changed & Improved
+- **Unified Contact & Reviews, Dedicated Founder Page & Minimal Inquiry Form (`ContactReviewHub.tsx`, `app/founder/page.tsx`, `app/start-project/page.tsx`, `Navbar.tsx`, `Footer.tsx`):**
+  - Combined Contact & Review submissions into one unified interface (`components/ContactReviewHub.tsx`) on `/contact` (and `/review-us`), pairing Direct Email/WhatsApp channels with `Send a message` / `Write a review (10% off)` tabs and live reviews below.
+  - Replaced the long multi-step Project Brief form on `/start-project` (`Project type *`, INR budget tiers, timeline buttons, reference URL, notes) with the minimal `"Send a message"` / `"General Contact & Inquiries"` form (`Your name *`, `Email address *`, `Subject`, `Message *`, **`Send enquiry`**).
+  - Restored a dedicated minimal **Founder** page (`/founder`) in the top header (`Home`, `Packages`, `About`, `Founder`, `Contact`), removed the redundant `"Web Agency"` uppercase sub-label in `Navbar.tsx`, and synced Footer & `sitemap.xml` links.
 - **Ultra-Minimal Titles & Descriptions, Scratch Working Process, Moving Reviews & Unified About+Founder:**
   - **Header & Intake Streamlining (`Navbar.tsx`, `Footer.tsx`, `app/start-project/page.tsx`):** Removed `Start a project` CTA buttons from the desktop/mobile header (`Navbar.tsx`) leaving the clean nav + `Orders` trigger, removed `"Initiate a Project Brief"` from `/start-project`, and centered/fixed `Footer.tsx` spacing (`pb-28 md:pb-12`) with clean bottom legal & review links (`Privacy`, `Terms`, `Legal`, `Review Us?`).
   - **Streamlined Homepage Cadence (`app/page.tsx`):** Removed `Showcase & Reputation` (`SpatialStack`), `Services` / `Capabilities` (`ServicesSection`), `Client Case Studies & Reputation` (`FeaturedProjects`), and standalone `FounderPreview`, keeping purely minimal titles, genuine descriptions, clear `*9` pricing packages, interactive working process, live moving client reviews, and direct inquiry CTAs.

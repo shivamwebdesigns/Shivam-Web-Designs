@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { siteConfig } from '@/data/siteConfig';
-import { ReviewUsClient } from '@/components/ReviewUsClient';
+import { ContactReviewHub } from '@/components/ContactReviewHub';
 
 export const metadata: Metadata = {
   title: 'Review Us | Verified Client Reviews & Endorsements',
@@ -66,7 +66,20 @@ export default function ReviewUsPage() {
           }),
         }}
       />
-      <ReviewUsClient />
+      <Suspense
+        fallback={
+          <div className="min-h-screen pt-32 text-center text-xs font-mono text-[#85858b]">
+            Loading…
+          </div>
+        }
+      >
+        <ContactReviewHub
+          defaultTab="review"
+          showReviewsWall={true}
+          heading="Reviews &amp; Contact"
+          description="Share a verified review to unlock 10% off your next order, or switch to message ShivamWebDesigns directly."
+        />
+      </Suspense>
     </>
   );
 }
