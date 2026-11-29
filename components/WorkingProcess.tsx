@@ -331,7 +331,7 @@ export const WorkingProcess: React.FC = () => {
   };
 
   return (
-    <section className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#141415]">
+    <section className="py-16 sm:py-24 border-y border-white/[0.08] bg-[#141415]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Clean Header: Title & Description Only */}
         <div className="max-w-2xl mb-10 sm:mb-12">
