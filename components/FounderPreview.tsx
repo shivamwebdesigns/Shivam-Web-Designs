@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CreditCard } from 'lucide-react';
+import { ArrowRightSymbol, CreditCard3DSymbol } from '@/components/ui/StudioSymbols';
 import { founderData } from '@/data/founder';
 import { ScrollTextReveal } from '@/components/ui/ScrollTextReveal';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
@@ -63,20 +63,20 @@ export const FounderPreview: React.FC = () => {
               {founderData.intro} You collaborate directly with the architect who shapes your visual identity and writes every line of production code.
             </p>
 
-            <div className="flex flex-wrap items-center gap-4">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <Link
                 href="/founder"
-                className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-[background-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-[background-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
               >
                 <span>Founder profile</span>
-                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+                <ArrowRightSymbol className="w-4 h-4" />
               </Link>
 
               <Link
                 href="/businesscard"
-                className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-[background-color,border-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-[background-color,border-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
               >
-                <CreditCard className="w-4 h-4 text-[#34d399] stroke-[1.5]" />
+                <CreditCard3DSymbol className="w-4 h-4 text-[#34d399]" />
                 <span>3D business card</span>
               </Link>
             </div>

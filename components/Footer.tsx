@@ -2,13 +2,13 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { siteConfig } from '@/data/siteConfig';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRightSymbol, StarSymbol } from '@/components/ui/StudioSymbols';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-black border-t border-neutral-900 text-neutral-400">
+    <footer className="bg-[#0f0f10] border-t border-white/[0.08] text-[#a1a1a6]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-36 sm:pb-32 lg:pb-20">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
           {/* Brand Column */}
@@ -72,7 +72,7 @@ export function Footer() {
               <li>
                 <Link href="/businesscard" className="hover:text-white transition-colors flex items-center">
                   3D Business Card
-                  <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
+                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
                 </Link>
               </li>
             </ul>
@@ -130,7 +130,7 @@ export function Footer() {
                   className="hover:text-white transition-colors flex items-center"
                 >
                   Direct Email
-                  <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
+                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
                 </a>
               </li>
               <li>
@@ -142,7 +142,7 @@ export function Footer() {
                   className="hover:text-white transition-colors flex items-center"
                 >
                   LinkedIn
-                  <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
+                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
                 </a>
               </li>
               <li>
@@ -154,7 +154,7 @@ export function Footer() {
                   className="hover:text-white transition-colors flex items-center"
                 >
                   GitHub
-                  <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
+                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
                 </a>
               </li>
               <li>
@@ -166,7 +166,7 @@ export function Footer() {
                   className="hover:text-white transition-colors flex items-center"
                 >
                   Instagram
-                  <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
+                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
                 </a>
               </li>
               {siteConfig.social.whatsapp && (
@@ -179,7 +179,7 @@ export function Footer() {
                     className="hover:text-white transition-colors flex items-center"
                   >
                     WhatsApp
-                    <ArrowUpRight className="ml-1 h-3 w-3 opacity-60" />
+                    <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
                   </a>
                 </li>
               )}
@@ -188,20 +188,20 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-14 pt-8 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between text-xs text-neutral-400 gap-4">
+        <div className="mt-14 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between text-xs text-[#85858b] gap-4">
           <p>&copy; {currentYear} {siteConfig.name}. All rights reserved.</p>
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-2">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-5">
             <Link
               href="/review-us"
-              className="inline-flex items-center gap-1.5 text-emerald-400 hover:text-emerald-300 transition-colors font-mono"
+              className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-3.5 py-1.5 rounded-lg bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] text-[#34d399] hover:text-[#4cc38a] transition-[background-color,color,transform] duration-150 font-medium active:scale-[0.98]"
             >
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <StarSymbol filled className="w-3.5 h-3.5 text-[#34d399]" />
               <span>Review Us?</span>
             </Link>
-            <Link href="/license" className="hover:text-neutral-300 transition-colors">
+            <Link href="/license" className="min-h-[38px] inline-flex items-center hover:text-[#ededed] transition-colors">
               Legal Documentation
             </Link>
-            <Link href="/start-project" className="text-white hover:underline font-medium">
+            <Link href="/start-project" className="min-h-[38px] inline-flex items-center text-[#ededed] hover:text-white font-medium">
               Start a Project &rarr;
             </Link>
           </div>

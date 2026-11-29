@@ -3,16 +3,14 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
-  CheckCircle2,
-  XCircle,
-  MessageSquare,
-  Home,
-  RotateCcw,
-  ExternalLink,
-  X,
-  Star,
-  Send,
-} from 'lucide-react';
+  CheckSealSymbol,
+  CloseXSymbol,
+  ChatBubbleSymbol,
+  StudioFrameSymbol,
+  ResetArcSymbol,
+  ArrowUpRightSymbol,
+  SendPlaneSymbol,
+} from '@/components/ui/StudioSymbols';
 import { siteConfig } from '@/data/siteConfig';
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
@@ -206,10 +204,12 @@ export function OrderStatusModal({
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 w-8 h-8 rounded-full border border-neutral-800 flex items-center justify-center text-neutral-400 hover:text-white hover:border-neutral-700 transition-colors"
+            className="group absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-[#85858b] hover:text-red-400 transition-colors [perspective:800px] rounded-lg"
             aria-label="Close dialog"
           >
-            <X className="w-4 h-4" />
+            <span className="transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:[transform:rotateY(360deg)]">
+              <CloseXSymbol className="w-5 h-5" />
+            </span>
           </button>
         )}
 
@@ -217,16 +217,15 @@ export function OrderStatusModal({
         {status === 'loading' && (
           <div className="py-8 space-y-6 flex flex-col items-center">
             {/* Smooth Circling Status Spinner */}
-            <div className="relative w-16 h-16 flex items-center justify-center">
-              <div className="w-16 h-16 rounded-full border-2 border-neutral-800 border-t-white animate-spin" />
-              <div className="absolute w-8 h-8 rounded-full bg-white/10 animate-pulse" />
+            <div className="relative w-14 h-14 flex items-center justify-center">
+              <div className="w-14 h-14 rounded-full border-2 border-white/[0.1] border-t-[#34d399] animate-spin" />
             </div>
 
             <div className="space-y-2">
-              <h3 className="text-xl sm:text-2xl font-bold tracking-tight text-white">
-                Reviewing Your Order…
+              <h3 className="text-xl sm:text-2xl font-medium tracking-tight text-[#ededed]">
+                Reviewing your order…
               </h3>
-              <p className="text-sm text-neutral-400 max-w-sm mx-auto leading-relaxed">
+              <p className="text-sm text-[#a1a1a6] max-w-sm mx-auto leading-relaxed">
                 Preparing your package configuration and opening WhatsApp for direct founder kickoff.
               </p>
             </div>
@@ -234,7 +233,7 @@ export function OrderStatusModal({
             <button
               type="button"
               onClick={onCancelOrder}
-              className="text-xs font-mono text-neutral-400 hover:text-white transition-colors underline pt-2"
+              className="min-h-[40px] px-4 text-xs font-mono text-[#85858b] hover:text-[#ededed] transition-colors underline pt-2"
             >
               Cancel request
             </button>
@@ -244,92 +243,91 @@ export function OrderStatusModal({
         {/* ================= SUCCESS STATE ================= */}
         {status === 'success' && (
           <div className="space-y-6 pt-2">
-            {/* Animated Tick Symbol with Spring Bounce */}
-            <div className="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 flex items-center justify-center mx-auto shadow-xl shadow-emerald-950/50">
-              <CheckCircle2 className="w-9 h-9 text-emerald-400" />
+            {/* Animated Tick Symbol */}
+            <div className="w-14 h-14 rounded-full bg-[#142921] border border-[#34d399]/40 text-[#34d399] flex items-center justify-center mx-auto">
+              <CheckSealSymbol className="w-8 h-8" />
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-semibold">
-                Order Placed Successfully
+              <span className="text-xs font-mono text-[#34d399] font-medium">
+                Order placed successfully
               </span>
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Your Order was Placed Successfully
+              <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#ededed]">
+                Your order is confirmed
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-400 max-w-sm mx-auto">
-                Thank you for choosing ShivamWebDesigns! Wait for 24–48 hours, we&apos;ll be reaching out soon.
+              <p className="text-xs sm:text-sm text-[#a1a1a6] max-w-sm mx-auto">
+                Thank you for choosing ShivamWebDesigns. Expect a response within 24–48 hours.
               </p>
             </div>
 
             {/* 24-48 Hours Contact Commitment Card */}
-            <div className="p-4 rounded-2xl bg-neutral-900/80 border border-neutral-800 text-left space-y-1">
-              <div className="flex items-center gap-2 text-xs font-mono text-white font-semibold">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                <span>Next Step: 24–48 Hours Review</span>
+            <div className="p-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-left space-y-1">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#ededed] font-medium">
+                <span className="w-2 h-2 rounded-full bg-[#34d399]" />
+                <span>Next step: 24–48 hours review</span>
               </div>
-              <p className="text-xs text-neutral-300 leading-relaxed">
-                We will review your requirements and contact you within <strong>24–48 hours</strong> to confirm scope, milestones, and start the kickoff process.
+              <p className="text-xs text-[#a1a1a6] leading-relaxed">
+                We will review your requirements and contact you within <strong>24–48 hours</strong> to confirm scope, milestones, and kickoff.
               </p>
             </div>
 
-            {/* Direct WhatsApp Contact Button (Bypasses popup blocker) */}
+            {/* Direct WhatsApp Contact Button */}
             <a
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg shadow-emerald-950/50 active:scale-98 transition-all"
+              className="w-full h-12 px-6 rounded-xl bg-[#34d399] hover:bg-[#4cc38a] text-[#0f0f10] font-medium text-sm flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.98]"
             >
-              <MessageSquare className="w-4 h-4 fill-white" />
-              <span>Send Message on WhatsApp</span>
-              <ExternalLink className="w-3.5 h-3.5 opacity-80" />
+              <ChatBubbleSymbol className="w-4 h-4" />
+              <span>Send message on WhatsApp</span>
+              <ArrowUpRightSymbol className="w-3.5 h-3.5 opacity-80" />
             </a>
 
             {/* Post-Order Client Review Card */}
-            <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/70 border border-neutral-800 text-left space-y-3 shadow-inner">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-semibold block">
-                  ★ Rate &amp; Unlock 10% Off Next Order
+            <div className="p-4 sm:p-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-center space-y-3">
+              <div className="space-y-1">
+                <span className="text-xs font-mono text-[#34d399] font-medium block">
+                  Rate &amp; unlock 10% off next order
                 </span>
-                <span className="text-[10px] font-mono text-neutral-500">Live Studio Feed</span>
+                <p className="text-xs text-[#a1a1a6]">
+                  Leave a quick review with your Email ID to unlock <strong className="text-[#34d399]">10% OFF (REVIEW10)</strong> in your cart.
+                </p>
               </div>
-              <p className="text-xs text-neutral-300 font-light">
-                Leave a quick review with your Email ID to unlock <strong className="text-emerald-400">10% OFF (REVIEW10)</strong> in your cart!
-              </p>
 
               {reviewSubmitted ? (
-                <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-mono flex items-center gap-2">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span>✓ Review live! 10% Discount (REVIEW10) unlocked for {reviewEmail}.</span>
+                <div className="p-3 rounded-xl bg-[#142921] border border-[#34d399]/35 text-[#34d399] text-xs font-mono flex items-center justify-center gap-2">
+                  <CheckSealSymbol className="w-4 h-4 flex-shrink-0" />
+                  <span>Review live · 10% discount unlocked for {reviewEmail}</span>
                 </div>
               ) : (
-                <div className="space-y-2.5 pt-1">
+                <div className="space-y-3 pt-1">
                   {reviewError && (
-                    <p className="text-[11px] font-mono text-rose-400">{reviewError}</p>
+                    <p className="text-xs font-mono text-rose-400">{reviewError}</p>
                   )}
 
-                  {/* Star Rating Selection (Interactive CSS Star Radio Pattern) */}
-                  <div className="flex items-center gap-3">
-                    <StarRadioRating value={reviewRating} onChange={setReviewRating} name="order-rate" />
-                    <span className="text-xs font-mono text-neutral-400">
-                      {reviewRating} of 5 Stars
+                  {/* Centered Star Rating Selection */}
+                  <div className="flex flex-col items-center justify-center gap-1.5 pb-1">
+                    <StarRadioRating value={reviewRating} onChange={setReviewRating} name="order-rate" size={26} />
+                    <span className="text-xs font-mono text-[#a1a1a6] tabular-nums">
+                      {reviewRating}.0 of 5.0 stars
                     </span>
                   </div>
 
                   {/* Name & Email Inputs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
                     <input
                       type="text"
                       value={reviewName}
                       onChange={(e) => setReviewName(e.target.value)}
-                      placeholder="Your Name *"
-                      className="w-full px-3 py-2 rounded-xl bg-black/60 border border-neutral-800 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500 font-mono"
+                      placeholder="Your name *"
+                      className="w-full h-11 px-3 rounded-xl bg-[#141415] border border-white/[0.08] text-[16px] sm:text-xs text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] font-mono"
                     />
                     <input
                       type="email"
                       value={reviewEmail}
                       onChange={(e) => setReviewEmail(e.target.value)}
-                      placeholder="Email ID (10% Off) *"
-                      className="w-full px-3 py-2 rounded-xl bg-black/60 border border-neutral-800 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500 font-mono"
+                      placeholder="Email ID (10% off) *"
+                      className="w-full h-11 px-3 rounded-xl bg-[#141415] border border-white/[0.08] text-[16px] sm:text-xs text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] font-mono"
                     />
                   </div>
 
@@ -339,21 +337,21 @@ export function OrderStatusModal({
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
                     placeholder="Share a quick note about your order or expectations..."
-                    className="w-full px-3 py-2 rounded-xl bg-black/60 border border-neutral-800 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500 resize-none font-mono"
+                    className="w-full px-3 py-2.5 rounded-xl bg-[#141415] border border-white/[0.08] text-[16px] sm:text-xs text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] resize-none font-mono"
                   />
 
                   <button
                     type="button"
                     disabled={submittingReview || !reviewComment.trim()}
                     onClick={handleSubmitReview}
-                    className="w-full py-2.5 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 disabled:opacity-40 border border-neutral-700 text-white font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-98"
+                    className="w-full h-11 px-4 rounded-xl bg-[#ededed] hover:bg-white disabled:opacity-40 text-[#0f0f10] text-xs font-medium flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.98]"
                   >
                     {submittingReview ? (
                       <span>Publishing…</span>
                     ) : (
                       <>
-                        <Send className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Publish Review &amp; Unlock 10% Off</span>
+                        <SendPlaneSymbol className="w-3.5 h-3.5 text-[#0f0f10]" />
+                        <span>Publish review &amp; unlock 10% off</span>
                       </>
                     )}
                   </button>
@@ -361,60 +359,60 @@ export function OrderStatusModal({
               )}
             </div>
 
-            {/* Social Media Links as Buttons */}
-            <div className="space-y-2 pt-1 border-t border-neutral-900">
-              <span className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest block">
-                Connect Directly Across Our Channels
+            {/* Social Media Links */}
+            <div className="space-y-2 pt-2 border-t border-white/[0.06]">
+              <span className="text-xs font-mono text-[#85858b] block">
+                Studio channels
               </span>
-              <div className="flex items-center justify-center gap-2">
+              <div className="flex flex-wrap items-center justify-center gap-2">
                 <a
                   href={siteConfig.social.linkedin}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 text-xs font-mono text-neutral-300 hover:text-white transition-all flex items-center gap-1.5"
+                  className="min-h-[38px] px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-xs font-mono text-[#a1a1a6] hover:text-[#ededed] transition-colors flex items-center gap-1.5"
                 >
                   <span>LinkedIn</span>
-                  <ExternalLink className="w-3 h-3 opacity-60" />
+                  <ArrowUpRightSymbol className="w-3 h-3 opacity-60" />
                 </a>
                 <a
                   href={siteConfig.social.instagram}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 text-xs font-mono text-neutral-300 hover:text-white transition-all flex items-center gap-1.5"
+                  className="min-h-[38px] px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-xs font-mono text-[#a1a1a6] hover:text-[#ededed] transition-colors flex items-center gap-1.5"
                 >
                   <span>Instagram</span>
-                  <ExternalLink className="w-3 h-3 opacity-60" />
+                  <ArrowUpRightSymbol className="w-3 h-3 opacity-60" />
                 </a>
                 <a
                   href={siteConfig.social.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-1.5 rounded-lg border border-neutral-800 bg-neutral-900/60 hover:bg-neutral-800 text-xs font-mono text-neutral-300 hover:text-white transition-all flex items-center gap-1.5"
+                  className="min-h-[38px] px-3 py-1.5 rounded-lg border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-xs font-mono text-[#a1a1a6] hover:text-[#ededed] transition-colors flex items-center gap-1.5"
                 >
                   <span>GitHub</span>
-                  <ExternalLink className="w-3 h-3 opacity-60" />
+                  <ArrowUpRightSymbol className="w-3 h-3 opacity-60" />
                 </a>
               </div>
             </div>
 
-            {/* Footer Navigation Buttons: Buy Again & Go to Home */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 border-t border-neutral-900">
+            {/* Footer Navigation Buttons */}
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-4 border-t border-white/[0.06]">
               <button
                 type="button"
                 onClick={onBuyAgain}
-                className="w-full sm:w-1/2 py-2.5 px-4 rounded-xl border border-neutral-800 bg-neutral-900/80 hover:bg-neutral-800 text-xs font-mono text-neutral-300 hover:text-white transition-all flex items-center justify-center gap-2 active:scale-98"
+                className="w-full sm:w-1/2 h-11 px-4 rounded-xl border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-xs font-medium text-[#a1a1a6] hover:text-[#ededed] transition-colors flex items-center justify-center gap-2 active:scale-[0.98]"
               >
-                <RotateCcw className="w-3.5 h-3.5" />
-                <span>Buy Again</span>
+                <ResetArcSymbol className="w-3.5 h-3.5" />
+                <span>Buy again</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleGoHome}
-                className="w-full sm:w-1/2 py-2.5 px-4 rounded-xl bg-white hover:bg-neutral-200 text-black text-xs font-mono font-bold transition-all flex items-center justify-center gap-2 active:scale-98 shadow-md shadow-white/10"
+                className="w-full sm:w-1/2 h-11 px-4 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-xs font-medium transition-colors flex items-center justify-center gap-2 active:scale-[0.98]"
               >
-                <Home className="w-3.5 h-3.5" />
-                <span>Go to Home</span>
+                <StudioFrameSymbol className="w-3.5 h-3.5" />
+                <span>Go to home</span>
               </button>
             </div>
 
@@ -422,7 +420,7 @@ export function OrderStatusModal({
               <button
                 type="button"
                 onClick={onCancelOrder}
-                className="text-[11px] font-mono text-neutral-400 hover:text-white transition-colors"
+                className="min-h-[36px] text-xs font-mono text-[#85858b] hover:text-[#ededed] transition-colors"
               >
                 Cancel or discard this order
               </button>
@@ -433,43 +431,42 @@ export function OrderStatusModal({
         {/* ================= CANCELLED STATE ================= */}
         {status === 'cancelled' && (
           <div className="space-y-6 pt-2">
-            <div className="w-16 h-16 rounded-full bg-neutral-900 border border-neutral-800 text-neutral-400 flex items-center justify-center mx-auto">
-              <XCircle className="w-9 h-9 text-neutral-400" />
+            <div className="w-14 h-14 rounded-full bg-[#19191b] border border-white/[0.08] text-[#a1a1a6] flex items-center justify-center mx-auto">
+              <CloseXSymbol className="w-6 h-6" />
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 font-semibold">
-                Order Dismissed
+              <span className="text-xs font-mono text-[#85858b]">
+                Order dismissed
               </span>
-              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white">
-                Order Cancelled
+              <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#ededed]">
+                Order cancelled
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-400 max-w-sm mx-auto leading-relaxed">
-                Your order was cancelled and no commitment was made. Your selected items remain saved as an active draft in your browser.
+              <p className="text-xs sm:text-sm text-[#a1a1a6] max-w-sm mx-auto leading-relaxed">
+                Your order was cancelled and no commitment was made. Your selected items remain saved in your browser.
               </p>
             </div>
 
-            <div className="p-4 rounded-2xl bg-neutral-900/60 border border-neutral-800/80 text-xs text-neutral-400">
+            <div className="p-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-xs text-[#a1a1a6]">
               You can reopen your cart to adjust packages, edit add-ons, or proceed whenever you are ready.
             </div>
 
-            {/* Actions for Cancelled State */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 pt-2">
               <button
                 type="button"
                 onClick={onResumeCart}
-                className="w-full sm:w-1/2 py-2.5 px-4 rounded-xl border border-neutral-800 bg-neutral-900 hover:bg-neutral-800 text-xs font-mono text-white transition-all flex items-center justify-center gap-2 active:scale-98"
+                className="w-full sm:w-1/2 h-11 px-4 rounded-xl border border-white/[0.08] bg-[#19191b] hover:bg-[#232325] text-xs font-medium text-[#ededed] transition-colors flex items-center justify-center gap-2 active:scale-[0.98]"
               >
-                <span>Resume Cart</span>
+                <span>Resume cart</span>
               </button>
 
               <button
                 type="button"
                 onClick={handleGoHome}
-                className="w-full sm:w-1/2 py-2.5 px-4 rounded-xl bg-white hover:bg-neutral-200 text-black text-xs font-mono font-bold transition-all flex items-center justify-center gap-2 active:scale-98"
+                className="w-full sm:w-1/2 h-11 px-4 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-xs font-medium transition-colors flex items-center justify-center gap-2 active:scale-[0.98]"
               >
-                <Home className="w-3.5 h-3.5" />
-                <span>Go to Home</span>
+                <StudioFrameSymbol className="w-3.5 h-3.5" />
+                <span>Go to home</span>
               </button>
             </div>
           </div>

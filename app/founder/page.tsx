@@ -2,7 +2,13 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowRight, CreditCard, Github, Instagram, Linkedin, Mail, MessageCircle, Sparkles } from 'lucide-react';
+import {
+  ArrowRightSymbol,
+  CreditCard3DSymbol,
+  BespokeDiamondSymbol,
+  ChatBubbleSymbol,
+} from '@/components/ui/StudioSymbols';
+import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import { founderData } from '@/data/founder';
 import { siteConfig } from '@/data/siteConfig';
 
@@ -63,20 +69,20 @@ export default function FounderPage() {
                 {founderData.intro}
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
                 <Link
                   href="/start-project"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black hover:bg-neutral-200 transition-colors text-xs font-mono uppercase tracking-wider font-semibold"
+                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-sm font-medium active:scale-[0.98]"
                 >
-                  <span>Work With Shivam</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <span>Work with Shivam</span>
+                  <ArrowRightSymbol className="w-4 h-4" />
                 </Link>
 
                 <Link
                   href="/businesscard"
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-neutral-950 border border-neutral-800 text-white hover:bg-neutral-900 transition-colors text-xs font-mono uppercase tracking-wider"
+                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-sm font-medium active:scale-[0.98]"
                 >
-                  <CreditCard className="w-3.5 h-3.5 text-neutral-400" />
+                  <CreditCard3DSymbol className="w-4 h-4 text-[#34d399]" />
                   <span>3D Digital Business Card</span>
                 </Link>
               </div>
@@ -86,12 +92,12 @@ export default function FounderPage() {
       </section>
 
       {/* 2. My Story */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-neutral-900 bg-black">
+      <section className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#0f0f10]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             <div className="lg:col-span-4">
-              <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">
-                01 // Genesis
+              <div className="text-xs font-mono text-[#34d399] mb-2">
+                01 · Genesis
               </div>
               <h2 className="text-3xl font-light text-white tracking-tight sticky top-28">
                 {founderData.story.title}
@@ -110,8 +116,8 @@ export default function FounderPage() {
       <section className="py-14 sm:py-20 lg:py-24 border-b border-neutral-900 bg-neutral-950/40">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-2xl mb-16">
-            <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">
-              02 // Creed
+            <div className="text-xs font-mono text-[#34d399] mb-2">
+              02 · Creed
             </div>
             <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-4">
               {founderData.philosophy.title}
@@ -146,8 +152,8 @@ export default function FounderPage() {
       <section className="py-14 sm:py-20 lg:py-24 border-b border-neutral-900 bg-black">
         <div className="max-w-7xl mx-auto px-6">
           <div className="max-w-2xl mb-16">
-            <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">
-              03 // Capabilities
+            <div className="text-xs font-mono text-[#34d399] mb-2">
+              03 · Capabilities
             </div>
             <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-4">
               Areas of Specialization
@@ -192,29 +198,29 @@ export default function FounderPage() {
       <section className="py-14 sm:py-20 lg:py-24 border-b border-neutral-900 bg-neutral-950/60">
         <div className="max-w-4xl mx-auto px-6">
           <div className="p-10 md:p-16 border border-neutral-800 bg-black relative">
-            <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-6 flex items-center gap-2">
-              <Sparkles className="w-3.5 h-3.5" />
+            <div className="text-xs font-mono text-[#34d399] mb-6 flex items-center gap-2">
+              <BespokeDiamondSymbol className="w-3.5 h-3.5" />
               <span>{founderData.founderNote.title}</span>
             </div>
 
-            <blockquote className="border-l-2 border-white pl-6 py-2 mb-8">
-              <p className="text-xl md:text-2xl font-light text-white italic leading-snug">
+            <blockquote className="border-l-2 border-[#34d399]/70 pl-6 py-2 mb-8">
+              <p className="text-xl md:text-2xl font-medium text-[#ededed] leading-snug">
                 &ldquo;{founderData.founderNote.quote}&rdquo;
               </p>
             </blockquote>
 
-            <div className="space-y-4 text-sm md:text-base text-neutral-300 font-light leading-relaxed mb-10">
+            <div className="space-y-4 text-sm md:text-base text-[#a1a1a6] leading-relaxed mb-10">
               {founderData.founderNote.body.map((para, bIdx) => (
                 <p key={bIdx}>{para}</p>
               ))}
             </div>
 
-            <div className="pt-6 border-t border-neutral-900 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-              <div className="text-xs font-mono text-neutral-400">
+            <div className="pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+              <div className="text-xs font-mono text-[#a1a1a6]">
                 {founderData.founderNote.signoff}
               </div>
-              <div className="text-xs font-mono text-neutral-400">
-                SWD LEADERSHIP ARCHIVE
+              <div className="text-xs font-mono text-[#85858b]">
+                SWD Studio
               </div>
             </div>
           </div>
@@ -222,29 +228,29 @@ export default function FounderPage() {
       </section>
 
       {/* 6. Connect With Me */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-neutral-900 bg-black">
+      <section className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#0f0f10]">
         <div className="max-w-7xl mx-auto px-6 text-center">
           <div className="max-w-2xl mx-auto mb-12">
-            <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-2">
-              05 // Direct Channels
+            <div className="text-xs font-mono text-[#34d399] mb-2">
+              Direct channels
             </div>
-            <h2 className="text-3xl md:text-4xl font-light tracking-tight text-white mb-4">
-              Connect With Shivam
+            <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-[#ededed] mb-4">
+              Connect with Shivam
             </h2>
-            <p className="text-sm text-neutral-400 font-light">
+            <p className="text-sm text-[#a1a1a6]">
               Reach out directly for strategic consultations, speaking inquiries, or new project collaborations.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-4">
+          <div className="flex flex-wrap items-center justify-center gap-3">
             <a
               href={founderData.social.linkedin}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Shivam Purohit on LinkedIn"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-neutral-950 border border-neutral-800 text-white hover:border-neutral-700 hover:bg-neutral-900 transition-colors text-xs font-mono uppercase tracking-wider"
+              className="inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
             >
-              <Linkedin className="w-4 h-4 text-neutral-400" />
+              <Linkedin className="w-4 h-4 text-[#a1a1a6]" />
               <span>LinkedIn</span>
             </a>
 
@@ -253,9 +259,9 @@ export default function FounderPage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Shivam Purohit on GitHub"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-neutral-950 border border-neutral-800 text-white hover:border-neutral-700 hover:bg-neutral-900 transition-colors text-xs font-mono uppercase tracking-wider"
+              className="inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
             >
-              <Github className="w-4 h-4 text-neutral-400" />
+              <Github className="w-4 h-4 text-[#a1a1a6]" />
               <span>GitHub</span>
             </a>
 
@@ -264,9 +270,9 @@ export default function FounderPage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Shivam Purohit on Instagram"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-neutral-950 border border-neutral-800 text-white hover:border-neutral-700 hover:bg-neutral-900 transition-colors text-xs font-mono uppercase tracking-wider"
+              className="inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
             >
-              <Instagram className="w-4 h-4 text-neutral-400" />
+              <Instagram className="w-4 h-4 text-[#a1a1a6]" />
               <span>Instagram</span>
             </a>
 
@@ -275,27 +281,27 @@ export default function FounderPage() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Contact Shivam Purohit on WhatsApp"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-neutral-950 border border-neutral-800 text-white hover:border-neutral-700 hover:bg-neutral-900 transition-colors text-xs font-mono uppercase tracking-wider"
+              className="inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
             >
-              <MessageCircle className="w-4 h-4 text-neutral-400" />
+              <ChatBubbleSymbol className="w-4 h-4 text-[#34d399]" />
               <span>WhatsApp</span>
             </a>
 
             <a
               href={`mailto:${founderData.social.email}`}
               aria-label="Email Shivam Purohit directly"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-neutral-950 border border-neutral-800 text-white hover:border-neutral-700 hover:bg-neutral-900 transition-colors text-xs font-mono uppercase tracking-wider"
+              className="inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
             >
-              <Mail className="w-4 h-4 text-neutral-400" />
-              <span>Direct Email</span>
+              <Mail className="w-4 h-4 text-[#a1a1a6]" />
+              <span>Direct email</span>
             </a>
 
             <Link
               href={founderData.social.businessCard}
               aria-label="View Shivam Purohit 3D Business Card"
-              className="inline-flex items-center gap-2.5 px-6 py-3.5 bg-white text-black hover:bg-neutral-200 transition-colors text-xs font-mono uppercase tracking-wider font-semibold"
+              className="inline-flex items-center justify-center gap-2.5 h-11 px-5 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-xs font-medium"
             >
-              <CreditCard className="w-4 h-4" />
+              <CreditCard3DSymbol className="w-4 h-4" />
               <span>3D Business Card</span>
             </Link>
           </div>

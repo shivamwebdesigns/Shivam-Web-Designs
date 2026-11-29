@@ -1,7 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { servicesData } from '@/data/services';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
 export function ServicesSection() {
@@ -27,10 +27,10 @@ export function ServicesSection() {
 
           <Link
             href="/services"
-            className="inline-flex items-center text-sm font-medium text-[#ededed] hover:text-[#34d399] transition-colors duration-150 group"
+            className="inline-flex items-center min-h-[40px] text-sm font-medium text-[#ededed] hover:text-[#34d399] transition-colors duration-150 group"
           >
             <span>All service specifications</span>
-            <ArrowUpRight className="ml-1.5 h-4 w-4 stroke-[1.5] text-[#34d399] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRightSymbol className="ml-1.5 h-4 w-4 text-[#34d399] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
@@ -71,10 +71,10 @@ export function ServicesSection() {
                 <Link
                   href={`/start-project?service=${service.slug}`}
                   aria-label={`Inquire about ${service.title}`}
-                  className="text-xs font-medium text-[#ededed] hover:text-[#34d399] transition-colors duration-150 inline-flex items-center gap-1"
+                  className="text-xs font-medium text-[#ededed] hover:text-[#34d399] transition-colors duration-150 inline-flex items-center gap-1 min-h-[36px] px-2 -mr-2 rounded-lg"
                 >
                   <span>Inquire</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[1.5]" />
+                  <ArrowUpRightSymbol className="w-3.5 h-3.5" />
                 </Link>
               </div>
             </Spatial3DCard>

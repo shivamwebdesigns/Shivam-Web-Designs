@@ -4,9 +4,9 @@ import { PackagesSection } from '@/components/PackagesSection';
 import { siteConfig } from '@/data/siteConfig';
 
 export const metadata: Metadata = {
-  title: 'Website Packages Starting at ₹998 | Shivam Web Designs',
+  title: 'Website Packages Starting at ₹999 | Shivam Web Designs',
   description:
-    'Website Packages Starting at ₹998. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
+    'Website Packages Starting at ₹999. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
   keywords: [
     'website packages',
     'web design pricing',
@@ -21,9 +21,9 @@ export const metadata: Metadata = {
     canonical: '/packages',
   },
   openGraph: {
-    title: 'Website Packages Starting at ₹998 | Shivam Web Designs',
+    title: 'Website Packages Starting at ₹999 | Shivam Web Designs',
     description:
-      'Website Packages Starting at ₹998. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
+      'Website Packages Starting at ₹999. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
     url: `${siteConfig.url}/packages`,
     siteName: siteConfig.name,
     images: [
@@ -37,9 +37,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Website Packages Starting at ₹998 | Shivam Web Designs',
+    title: 'Website Packages Starting at ₹999 | Shivam Web Designs',
     description:
-      'Website Packages Starting at ₹998. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
+      'Website Packages Starting at ₹999. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
     images: [`${siteConfig.url}/assets/github-social-preview.png`],
   },
 };
@@ -61,7 +61,7 @@ export default function PackagesPage() {
           description:
             'A digital profile page with 1 scrolling page, mobile-first custom design, live on free subdomain.',
         },
-        price: '998',
+        price: '999',
         priceCurrency: 'INR',
       },
       {
@@ -72,7 +72,7 @@ export default function PackagesPage() {
           description:
             'A complete one-page website with 4–5 sections, custom domain connection, inquiry form, and basic SEO.',
         },
-        price: '1998',
+        price: '1999',
         priceCurrency: 'INR',
       },
       {
@@ -83,7 +83,7 @@ export default function PackagesPage() {
           description:
             'A high-performance multi-page website up to 3 pages with Next.js 15 architecture, analytics, and speed optimization.',
         },
-        price: '2998',
+        price: '2999',
         priceCurrency: 'INR',
       },
       {
@@ -93,7 +93,7 @@ export default function PackagesPage() {
           name: 'Free Subdomain and Setup',
           description: 'Configure DNS, SSL, and launch on a free subdomain.',
         },
-        price: '298',
+        price: '299',
         priceCurrency: 'INR',
       },
       {
@@ -103,7 +103,7 @@ export default function PackagesPage() {
           name: 'Logo Design',
           description: 'A clean, modern brand logo and vector identity for your business.',
         },
-        price: '198',
+        price: '199',
         priceCurrency: 'INR',
       },
     ],

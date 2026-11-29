@@ -2,7 +2,12 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Tag, CheckCircle2, ShoppingBag } from 'lucide-react';
+import {
+  ArrowRightSymbol,
+  OfferTagSymbol,
+  CheckSealSymbol,
+  OrdersBagSymbol,
+} from '@/components/ui/StudioSymbols';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 import { getLocalReviewDiscount, type ReviewDiscountInfo } from '@/lib/review-discount';
 
@@ -38,17 +43,17 @@ export function OffersShowcase() {
                 <p className="text-sm text-[#a1a1a6] leading-relaxed max-w-xl">
                   Verified for <span className="text-[#ededed] font-mono">{discount.email}</span>. Every package and modular add-on is automatically reduced by 10% at checkout.
                 </p>
-                <div className="pt-2 flex flex-wrap items-center gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
                   <button
                     type="button"
                     onClick={openCart}
-                    className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#34d399] hover:bg-[#4cc38a] text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#34d399] hover:bg-[#4cc38a] text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
                   >
-                    <ShoppingBag className="w-4 h-4 stroke-[1.75]" />
+                    <OrdersBagSymbol className="w-4 h-4" />
                     <span>Open cart ({discount.code})</span>
                   </button>
                   <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#34d399]">
-                    <CheckCircle2 className="w-4 h-4 stroke-[1.5]" />
+                    <CheckSealSymbol className="w-4 h-4" />
                     <span>Auto-applied on total</span>
                   </span>
                 </div>
@@ -61,13 +66,13 @@ export function OffersShowcase() {
                 <p className="text-sm text-[#a1a1a6] leading-relaxed max-w-xl">
                   Submit a verified review with your Name and Email ID. Your 10% reward applies directly across every website package and add-on in your cart.
                 </p>
-                <div className="pt-2 flex flex-wrap items-center gap-4">
+                <div className="pt-2 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
                   <Link
                     href="/review-us"
-                    className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98] group"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98] group"
                   >
                     <span>Claim 10% review offer</span>
-                    <ArrowRight className="w-4 h-4 stroke-[1.5] transition-transform duration-150 group-hover:translate-x-0.5" />
+                    <ArrowRightSymbol className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                   </Link>
                   <span className="text-xs font-mono text-[#85858b]">
                     Applies to all sprints &amp; add-ons
@@ -87,7 +92,7 @@ export function OffersShowcase() {
               <div className="relative z-20 space-y-5">
                 <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
                   <span className="text-xs font-mono text-[#a1a1a6] flex items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5 text-[#34d399] stroke-[1.5]" />
+                    <OfferTagSymbol className="w-3.5 h-3.5 text-[#34d399]" />
                     <span>Studio Pass</span>
                   </span>
                   <span className="text-xs font-mono text-[#34d399] font-medium">

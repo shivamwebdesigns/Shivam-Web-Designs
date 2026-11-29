@@ -1,33 +1,38 @@
 import React from 'react';
-import { Shield, Zap, Sparkles, UserCheck } from 'lucide-react';
+import {
+  ShieldSealSymbol,
+  SpeedWaveSymbol,
+  BespokeDiamondSymbol,
+  FounderNodeSymbol,
+} from '@/components/ui/StudioSymbols';
 import { ScrollTextReveal } from '@/components/ui/ScrollTextReveal';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
 export const WhyChooseUs: React.FC = () => {
   const pillars = [
     {
-      icon: Sparkles,
+      icon: BespokeDiamondSymbol,
       number: '01',
       title: 'Bespoke design craft',
       description:
         'Custom designed from scratch with clean type scales, calibrated spacing, and purposeful 3D motion.',
     },
     {
-      icon: UserCheck,
+      icon: FounderNodeSymbol,
       number: '02',
       title: 'Direct founder access',
       description:
         'Collaborate directly with Shivam Purohit from concept architecture to production launch without middlemen.',
     },
     {
-      icon: Zap,
+      icon: SpeedWaveSymbol,
       number: '03',
       title: 'Sub-second load speed',
       description:
         'Lean semantic builds stripped of bloated plugins for fast mobile browsing and stronger SEO rankings.',
     },
     {
-      icon: Shield,
+      icon: ShieldSealSymbol,
       number: '04',
       title: 'Built to earn trust',
       description:
@@ -67,7 +72,7 @@ export const WhyChooseUs: React.FC = () => {
                       {pillar.number}
                     </span>
                     <div className="w-9 h-9 rounded-lg bg-[#232325] border border-white/[0.08] flex items-center justify-center text-[#a1a1a6] group-hover:text-[#34d399] transition-colors duration-150">
-                      <Icon className="w-4 h-4 stroke-[1.5]" />
+                      <Icon className="w-4 h-4" />
                     </div>
                   </div>
 

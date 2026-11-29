@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ArrowUpRight } from 'lucide-react';
+import { ArrowRightSymbol, ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
 import { siteConfig } from '@/data/siteConfig';
 import { ScrollTextReveal } from '@/components/ui/ScrollTextReveal';
 
@@ -30,7 +30,7 @@ export function Hero() {
               className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 text-sm font-medium text-[#0f0f10] bg-[#ededed] hover:bg-white rounded-xl transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
             >
               <span>Start a project</span>
-              <ArrowRight className="ml-2 h-4 w-4 stroke-[1.5]" />
+              <ArrowRightSymbol className="ml-2 h-4 w-4" />
             </Link>
 
             <Link
@@ -38,7 +38,7 @@ export function Hero() {
               className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 text-sm font-medium text-[#ededed] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] rounded-xl shadow-[inset_0_1px_0_rgba(255,255,255,0.08)] transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
             >
               <span>See how we work</span>
-              <ArrowUpRight className="ml-2 h-4 w-4 text-[#34d399] stroke-[1.5]" />
+              <ArrowUpRightSymbol className="ml-2 h-4 w-4 text-[#34d399]" />
             </Link>
           </div>
 

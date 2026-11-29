@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useId } from 'react';
+import React, { useId, useState } from 'react';
 
 export interface StarRadioRatingProps {
   value?: number;
@@ -9,124 +9,72 @@ export interface StarRadioRatingProps {
   size?: number;
 }
 
+/**
+ * Centered interactive 5-star rating selector built with custom proprietary SVG stars,
+ * accessible radio inputs, keyboard focus states, and tactile spring animations.
+ */
 export function StarRadioRating({
   value = 5,
   onChange,
   name,
+  size = 28,
 }: StarRadioRatingProps) {
   const generatedId = useId();
   const inputName = name || `rate-${generatedId}`;
+  const [hovered, setHovered] = useState<number | null>(null);
 
-  const handleChange = (val: number) => {
-    onChange?.(val);
-  };
+  const activeLevel = hovered ?? value;
 
   return (
-    <div className="star-rating-wrapper select-none">
-      <div className="rating">
-        <input
-          value={5}
-          name={inputName}
-          id={`${inputName}-star5`}
-          type="radio"
-          checked={value === 5}
-          onChange={() => handleChange(5)}
-        />
-        <label title="5 Stars" htmlFor={`${inputName}-star5`} />
+    <div
+      role="radiogroup"
+      aria-label="Rating out of 5 stars"
+      className="inline-flex items-center justify-center gap-1.5 sm:gap-2 select-none"
+      onMouseLeave={() => setHovered(null)}
+    >
+      {[1, 2, 3, 4, 5].map((star) => {
+        const inputId = `${inputName}-star${star}`;
+        const isLit = star <= activeLevel;
+        const isChecked = value === star;
 
-        <input
-          value={4}
-          name={inputName}
-          id={`${inputName}-star4`}
-          type="radio"
-          checked={value === 4}
-          onChange={() => handleChange(4)}
-        />
-        <label title="4 Stars" htmlFor={`${inputName}-star4`} />
-
-        <input
-          value={3}
-          name={inputName}
-          id={`${inputName}-star3`}
-          type="radio"
-          checked={value === 3}
-          onChange={() => handleChange(3)}
-        />
-        <label title="3 Stars" htmlFor={`${inputName}-star3`} />
-
-        <input
-          value={2}
-          name={inputName}
-          id={`${inputName}-star2`}
-          type="radio"
-          checked={value === 2}
-          onChange={() => handleChange(2)}
-        />
-        <label title="2 Stars" htmlFor={`${inputName}-star2`} />
-
-        <input
-          value={1}
-          name={inputName}
-          id={`${inputName}-star1`}
-          type="radio"
-          checked={value === 1}
-          onChange={() => handleChange(1)}
-        />
-        <label title="1 Star" htmlFor={`${inputName}-star1`} />
-      </div>
-
-      <style jsx>{`
-        .star-rating-wrapper {
-          display: inline-block;
-          overflow: hidden;
-        }
-
-        .rating {
-          display: inline-block;
-        }
-
-        .rating:not(:checked) > input {
-          position: absolute;
-          appearance: none;
-          opacity: 0;
-          pointer-events: none;
-        }
-
-        .rating:not(:checked) > label {
-          float: right;
-          cursor: pointer;
-          font-size: 28px;
-          line-height: 1;
-          color: #666666;
-          padding: 0 2px;
-          transition: color 0.15s ease-in-out, transform 0.15s ease-in-out;
-        }
-
-        .rating:not(:checked) > label:before {
-          content: '★';
-        }
-
-        .rating > input:checked + label:hover,
-        .rating > input:checked + label:hover ~ label,
-        .rating > input:checked ~ label:hover,
-        .rating > input:checked ~ label:hover ~ label,
-        .rating > label:hover ~ input:checked ~ label {
-          color: #e58e09;
-        }
-
-        .rating:not(:checked) > label:hover,
-        .rating:not(:checked) > label:hover ~ label {
-          color: #ff9e0b;
-        }
-
-        .rating > input:checked ~ label {
-          color: #ffa723;
-        }
-
-        .rating:not(:checked) > label:hover {
-          transform: scale(1.15);
-        }
-      `}</style>
+        return (
+          <label
+            key={star}
+            htmlFor={inputId}
+            title={`${star} ${star === 1 ? 'Star' : 'Stars'}`}
+            onMouseEnter={() => setHovered(star)}
+            className="relative inline-flex items-center justify-center min-w-[40px] min-h-[40px] sm:min-w-[42px] sm:min-h-[42px] rounded-xl cursor-pointer transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 active:scale-95 focus-within:ring-2 focus-within:ring-[#34d399]/70"
+          >
+            <input
+              id={inputId}
+              type="radio"
+              name={inputName}
+              value={star}
+              checked={isChecked}
+              onChange={() => onChange?.(star)}
+              className="sr-only"
+              aria-label={`${star} ${star === 1 ? 'star' : 'stars'}`}
+            />
+            <svg
+              viewBox="0 0 24 24"
+              width={size}
+              height={size}
+              aria-hidden="true"
+              className={`transition-[color,fill,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isLit
+                  ? 'text-[#34d399] fill-[#34d399]'
+                  : 'text-[#3a3a40] fill-transparent hover:text-[#6e6e77]'
+              }`}
+              stroke="currentColor"
+              strokeWidth={1.6}
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M12 2.5L14.85 8.6L21.5 9.4L16.55 13.95L17.9 20.55L12 17.2L6.1 20.55L7.45 13.95L2.5 9.4L9.15 8.6L12 2.5Z" />
+            </svg>
+          </label>
+        );
+      })}
     </div>
   );
 }

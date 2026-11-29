@@ -1,7 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, Clock, Layers, Sparkles } from 'lucide-react';
+import {
+  ArrowRightSymbol,
+  CheckSealSymbol,
+  ClockRingSymbol,
+  LayersStackSymbol,
+} from '@/components/ui/StudioSymbols';
 import { servicesData } from '@/data/services';
 import { InquiryCTA } from '@/components/InquiryCTA';
 
@@ -44,63 +49,60 @@ export default function ServicesPage() {
                   <div className="lg:col-span-5 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs font-mono text-neutral-400 uppercase tracking-widest">
-                          0{index + 1} // DISCIPLINE
+                        <span className="text-xs font-mono text-[#34d399]">
+                          0{index + 1} · {service.subtitle}
                         </span>
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-neutral-900 border border-neutral-800 text-[11px] font-mono text-neutral-300">
-                          <Clock className="w-3 h-3 text-neutral-400" />
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#19191b] border border-white/[0.08] text-xs font-mono text-[#a1a1a6]">
+                          <ClockRingSymbol className="w-3.5 h-3.5 text-[#34d399]" />
                           {service.timeline}
                         </span>
                       </div>
 
-                      <h2 className="text-3xl md:text-4xl font-light tracking-tight text-white mb-2">
+                      <h2 className="text-3xl md:text-4xl font-medium tracking-tight text-[#ededed] mb-4">
                         {service.title}
                       </h2>
-                      <div className="text-xs font-mono text-neutral-400 uppercase tracking-wider mb-6">
-                        {service.subtitle}
-                      </div>
 
-                      <p className="text-sm text-neutral-300 font-light leading-relaxed mb-6">
+                      <p className="text-sm text-[#a1a1a6] leading-relaxed mb-6">
                         {service.description}
                       </p>
 
-                      <div className="p-4 bg-neutral-900/50 border border-neutral-800/80 mb-6">
-                        <div className="text-[11px] font-mono uppercase tracking-wider text-neutral-400 mb-1">
-                          Ideal For:
+                      <div className="p-4 rounded-xl bg-[#19191b] border border-white/[0.08] mb-6">
+                        <div className="text-xs font-mono text-[#85858b] mb-1">
+                          Ideal for
                         </div>
-                        <p className="text-xs text-neutral-300 font-light">
+                        <p className="text-xs text-[#ededed]">
                           {service.idealFor}
                         </p>
                       </div>
                     </div>
 
-                    <div className="pt-6 border-t border-neutral-900">
+                    <div className="pt-6 border-t border-white/[0.08]">
                       <Link
                         href={`/start-project?service=${service.slug}`}
-                        className="inline-flex items-center gap-2 px-6 py-3.5 bg-white text-black hover:bg-neutral-200 transition-colors text-xs font-mono uppercase tracking-wider font-semibold w-full sm:w-auto justify-center"
+                        className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-sm font-medium w-full sm:w-auto active:scale-[0.98]"
                       >
-                        <span>Inquire About {service.title}</span>
-                        <ArrowRight className="w-4 h-4" />
+                        <span>Inquire about {service.title}</span>
+                        <ArrowRightSymbol className="w-4 h-4" />
                       </Link>
                     </div>
                   </div>
 
                   {/* Deliverables & Stack Right */}
-                  <div className="lg:col-span-7 flex flex-col justify-between lg:border-l lg:border-neutral-900 lg:pl-10">
+                  <div className="lg:col-span-7 flex flex-col justify-between lg:border-l lg:border-white/[0.08] lg:pl-10">
                     <div>
-                      <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-4 flex items-center gap-2">
-                        <Layers className="w-3.5 h-3.5" />
-                        <span>Included Deliverables</span>
+                      <div className="text-xs font-mono text-[#a1a1a6] mb-4 flex items-center gap-2">
+                        <LayersStackSymbol className="w-4 h-4 text-[#34d399]" />
+                        <span>Included deliverables</span>
                       </div>
 
                       <div className="space-y-3 mb-8">
                         {service.deliverables.map((item, dIdx) => (
                           <div
                             key={dIdx}
-                            className="flex items-start gap-3 p-3 bg-black border border-neutral-900"
+                            className="flex items-start gap-3 p-3.5 rounded-xl bg-[#19191b] border border-white/[0.08]"
                           >
-                            <CheckCircle2 className="w-4 h-4 text-white mt-0.5 flex-shrink-0" />
-                            <span className="text-sm text-neutral-300 font-light">
+                            <CheckSealSymbol className="w-4 h-4 text-[#34d399] mt-0.5 flex-shrink-0" />
+                            <span className="text-sm text-[#ededed]">
                               {item}
                             </span>
                           </div>

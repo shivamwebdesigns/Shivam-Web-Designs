@@ -4,16 +4,16 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import {
-  ArrowRight,
-  ArrowUpRight,
-  Check,
-  ShieldCheck,
-  Smartphone,
-  Globe,
-  CreditCard,
-  QrCode,
-  Star,
-} from 'lucide-react';
+  ArrowRightSymbol,
+  ArrowUpRightSymbol,
+  CheckSymbol,
+  ShieldSealSymbol,
+  PhoneFrameSymbol,
+  GlobeGridSymbol,
+  CreditCard3DSymbol,
+  QrMatrixSymbol,
+  StarSymbol,
+} from '@/components/ui/StudioSymbols';
 import { siteConfig } from '@/data/siteConfig';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
@@ -162,7 +162,7 @@ export function SpatialStack() {
                   role="tab"
                   aria-selected={isSelected}
                   onClick={() => setActiveId(item.id)}
-                  className={`px-4 py-2 rounded-lg text-xs font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
+                  className={`min-h-[40px] px-4 py-2 rounded-lg text-xs font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
                     isSelected
                       ? 'bg-[#ededed] text-[#0f0f10] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
                       : 'text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b]'
@@ -196,7 +196,7 @@ export function SpatialStack() {
               <ul className="space-y-2.5 pt-2 border-t border-white/[0.06]">
                 {activeItem.outcomes.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-sm text-[#ededed]">
-                    <Check className="w-4 h-4 text-[#34d399] stroke-[1.75] flex-shrink-0 mt-0.5" />
+                    <CheckSymbol className="w-4 h-4 text-[#34d399] flex-shrink-0 mt-0.5" />
                     <span className="text-[#a1a1a6] leading-snug">{point}</span>
                   </li>
                 ))}
@@ -217,10 +217,10 @@ export function SpatialStack() {
               <div className="pt-1">
                 <Link
                   href={activeItem.ctaHref}
-                  className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
                 >
                   <span>{activeItem.ctaText}</span>
-                  <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+                  <ArrowRightSymbol className="w-4 h-4" />
                 </Link>
               </div>
             </div>
@@ -234,17 +234,17 @@ export function SpatialStack() {
                   className="bg-[#0f0f10] border border-white/[0.08] rounded-2xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
                 >
                   {/* Realistic Browser Window Header */}
-                  <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/[0.06] relative z-20">
+                  <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-white/[0.06] relative z-20">
                     <div className="flex items-center gap-1.5">
                       <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                       <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                       <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                     </div>
-                    <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-[#19191b] border border-white/[0.06] text-xs font-mono text-[#85858b]">
-                      <Globe className="w-3.5 h-3.5 text-[#34d399]" />
-                      <span>client-flagship.studio</span>
+                    <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-[#19191b] border border-white/[0.06] text-xs font-mono text-[#85858b] truncate">
+                      <GlobeGridSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
+                      <span className="truncate">client-flagship.studio</span>
                     </div>
-                    <span className="text-xs font-mono text-[#34d399] tabular-nums">
+                    <span className="text-xs font-mono text-[#34d399] tabular-nums flex-shrink-0">
                       0.7s LCP
                     </span>
                   </div>
@@ -338,7 +338,7 @@ export function SpatialStack() {
                           Shivam Purohit
                         </span>
                       </div>
-                      <QrCode className="w-5 h-5 text-[#a1a1a6] stroke-[1.5]" />
+                      <QrMatrixSymbol className="w-5 h-5 text-[#a1a1a6]" />
                     </div>
 
                     <div className="space-y-3">
@@ -350,7 +350,7 @@ export function SpatialStack() {
                       </div>
                       <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
                         <span className="text-[#34d399] inline-flex items-center gap-1">
-                          <CreditCard className="w-3.5 h-3.5" />
+                          <CreditCard3DSymbol className="w-3.5 h-3.5" />
                           Tap to save contact
                         </span>
                         <span className="text-[#85858b]">NFC / QR</span>
@@ -358,7 +358,7 @@ export function SpatialStack() {
                     </div>
                   </div>
 
-                  <p className="text-xs font-mono text-[#85858b] mt-6 tabular-nums">
+                  <p className="text-xs font-mono text-[#85858b] mt-6 tabular-nums text-center">
                     {cardTilt
                       ? `Angle: ${cardTilt.rx}°, ${cardTilt.ry}°`
                       : 'Move pointer across card to inspect 3D metal finish'}
@@ -377,7 +377,7 @@ export function SpatialStack() {
                     <div className="mx-auto w-full max-w-[240px] rounded-2xl bg-[#19191b] border border-white/[0.1] p-4 space-y-4 shadow-xl">
                       <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
                         <span className="text-xs font-medium text-[#ededed] flex items-center gap-1.5">
-                          <Smartphone className="w-3.5 h-3.5 text-[#34d399]" />
+                          <PhoneFrameSymbol className="w-3.5 h-3.5 text-[#34d399]" />
                           Mobile Funnel
                         </span>
                         <span className="text-[11px] font-mono text-[#85858b]">4G Fast</span>
@@ -386,7 +386,7 @@ export function SpatialStack() {
                       <div className="space-y-2">
                         <div className="text-xs font-mono text-[#34d399]">Growth Sprint</div>
                         <div className="text-lg font-medium text-[#ededed] tabular-nums">
-                          ₹1,998 <span className="text-xs text-[#85858b] font-normal">fixed</span>
+                          ₹1,999 <span className="text-xs text-[#85858b] font-normal">fixed</span>
                         </div>
                         <p className="text-xs text-[#a1a1a6] leading-snug">
                           Custom domain, mobile UI, WhatsApp lead routing &amp; SEO.
@@ -405,23 +405,22 @@ export function SpatialStack() {
 
                     {/* Social Proof & Trust Signal Card */}
                     <div className="space-y-4">
-                      <div className="p-4 rounded-xl bg-[#19191b] border border-white/[0.06] space-y-2.5">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-1">
-                            {[...Array(5)].map((_, idx) => (
-                              <Star
-                                key={idx}
-                                className="w-3.5 h-3.5 fill-[#34d399] text-[#34d399]"
-                              />
-                            ))}
-                          </div>
-                          <ShieldCheck className="w-4 h-4 text-[#34d399]" />
+                      <div className="p-4 rounded-xl bg-[#19191b] border border-white/[0.06] space-y-3 text-center">
+                        <div className="flex items-center justify-center gap-1.5">
+                          {[...Array(5)].map((_, idx) => (
+                            <StarSymbol
+                              key={idx}
+                              filled
+                              className="w-3.5 h-3.5 text-[#34d399]"
+                            />
+                          ))}
                         </div>
                         <p className="text-xs text-[#a1a1a6] leading-relaxed">
                           &ldquo;Our mobile bounce rate dropped from 54% to 11% in week one after launching our Next.js build.&rdquo;
                         </p>
-                        <div className="text-xs font-medium text-[#ededed]">
-                          Devansh Parekh · Krono Labs
+                        <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#ededed]">
+                          <ShieldSealSymbol className="w-3.5 h-3.5 text-[#34d399]" />
+                          <span>Devansh Parekh · Krono Labs</span>
                         </div>
                       </div>
 
@@ -437,7 +436,7 @@ export function SpatialStack() {
                           className="inline-flex items-center gap-1 text-xs font-medium text-[#34d399] hover:underline"
                         >
                           <span>Reviews</span>
-                          <ArrowUpRight className="w-3.5 h-3.5" />
+                          <ArrowUpRightSymbol className="w-3.5 h-3.5" />
                         </Link>
                       </div>
                     </div>

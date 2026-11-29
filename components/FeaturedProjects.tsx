@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRightSymbol, ShieldSealSymbol } from '@/components/ui/StudioSymbols';
 import { ScrollTextReveal } from '@/components/ui/ScrollTextReveal';
 
 export const FeaturedProjects: React.FC = () => {
@@ -26,7 +26,7 @@ export const FeaturedProjects: React.FC = () => {
               href="/about#reviews"
               className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
             >
-              <ShieldCheck className="w-4 h-4 stroke-[1.5] text-[#16a34a]" />
+              <ShieldSealSymbol className="w-4 h-4 text-[#16a34a]" />
               <span>Read client reviews</span>
             </Link>
             <Link
@@ -34,7 +34,7 @@ export const FeaturedProjects: React.FC = () => {
               className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl border border-white/[0.08] bg-[#19191b] text-[#ededed] hover:bg-[#232325] text-sm font-medium transition-[background-color,border-color,transform] duration-150 active:scale-[0.98]"
             >
               <span>View packages</span>
-              <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+              <ArrowRightSymbol className="w-4 h-4" />
             </Link>
           </div>
         </div>

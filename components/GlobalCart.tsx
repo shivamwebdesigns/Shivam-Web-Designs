@@ -3,17 +3,17 @@
 import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import {
-  Plus,
-  Minus,
-  X,
-  ShoppingCart,
-  ArrowRight,
-  Trash2,
-  ChevronDown,
-  Check,
-  Sparkles,
-  Tag,
-} from 'lucide-react';
+  PlusSymbol as Plus,
+  MinusSymbol as Minus,
+  CloseXSymbol as X,
+  OrdersBagSymbol as ShoppingCart,
+  ArrowRightSymbol as ArrowRight,
+  TrashSymbol as Trash2,
+  ChevronDownSymbol as ChevronDown,
+  CheckSymbol as Check,
+  BespokeDiamondSymbol as Sparkles,
+  OfferTagSymbol as Tag,
+} from '@/components/ui/StudioSymbols';
 import { PACKAGES, ADDONS, AddonItem } from '@/data/packages';
 import { OrderStatusModal } from '@/components/OrderStatusModal';
 import {
@@ -557,34 +557,34 @@ export function GlobalCart() {
                 {calc.discountPercent > 0 ? (
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center flex-shrink-0 text-emerald-400">
+                      <div className="w-8 h-8 rounded-xl bg-[#19191b] border border-white/[0.08] flex items-center justify-center flex-shrink-0 text-[#34d399]">
                         <Tag className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        <span className="text-[11px] font-mono font-medium text-[#34d399] tracking-wide flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" />
                           {calc.discountPercent}% Review Offer Active ({reviewDiscount?.code || 'REVIEW10'})
                         </span>
-                        <span className="text-[10px] font-mono text-neutral-400 block truncate mt-0.5">
+                        <span className="text-[10px] font-mono text-[#85858b] block truncate mt-0.5">
                           Unlocked for {reviewDiscount?.email}
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs font-mono font-extrabold text-emerald-400 flex-shrink-0">
+                    <span className="text-xs font-mono font-semibold text-[#34d399] flex-shrink-0 tabular-nums">
                       -{fmt(calc.discountAmount)}
                     </span>
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center flex-shrink-0 text-emerald-400">
-                        <Sparkles className="w-4 h-4 animate-pulse" />
+                      <div className="w-8 h-8 rounded-xl bg-[#141415] border border-white/[0.08] flex items-center justify-center flex-shrink-0 text-[#34d399]">
+                        <Sparkles className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-[11px] font-mono font-bold text-white block">
-                          Get <span className="text-emerald-400">10% OFF</span> instantly
+                        <span className="text-xs font-medium text-[#ededed] block">
+                          Get <span className="text-[#34d399]">10% OFF</span> instantly
                         </span>
-                        <span className="text-[10px] font-mono text-neutral-400 block truncate mt-0.5">
+                        <span className="text-[10px] font-mono text-[#85858b] block truncate mt-0.5">
                           Submit a quick review with your Email ID
                         </span>
                       </div>
@@ -592,7 +592,7 @@ export function GlobalCart() {
                     <Link
                       href="/review-us"
                       onClick={() => setCartOpen(false)}
-                      className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-[10px] font-bold uppercase tracking-wider flex-shrink-0 transition-all active:scale-95"
+                      className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#34d399] hover:bg-[#4cc38a] text-[#0f0f10] font-mono text-[11px] font-medium inline-flex items-center justify-center flex-shrink-0 transition-[background-color,transform] duration-150 active:scale-[0.98]"
                     >
                       Review Us →
                     </Link>

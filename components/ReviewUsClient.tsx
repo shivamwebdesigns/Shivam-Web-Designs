@@ -3,25 +3,25 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import {
-  Star,
-  ShieldCheck,
-  Send,
-  CheckCircle2,
-  ArrowRight,
-  Sparkles,
-  RotateCcw,
-} from 'lucide-react';
+  StarSymbol,
+  ShieldSealSymbol,
+  SendPlaneSymbol,
+  CheckSealSymbol,
+  ArrowRightSymbol,
+  BespokeDiamondSymbol,
+  ResetArcSymbol,
+} from '@/components/ui/StudioSymbols';
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 const RATING_LABELS: Record<number, { label: string; tone: string }> = {
-  5: { label: 'Exceptional Flagship', tone: 'text-emerald-400' },
-  4: { label: 'Impressive Execution', tone: 'text-emerald-300' },
-  3: { label: 'Solid Experience', tone: 'text-neutral-200' },
-  2: { label: 'Room to Improve', tone: 'text-amber-300' },
-  1: { label: 'Needs Attention', tone: 'text-rose-400' },
+  5: { label: 'Exceptional flagship', tone: 'text-[#34d399]' },
+  4: { label: 'Impressive execution', tone: 'text-[#6ee7b7]' },
+  3: { label: 'Solid experience', tone: 'text-[#ededed]' },
+  2: { label: 'Room to improve', tone: 'text-amber-300' },
+  1: { label: 'Needs attention', tone: 'text-rose-400' },
 };
 
 export function ReviewUsClient() {
@@ -29,7 +29,7 @@ export function ReviewUsClient() {
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
-  const [packageName, setPackageName] = useState('Growth Website Package (₹1,998)');
+  const [packageName, setPackageName] = useState('Growth Website Package (₹1,999)');
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
 
@@ -106,68 +106,65 @@ export function ReviewUsClient() {
   return (
     <div className="flex flex-col bg-[#0f0f10] min-h-screen">
       {/* Clean Review Studio Header */}
-      <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 border-b border-white/[0.08]">
+      <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-          {/* Intro Header */}
-          <div className="max-w-2xl mb-12 space-y-3">
-            <span className="text-xs font-mono text-[#34d399] block">
-              Client Endorsements · Instant 10% Reward
-            </span>
-
-            <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-[1.08] text-balance">
+          {/* Intro Header (Centered on Mobile, Balanced Left on Desktop) */}
+          <div className="max-w-2xl mx-auto lg:mx-0 text-center lg:text-left mb-10 sm:mb-12 space-y-3">
+            <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-[1.1] text-balance">
               Share your experience with ShivamWebDesigns
             </h1>
 
-            <p className="text-base text-[#a1a1a6] leading-relaxed">
-              Your review publishes live to our studio wall and automatically unlocks a 10% discount across your next order in the cart.
+            <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
+              Your review publishes live to our studio showcase and automatically unlocks a{' '}
+              <span className="text-[#34d399] font-medium">10% discount</span> across your next order in the cart.
             </p>
           </div>
 
           {/* Interactive 2-Column 3D Review Studio */}
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
             {/* Left: Form Container */}
-            <div className="lg:col-span-7 bg-neutral-950/75 border border-neutral-900 rounded-3xl p-6 sm:p-8 lg:p-10 shadow-2xl shadow-black/80 backdrop-blur-xl animate-slide-up">
+            <div className="lg:col-span-7 bg-[#141415] border border-white/[0.08] rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               {submitted ? (
-                <div className="py-10 text-center space-y-6 animate-scale-up">
-                  <div className="w-16 h-16 rounded-full bg-emerald-950/80 border border-emerald-500/50 text-emerald-400 flex items-center justify-center mx-auto shadow-xl shadow-emerald-950/50">
-                    <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+                <div className="py-10 text-center space-y-6">
+                  <div className="w-14 h-14 rounded-full bg-[#142921] border border-[#34d399]/40 text-[#34d399] flex items-center justify-center mx-auto">
+                    <CheckSealSymbol className="w-7 h-7" />
                   </div>
 
                   <div className="space-y-2">
-                    <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-semibold block">
-                      ✓ Published Live · 10% Off Unlocked (REVIEW10)
+                    <span className="text-xs font-mono text-[#34d399] font-medium block">
+                      Published live · 10% off unlocked (REVIEW10)
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-light text-white tracking-tight">
-                      Thank you! Your 10% Discount is Ready.
+                    <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-tight">
+                      Thank you — your 10% discount is ready
                     </h2>
-                    <p className="text-sm text-neutral-400 font-light max-w-md mx-auto">
-                      Your endorsement is live below and <strong className="text-emerald-400">10% OFF</strong> is automatically applied to your order cart for <span className="text-white font-mono">{email}</span>.
+                    <p className="text-sm text-[#a1a1a6] max-w-md mx-auto">
+                      Your endorsement is live below and <strong className="text-[#34d399]">10% OFF</strong> is automatically applied to your order cart for <span className="text-[#ededed] font-mono">{email}</span>.
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-4">
                     <Link
                       href="/packages"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-black hover:bg-emerald-400 text-xs font-mono uppercase tracking-wider font-bold transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#34d399] text-[#0f0f10] hover:bg-[#4cc38a] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
                     >
-                      <span>Apply 10% Off in Packages</span>
-                      <ArrowRight className="w-3.5 h-3.5" />
+                      <span>Apply 10% off in packages</span>
+                      <ArrowRightSymbol className="w-4 h-4" />
                     </Link>
 
                     <Link
                       href="/about#reviews"
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-mono uppercase tracking-wider font-bold transition-all active:scale-95"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
                     >
-                      <span>View About Showcase</span>
+                      <span>View about showcase</span>
                     </Link>
 
                     <button
                       type="button"
                       onClick={handleReset}
-                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 text-xs font-mono uppercase tracking-wider text-neutral-300 hover:text-white transition-all active:scale-95"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] text-sm font-medium text-[#a1a1a6] hover:text-[#ededed] transition-[background-color,color,transform] duration-150 active:scale-[0.98]"
                     >
-                      <RotateCcw className="w-3.5 h-3.5" />
-                      <span>Submit Another</span>
+                      <ResetArcSymbol className="w-4 h-4" />
+                      <span>Submit another</span>
                     </button>
                   </div>
                 </div>
@@ -179,24 +176,22 @@ export function ReviewUsClient() {
                     </div>
                   )}
 
-                  {/* Interactive Star Radio Rating */}
-                  <div className="pb-5 border-b border-neutral-900 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block mb-1">
-                        Overall Rating <span className="text-red-400">*</span>
-                      </span>
-                      <span className={`text-xs font-mono font-semibold transition-colors ${ratingMeta.tone}`}>
-                        {rating}.0 / 5.0 — {ratingMeta.label}
-                      </span>
-                    </div>
-                    <StarRadioRating value={rating} onChange={setRating} name="review-us-rate" />
+                  {/* Centered Interactive Star Radio Rating */}
+                  <div className="pb-6 border-b border-white/[0.08] flex flex-col items-center justify-center text-center gap-2.5">
+                    <span className="text-xs font-mono text-[#a1a1a6] block">
+                      Overall rating
+                    </span>
+                    <StarRadioRating value={rating} onChange={setRating} name="review-us-rate" size={30} />
+                    <span className={`text-xs font-mono font-medium transition-colors tabular-nums ${ratingMeta.tone}`}>
+                      {rating}.0 / 5.0 · {ratingMeta.label}
+                    </span>
                   </div>
 
-                  {/* Name & Email ID (Required to unlock 10% Cart Discount & stored in Admin) */}
+                  {/* Name & Email ID */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="rev-name" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
-                        Your Name <span className="text-red-400">*</span>
+                      <label htmlFor="rev-name" className="block text-xs text-[#a1a1a6] mb-1.5">
+                        Your name *
                       </label>
                       <input
                         id="rev-name"
@@ -205,12 +200,12 @@ export function ReviewUsClient() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Aarav Mehta"
-                        className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors"
                       />
                     </div>
                     <div>
-                      <label htmlFor="rev-email" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
-                        Email ID (For 10% Discount) <span className="text-red-400">*</span>
+                      <label htmlFor="rev-email" className="block text-xs text-[#a1a1a6] mb-1.5">
+                        Email ID (for 10% discount) *
                       </label>
                       <input
                         id="rev-email"
@@ -219,7 +214,7 @@ export function ReviewUsClient() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors"
                       />
                     </div>
                   </div>
@@ -227,8 +222,8 @@ export function ReviewUsClient() {
                   {/* Company & Role */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label htmlFor="rev-company" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
-                        Company / Brand
+                      <label htmlFor="rev-company" className="block text-xs text-[#a1a1a6] mb-1.5">
+                        Company / brand
                       </label>
                       <input
                         id="rev-company"
@@ -236,12 +231,12 @@ export function ReviewUsClient() {
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="e.g. Solaria AI"
-                        className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors"
                       />
                     </div>
                     <div>
-                      <label htmlFor="rev-role" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
-                        Your Role
+                      <label htmlFor="rev-role" className="block text-xs text-[#a1a1a6] mb-1.5">
+                        Your role
                       </label>
                       <input
                         id="rev-role"
@@ -249,25 +244,25 @@ export function ReviewUsClient() {
                         value={role}
                         onChange={(e) => setRole(e.target.value)}
                         placeholder="e.g. Founder & CEO"
-                        className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors"
                       />
                     </div>
                   </div>
 
                   {/* Package */}
                   <div>
-                    <label htmlFor="rev-package" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
-                      Project / Sprint Package
+                    <label htmlFor="rev-package" className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Project / sprint package
                     </label>
                     <select
                       id="rev-package"
                       value={packageName}
                       onChange={(e) => setPackageName(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                      className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm focus:outline-none focus:border-[#34d399] transition-colors"
                     >
-                      <option value="Starter Flagship (₹998)">Starter Flagship (₹998)</option>
-                      <option value="Growth Website Package (₹1,998)">Growth Website Package (₹1,998)</option>
-                      <option value="Pro Website Bundle (₹2,998)">Pro Website Bundle (₹2,998)</option>
+                      <option value="Starter Flagship (₹999)">Starter Flagship (₹999)</option>
+                      <option value="Growth Website Package (₹1,999)">Growth Website Package (₹1,999)</option>
+                      <option value="Pro Website Bundle (₹2,999)">Pro Website Bundle (₹2,999)</option>
                       <option value="Spatial 3D Business Card">Spatial 3D Business Card</option>
                       <option value="Custom Enterprise Flagship">Custom Enterprise Flagship</option>
                     </select>
@@ -275,8 +270,8 @@ export function ReviewUsClient() {
 
                   {/* Review Quote */}
                   <div>
-                    <label htmlFor="rev-comment" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
-                      Your Review <span className="text-red-400">*</span>
+                    <label htmlFor="rev-comment" className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Your review *
                     </label>
                     <textarea
                       id="rev-comment"
@@ -285,21 +280,21 @@ export function ReviewUsClient() {
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="How did the design quality, loading speed, and collaboration impact your business?"
-                      className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500 transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="w-full py-4 px-6 rounded-xl bg-white hover:bg-neutral-200 disabled:opacity-50 text-black font-mono font-bold text-xs uppercase tracking-[0.16em] flex items-center justify-center gap-2.5 transition-all duration-200 active:scale-[0.98] shadow-xl shadow-white/5"
+                    className="w-full h-12 px-6 rounded-xl bg-[#ededed] hover:bg-white disabled:opacity-50 text-[#0f0f10] font-medium text-sm flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
                   >
                     {submitting ? (
-                      <span>Publishing to Live Feed…</span>
+                      <span>Publishing to live showcase…</span>
                     ) : (
                       <>
-                        <Send className="w-4 h-4 text-emerald-600" />
-                        <span>Publish Review Live</span>
+                        <SendPlaneSymbol className="w-4 h-4 text-[#0f0f10]" />
+                        <span>Publish review live</span>
                       </>
                     )}
                   </button>
@@ -310,64 +305,60 @@ export function ReviewUsClient() {
             {/* Right: Live 3D Interactive Card Preview */}
             <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-28">
               <div className="flex items-center justify-between px-1">
-                <span className="text-[11px] font-mono uppercase tracking-widest text-neutral-400 flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                  Live 3D Card Preview
+                <span className="text-xs font-mono text-[#a1a1a6] flex items-center gap-1.5">
+                  <BespokeDiamondSymbol className="w-3.5 h-3.5 text-[#34d399]" />
+                  <span>Live 3D card preview</span>
                 </span>
-                <span className="text-[10px] font-mono text-neutral-500">
+                <span className="text-xs font-mono text-[#85858b] hidden sm:inline">
                   Move pointer to tilt
                 </span>
               </div>
 
               <Spatial3DCard
-                intensity={10}
-                glowColor="emerald"
-                borderBeam={true}
-                className="p-7 sm:p-8 rounded-3xl bg-neutral-950 border border-neutral-800/90 shadow-2xl shadow-black flex flex-col justify-between min-h-[290px]"
+                intensity={6}
+                glowColor="white"
+                className="p-7 sm:p-8 rounded-2xl bg-[#19191b] border border-white/[0.08] shadow-[0_20px_50px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.06)] flex flex-col justify-between min-h-[290px]"
               >
-                {/* Top glare beam */}
-                <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/50 to-transparent pointer-events-none" />
-
                 <div className="relative z-20 space-y-5">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1">
+                  {/* Centered 5 Stars Header */}
+                  <div className="flex flex-col items-center justify-center gap-2 pb-4 border-b border-white/[0.06]">
+                    <div className="flex items-center justify-center gap-1.5" aria-label={`Preview rating ${rating} out of 5`}>
                       {[...Array(5)].map((_, idx) => (
-                        <Star
+                        <StarSymbol
                           key={idx}
-                          className={`w-4 h-4 transition-all duration-200 ${
-                            idx < rating
-                              ? 'text-emerald-400 fill-emerald-400 drop-shadow-[0_0_8px_rgba(52,211,153,0.45)]'
-                              : 'text-neutral-800 fill-neutral-800'
+                          filled={idx < rating}
+                          className={`w-4 h-4 transition-colors duration-150 ${
+                            idx < rating ? 'text-[#34d399]' : 'text-[#2e2e32]'
                           }`}
                         />
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-emerald-950/60 border border-emerald-500/35 text-emerald-400 font-semibold">
-                      <ShieldCheck className="w-3 h-3" />
-                      Verified
+                    <span className="inline-flex items-center gap-1 text-xs font-mono text-[#34d399]">
+                      <ShieldSealSymbol className="w-3.5 h-3.5" />
+                      <span>Verified client</span>
                     </span>
                   </div>
 
-                  <blockquote className="text-base font-light text-neutral-200 leading-relaxed italic min-h-[96px]">
+                  <blockquote className="text-sm sm:text-base text-[#ededed] leading-relaxed min-h-[88px] text-center sm:text-left">
                     &ldquo;
                     {comment.trim() ||
-                      'Your review will materialize here in real time inside our 60-30-10 spatial card showcase.'}
+                      'Your review will materialize here in real time inside our studio showcase card.'}
                     &rdquo;
                   </blockquote>
                 </div>
 
-                <div className="relative z-20 pt-5 mt-6 border-t border-neutral-900 flex items-center justify-between gap-3">
+                <div className="relative z-20 pt-4 mt-6 border-t border-white/[0.06] flex items-center justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="text-sm font-medium text-white truncate">
+                    <div className="text-sm font-medium text-[#ededed] truncate">
                       {name.trim() || 'Your Name'}
                     </div>
-                    <div className="text-xs font-mono text-neutral-400 truncate mt-0.5">
+                    <div className="text-xs text-[#85858b] truncate mt-0.5">
                       {role.trim() && company.trim()
                         ? `${role.trim()}, ${company.trim()}`
                         : company.trim() || role.trim() || 'Founder / Client'}
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono px-2.5 py-1 rounded bg-neutral-900 border border-neutral-800 text-neutral-400 flex-shrink-0">
+                  <span className="text-xs font-mono px-2.5 py-1 rounded-md bg-[#141415] border border-white/[0.08] text-[#a1a1a6] flex-shrink-0 max-w-[140px] truncate">
                     {packageName.split('(')[0].trim()}
                   </span>
                 </div>
