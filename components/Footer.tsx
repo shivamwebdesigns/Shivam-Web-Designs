@@ -43,7 +43,7 @@ export function Footer() {
                 alt="ShivamWebDesigns Monogram"
                 width={56}
                 height={38}
-                className="h-9 sm:h-10 w-auto object-contain transition-opacity duration-150 group-hover:opacity-90"
+                className="h-9 sm:h-10 w-auto object-contain transition-opacity duration-150 group-hover:opacity-90 brightness-0 invert opacity-75"
               />
               <span className="text-sm font-medium text-[#ededed] tracking-tight">
                 {siteConfig.name}
@@ -86,11 +86,10 @@ export function Footer() {
                     {...(item.external
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    className={`inline-flex items-center gap-1 transition-colors py-0.5 ${
-                      item.label === 'WhatsApp'
+                    className={`inline-flex items-center gap-1 transition-colors py-0.5 ${item.label === 'WhatsApp'
                         ? 'text-[#34d399] hover:text-[#4cc38a]'
                         : 'text-[#85858b] hover:text-[#ededed]'
-                    }`}
+                      }`}
                   >
                     <span>{item.label}</span>
                     <ArrowUpRightSymbol className="h-3 w-3 opacity-60" />

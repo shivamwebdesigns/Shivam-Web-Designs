@@ -28,43 +28,10 @@ export const metadata: Metadata = {
 };
 
 export default function AboutPage() {
-  const values = [
-    {
-      title: 'Aesthetic restraint',
-      desc: 'Every margin, typeface, and contrast ratio exists to elevate clarity and brand trust without visual noise.',
-    },
-    {
-      title: 'Direct founder access',
-      desc: 'Strategy, interface design, and code flow directly through Shivam Purohit without account middlemen.',
-    },
-    {
-      title: 'Sub-second performance',
-      desc: 'Lean semantic code tuned for real mobile connections and strong search rankings.',
-    },
-    {
-      title: 'Built to convert',
-      desc: 'Focused digital journeys designed to turn visitor attention into genuine client inquiries.',
-    },
-  ];
-
   return (
     <div className="flex flex-col bg-[#0f0f10]">
-      {/* Compact Studio & Founder Overview */}
-      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/[0.08] bg-[#141415]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="max-w-3xl space-y-4">
-            <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-tight">
-              An independent studio led by Shivam Purohit
-            </h1>
-            <p className="text-base sm:text-lg text-[#a1a1a6] leading-relaxed">
-              ShivamWebDesigns crafts custom, sub-second websites and interactive 3D digital experiences that give founders and businesses unmistakable credibility from the first visit.
-            </p>
-          </div>
-        </div>
-      </section>
-
       {/* Story + Mission & Vision Compact Grid */}
-      <section className="py-12 sm:py-16 border-b border-white/[0.08] bg-[#0f0f10]">
+      <section className="pt-28 sm:pt-36 pb-12 sm:pb-16 border-b border-white/[0.08] bg-[#0f0f10]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5">
@@ -155,19 +122,6 @@ export default function AboutPage() {
               <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
                 {founderData.intro} {founderData.story.paragraphs[0]}
               </p>
-
-              {/* Compact Core Principles Inside Same Unified View */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
-                {values.map((v) => (
-                  <div
-                    key={v.title}
-                    className="p-4 rounded-xl bg-[#19191b] border border-white/[0.08]"
-                  >
-                    <h3 className="text-sm font-medium text-[#ededed] mb-1">{v.title}</h3>
-                    <p className="text-xs text-[#a1a1a6] leading-relaxed">{v.desc}</p>
-                  </div>
-                ))}
-              </div>
 
               {/* Action & Social Buttons */}
               <div className="pt-2 flex flex-wrap items-center gap-2.5">
