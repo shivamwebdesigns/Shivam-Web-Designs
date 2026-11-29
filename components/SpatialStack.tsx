@@ -2,365 +2,450 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Box, Code2, Layers, Zap, Sparkles } from 'lucide-react';
+import Image from 'next/image';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  ShieldCheck,
+  Smartphone,
+  Globe,
+  CreditCard,
+  QrCode,
+  Star,
+} from 'lucide-react';
+import { siteConfig } from '@/data/siteConfig';
+import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
-interface StackLayer {
-  index: number;
-  id: string;
-  badge: string;
+interface ShowcaseItem {
+  id: 'flagship' | 'card' | 'launchpad';
+  label: string;
+  tag: string;
   title: string;
-  subtitle: string;
-  desc: string;
-  tags: string[];
-  proofLabel: string;
-  proofLink: string;
-  previewType: '3d-card' | 'terminal' | 'typography' | 'performance';
+  summary: string;
+  outcomes: string[];
+  metrics: { value: string; label: string }[];
+  ctaText: string;
+  ctaHref: string;
 }
 
-const layers: StackLayer[] = [
+const showcaseItems: ShowcaseItem[] = [
   {
-    index: 1,
-    id: 'layer-spatial',
-    badge: '01 // SPATIAL 3D & PHYSICS',
-    title: 'Zero-Bloat Spatial 3D & Touch Inertia',
-    subtitle: 'Silky 60fps mobile interaction with zero Three.js library overhead',
-    desc: 'We engineer tactile 3D perspectives, Euler angle rotations, and inertia drag physics directly using hardware-accelerated CSS 3D transforms. By avoiding heavy 30MB+ WebGL dependencies, our spatial experiences load instantaneously and run smoothly on any smartphone.',
-    tags: ['CSS 3D Engine', 'Euler Physics', 'Touch Inertia', '60 FPS Mobile', 'vCard 3.0 Export'],
-    proofLabel: 'Inspect 3D Business Card Engine',
-    proofLink: '/businesscard',
-    previewType: '3d-card',
+    id: 'flagship',
+    label: 'Brand Flagship',
+    tag: 'For Founders & Companies',
+    title: 'Websites that command authority on the very first visit',
+    summary:
+      'High-value clients and investors judge your competence within three seconds of opening your link. We design bespoke dark-luxury digital flagships that communicate credibility immediately.',
+    outcomes: [
+      'Structured editorial hierarchy tailored to your offer',
+      'Sub-second mobile performance that never drops traffic',
+      'Direct inquiry routing to email and WhatsApp',
+    ],
+    metrics: [
+      { value: '0.7s', label: 'Typical load time' },
+      { value: '100%', label: 'Custom crafted' },
+      { value: 'Full', label: 'Source ownership' },
+    ],
+    ctaText: 'View flagship packages',
+    ctaHref: '/packages',
   },
   {
-    index: 2,
-    id: 'layer-frontend',
-    badge: '02 // FRONTEND ARCHITECTURE',
-    title: 'Modern Next.js 15 & TypeScript Core',
-    subtitle: 'Zero runtime clutter, sub-second TTFB, and strict type safety',
-    desc: 'We build digital flagships from scratch using Next.js 15 App Router, React 19, and TypeScript. No sluggish page builders, no spaghetti plugins. Just clean, semantic HTML5, fluid responsive styling, and modular component design.',
-    tags: ['Next.js 15 App Router', 'React 19', 'TypeScript', 'Tailwind CSS', 'Accessible DOM'],
-    proofLabel: 'View Flagship Architecture',
-    proofLink: '/projects/swd-flagship',
-    previewType: 'terminal',
+    id: 'card',
+    label: '3D Digital Card',
+    tag: 'Executive Networking',
+    title: 'Replace paper cards with an interactive 3D identity',
+    summary:
+      'Most printed business cards are forgotten within days. Our browser-native spatial identity card runs smoothly at 60fps on iOS and Android—saving your contact in one tap.',
+    outcomes: [
+      'Real-time pointer & gyroscope 3D metal reflection',
+      '1-tap vCard 3.0 export directly into Contacts',
+      'Built-in QR badge sharing and zero app downloads',
+    ],
+    metrics: [
+      { value: '1-Tap', label: 'Contact save' },
+      { value: '60fps', label: 'Mobile tilt physics' },
+      { value: '0 MB', label: 'App download needed' },
+    ],
+    ctaText: 'Try live 3D card',
+    ctaHref: '/businesscard',
   },
   {
-    index: 3,
-    id: 'layer-typography',
-    badge: '03 // SWISS TYPOGRAPHIC DISCIPLINE',
-    title: 'International Typographic Style',
-    subtitle: 'Strict monochrome hierarchy, proportional grids, and zero visual slop',
-    desc: 'We reject cookie-cutter AI templates and generic purple gradients. Our work is grounded in classical Swiss design: intentional contrast, disciplined whitespace, and razor-sharp type scales that establish immediate credibility for serious brands.',
-    tags: ['Swiss Grid Architecture', 'Golden-Ratio Scales', 'Monochrome Contrast', 'Zero AI Slop'],
-    proofLabel: 'Explore Editorial Case Study',
-    proofLink: '/projects/editorial-typography',
-    previewType: 'typography',
-  },
-  {
-    index: 4,
-    id: 'layer-performance',
-    badge: '04 // EDGE PERFORMANCE & SEO',
-    title: 'Sub-Second Global Edge Delivery',
-    subtitle: '100/100 Core Web Vitals, zero Cumulative Layout Shift, and instant indexability',
-    desc: 'Every millisecond of delay costs client trust. We optimize asset pipelines, compress WebP/AVIF imagery, implement JSON-LD schemas, and deploy to Vercel edge networks to guarantee instant sub-second page loads worldwide.',
-    tags: ['100/100 Lighthouse', 'Sub-1s LCP', '0.000 CLS', 'Schema.org JSON-LD', 'Edge Caching'],
-    proofLabel: 'Start Your High-Speed Flagship',
-    proofLink: '/start-project',
-    previewType: 'performance',
+    id: 'launchpad',
+    label: 'Conversion Funnel',
+    tag: 'Products & Service Growth',
+    title: 'Turn visitor attention into booked client inquiries',
+    summary:
+      'A sleek website should actively pay for itself. We build focused landing experiences with clear social proof, transparent pricing calculators, and frictionless mobile booking.',
+    outcomes: [
+      'Verified live client reviews reinforcing buyer confidence',
+      'Clear fixed pricing eliminating awkward price negotiations',
+      'Automated post-order feedback & referral discount rewards',
+    ],
+    metrics: [
+      { value: '2–5d', label: 'Launch turnaround' },
+      { value: '10%', label: 'Review reward flow' },
+      { value: '24/7', label: 'Admin vault archive' },
+    ],
+    ctaText: 'Start a project brief',
+    ctaHref: '/start-project',
   },
 ];
 
 export function SpatialStack() {
-  const [activeTab, setActiveTab] = useState(1);
-  const [tilt, setTilt] = useState<{ rx: number; ry: number } | null>(null);
-  const [isInteracting, setIsInteracting] = useState(false);
+  const [activeId, setActiveId] = useState<'flagship' | 'card' | 'launchpad'>('flagship');
+  const [cardTilt, setCardTilt] = useState<{ rx: number; ry: number } | null>(null);
+  const [isDraggingCard, setIsDraggingCard] = useState(false);
 
-  const handlePreviewPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+  const activeItem = showcaseItems.find((item) => item.id === activeId) || showcaseItems[0];
+
+  const handleCardPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rx = Math.round(-((y - centerY) / centerY) * 18);
-    const ry = Math.round(((x - centerX) / centerX) * 22);
-    setTilt({ rx, ry });
+    const rx = Math.round(-((y - rect.height / 2) / (rect.height / 2)) * 14);
+    const ry = Math.round(((x - rect.width / 2) / (rect.width / 2)) * 18);
+    setCardTilt({ rx, ry });
   };
 
-  const handlePreviewPointerLeave = () => {
-    setIsInteracting(false);
-    setTilt(null);
-  };
-
-  // Mobile Gyroscope Device Motion listener for natural 3D tilt responsiveness
   useEffect(() => {
     let mounted = true;
-    const handleDeviceOrientation = (e: DeviceOrientationEvent) => {
-      if (!mounted || isInteracting) return;
+    const onGyro = (e: DeviceOrientationEvent) => {
+      if (!mounted || isDraggingCard || activeId !== 'card') return;
       if (e.gamma !== null && e.beta !== null) {
-        const rx = Math.max(-18, Math.min(18, Math.round((e.beta - 45) * 0.35)));
-        const ry = Math.max(-22, Math.min(22, Math.round(e.gamma * 0.45)));
-        setTilt({ rx, ry });
+        const rx = Math.max(-14, Math.min(14, Math.round((e.beta - 45) * 0.3)));
+        const ry = Math.max(-18, Math.min(18, Math.round(e.gamma * 0.4)));
+        setCardTilt({ rx, ry });
       }
     };
-
     if (typeof window !== 'undefined' && window.DeviceOrientationEvent) {
-      window.addEventListener('deviceorientation', handleDeviceOrientation, { passive: true });
+      window.addEventListener('deviceorientation', onGyro, { passive: true });
     }
     return () => {
       mounted = false;
-      if (typeof window !== 'undefined') {
-        window.removeEventListener('deviceorientation', handleDeviceOrientation);
-      }
+      if (typeof window !== 'undefined') window.removeEventListener('deviceorientation', onGyro);
     };
-  }, [isInteracting]);
-
-  const scrollToLayer = (idx: number) => {
-    setActiveTab(idx);
-    const element = document.getElementById(`stack-card-${idx}`);
-    if (element) {
-      const yOffset = -100;
-      const y = element.getBoundingClientRect().top + window.pageYOffset + yOffset;
-      window.scrollTo({ top: y, behavior: 'smooth' });
-    }
-  };
+  }, [isDraggingCard, activeId]);
 
   return (
-    <section id="3d-stack" className="pt-14 pb-8 sm:pt-20 sm:pb-10 lg:pt-24 lg:pb-12 bg-black border-t border-neutral-900 scroll-mt-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-12 sm:mb-16">
-          <p className="text-xs font-mono uppercase tracking-widest text-neutral-400 mb-4">
-            02 // THE 3D ARCHITECTURE STACK
-          </p>
-          <h2 className="text-3xl sm:text-5xl font-bold tracking-tight text-white mb-4">
-            Four Layers of Engineering Precision
-          </h2>
-          <p className="text-base sm:text-lg text-neutral-400 leading-relaxed">
-            Scroll down to watch our engineering stack unfold layer by layer. Every layer is backed by real, production code built directly into this studio platform.
-          </p>
+    <section
+      id="showcase"
+      className="py-20 sm:py-28 bg-[#141415] border-t border-white/[0.08] scroll-mt-20"
+    >
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        {/* Header Row + Switcher Tabs */}
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
+          <div className="max-w-2xl space-y-3">
+            <span className="text-xs font-mono text-[#34d399] block">
+              Showcase &amp; Reputation
+            </span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-tight">
+              Craft built to win client confidence
+            </h2>
+            <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
+              Preview the exact digital experiences we engineer for ambitious founders and brands. Switch modes below to inspect live craftsmanship.
+            </p>
+          </div>
 
-          {/* Interactive Layer Switcher Pills */}
-          <div className="flex flex-wrap items-center gap-2 mt-8" role="tablist" aria-label="Architecture Layer Switcher">
-            {layers.map((layer) => (
-              <button
-                key={layer.index}
-                type="button"
-                role="tab"
-                aria-selected={activeTab === layer.index}
-                onClick={() => scrollToLayer(layer.index)}
-                className={`px-3.5 py-1.5 rounded-md text-xs font-mono uppercase tracking-wider transition-all duration-200 ${
-                  activeTab === layer.index
-                    ? 'bg-white text-black font-semibold shadow-lg shadow-white/10'
-                    : 'bg-neutral-900/80 text-neutral-400 border border-neutral-800 hover:text-white hover:border-neutral-700'
-                }`}
-              >
-                0{layer.index} / {layer.badge.split('//')[1]?.trim() || `Layer ${layer.index}`}
-              </button>
-            ))}
+          {/* Interactive Showcase Switcher */}
+          <div
+            role="tablist"
+            aria-label="Work showcase categories"
+            className="inline-flex flex-wrap gap-2 p-1.5 rounded-xl bg-[#0f0f10] border border-white/[0.08] self-start lg:self-auto"
+          >
+            {showcaseItems.map((item) => {
+              const isSelected = activeId === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  onClick={() => setActiveId(item.id)}
+                  className={`px-4 py-2 rounded-lg text-xs font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98] ${
+                    isSelected
+                      ? 'bg-[#ededed] text-[#0f0f10] shadow-[inset_0_1px_0_rgba(255,255,255,0.4)]'
+                      : 'text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b]'
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </div>
         </div>
 
-        {/* Stacking Deck Container */}
-        <div className="relative flex flex-col gap-6 sm:gap-8 pb-4 sm:pb-6">
-          {layers.map((layer) => (
-            <article
-              key={layer.index}
-              id={`stack-card-${layer.index}`}
-              style={{
-                top: `calc(clamp(56px, 8vw, 76px) + ${(layer.index - 1) * 12}px)`,
-                zIndex: layer.index,
-              }}
-              className="sticky bg-neutral-950/95 backdrop-blur-xl border border-neutral-800/90 rounded-2xl p-5 sm:p-8 lg:p-10 shadow-2xl shadow-black/80 transition-all duration-300 group hover:border-neutral-700 transform-gpu will-change-transform"
-            >
-              {/* Subtle top edge glow highlight */}
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
-
-              {/* Card Header Bar */}
-              <div className="flex flex-wrap items-center justify-between pb-4 sm:pb-6 mb-6 sm:mb-8 border-b border-neutral-800/70 gap-3">
-                <span className="text-xs font-mono font-bold tracking-widest text-neutral-300">
-                  {layer.badge}
+        {/* Main Interactive Showcase Window */}
+        <div className="bg-[#19191b] border border-white/[0.08] rounded-2xl p-6 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            {/* Left: Narrative & Outcomes */}
+            <div className="lg:col-span-5 space-y-6">
+              <div className="space-y-3">
+                <span className="text-xs font-mono text-[#34d399] block">
+                  {activeItem.tag}
                 </span>
-                <span className="text-xs font-mono text-neutral-400 uppercase tracking-wider">
-                  SWD STUDIO CORE // LAYER 0{layer.index}
-                </span>
+                <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#ededed] leading-snug">
+                  {activeItem.title}
+                </h3>
+                <p className="text-sm text-[#a1a1a6] leading-relaxed">
+                  {activeItem.summary}
+                </p>
               </div>
 
-              {/* Card Content Grid */}
-              <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-                {/* Description Column */}
-                <div className="lg:col-span-7 space-y-5">
-                  <h3 className="text-2xl sm:text-3xl font-bold tracking-tight text-white group-hover:text-neutral-100 transition-colors">
-                    {layer.title}
-                  </h3>
-                  <div className="text-xs sm:text-sm font-mono text-neutral-400 uppercase tracking-wider">
-                    {layer.subtitle}
-                  </div>
-                  <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
-                    {layer.desc}
-                  </p>
+              {/* Clean Outcome Checklist */}
+              <ul className="space-y-2.5 pt-2 border-t border-white/[0.06]">
+                {activeItem.outcomes.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5 text-sm text-[#ededed]">
+                    <Check className="w-4 h-4 text-[#34d399] stroke-[1.75] flex-shrink-0 mt-0.5" />
+                    <span className="text-[#a1a1a6] leading-snug">{point}</span>
+                  </li>
+                ))}
+              </ul>
 
-                  {/* Tech Tags */}
-                  <div className="flex flex-wrap gap-2 pt-2">
-                    {layer.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-1 bg-black border border-neutral-800 rounded text-xs font-mono text-neutral-300"
-                      >
-                        {tag}
+              {/* Concrete Metrics Strip */}
+              <div className="grid grid-cols-3 gap-4 py-4 border-y border-white/[0.06] tabular-nums">
+                {activeItem.metrics.map((m) => (
+                  <div key={m.label}>
+                    <div className="text-lg sm:text-xl font-medium font-mono text-[#ededed]">
+                      {m.value}
+                    </div>
+                    <div className="text-xs text-[#85858b] mt-0.5">{m.label}</div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pt-1">
+                <Link
+                  href={activeItem.ctaHref}
+                  className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                >
+                  <span>{activeItem.ctaText}</span>
+                  <ArrowRight className="w-4 h-4 stroke-[1.5]" />
+                </Link>
+              </div>
+            </div>
+
+            {/* Right: Tactile Live Product Preview */}
+            <div className="lg:col-span-7">
+              {activeId === 'flagship' && (
+                <Spatial3DCard
+                  intensity={5}
+                  glowColor="white"
+                  className="bg-[#0f0f10] border border-white/[0.08] rounded-2xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                >
+                  {/* Realistic Browser Window Header */}
+                  <div className="flex items-center justify-between pb-4 mb-6 border-b border-white/[0.06] relative z-20">
+                    <div className="flex items-center gap-1.5">
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                      <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
+                    </div>
+                    <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-[#19191b] border border-white/[0.06] text-xs font-mono text-[#85858b]">
+                      <Globe className="w-3.5 h-3.5 text-[#34d399]" />
+                      <span>client-flagship.studio</span>
+                    </div>
+                    <span className="text-xs font-mono text-[#34d399] tabular-nums">
+                      0.7s LCP
+                    </span>
+                  </div>
+
+                  {/* Mock Client Flagship UI Inside Window */}
+                  <div className="space-y-6 relative z-20">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-medium text-[#ededed]">
+                        Vanguard Advisory
                       </span>
-                    ))}
-                  </div>
+                      <div className="flex items-center gap-4 text-xs text-[#85858b]">
+                        <span>Practice</span>
+                        <span>Track Record</span>
+                        <span className="px-2.5 py-1 rounded-md bg-[#ededed] text-[#0f0f10] font-medium">
+                          Book Call
+                        </span>
+                      </div>
+                    </div>
 
-                  {/* Proof Link Action */}
-                  <div className="pt-4">
-                    <Link
-                      href={layer.proofLink}
-                      className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-white hover:text-neutral-300 font-semibold group/link"
-                    >
-                      <span>{layer.proofLabel}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5" />
-                    </Link>
-                  </div>
-                </div>
+                    <div className="p-6 rounded-xl bg-[#19191b] border border-white/[0.06] space-y-4">
+                      <span className="text-xs font-mono text-[#34d399]">
+                        Strategic Capital Partner
+                      </span>
+                      <h4 className="text-xl sm:text-2xl font-medium text-[#ededed] leading-snug max-w-md">
+                        Advising growth-stage founders on Series A &amp; institutional strategy
+                      </h4>
+                      <div className="flex items-center gap-6 pt-2 text-xs font-mono text-[#a1a1a6] tabular-nums">
+                        <span>$140M+ Advised</span>
+                        <span>38 Portfolios</span>
+                        <span className="text-[#ededed]">Verified Audit</span>
+                      </div>
+                    </div>
 
-                {/* Spatial Preview Column */}
-                <div className="lg:col-span-5 w-full">
-                  <div className="relative aspect-[4/3] rounded-xl bg-black border border-neutral-800 p-6 flex flex-col justify-between overflow-hidden shadow-inner">
-                    {layer.previewType === '3d-card' && (
-                      <div
-                        onPointerDown={(e) => {
-                          setIsInteracting(true);
-                          try { e.currentTarget.setPointerCapture(e.pointerId); } catch (_) {}
-                          handlePreviewPointerMove(e);
-                        }}
-                        onPointerMove={(e) => {
-                          if (isInteracting || e.pointerType === 'mouse') {
-                            handlePreviewPointerMove(e);
-                          }
-                        }}
-                        onPointerUp={(e) => {
-                          try { e.currentTarget.releasePointerCapture(e.pointerId); } catch (_) {}
-                          handlePreviewPointerLeave();
-                        }}
-                        onPointerCancel={handlePreviewPointerLeave}
-                        onPointerLeave={(e) => {
-                          if (e.pointerType === 'mouse') {
-                            handlePreviewPointerLeave();
-                          }
-                        }}
-                        className="flex flex-col justify-between h-full cursor-grab active:cursor-grabbing touch-none select-none"
-                      >
-                        <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                          <span>CSS 3D TRANSFORM</span>
-                          <span className={tilt ? 'text-emerald-400 font-bold' : ''}>
-                            ROTATION: [{tilt ? `${tilt.rx}°` : 'R_x'}, {tilt ? `${tilt.ry}°` : 'R_y'}]
-                          </span>
+                    <div className="grid grid-cols-3 gap-3">
+                      <div className="p-3.5 rounded-xl bg-[#141415] border border-white/[0.06]">
+                        <div className="text-xs font-mono text-[#85858b]">Performance</div>
+                        <div className="text-base font-mono font-medium text-[#34d399] mt-1 tabular-nums">
+                          99 / 100
                         </div>
-                        {/* Interactive Visual Card Miniature with continuous 3D physics floating & touch tilt */}
-                        <div
-                          style={
-                            tilt
-                              ? {
-                                  transform: `perspective(600px) rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg) translateZ(12px)`,
-                                  transition: 'transform 0.08s ease-out',
-                                }
-                              : undefined
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#141415] border border-white/[0.06]">
+                        <div className="text-xs font-mono text-[#85858b]">Lead Inquiry</div>
+                        <div className="text-base font-mono font-medium text-[#ededed] mt-1">
+                          Direct WA
+                        </div>
+                      </div>
+                      <div className="p-3.5 rounded-xl bg-[#141415] border border-white/[0.06]">
+                        <div className="text-xs font-mono text-[#85858b]">Ownership</div>
+                        <div className="text-base font-mono font-medium text-[#ededed] mt-1">
+                          100% IP
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Spatial3DCard>
+              )}
+
+              {activeId === 'card' && (
+                <div
+                  onPointerEnter={() => setIsDraggingCard(true)}
+                  onPointerMove={handleCardPointerMove}
+                  onPointerLeave={() => {
+                    setIsDraggingCard(false);
+                    setCardTilt(null);
+                  }}
+                  className="bg-[#0f0f10] border border-white/[0.08] rounded-2xl p-8 sm:p-12 flex flex-col items-center justify-center cursor-crosshair min-h-[340px]"
+                >
+                  {/* Tactile 3D Rotating Physical Card Object */}
+                  <div
+                    className={`w-full max-w-[340px] aspect-[1.58/1] rounded-2xl bg-[#19191b] border border-white/[0.14] p-6 shadow-[0_24px_60px_rgba(0,0,0,0.65),inset_0_1px_0_rgba(255,255,255,0.14)] flex flex-col justify-between transition-transform duration-150 ease-out ${
+                      !cardTilt ? 'animate-card-3d' : ''
+                    }`}
+                    style={
+                      cardTilt
+                        ? {
+                            transform: `perspective(900px) rotateX(${cardTilt.rx}deg) rotateY(${cardTilt.ry}deg) translateZ(10px)`,
                           }
-                          className={`relative mx-auto w-48 h-28 rounded-lg bg-neutral-900 border border-neutral-700 p-3 shadow-2xl flex flex-col justify-between ${
-                            tilt ? '' : 'animate-card-3d'
-                          } transition-transform duration-300`}
+                        : undefined
+                    }
+                  >
+                    <div className="flex items-start justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <Image
+                          src={siteConfig.assets.logoPng}
+                          alt="SWD Monogram"
+                          width={34}
+                          height={22}
+                          className="h-5 w-auto object-contain"
+                        />
+                        <span className="text-xs font-medium text-[#ededed]">
+                          Shivam Purohit
+                        </span>
+                      </div>
+                      <QrCode className="w-5 h-5 text-[#a1a1a6] stroke-[1.5]" />
+                    </div>
+
+                    <div className="space-y-3">
+                      <div>
+                        <div className="text-xs text-[#85858b]">Founder &amp; Architect</div>
+                        <div className="text-sm font-medium text-[#ededed] mt-0.5">
+                          ShivamWebDesigns Studio
+                        </div>
+                      </div>
+                      <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
+                        <span className="text-[#34d399] inline-flex items-center gap-1">
+                          <CreditCard className="w-3.5 h-3.5" />
+                          Tap to save contact
+                        </span>
+                        <span className="text-[#85858b]">NFC / QR</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p className="text-xs font-mono text-[#85858b] mt-6 tabular-nums">
+                    {cardTilt
+                      ? `Angle: ${cardTilt.rx}°, ${cardTilt.ry}°`
+                      : 'Move pointer across card to inspect 3D metal finish'}
+                  </p>
+                </div>
+              )}
+
+              {activeId === 'launchpad' && (
+                <Spatial3DCard
+                  intensity={5}
+                  glowColor="white"
+                  className="bg-[#0f0f10] border border-white/[0.08] rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                >
+                  <div className="relative z-20 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+                    {/* Mobile Device View */}
+                    <div className="mx-auto w-full max-w-[240px] rounded-2xl bg-[#19191b] border border-white/[0.1] p-4 space-y-4 shadow-xl">
+                      <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
+                        <span className="text-xs font-medium text-[#ededed] flex items-center gap-1.5">
+                          <Smartphone className="w-3.5 h-3.5 text-[#34d399]" />
+                          Mobile Funnel
+                        </span>
+                        <span className="text-[11px] font-mono text-[#85858b]">4G Fast</span>
+                      </div>
+
+                      <div className="space-y-2">
+                        <div className="text-xs font-mono text-[#34d399]">Growth Sprint</div>
+                        <div className="text-lg font-medium text-[#ededed] tabular-nums">
+                          ₹1,998 <span className="text-xs text-[#85858b] font-normal">fixed</span>
+                        </div>
+                        <p className="text-xs text-[#a1a1a6] leading-snug">
+                          Custom domain, mobile UI, WhatsApp lead routing &amp; SEO.
+                        </p>
+                      </div>
+
+                      <div className="pt-2 border-t border-white/[0.06] space-y-2">
+                        <div className="h-8 rounded-lg bg-[#ededed] text-[#0f0f10] text-xs font-medium flex items-center justify-center">
+                          Book This Build
+                        </div>
+                        <div className="text-[11px] font-mono text-center text-[#34d399]">
+                          -10% with Review Reward
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Social Proof & Trust Signal Card */}
+                    <div className="space-y-4">
+                      <div className="p-4 rounded-xl bg-[#19191b] border border-white/[0.06] space-y-2.5">
+                        <div className="flex items-center justify-between">
+                          <div className="flex items-center gap-1">
+                            {[...Array(5)].map((_, idx) => (
+                              <Star
+                                key={idx}
+                                className="w-3.5 h-3.5 fill-[#34d399] text-[#34d399]"
+                              />
+                            ))}
+                          </div>
+                          <ShieldCheck className="w-4 h-4 text-[#34d399]" />
+                        </div>
+                        <p className="text-xs text-[#a1a1a6] leading-relaxed">
+                          &ldquo;Our mobile bounce rate dropped from 54% to 11% in week one after launching our Next.js build.&rdquo;
+                        </p>
+                        <div className="text-xs font-medium text-[#ededed]">
+                          Devansh Parekh · Krono Labs
+                        </div>
+                      </div>
+
+                      <div className="p-4 rounded-xl bg-[#141415] border border-white/[0.06] flex items-center justify-between">
+                        <div>
+                          <div className="text-xs text-[#85858b]">Average client rating</div>
+                          <div className="text-base font-mono font-medium text-[#ededed] mt-0.5 tabular-nums">
+                            5.0 / 5.0 Verified
+                          </div>
+                        </div>
+                        <Link
+                          href="/review-us"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#34d399] hover:underline"
                         >
-                          <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-mono font-bold text-white tracking-widest">SWD</span>
-                            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                          </div>
-                          <div className="text-[9px] font-mono text-neutral-400">
-                            3D Spatial Business Card Engine
-                          </div>
-                        </div>
-                        <div className="text-center text-[10px] font-mono text-neutral-400">
-                          {tilt ? 'Interactive Touch / Cursor Active • 60 FPS' : 'Touch or Hover to Tilt in 3D • 60 FPS'}
-                        </div>
+                          <span>Reviews</span>
+                          <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
                       </div>
-                    )}
-
-                    {layer.previewType === 'terminal' && (
-                      <div className="flex flex-col justify-between h-full font-mono text-xs">
-                        <div className="flex items-center gap-1.5 pb-2 border-b border-neutral-800">
-                          <span className="w-2 h-2 rounded-full bg-neutral-700" />
-                          <span className="w-2 h-2 rounded-full bg-neutral-700" />
-                          <span className="w-2 h-2 rounded-full bg-neutral-700" />
-                          <span className="ml-2 text-[10px] text-neutral-400">architecture.ts</span>
-                        </div>
-                        <div className="space-y-1 text-[11px] text-neutral-300 py-3">
-                          <p><span className="text-neutral-400">export const</span> <span className="text-white">stack</span> = &#123;</p>
-                          <p className="pl-4">framework: <span className="text-neutral-400">&apos;Next.js 15&apos;</span>,</p>
-                          <p className="pl-4">rendering: <span className="text-neutral-400">&apos;RSC + Static SSG&apos;</span>,</p>
-                          <p className="pl-4">performance: <span className="text-emerald-400">&apos;100/100&apos;</span>,</p>
-                          <p>&#125;;</p>
-                        </div>
-                        <div className="text-[10px] text-neutral-400 pt-2 border-t border-neutral-800 flex justify-between">
-                          <span>TypeScript 5.7</span>
-                          <span>Zero Bloat</span>
-                        </div>
-                      </div>
-                    )}
-
-                    {layer.previewType === 'typography' && (
-                      <div className="flex flex-col justify-between h-full">
-                        <div className="text-[10px] font-mono text-neutral-400 uppercase tracking-widest">
-                          International Style // Baseline
-                        </div>
-                        <div className="space-y-1.5 py-2">
-                          <div className="text-3xl font-light tracking-tight text-white leading-none">
-                            Aa Bb Zz
-                          </div>
-                          <div className="text-xs font-mono text-neutral-400">
-                            Inter • JetBrains Mono
-                          </div>
-                          <div className="h-px bg-neutral-800 my-2" />
-                          <div className="text-[11px] text-neutral-400 leading-relaxed font-light">
-                            Strict horizontal alignment, modular column grids &amp; zero superficial decor.
-                          </div>
-                        </div>
-                        <div className="text-[10px] font-mono text-neutral-400">
-                          Pure Swiss Monochrome Palette
-                        </div>
-                      </div>
-                    )}
-
-                    {layer.previewType === 'performance' && (
-                      <div className="flex flex-col justify-between h-full">
-                        <div className="flex items-center justify-between text-xs font-mono text-neutral-400">
-                          <span>AUDIT SCORES</span>
-                          <span className="text-emerald-400">VERIFIED PASS</span>
-                        </div>
-                        <div className="grid grid-cols-2 gap-3 py-2 text-center">
-                          <div className="p-2.5 bg-neutral-900/60 border border-neutral-800 rounded">
-                            <div className="text-xl font-bold font-mono text-white">100</div>
-                            <div className="text-[9px] font-mono text-neutral-400 uppercase">Performance</div>
-                          </div>
-                          <div className="p-2.5 bg-neutral-900/60 border border-neutral-800 rounded">
-                            <div className="text-xl font-bold font-mono text-white">100</div>
-                            <div className="text-[9px] font-mono text-neutral-400 uppercase">Accessibility</div>
-                          </div>
-                          <div className="p-2.5 bg-neutral-900/60 border border-neutral-800 rounded">
-                            <div className="text-xl font-bold font-mono text-white">&lt; 0.8s</div>
-                            <div className="text-[9px] font-mono text-neutral-400 uppercase">LCP Speed</div>
-                          </div>
-                          <div className="p-2.5 bg-neutral-900/60 border border-neutral-800 rounded">
-                            <div className="text-xl font-bold font-mono text-white">0.000</div>
-                            <div className="text-[9px] font-mono text-neutral-400 uppercase">CLS Shift</div>
-                          </div>
-                        </div>
-                        <div className="text-center text-[10px] font-mono text-neutral-400">
-                          Vercel Global Edge Network • Sub-Second Mobile
-                        </div>
-                      </div>
-                    )}
+                    </div>
                   </div>
-                </div>
-              </div>
-            </article>
-          ))}
+                </Spatial3DCard>
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </section>

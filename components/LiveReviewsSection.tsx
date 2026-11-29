@@ -147,65 +147,55 @@ export function LiveReviewsSection() {
   return (
     <section
       id="reviews"
-      className="py-16 sm:py-20 lg:py-24 border-b border-neutral-900 bg-black relative overflow-hidden"
+      className="py-20 sm:py-28 border-b border-white/[0.08] bg-[#141415] relative overflow-hidden"
     >
-      {/* 60% Black Canvas with subtle dark-radial backdrop */}
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-neutral-950 via-black to-black opacity-80"
-      />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10 sm:mb-12 gap-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="max-w-2xl">
-            {/* 10% Emerald Accent Badge & Telemetry */}
             <div className="flex items-center gap-3 mb-3">
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-                06 // Client Endorsements
+              <span className="text-xs font-medium tracking-wide text-[#85858b]">
+                Client Endorsements
               </span>
-              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-mono uppercase tracking-wider bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 font-medium">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live Feed
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-md text-xs bg-[#19191b] border border-white/[0.08] text-[#34d399] font-medium">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" />
+                Live feed
               </span>
             </div>
 
-            {/* 30% Crisp White Typography */}
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-light tracking-tight text-white mb-3">
-              What Founders & Leaders Say.
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#ededed] mb-3">
+              What founders &amp; leaders say
             </h2>
-            <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed">
-              Unfiltered feedback from ambitious founders, partners, and enterprises who commissioned bespoke flagships with Shivam Web Designs.
+            <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
+              Feedback from founders, partners, and organizations who commissioned bespoke flagships with Shivam Web Designs.
             </p>
           </div>
 
           {/* Action Row & Carousel Navigation */}
           <div className="flex items-center gap-3 flex-shrink-0">
             {/* Average Rating Pill */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-xl bg-neutral-950 border border-neutral-800 text-xs font-mono">
-              <div className="flex items-center text-emerald-400">
-                <Star className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400" />
-              </div>
-              <span className="font-bold text-white">{averageRating.toFixed(1)}</span>
-              <span className="text-neutral-500">/ 5.0</span>
+            <div className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-[#19191b] border border-white/[0.08] text-xs tabular-nums">
+              <Star className="w-3.5 h-3.5 fill-[#34d399] text-[#34d399]" />
+              <span className="font-medium text-[#ededed]">{averageRating.toFixed(1)}</span>
+              <span className="text-[#85858b]">/ 5.0</span>
             </div>
 
             {/* Write a Review Button */}
             <button
               type="button"
               onClick={() => setIsModalOpen(true)}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-emerald-500/50 text-xs font-mono text-white transition-all duration-200 active:scale-95 shadow-sm group"
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-xs font-medium text-[#ededed] transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
             >
-              <MessageSquare className="w-3.5 h-3.5 text-emerald-400 group-hover:scale-110 transition-transform" />
-              <span>Write a Review</span>
+              <MessageSquare className="w-3.5 h-3.5 text-[#34d399]" />
+              <span>Write a review</span>
             </button>
 
             {/* Scroll Navigation Arrows */}
-            <div className="flex items-center gap-1.5 pl-2 border-l border-neutral-800">
+            <div className="flex items-center gap-1.5 pl-2 border-l border-white/[0.08]">
               <button
                 type="button"
                 onClick={() => handleScroll('left')}
-                className="w-9 h-9 rounded-xl bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-400 hover:text-white flex items-center justify-center transition-all duration-200 active:scale-90"
+                className="w-9 h-9 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-[#a1a1a6] hover:text-[#ededed] flex items-center justify-center transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96]"
                 aria-label="Scroll left"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -213,7 +203,7 @@ export function LiveReviewsSection() {
               <button
                 type="button"
                 onClick={() => handleScroll('right')}
-                className="w-9 h-9 rounded-xl bg-neutral-950 hover:bg-neutral-900 border border-neutral-800 hover:border-neutral-700 text-neutral-400 hover:text-white flex items-center justify-center transition-all duration-200 active:scale-90"
+                className="w-9 h-9 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-[#a1a1a6] hover:text-[#ededed] flex items-center justify-center transition-[background-color,border-color,color,transform] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.96]"
                 aria-label="Scroll right"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -229,65 +219,61 @@ export function LiveReviewsSection() {
           style={{ scrollBehavior: 'smooth' }}
         >
           {loading && reviews.length === 0 ? (
-            <div className="w-full py-16 flex items-center justify-center text-xs font-mono text-neutral-500">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping mr-2" />
-              Connecting to live review stream…
+            <div className="w-full py-16 flex items-center justify-center text-xs text-[#85858b]">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#34d399] mr-2" />
+              Loading client reviews…
             </div>
           ) : (
             reviews.map((rev) => (
               <Spatial3DCard
                 key={rev.id}
-                intensity={5}
-                glowColor="emerald"
-                className="w-[320px] sm:w-[380px] lg:w-[420px] flex-shrink-0 snap-start p-6 sm:p-7 rounded-2xl bg-neutral-950/80 hover:bg-neutral-950 border border-neutral-800/80 hover:border-neutral-700 flex flex-col justify-between group shadow-xl shadow-black/40"
+                intensity={4}
+                className="w-[320px] sm:w-[380px] lg:w-[420px] flex-shrink-0 snap-start p-6 sm:p-7 rounded-2xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.14] flex flex-col justify-between group shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[background-color,border-color] duration-200"
               >
-                {/* Top Telemetry: Rating Stars & Verified Pill */}
+                {/* Rating Stars & Verified Pill */}
                 <div className="relative z-20">
                   <div className="flex items-center justify-between mb-4">
-                    {/* 10% Emerald Accent Stars */}
                     <div className="flex items-center gap-1">
                       {[...Array(5)].map((_, idx) => (
                         <Star
                           key={idx}
                           className={`w-3.5 h-3.5 ${
                             idx < rev.rating
-                              ? 'text-emerald-400 fill-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.4)]'
-                              : 'text-neutral-800 fill-neutral-800'
+                              ? 'text-[#34d399] fill-[#34d399]'
+                              : 'text-[#2e2e32] fill-[#2e2e32]'
                           }`}
                         />
                       ))}
                     </div>
 
-                    {/* Verified Client Badge */}
                     {rev.verified && (
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-mono tracking-wider uppercase bg-emerald-950/50 border border-emerald-500/30 text-emerald-400 font-semibold">
-                        <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-xs bg-[#141415] border border-white/[0.08] text-[#34d399] font-medium">
+                        <ShieldCheck className="w-3 h-3 text-[#34d399]" />
                         Verified
                       </span>
                     )}
                   </div>
 
-                  {/* 30% White Body: Review Quote */}
-                  <blockquote className="text-sm sm:text-[15px] font-light text-neutral-200 leading-relaxed mb-6 line-clamp-5 group-hover:text-white transition-colors">
+                  {/* Review Quote */}
+                  <blockquote className="text-sm sm:text-[15px] text-[#ededed] leading-relaxed mb-6 line-clamp-5">
                     &ldquo;{rev.comment}&rdquo;
                   </blockquote>
                 </div>
 
-                {/* Bottom Metadata: Reviewer & Commission Tier */}
-                <div className="pt-4 border-t border-neutral-900/90 flex items-center justify-between gap-4 relative z-20">
+                {/* Reviewer & Commission Tier */}
+                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-4 relative z-20">
                   <div>
-                    <h4 className="text-sm font-medium text-white tracking-tight leading-tight">
+                    <h4 className="text-sm font-medium text-[#ededed] tracking-tight leading-tight">
                       {rev.name}
                     </h4>
-                    <p className="text-xs text-neutral-400 font-mono mt-0.5 truncate max-w-[200px]">
+                    <p className="text-xs text-[#85858b] mt-0.5 truncate max-w-[200px]">
                       {rev.role && rev.company
                         ? `${rev.role}, ${rev.company}`
                         : rev.company || rev.role || 'Client Founder'}
                     </p>
                   </div>
 
-                  {/* Package Pill */}
-                  <span className="text-[10px] font-mono px-2 py-1 rounded bg-neutral-900 border border-neutral-800 text-neutral-400 flex-shrink-0">
+                  <span className="text-xs px-2.5 py-1 rounded-md bg-[#141415] border border-white/[0.08] text-[#a1a1a6] flex-shrink-0">
                     {rev.packageName || 'Web Commission'}
                   </span>
                 </div>
@@ -297,9 +283,9 @@ export function LiveReviewsSection() {
         </div>
 
         {/* Scroll Helper Hint on Mobile */}
-        <div className="flex items-center justify-between pt-3 text-[11px] font-mono text-neutral-500 sm:hidden">
-          <span>← Swipe horizontally to explore →</span>
-          <span className="text-emerald-400 font-semibold">{reviews.length} Verified Reviews</span>
+        <div className="flex items-center justify-between pt-3 text-xs text-[#85858b] sm:hidden">
+          <span>Swipe horizontally to explore</span>
+          <span className="text-[#34d399] font-medium tabular-nums">{reviews.length} verified</span>
         </div>
       </div>
 
@@ -310,7 +296,7 @@ export function LiveReviewsSection() {
           aria-modal="true"
           className="fixed inset-0 z-[99999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
         >
-          <div className="relative w-full max-w-lg rounded-3xl bg-neutral-950 border border-neutral-800 p-6 sm:p-8 shadow-2xl shadow-black space-y-5 animate-in fade-in zoom-in-95 duration-200">
+          <div className="relative w-full max-w-lg rounded-2xl bg-[#141415] border border-white/[0.08] p-6 sm:p-8 shadow-2xl shadow-black space-y-5">
             {/* Close Button */}
             <button
               type="button"

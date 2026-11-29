@@ -109,34 +109,34 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
   return (
     <section
       id="packages"
-      className={`relative bg-black text-white ${
-        isPage ? 'pt-24 pb-16 sm:pt-28 sm:pb-24' : 'py-14 sm:py-20 border-t border-neutral-900'
+      className={`relative bg-[#0f0f10] text-[#ededed] ${
+        isPage ? 'pt-28 pb-20 sm:pt-32 sm:pb-24' : 'py-20 sm:py-28 border-t border-white/[0.08]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-12">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        {/* Clean Editorial Header */}
+        <div className="max-w-3xl mb-12">
+          <span className="text-xs font-mono text-[#34d399] block mb-3">
+            Transparent Packages
+          </span>
           {isPage ? (
-            <h1 className="text-3xl sm:text-5xl font-light tracking-tight text-white mb-4 leading-tight">
-              Website Packages Starting at ₹998
+            <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] mb-4 leading-tight">
+              Website packages starting at ₹998
             </h1>
           ) : (
-            <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-white mb-4 leading-tight">
-              Website Packages Starting at ₹998
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#ededed] mb-4 leading-tight">
+              Website packages starting at ₹998
             </h2>
           )}
-          <p className="text-base sm:text-lg text-neutral-400 font-light leading-relaxed mb-4">
-            Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.
-          </p>
-          <p className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-            PACKAGES // FIXED PRICES
+          <p className="text-base text-[#a1a1a6] leading-relaxed">
+            Fixed-price tiers engineered for founders, growing brands, and service businesses with zero hidden fees.
           </p>
         </div>
 
-        {/* Main Layout: Full width cards, add-ons, and FAQ */}
-        <div className="space-y-12 sm:space-y-16">
+        {/* Main Layout: Full width cards, offer showcase, and optional add-ons */}
+        <div className="space-y-12">
           {/* Package Cards 3D Deck */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {PACKAGES.map((pkg) => {
               const isSelected = selectedPkg === pkg.id;
               const isPro = pkg.id === 'pro';
@@ -146,67 +146,63 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                 <Spatial3DCard
                   key={pkg.id}
                   as="article"
-                  intensity={7}
-                  borderBeam={isSelected || isPro}
-                  glowColor={isSelected || isPro ? 'emerald' : 'white'}
-                  className={`relative flex flex-col rounded-2xl p-6 sm:p-7 backdrop-blur-xl ${
+                  intensity={5}
+                  glowColor="white"
+                  className={`relative flex flex-col rounded-2xl p-6 sm:p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${
                     isSelected
-                      ? 'border-2 border-emerald-400 shadow-2xl shadow-emerald-500/15 bg-neutral-900/90'
+                      ? 'border border-[#34d399]/70 bg-[#232325]'
                       : isPro
-                      ? 'border border-neutral-600 hover:border-emerald-400/70 shadow-xl shadow-white/5 hover:shadow-emerald-500/10 bg-neutral-950/90'
+                      ? 'border border-white/[0.14] hover:border-white/[0.24] bg-[#19191b]'
                       : isGrowth
-                      ? 'border border-neutral-700 hover:border-white shadow-lg shadow-white/5 bg-neutral-950/90'
-                      : 'border border-neutral-800 hover:border-neutral-600 shadow-md bg-neutral-950/90'
+                      ? 'border border-white/[0.1] hover:border-white/[0.18] bg-[#19191b]'
+                      : 'border border-white/[0.08] hover:border-white/[0.16] bg-[#19191b]'
                   }`}
                 >
-                  {/* Top edge glow line */}
-                  <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent pointer-events-none" />
-
-                  {/* Badge */}
+                  {/* Quiet Label Badge */}
                   {pkg.badge && (
-                    <span className="inline-block w-fit mb-3 px-3 py-1 rounded-full text-[10px] font-mono font-bold tracking-widest uppercase bg-white text-black shadow-md shadow-white/15 relative z-20">
+                    <span className="inline-block w-fit mb-3 px-2.5 py-0.5 rounded-md text-xs font-mono text-[#0f0f10] bg-[#ededed] font-medium relative z-20">
                       {pkg.badge}
                     </span>
                   )}
 
                   {/* Card Title & Tagline */}
                   <div className="pt-1 relative z-20">
-                    <h3 className="text-2xl font-bold tracking-tight text-white">{pkg.name}</h3>
-                    <p className="text-xs text-neutral-400 mt-1 min-h-[32px] leading-snug">
+                    <h3 className="text-2xl font-medium tracking-tight text-[#ededed]">{pkg.name}</h3>
+                    <p className="text-xs text-[#a1a1a6] mt-1 min-h-[32px] leading-snug">
                       {pkg.tagline}
                     </p>
                   </div>
 
                   {/* Price Block */}
-                  <div className="mt-4 pt-4 border-t border-neutral-900 relative z-20">
-                    <span className="text-[10px] font-mono tracking-widest uppercase text-neutral-400">
+                  <div className="mt-4 pt-4 border-t border-white/[0.06] relative z-20 tabular-nums">
+                    <span className="text-xs font-mono text-[#85858b]">
                       Starting at
                     </span>
-                    <div className="text-4xl font-extrabold tracking-tight text-white mt-0.5">
+                    <div className="text-3xl sm:text-4xl font-medium font-mono tracking-tight text-[#ededed] mt-1">
                       {fmt(pkg.price)}
                     </div>
-                    <span className="text-[11px] text-neutral-500 block mt-1">
+                    <span className="text-xs text-[#85858b] block mt-1">
                       Domain billed separately
                     </span>
                   </div>
 
                   {/* Scope & Delivery Meta */}
-                  <div className="mt-4 py-3 border-y border-neutral-900/80 text-xs font-mono space-y-1.5 relative z-20">
-                    <div className="flex justify-between text-neutral-400">
-                      <span>Scope:</span>
-                      <span className="text-neutral-200 font-medium">{pkg.scope}</span>
+                  <div className="mt-4 py-3 border-y border-white/[0.06] text-xs font-mono space-y-1.5 relative z-20">
+                    <div className="flex justify-between text-[#85858b]">
+                      <span>Scope</span>
+                      <span className="text-[#ededed]">{pkg.scope}</span>
                     </div>
-                    <div className="flex justify-between text-neutral-400">
-                      <span>Delivery:</span>
-                      <span className="text-emerald-400 font-medium">{pkg.delivery}</span>
+                    <div className="flex justify-between text-[#85858b]">
+                      <span>Delivery</span>
+                      <span className="text-[#34d399]">{pkg.delivery}</span>
                     </div>
                   </div>
 
                   {/* Features List */}
-                  <ul className="space-y-2 text-xs text-neutral-300 flex-1 my-4 relative z-20">
+                  <ul className="space-y-2 text-xs text-[#a1a1a6] flex-1 my-5 relative z-20">
                     {pkg.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-2">
-                        <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
+                        <Check className="w-3.5 h-3.5 text-[#34d399] stroke-[1.75] flex-shrink-0 mt-0.5" />
                         <span className="leading-snug">{feature}</span>
                       </li>
                     ))}
@@ -217,22 +213,22 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                     <button
                       type="button"
                       onClick={() => togglePackage(pkg.id)}
-                      className={`w-full py-2.5 px-4 rounded-full text-xs font-semibold tracking-wider uppercase transition-all duration-200 flex items-center justify-center gap-1.5 active:scale-95 ${
+                      className={`w-full h-11 px-4 rounded-xl text-xs font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center gap-1.5 active:scale-[0.98] ${
                         isSelected
-                          ? 'bg-emerald-500 text-black font-bold shadow-lg shadow-emerald-500/20'
-                          : 'bg-white text-black hover:bg-neutral-200 shadow-md shadow-white/10'
+                          ? 'bg-[#34d399] text-[#0f0f10]'
+                          : 'bg-[#ededed] text-[#0f0f10] hover:bg-white'
                       }`}
                       aria-pressed={isSelected}
                     >
                       {isSelected ? (
                         <>
-                          <Check className="w-3.5 h-3.5" />
-                          <span>In Cart (View)</span>
+                          <Check className="w-3.5 h-3.5 stroke-[1.75]" />
+                          <span>In cart (view)</span>
                         </>
                       ) : (
                         <>
-                          <Plus className="w-3.5 h-3.5" />
-                          <span>Add to Cart</span>
+                          <Plus className="w-3.5 h-3.5 stroke-[1.75]" />
+                          <span>Add to cart</span>
                         </>
                       )}
                     </button>
@@ -245,9 +241,9 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                       )}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="w-full text-center py-1.5 text-xs font-mono text-neutral-400 hover:text-white transition-colors block"
+                      className="w-full text-center py-2 text-xs font-mono text-[#85858b] hover:text-[#ededed] transition-colors duration-150 block"
                     >
-                      Ask on WhatsApp ›
+                      Ask on WhatsApp →
                     </a>
                   </div>
                 </Spatial3DCard>

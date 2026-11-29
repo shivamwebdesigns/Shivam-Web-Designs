@@ -104,34 +104,22 @@ export function ReviewUsClient() {
   };
 
   return (
-    <div className="flex flex-col bg-black min-h-screen">
-      {/* Minimal 3D Hero Stage */}
-      <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-20 border-b border-neutral-900 overflow-hidden [perspective:1200px]">
-        {/* Ambient Emerald Focal Glow (10% Accent) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-1/4 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full bg-emerald-500/[0.05] blur-[120px]"
-        />
-
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+    <div className="flex flex-col bg-[#0f0f10] min-h-screen">
+      {/* Clean Review Studio Header */}
+      <section className="relative pt-32 pb-16 sm:pt-40 sm:pb-24 border-b border-white/[0.08]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
           {/* Intro Header */}
-          <div className="max-w-3xl mb-12 sm:mb-16 space-y-5">
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-neutral-950 border border-neutral-800 shadow-lg animate-card-3d">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-neutral-300">
-                Client Endorsements // Live Sync
-              </span>
-            </div>
+          <div className="max-w-2xl mb-12 space-y-3">
+            <span className="text-xs font-mono text-[#34d399] block">
+              Client Endorsements · Instant 10% Reward
+            </span>
 
-            <h1 className="text-4xl sm:text-6xl font-light tracking-tight text-white leading-[1.08] text-balance">
-              Share your experience with{' '}
-              <span className="text-emerald-400 font-normal drop-shadow-[0_0_12px_rgba(52,211,153,0.28)]">
-                ShivamWebDesigns.
-              </span>
+            <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-[1.08] text-balance">
+              Share your experience with ShivamWebDesigns
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-400 font-light leading-relaxed max-w-2xl">
-              Your honest feedback goes live immediately across our studio showcase and helps founders evaluate real-world speed, craft, and delivery.
+            <p className="text-base text-[#a1a1a6] leading-relaxed">
+              Your review publishes live to our studio wall and automatically unlocks a 10% discount across your next order in the cart.
             </p>
           </div>
 

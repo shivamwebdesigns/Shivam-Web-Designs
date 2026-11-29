@@ -8,82 +8,76 @@ import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
 export const FounderPreview: React.FC = () => {
   return (
-    <section className="py-16 sm:py-24 lg:py-28 border-b border-neutral-900 bg-black">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="py-20 sm:py-28 border-b border-white/[0.08] bg-[#0f0f10]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           {/* Interactive 3D Portrait Column */}
           <div className="lg:col-span-5">
             <Spatial3DCard
-              intensity={6}
-              glowColor="emerald"
-              className="border border-neutral-800 bg-neutral-950 rounded-2xl p-2.5 sm:p-3 shadow-2xl shadow-black/80"
+              intensity={5}
+              glowColor="white"
+              className="border border-white/[0.08] bg-[#19191b] rounded-2xl p-3 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
             >
-              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-neutral-900">
+              <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#141415]">
                 <Image
                   src={founderData.image}
                   alt={founderData.name}
                   fill
-                  className="object-cover transition-transform duration-700 hover:scale-105"
+                  className="object-cover"
                   sizes="(max-width: 1024px) 100vw, 40vw"
                   loading="lazy"
                 />
-                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/95 via-black/50 to-transparent pointer-events-none" />
+                <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#0f0f10]/95 via-[#0f0f10]/50 to-transparent pointer-events-none" />
 
-                {/* Overlay Name Tag */}
-                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/80 backdrop-blur-md border border-neutral-800/90 flex items-center justify-between gap-3">
-                  <div>
-                    <div className="text-sm font-medium text-white">
-                      {founderData.name}
-                    </div>
-                    <div className="text-xs font-mono text-neutral-400 mt-0.5">
-                      {founderData.role}
-                    </div>
+                {/* Quiet Name Tag */}
+                <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#0f0f10]/85 backdrop-blur-md border border-white/[0.08]">
+                  <div className="text-sm font-medium text-[#ededed]">
+                    {founderData.name}
                   </div>
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse flex-shrink-0" />
+                  <div className="text-xs font-mono text-[#a1a1a6] mt-0.5">
+                    {founderData.role}
+                  </div>
                 </div>
               </div>
             </Spatial3DCard>
           </div>
 
-          {/* Minimal Bio & Philosophy Column */}
+          {/* Clean Founder Philosophy */}
           <div className="lg:col-span-7 flex flex-col justify-center">
-            <div className="mb-3">
-              <span className="text-xs font-mono uppercase tracking-widest text-emerald-400">
-                Leadership &amp; Philosophy
-              </span>
-            </div>
+            <span className="text-xs font-mono text-[#34d399] block mb-3">
+              Leadership
+            </span>
 
-            <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-6">
-              Meet the Founder
+            <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.025em] text-[#ededed] mb-6">
+              Meet the founder
             </h2>
 
-            <blockquote className="border-l-2 border-emerald-400/70 pl-6 py-1 mb-8">
+            <blockquote className="border-l-2 border-[#34d399]/70 pl-6 py-1 mb-8">
               <ScrollTextReveal
                 text={`“${founderData.founderNote.quote}”`}
-                className="text-lg md:text-xl font-light text-neutral-200 leading-snug italic"
+                className="text-lg md:text-xl font-normal text-[#ededed] leading-snug"
               />
             </blockquote>
 
-            <p className="text-base text-neutral-400 font-light leading-relaxed mb-8">
-              {founderData.intro} You collaborate directly with the architect who designs your visual language and writes every line of production code.
+            <p className="text-base text-[#a1a1a6] leading-relaxed mb-8">
+              {founderData.intro} You collaborate directly with the architect who shapes your visual identity and writes every line of production code.
             </p>
 
-            {/* Clean CTAs */}
             <div className="flex flex-wrap items-center gap-4">
               <Link
                 href="/founder"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-black hover:bg-neutral-200 transition-all text-xs font-mono uppercase tracking-wider font-bold active:scale-95"
+                className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-[background-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
               >
-                <span>Founder Profile</span>
-                <ArrowRight className="w-3.5 h-3.5" />
+                <span>Founder profile</span>
+                <ArrowRight className="w-4 h-4 stroke-[1.5]" />
               </Link>
 
               <Link
                 href="/businesscard"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-neutral-950 border border-neutral-800 text-white hover:border-emerald-500/40 hover:bg-neutral-900 transition-all text-xs font-mono uppercase tracking-wider active:scale-95"
+                className="inline-flex items-center gap-2 h-11 px-6 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-[background-color,border-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
               >
-                <CreditCard className="w-3.5 h-3.5 text-emerald-400" />
-                <span>3D Business Card</span>
+                <CreditCard className="w-4 h-4 text-[#34d399] stroke-[1.5]" />
+                <span>3D business card</span>
               </Link>
             </div>
           </div>

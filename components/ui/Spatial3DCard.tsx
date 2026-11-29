@@ -14,16 +14,14 @@ interface Spatial3DCardProps {
 }
 
 /**
- * Spatial3DCard - Zero-bloat GPU-accelerated 3D Euler Tilt & Specular Sheen Card.
- * Updates CSS custom properties directly on the DOM ref to achieve 120fps
- * hardware-composited 3D perspective motion with zero React re-renders.
+ * Spatial3DCard - Unslopped GPU 3D Euler Tilt & Subtle Metallic Rim Sheen Card.
+ * Updates CSS variables directly on DOM ref for 120fps motion with zero React re-renders.
  */
 export function Spatial3DCard({
   children,
   className = '',
-  intensity = 7,
+  intensity = 5,
   glowColor = 'white',
-  borderBeam = false,
   as: Component = 'div',
   id,
   style,
@@ -57,7 +55,7 @@ export function Spatial3DCard({
 
     el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
     el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-    el.style.setProperty('--tz', '8px');
+    el.style.setProperty('--tz', '4px');
     el.style.setProperty('--mx', `${px.toFixed(1)}%`);
     el.style.setProperty('--my', `${py.toFixed(1)}%`);
     el.style.setProperty('--glare-opacity', '1');
@@ -75,8 +73,8 @@ export function Spatial3DCard({
 
   const glareGradient =
     glowColor === 'emerald'
-      ? 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.14), transparent 60%)'
-      : 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 60%)';
+      ? 'radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.07), transparent 60%)'
+      : 'radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.05), transparent 60%)';
 
   return (
     <Component
@@ -88,19 +86,17 @@ export function Spatial3DCard({
         transform:
           'perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px))',
         transition:
-          'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease',
+          'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1)',
         transformStyle: 'preserve-3d',
         willChange: 'transform',
         ...style,
       }}
-      className={`relative overflow-hidden transform-gpu active:scale-[0.985] ${
-        borderBeam ? 'border-beam-card' : ''
-      } ${className}`}
+      className={`relative overflow-hidden transform-gpu active:scale-[0.985] ${className}`}
     >
-      {/* Dynamic Cursor Specular Glint */}
+      {/* Subtle Light Rim Reflection */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 z-10 transition-opacity duration-200"
         style={{
           background: glareGradient,
           opacity: 'var(--glare-opacity, 0)',

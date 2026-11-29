@@ -184,11 +184,12 @@ Authoritative GitHub engineering specifications maintained under [`docs/`](docs/
   - **Smooth Horizontal Carousel:** Responsive track with native momentum swiping, scroll snapping, left/right directional arrow buttons, and mobile swipe indicator.
   - **Post-Order Review Integration (`components/OrderStatusModal.tsx`):** Prompts clients directly upon successful checkout to rate their experience with 1–5 stars and submit live reviews.
   - **Admin Review Moderation & Deletion (`app/admin/page.tsx` & `/api/admin/reviews`):** Authenticated administrative controls allowing studio owners to review submissions (including private reviewer Email ID and unlocked 10% `REVIEW10` discount badge), inspect rating metrics, and permanently delete unwanted reviews from both Firestore and the live site.
-- **Zero-Bloat 3D Spatial UI & Minimalist Decluttering (`components/ui/Spatial3DCard.tsx` &amp; `Ambient3DStage.tsx`):**
-  - **120fps Hardware-Composited 3D Cards &amp; Border Beams:** Interactive Euler tilt, rotating orbital conic light beams, and dynamic cursor specular light sheen (`--rx`, `--ry`, `--mx`, `--my` updated directly on DOM refs with zero React re-renders) powering Services, Packages, Why Choose Us, Working Process, Founder Preview, Offers Showcase, and Live Review cards.
-  - **Global Spatial Horizon (`components/ui/Ambient3DStage.tsx`):** Subtle perspective-tilted architectural grid and cursor-reactive ambient emerald spotlight spanning the viewport at 0KB WebGL cost.
-  - **Uncrowded Editorial Rhythm:** Streamlined homepage copy and modular card layouts; full add-ons configurator and FAQ accordions cleanly scoped to `/packages`, eliminating vertical scroll bloat on `/` while preserving full e-commerce functionality.
-  - **Dedicated 3D Review Studio (`/review-us`) & Footer Trigger:** Linked in the footer directly ahead of Legal Documentation and Start a Project (`Review Us?`), offering real-time 3D card previewing as clients compose feedback.
+- **Graphite Craft & Unslop UI Architecture (`components/ui/Spatial3DCard.tsx`, `components/SpatialStack.tsx`, &amp; `Ambient3DStage.tsx`):**
+  - **Unslopped Surface & Typography Discipline:** Audited against [`unslop`](https://github.com/heydamir/unslop) by Damir Sokolovsky (`@heydamir`, CC BY 4.0) — unified graphite surface ramp (`#0f0f10` canvas, `#141415` alternate bands, `#19191b` cards, `#232325` raised surfaces), crisp `border-white/[0.08]` hairlines, calm `font-medium` hierarchy, sentence-case eyebrows, `tabular-nums`, and `#34d399` emerald accent without decorative glow blobs or conic neon spinners.
+  - **120fps Hardware-Composited 3D Tilt:** Calibrated Euler pointer tilt (`--rx`, `--ry`, `--mx`, `--my` updated directly on DOM refs with `cubic-bezier(0.22, 1, 0.36, 1)`) with subtle specular sheen across showcase, services, packages, offers, founder, and review cards at 0KB WebGL overhead.
+  - **Interactive Client Showcase & Reputation Studio (`components/SpatialStack.tsx`):** Replaces generic developer layers with a 3-mode interactive proof explorer (`Brand Flagship`, `3D Digital Card`, `Conversion Funnel`) letting prospective clients switch between live desktop flagship mockups, a draggable 3D metallic business card (`SWD`), and mobile conversion metrics before commissioning.
+  - **Hero Clarity & Conversion Focus (`components/Hero.tsx` &amp; `components/FeaturedProjects.tsx`):** Removed decorative floating eyebrow badges in favor of direct commercial positioning, concrete performance benchmarks (`<1.0s`, `98+`, `60 fps`, `100%`), and trust-focused production proof linking to client endorsements and transparent studio pricing.
+  - **Dedicated 3D Review Studio (`/review-us`) &amp; Footer Trigger:** Linked in the footer ahead of Legal Documentation and Start a Project (`Review Us?`), offering real-time 3D card previewing as clients compose feedback and unlock the `REVIEW10` 10% discount.
 - **GitHub Repository Social Media Preview:** Dedicated 1280×640px custom social preview asset at [public/assets/github-social-preview.png](public/assets/github-social-preview.png) matching GitHub's recommended 2:1 aspect ratio, featuring the SWD monogram mark, monochrome Swiss framing, live tech stack badges, and automated regeneration via `node scripts/generate-social-preview.mjs`.
 
 ---
@@ -268,6 +269,9 @@ npm run build
 ---
 
 ## 9. Changelog
+
+### Changed & Improved
+- **Homepage Showcase & UI Unslop (`Hero.tsx`, `SpatialStack.tsx`, `FeaturedProjects.tsx`, `ServicesSection.tsx`, `PackagesSection.tsx`, `LiveReviewsSection.tsx`, `globals.css`):** Removed the floating `WEB ARCHITECTURE & SPATIAL UI` badge, eliminated decorative blur glows and orbital conic spinners, standardized graphite surfaces (`#0f0f10`–`#232325`) and `cubic-bezier(0.22, 1, 0.36, 1)` motion timing, and replaced "Four Layers of Engineering Precision" with an interactive 3-mode Client Showcase & Reputation studio (`Brand Flagship`, `3D Digital Card`, `Conversion Funnel`).
 
 ### Fixed
 - **"Your Orders" drawer (`components/GlobalCart.tsx`):** The page behind the drawer no longer scrolls while it is open (it stays visible), and the drawer body (package, add-ons, "Your Details" form) scrolls on its own so all fields can be filled in. The scroll lock now applies to both `<html>` and `<body>` (iOS Safari safe) and restores the previous scroll position on close. Wheel and touch events inside the drawer are no longer captured by page-level smooth-scroll handlers.

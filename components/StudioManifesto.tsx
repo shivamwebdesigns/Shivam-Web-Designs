@@ -82,19 +82,19 @@ export function StudioManifesto() {
     <section
       ref={sectionRef}
       id="manifesto"
-      className="py-14 sm:py-20 lg:py-24 bg-black border-t border-neutral-900 relative overflow-hidden"
+      className="py-16 sm:py-24 bg-[#141415] border-t border-white/[0.08] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
         <div className="max-w-4xl">
           {/* Eyebrow */}
           <div className="mb-6 sm:mb-8">
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400 block">
-              MANIFESTO // CODE WITH PURPOSE
+            <span className="text-xs font-medium tracking-wide text-[#85858b] block">
+              Studio standard
             </span>
           </div>
 
           {/* Scroll-Scrubbed Text Reveal */}
-          <h2 className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-light tracking-tight leading-[1.25] sm:leading-[1.2] text-balance">
+          <h2 className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.25] sm:leading-[1.2] text-balance">
             {words.map((word, i) => {
               const wordStart = i / words.length;
               const wordEnd = (i + 1) / words.length;
@@ -115,9 +115,9 @@ export function StudioManifesto() {
                   className={`scroll-scrub-word inline-block mr-[0.28em] transform-gpu will-change-[transform,opacity,filter] ${
                     wordProgress > 0.55
                       ? isAccent
-                        ? 'text-emerald-400 font-normal drop-shadow-[0_0_12px_rgba(52,211,153,0.3)]'
-                        : 'text-white'
-                      : 'text-neutral-500'
+                        ? 'text-[#34d399]'
+                        : 'text-[#ededed]'
+                      : 'text-[#85858b]'
                   }`}
                   style={{
                     opacity,
@@ -132,8 +132,8 @@ export function StudioManifesto() {
           </h2>
 
           {/* Bottom Indicator */}
-          <div className="pt-6 sm:pt-8 flex items-center gap-3 text-xs font-mono text-neutral-400 uppercase tracking-widest">
-            <span className="text-white font-medium tracking-wider">SCROLL</span>
+          <div className="pt-6 sm:pt-8 flex items-center gap-3 text-xs text-[#85858b]">
+            <span className="text-[#ededed] font-medium">Scroll to explore</span>
             <div className="scroll-indicator-line" aria-hidden="true">
               <span className="scroll-indicator-highlight" />
             </div>

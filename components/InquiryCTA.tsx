@@ -1,38 +1,31 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRight, Mail, MessageSquare } from 'lucide-react';
+import { ArrowRight, MessageSquare } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 
 export const InquiryCTA: React.FC = () => {
   return (
-    <section id="contact" className="py-14 sm:py-20 lg:py-24 border-b border-neutral-900 bg-neutral-950 relative overflow-hidden scroll-mt-24">
-      {/* Background Subtle Grid Texture */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#171717_1px,transparent_1px),linear-gradient(to_bottom,#171717_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_50%,#000_70%,transparent_100%)] opacity-30 pointer-events-none" />
-
-      <div className="max-w-5xl mx-auto px-6 relative z-10 text-center">
-        <h2 className="text-4xl sm:text-5xl md:text-6xl font-light tracking-tight text-white mb-6 max-w-3xl mx-auto leading-tight">
-          Ready to build a digital experience that moves your business forward?
+    <section
+      id="contact"
+      className="py-20 sm:py-28 border-b border-white/[0.08] bg-[#141415] scroll-mt-24"
+    >
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
+        <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] mb-5 leading-tight text-balance">
+          Ready to build a digital experience that moves your business forward
         </h2>
 
-        <p className="text-base md:text-lg text-neutral-400 max-w-2xl mx-auto mb-10 leading-relaxed font-light">
-          Whether launching a new venture, revamping an established brand flagship, or engineering an interactive web product, let&apos;s build something extraordinary together.
+        <p className="text-base sm:text-lg text-[#a1a1a6] max-w-xl mx-auto mb-10 leading-relaxed">
+          Whether launching a new company flagship or upgrading an existing website, let&apos;s build something built to earn client trust.
         </p>
 
+        {/* Primary + Secondary CTA (Unslopped Hero/CTA Spec) */}
         <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
           <Link
             href="/start-project"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-black hover:bg-neutral-200 transition-colors text-sm font-medium tracking-wide uppercase font-mono shadow-2xl"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-[background-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
           >
-            <span>Start a Project</span>
-            <ArrowRight className="w-4 h-4" />
-          </Link>
-
-          <Link
-            href="/contact"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-transparent border border-neutral-800 text-white hover:bg-neutral-900 hover:border-neutral-700 transition-colors text-sm font-medium tracking-wide uppercase font-mono"
-          >
-            <Mail className="w-4 h-4 text-neutral-400" />
-            <span>General Inquiry</span>
+            <span>Start a project</span>
+            <ArrowRight className="w-4 h-4 stroke-[1.5]" />
           </Link>
 
           {siteConfig.social.whatsapp ? (
@@ -40,29 +33,29 @@ export const InquiryCTA: React.FC = () => {
               href={siteConfig.social.whatsapp}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-4 bg-neutral-900/80 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors text-sm font-mono tracking-wide"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-[background-color,border-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
             >
-              <MessageSquare className="w-4 h-4 text-emerald-400" />
-              <span>WhatsApp</span>
+              <MessageSquare className="w-4 h-4 text-[#34d399] stroke-[1.5]" />
+              <span>Chat on WhatsApp</span>
             </a>
           ) : (
             <Link
-              href="/projects"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 bg-neutral-900/80 border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-700 transition-colors text-sm font-mono tracking-wide"
+              href="/contact"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-[background-color,border-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
             >
-              <span>Explore Works</span>
+              <span>General inquiry</span>
             </Link>
           )}
         </div>
 
-        <div className="pt-6 sm:pt-8 border-t border-neutral-900 flex flex-wrap items-center justify-center gap-x-5 sm:gap-x-8 gap-y-2.5 text-xs font-mono text-neutral-400 text-center">
-          <span className="whitespace-nowrap">Direct Founder Access</span>
-          <span className="hidden sm:inline text-neutral-400 select-none">/</span>
-          <span className="whitespace-nowrap">Zero Outsourcing</span>
-          <span className="hidden sm:inline text-neutral-400 select-none">/</span>
-          <span className="whitespace-nowrap">Fixed Price Sprints</span>
-          <span className="hidden sm:inline text-neutral-400 select-none">/</span>
-          <span className="whitespace-nowrap">Sub-Second Performance</span>
+        <div className="pt-8 border-t border-white/[0.08] flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs font-mono text-[#85858b]">
+          <span>Direct founder access</span>
+          <span aria-hidden="true">/</span>
+          <span>Zero outsourcing</span>
+          <span aria-hidden="true">/</span>
+          <span>Fixed-price sprints</span>
+          <span aria-hidden="true">/</span>
+          <span>Full source ownership</span>
         </div>
       </div>
     </section>
