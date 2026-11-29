@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import type { ClientReview } from '@/lib/review-store';
 import { StarRadioRating } from '@/components/StarRadioRating';
+import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
 export function LiveReviewsSection() {
   const [reviews, setReviews] = useState<ClientReview[]>([]);
@@ -219,12 +220,14 @@ export function LiveReviewsSection() {
             </div>
           ) : (
             reviews.map((rev) => (
-              <div
+              <Spatial3DCard
                 key={rev.id}
-                className="w-[320px] sm:w-[380px] lg:w-[420px] flex-shrink-0 snap-start p-6 sm:p-7 rounded-2xl bg-neutral-950/80 hover:bg-neutral-950 border border-neutral-800/80 hover:border-neutral-700 transition-all duration-300 flex flex-col justify-between group shadow-xl shadow-black/40"
+                intensity={5}
+                glowColor="emerald"
+                className="w-[320px] sm:w-[380px] lg:w-[420px] flex-shrink-0 snap-start p-6 sm:p-7 rounded-2xl bg-neutral-950/80 hover:bg-neutral-950 border border-neutral-800/80 hover:border-neutral-700 flex flex-col justify-between group shadow-xl shadow-black/40"
               >
                 {/* Top Telemetry: Rating Stars & Verified Pill */}
-                <div>
+                <div className="relative z-20">
                   <div className="flex items-center justify-between mb-4">
                     {/* 10% Emerald Accent Stars */}
                     <div className="flex items-center gap-1">
@@ -256,7 +259,7 @@ export function LiveReviewsSection() {
                 </div>
 
                 {/* Bottom Metadata: Reviewer & Commission Tier */}
-                <div className="pt-4 border-t border-neutral-900/90 flex items-center justify-between gap-4">
+                <div className="pt-4 border-t border-neutral-900/90 flex items-center justify-between gap-4 relative z-20">
                   <div>
                     <h4 className="text-sm font-medium text-white tracking-tight leading-tight">
                       {rev.name}
@@ -273,7 +276,7 @@ export function LiveReviewsSection() {
                     {rev.packageName || 'Web Commission'}
                   </span>
                 </div>
-              </div>
+              </Spatial3DCard>
             ))
           )}
         </div>

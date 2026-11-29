@@ -1,101 +1,81 @@
 import React from 'react';
+import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
 export const WorkingProcess: React.FC = () => {
   const steps = [
     {
       step: '01',
-      title: 'Discovery & Strategic Direction',
-      timeline: 'Days 1 – 5',
+      title: 'Discovery & Brief',
+      timeline: 'Days 1 – 2',
       summary:
-        'We dissect your business goals, target audience, competitive landscape, and digital positioning. We define the technical architecture, content outline, and visual benchmarks.',
-      deliverables: ['Creative Brief', 'Information Architecture', 'Competitor Analysis', 'Tech Stack Specification'],
+        'Align on business objectives, visual benchmarks, content structure, and technical sprint architecture.',
     },
     {
       step: '02',
-      title: 'Design Architecture & Prototyping',
-      timeline: 'Weeks 1 – 2',
+      title: 'Spatial UI Design',
+      timeline: 'Days 3 – 5',
       summary:
-        'We design high-fidelity Figma layouts using Swiss grid principles, typographic hierarchy, and bespoke component systems. You review interactive prototypes before code is written.',
-      deliverables: ['Design System Tokens', 'Figma Prototypes (Mobile & Desktop)', 'Motion & Micro-interactions'],
+        'Craft bespoke dark-luxury layouts, typography scales, and responsive interactive prototypes before engineering.',
     },
     {
       step: '03',
-      title: 'Precision Engineering & Optimization',
-      timeline: 'Weeks 2 – 4',
+      title: 'Next.js Engineering',
+      timeline: 'Week 2',
       summary:
-        'We implement clean, semantic Next.js and TypeScript code. We rigorously tune Core Web Vitals, implement responsive fluid scaling, and connect production inquiry APIs.',
-      deliverables: ['Next.js Codebase', 'Sub-second Page Speeds', 'WCAG 2.1 AA Accessibility', 'Backend Inquiry System'],
+        'Build clean, semantic TypeScript interfaces tuned for sub-second Core Web Vitals and seamless 3D motion.',
     },
     {
       step: '04',
-      title: 'Deployment, Testing & Launch',
-      timeline: 'Week 4+',
+      title: 'Launch & SEO Index',
+      timeline: 'Launch',
       summary:
-        'We conduct exhaustive cross-browser audits, configure custom domains, set up SSL, submit sitemaps to search engines, and hand over clean documentation with ongoing support options.',
-      deliverables: ['Zero-Downtime Vercel Deploy', 'Full SEO Setup & Analytics', 'DNS & SSL Verification', 'Ongoing Retainer Support'],
+        'Deploy globally on edge infrastructure with custom domains, SSL, JSON-LD schema, and full source ownership.',
     },
   ];
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 border-b border-neutral-900 bg-neutral-950/60">
+    <section className="py-16 sm:py-24 lg:py-28 border-b border-neutral-900 bg-neutral-950/50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mb-8 sm:mb-12">
-          <div className="mb-2.5">
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-              Methodology
-            </span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-3">
+        {/* Clean Section Header */}
+        <div className="max-w-2xl mb-12 sm:mb-16">
+          <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-3">
+            Methodology
+          </span>
+          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-4">
             Our Working Process
           </h2>
-          <p className="text-neutral-400 text-sm sm:text-base leading-relaxed max-w-2xl">
-            A transparent, disciplined four-stage engineering cycle designed to deliver excellence without delays or surprises.
+          <p className="text-neutral-400 text-sm sm:text-base font-light leading-relaxed">
+            A clear four-stage engineering sprint engineered for speed, transparency, and zero guesswork.
           </p>
         </div>
 
-        {/* Process Steps */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        {/* Minimal 3D Process Steps */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {steps.map((item) => (
-            <div
+            <Spatial3DCard
               key={item.step}
-              className="border border-neutral-900 bg-black p-8 flex flex-col justify-between hover:border-neutral-800 transition-colors relative"
+              intensity={6}
+              glowColor="white"
+              className="border border-neutral-900 hover:border-neutral-700/80 bg-black/80 rounded-2xl p-7 flex flex-col justify-between group"
             >
-              <div>
+              <div className="relative z-20">
                 <div className="flex items-baseline justify-between mb-6">
-                  <span className="text-3xl font-light font-mono text-white">
+                  <span className="text-3xl font-light font-mono text-white group-hover:text-emerald-400 transition-colors">
                     {item.step}
                   </span>
-                  <span className="text-[11px] font-mono text-neutral-400 bg-neutral-900 px-2 py-0.5 border border-neutral-800">
+                  <span className="text-[11px] font-mono text-neutral-400 bg-neutral-950 px-2.5 py-0.5 rounded-full border border-neutral-800">
                     {item.timeline}
                   </span>
                 </div>
 
-                <h3 className="text-lg font-light text-white mb-3 tracking-tight">
+                <h3 className="text-lg font-medium text-white mb-2.5 tracking-tight">
                   {item.title}
                 </h3>
-                <p className="text-xs text-neutral-400 leading-relaxed mb-6">
+                <p className="text-sm text-neutral-400 font-light leading-relaxed">
                   {item.summary}
                 </p>
               </div>
-
-              <div className="pt-6 border-t border-neutral-900">
-                <div className="text-[10px] font-mono uppercase tracking-widest text-neutral-400 mb-3">
-                  Key Deliverables
-                </div>
-                <ul className="space-y-1.5">
-                  {item.deliverables.map((del, dIdx) => (
-                    <li
-                      key={dIdx}
-                      className="text-xs text-neutral-300 font-mono flex items-start gap-2"
-                    >
-                      <span className="text-neutral-400 select-none">›</span>
-                      <span>{del}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+            </Spatial3DCard>
           ))}
         </div>
       </div>

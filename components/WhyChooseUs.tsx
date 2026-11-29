@@ -1,6 +1,7 @@
 import React from 'react';
 import { Shield, Zap, Sparkles, UserCheck } from 'lucide-react';
 import { ScrollTextReveal } from '@/components/ui/ScrollTextReveal';
+import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
 export const WhyChooseUs: React.FC = () => {
   const pillars = [
@@ -8,90 +9,78 @@ export const WhyChooseUs: React.FC = () => {
       icon: Sparkles,
       number: '01',
       title: 'Bespoke Craftsmanship',
-      subtitle: 'Zero generic templates or AI slop',
       description:
-        'Every website is built custom from scratch. We design with intentional Swiss typographical scales, generous whitespace, and purposeful interactions that represent your brand with genuine distinction.',
+        'Built custom from scratch with disciplined Swiss typography, balanced negative space, and purposeful 3D interactions.',
     },
     {
       icon: UserCheck,
       number: '02',
-      title: 'Direct Founder Collaboration',
-      subtitle: 'No account managers or junior handoffs',
+      title: 'Direct Founder Access',
       description:
-        'You work directly with Shivam Purohit from initial concept strategy through architecture, design, and code deployment. Clear communication, radical accountability, and rapid decision-making.',
+        'Work directly with Shivam Purohit from concept architecture through final code release without agency bureaucracy.',
     },
     {
       icon: Zap,
       number: '03',
-      title: 'Sub-Second Speed & Engineering Rigor',
-      subtitle: '99+ Core Web Vitals standard',
+      title: 'Sub-Second Speed',
       description:
-        'We engineer lean Next.js applications stripped of heavy third-party baggage. Lightning-fast load times, semantic accessibility, and edge delivery that boost SEO rankings and visitor retention.',
+        'Lean Next.js applications stripped of heavy plugins for instant page loads and 99+ Core Web Vitals rankings.',
     },
     {
       icon: Shield,
       number: '04',
-      title: 'Commercial Business Impact',
-      subtitle: 'Websites engineered to convert',
+      title: 'Commercial Clarity',
       description:
-        'We do not treat websites as mere digital art. We architect navigation, inquiry funnels, and value propositions that build trust with high-value clients and drive measurable commercial inquiries.',
+        'Every layout, flow, and interaction is engineered to earn client credibility and drive measurable business inquiries.',
     },
   ];
 
   return (
-    <section className="py-12 sm:py-16 lg:py-20 border-b border-neutral-900 bg-black">
+    <section className="py-16 sm:py-24 lg:py-28 border-b border-neutral-900 bg-black">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-2xl mb-8 sm:mb-12">
-          <div className="mb-2.5">
-            <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-              The Agency Advantage
-            </span>
-          </div>
-          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-3">
+        {/* Clean Editorial Header */}
+        <div className="max-w-2xl mb-12 sm:mb-16">
+          <span className="text-xs font-mono uppercase tracking-widest text-emerald-400 block mb-3">
+            The Studio Standard
+          </span>
+          <h2 className="text-3xl md:text-5xl font-light tracking-tight text-white mb-4">
             Why Work With SWD
           </h2>
           <ScrollTextReveal
-            text="In an era of cookie-cutter templates and bloated page builders, ShivamWebDesigns takes the opposing path: disciplined craftsmanship, direct founder ownership, and technical excellence."
-            className="text-base text-neutral-400 leading-relaxed"
+            text="Disciplined craftsmanship, direct founder ownership, and technical clarity—free of page-builder clutter."
+            className="text-base text-neutral-400 font-light leading-relaxed"
           />
         </div>
 
-        {/* Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-px bg-neutral-900 border border-neutral-900">
+        {/* Breathable 3D Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
           {pillars.map((pillar) => {
             const Icon = pillar.icon;
             return (
-              <div
+              <Spatial3DCard
                 key={pillar.number}
-                className="bg-black p-8 flex flex-col justify-between hover:bg-neutral-950/80 transition-colors"
+                intensity={6}
+                glowColor="emerald"
+                className="bg-neutral-950/70 border border-neutral-900 hover:border-neutral-700/80 rounded-2xl p-7 flex flex-col justify-between group"
               >
-                <div>
+                <div className="relative z-20">
                   <div className="flex items-center justify-between mb-8">
-                    <span className="text-xs font-mono text-neutral-400">
+                    <span className="text-xs font-mono text-neutral-500">
                       {pillar.number}
                     </span>
-                    <div className="w-9 h-9 rounded-full border border-neutral-800 flex items-center justify-center text-neutral-300">
+                    <div className="w-9 h-9 rounded-full bg-neutral-900 border border-neutral-800 group-hover:border-emerald-500/40 flex items-center justify-center text-neutral-300 group-hover:text-emerald-400 transition-colors">
                       <Icon className="w-4 h-4" />
                     </div>
                   </div>
 
-                  <h3 className="text-xl font-light text-white mb-2 tracking-tight">
+                  <h3 className="text-lg font-medium text-white mb-3 tracking-tight">
                     {pillar.title}
                   </h3>
-                  <div className="text-xs font-mono uppercase tracking-wider text-neutral-400 mb-4">
-                    {pillar.subtitle}
-                  </div>
-                  <p className="text-sm text-neutral-400 leading-relaxed">
+                  <p className="text-sm text-neutral-400 font-light leading-relaxed">
                     {pillar.description}
                   </p>
                 </div>
-
-                <div className="mt-8 pt-4 border-t border-neutral-900 flex items-center justify-between text-xs font-mono text-neutral-400">
-                  <span>SWD STANDARD</span>
-                  <span>VERIFIED</span>
-                </div>
-              </div>
+              </Spatial3DCard>
             );
           })}
         </div>

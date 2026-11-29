@@ -58,7 +58,8 @@ ShivamWebDesigns operates on a strict **60-30-10 Dark Luxury Minimalist Design S
 | **`/`** | `app/page.tsx` | **Agency Flagship Home:** Animated hero, hallmark metrics, services overview, transparent packages configurator, featured projects, 3D architecture stack, and inquiry intake. |
 | **`/packages`** | `app/packages/page.tsx` &amp; `public/packages.html` | **Packages &amp; Pricing:** Native Next.js App Router &amp; static mirror with fixed-price tiers (Starter ₹499, Growth ₹999, Pro ₹1,499), compact introductory header spacing, unbundled modular add-ons, explicit arithmetic cart breakdown, hide/view cart toggle (`>`), existing site link input, and dual dispatch to WhatsApp and studio admin panel. |
 | **`/pricing`** | `app/packages/page.tsx` | Native rewrite alias to `/packages`. |
-| **`/about`** | `app/about/page.tsx` | **About the Studio:** Origin narrative, mission/vision bento grid, operating principles, and studio background. |
+| **`/about`** | `app/about/page.tsx` | **About the Studio:** Origin narrative, mission/vision bento grid, operating principles, founder leadership, and live verified client reviews. |
+| **`/review-us`** | `app/review-us/page.tsx` | **3D Client Review Studio:** Dedicated interactive 3D endorsement studio featuring `<StarRadioRating />`, real-time 3D preview card tilt, animated submission states, and synced live feed. Linked directly in the global footer as **Review Us?**. |
 | **`/businesscard`** | `public/businesscard.html` | **Spatial 3D Digital Business Card:** Gyroscope- and drag-enabled 3D physical card simulation, vCard 3.0 generation, Web Share API, and QR download. |
 | **`/license`** | `app/license/page.tsx` | **Legal Documentation & License Hub:** Consolidated, un-slopped dark mode legal architecture combining the **MIT License**, **Privacy Policy**, and **Terms of Service** with interactive tab switching. Linked in global footer as **Legal Documentation**. |
 | **`/privacy`** | `app/privacy/page.tsx` | **Privacy Policy:** Transparent, minimal data collection terms with zero ad trackers, DPDP Act 2023, and GDPR compliance. |
@@ -182,6 +183,10 @@ Authoritative GitHub engineering specifications maintained under [`docs/`](docs/
   - **Smooth Horizontal Carousel:** Responsive track with native momentum swiping, scroll snapping, left/right directional arrow buttons, and mobile swipe indicator.
   - **Post-Order Review Integration (`components/OrderStatusModal.tsx`):** Prompts clients directly upon successful checkout to rate their experience with 1–5 stars and submit live reviews.
   - **Admin Review Moderation & Deletion (`app/admin/page.tsx` & `/api/admin/reviews`):** Authenticated administrative controls allowing studio owners to review submissions, inspect rating metrics, and permanently delete unwanted reviews from both Firestore and the live site.
+- **Zero-Bloat 3D Spatial UI & Minimalist Decluttering (`components/ui/Spatial3DCard.tsx`):**
+  - **120fps Hardware-Composited 3D Cards:** Interactive Euler tilt and dynamic cursor specular light sheen (`--rx`, `--ry`, `--mx`, `--my` updated directly on DOM refs with zero React re-renders) powering Services, Packages, Why Choose Us, Working Process, Founder Preview, and Live Review cards.
+  - **Uncrowded Editorial Rhythm:** Streamlined homepage copy and modular card layouts; full add-ons configurator and FAQ accordions cleanly scoped to `/packages`, eliminating vertical scroll bloat on `/` while preserving full e-commerce functionality.
+  - **Dedicated 3D Review Studio (`/review-us`) & Footer Trigger:** Linked in the footer directly ahead of Legal Documentation and Start a Project (`Review Us?`), offering real-time 3D card previewing as clients compose feedback.
 - **GitHub Repository Social Media Preview:** Dedicated 1280×640px custom social preview asset at [public/assets/github-social-preview.png](public/assets/github-social-preview.png) matching GitHub's recommended 2:1 aspect ratio, featuring the SWD monogram mark, monochrome Swiss framing, live tech stack badges, and automated regeneration via `node scripts/generate-social-preview.mjs`.
 
 ---

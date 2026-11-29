@@ -330,31 +330,31 @@ html.lenis, html.lenis body {
 }
 
 /* ==========================================================
-   Section Reveals On Page Scroll (IntersectionObserver)
+   Section Reveals On Page Scroll (3D Spatial Depth Reveal)
    ========================================================== */
 section[data-reveal-section] {
-  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
   will-change: opacity, transform;
 }
 
-/* Subtle entrance offset - content is never blank */
+/* Subtle 3D spatial entrance offset - content is never blank */
 section[data-reveal-section]:not([data-revealed="true"]) {
-  opacity: 0.35;
-  transform: translate3d(0, 14px, 0);
+  opacity: 0.25;
+  transform: perspective(1200px) rotateX(3deg) translate3d(0, 20px, -16px);
 }
 
 section[data-reveal-section][data-revealed="true"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: perspective(1200px) rotateX(0deg) translate3d(0, 0, 0);
 }
 
-/* Headings glide smoothly into place */
+/* Headings glide smoothly into place in 3D space */
 section[data-reveal-section]:not([data-revealed="true"]) h1:not(.scroll-scrub-text),
 section[data-reveal-section]:not([data-revealed="true"]) h2:not(.scroll-scrub-text),
 section[data-reveal-section]:not([data-revealed="true"]) h3:not(.scroll-scrub-text) {
-  opacity: 0.4;
-  transform: translate3d(0, 10px, 0);
+  opacity: 0.35;
+  transform: translate3d(0, 14px, -8px);
 }
 
 section[data-reveal-section][data-revealed="true"] h1:not(.scroll-scrub-text),
@@ -362,8 +362,8 @@ section[data-reveal-section][data-revealed="true"] h2:not(.scroll-scrub-text),
 section[data-reveal-section][data-revealed="true"] h3:not(.scroll-scrub-text) {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
-              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 section[data-reveal-section][data-revealed="true"] h1 {

@@ -8,10 +8,16 @@ import { InquiryCTA } from '@/components/InquiryCTA';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 
 export const metadata: Metadata = {
-  title: 'About',
+  title: 'About & Client Reviews',
   description:
-    'Learn about ShivamWebDesigns (SWD) — our philosophy, mission, values, and how we build bespoke digital flagships without agency overhead.',
+    'Learn about ShivamWebDesigns (SWD) — our 60-30-10 Swiss minimalist philosophy, founder leadership, and live verified client reviews.',
   alternates: { canonical: '/about' },
+  openGraph: {
+    title: 'About & Verified Client Reviews | ShivamWebDesigns',
+    description:
+      'Discover our independent web engineering philosophy, leadership by Shivam Purohit, and real-time verified client endorsements.',
+    url: 'https://shivamwebdesigns.devs.li/about',
+  },
 };
 
 export default function AboutPage() {
