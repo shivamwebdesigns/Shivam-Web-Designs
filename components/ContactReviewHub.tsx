@@ -195,7 +195,7 @@ export function ContactReviewHub({
     <div className="flex flex-col bg-[#0f0f10]">
       {/* Header */}
       <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/[0.08] bg-[#141415]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-2xl space-y-3">
             <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-tight">
               {heading}
@@ -209,7 +209,7 @@ export function ContactReviewHub({
 
       {/* Minimal 2-Column Interactive Grid */}
       <section className="py-12 sm:py-20 border-b border-white/[0.08] bg-[#0f0f10]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Direct Contact Channels Column */}
             <div className="lg:col-span-5 space-y-5">
@@ -279,7 +279,7 @@ export function ContactReviewHub({
 
             {/* Minimal Unified Inquiry & Review Form Panel */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#141415] p-6 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#141415] p-4 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                 {/* Clean Switcher when both Contact & Review are enabled */}
                 {!hideReviewTab && (
                   <div
@@ -292,11 +292,10 @@ export function ContactReviewHub({
                       role="tab"
                       aria-selected={activeTab === 'contact'}
                       onClick={() => setActiveTab('contact')}
-                      className={`h-10 rounded-lg text-xs font-medium transition-[background-color,color] duration-150 ${
-                        activeTab === 'contact'
+                      className={`h-10 rounded-lg text-xs font-medium transition-[background-color,color] duration-150 ${activeTab === 'contact'
                           ? 'bg-[#ededed] text-[#0f0f10]'
                           : 'text-[#a1a1a6] hover:text-[#ededed]'
-                      }`}
+                        }`}
                     >
                       Send a message
                     </button>
@@ -305,19 +304,16 @@ export function ContactReviewHub({
                       role="tab"
                       aria-selected={activeTab === 'review'}
                       onClick={() => setActiveTab('review')}
-                      className={`h-10 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${
-                        activeTab === 'review'
+                      className={`h-10 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${activeTab === 'review'
                           ? 'bg-[#ededed] text-[#0f0f10]'
                           : 'text-[#a1a1a6] hover:text-[#ededed]'
-                      }`}
+                        }`}
                     >
                       <StarSymbol
                         filled={activeTab === 'review'}
-                        className={`w-3.5 h-3.5 ${
-                          activeTab === 'review' ? 'text-[#0f0f10]' : 'text-[#34d399]'
-                        }`}
+                        className={`w-3.5 h-3.5 ${activeTab === 'review' ? 'text-[#0f0f10]' : 'text-[#34d399]'}`}
                       />
-                      <span>Write a review (10% off)</span>
+                      <span>Write a Review</span>
                     </button>
                   </div>
                 )}

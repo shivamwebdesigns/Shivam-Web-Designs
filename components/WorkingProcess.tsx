@@ -52,10 +52,10 @@ interface ConfettiPiece {
 }
 
 const CONFETTI_COLORS = [
-  '#34d399', // signature emerald
+  '#34d399',
   '#6ee7b7',
-  '#ededed', // silver-white
-  '#fbbf24', // champagne gold
+  '#ededed',
+  '#fbbf24',
   '#f59e0b',
   '#ffffff',
 ];
@@ -92,7 +92,7 @@ export const WorkingProcess: React.FC = () => {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalCompositeOperation = 'source-over';
 
-    // Brushed Graphite Metallic Scratch Foil
+    // Brushed graphite metallic scratch foil.
     const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
     grad.addColorStop(0, '#1a1a1d');
     grad.addColorStop(0.5, '#242429');
@@ -100,9 +100,10 @@ export const WorkingProcess: React.FC = () => {
     ctx.fillStyle = grad;
     ctx.fillRect(0, 0, rect.width, rect.height);
 
-    // Subtle metallic sheen grain lines
+    // Subtle metallic sheen grain lines.
     ctx.strokeStyle = 'rgba(255, 255, 255, 0.04)';
     ctx.lineWidth = 1;
+
     for (let x = -rect.height; x < rect.width + rect.height; x += 14) {
       ctx.beginPath();
       ctx.moveTo(x, 0);
@@ -110,7 +111,7 @@ export const WorkingProcess: React.FC = () => {
       ctx.stroke();
     }
 
-    // Minimal clean scratch label (no clutter lines)
+    // Scratch label.
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ededed';
@@ -120,19 +121,25 @@ export const WorkingProcess: React.FC = () => {
 
   useEffect(() => {
     if (revealed) return;
+
     drawFoilLayer();
 
     const onResize = () => {
       if (!revealed) drawFoilLayer();
     };
+
     window.addEventListener('resize', onResize);
     return () => window.removeEventListener('resize', onResize);
   }, [revealed, drawFoilLayer]);
 
-  // Full-Screen Animated Party Bomber Confetti Burst upon Reveal
+  // Full-screen confetti burst when the process is revealed.
   useEffect(() => {
     if (!showPartyOverlay) return;
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    const prefersReduced = window.matchMedia(
+      '(prefers-reduced-motion: reduce)',
+    ).matches;
+
     if (prefersReduced) {
       setShowPartyOverlay(false);
       return;
@@ -145,11 +152,13 @@ export const WorkingProcess: React.FC = () => {
     if (!ctx) return;
 
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
     const updateSize = () => {
       canvas.width = Math.floor(window.innerWidth * dpr);
       canvas.height = Math.floor(window.innerHeight * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
+
     updateSize();
     window.addEventListener('resize', updateSize);
 
@@ -157,11 +166,22 @@ export const WorkingProcess: React.FC = () => {
     const h = window.innerHeight;
     const pieces: ConfettiPiece[] = [];
 
-    const spawnCannon = (originX: number, originY: number, angleMin: number, angleMax: number, count: number) => {
+    const spawnCannon = (
+      originX: number,
+      originY: number,
+      angleMin: number,
+      angleMax: number,
+      count: number,
+    ) => {
       for (let i = 0; i < count; i++) {
         const angle = angleMin + Math.random() * (angleMax - angleMin);
         const speed = 10 + Math.random() * 14;
-        const shapes: ConfettiPiece['shape'][] = ['rect', 'streamer', 'circle'];
+        const shapes: ConfettiPiece['shape'][] = [
+          'rect',
+          'streamer',
+          'circle',
+        ];
+
         pieces.push({
           x: originX,
           y: originY,
@@ -169,7 +189,10 @@ export const WorkingProcess: React.FC = () => {
           vy: Math.sin(angle) * speed - 3,
           size: 5 + Math.random() * 6,
           aspect: 0.45 + Math.random() * 0.55,
-          color: CONFETTI_COLORS[Math.floor(Math.random() * CONFETTI_COLORS.length)],
+          color:
+            CONFETTI_COLORS[
+              Math.floor(Math.random() * CONFETTI_COLORS.length)
+            ],
           rotation: Math.random() * Math.PI * 2,
           vRot: (Math.random() - 0.5) * 0.18,
           tiltAngle: Math.random() * Math.PI,
@@ -180,23 +203,24 @@ export const WorkingProcess: React.FC = () => {
       }
     };
 
-    // Dual Side Party Cannons + Overhead Top Popper Burst
+    // Two side cannons and one overhead burst.
     spawnCannon(w * 0.06, h * 0.86, -Math.PI * 0.46, -Math.PI * 0.18, 65);
     spawnCannon(w * 0.94, h * 0.86, -Math.PI * 0.82, -Math.PI * 0.54, 65);
     spawnCannon(w * 0.5, h * 0.08, Math.PI * 0.15, Math.PI * 0.85, 50);
 
     const startTime = performance.now();
     const duration = 3600;
-    let rafId: number;
+    let rafId = 0;
 
     const render = (now: number) => {
       const elapsed = now - startTime;
       ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
 
       let aliveCount = 0;
+
       for (const p of pieces) {
         p.vx *= 0.985;
-        p.vy = p.vy * 0.985 + 0.34; // gentle gravity
+        p.vy = p.vy * 0.985 + 0.34;
         p.x += p.vx;
         p.y += p.vy;
         p.rotation += p.vRot;
@@ -208,6 +232,7 @@ export const WorkingProcess: React.FC = () => {
 
         if (p.opacity > 0.01 && p.y < window.innerHeight + 60) {
           aliveCount++;
+
           ctx.save();
           ctx.globalAlpha = p.opacity;
           ctx.translate(p.x, p.y);
@@ -220,10 +245,21 @@ export const WorkingProcess: React.FC = () => {
             ctx.arc(0, 0, p.size * 0.5, 0, Math.PI * 2);
             ctx.fill();
           } else if (p.shape === 'streamer') {
-            ctx.fillRect(-p.size * 0.9, -p.size * 0.25, p.size * 1.8, p.size * 0.5);
+            ctx.fillRect(
+              -p.size * 0.9,
+              -p.size * 0.25,
+              p.size * 1.8,
+              p.size * 0.5,
+            );
           } else {
-            ctx.fillRect(-p.size / 2, (-p.size * p.aspect) / 2, p.size, p.size * p.aspect);
+            ctx.fillRect(
+              -p.size / 2,
+              (-p.size * p.aspect) / 2,
+              p.size,
+              p.size * p.aspect,
+            );
           }
+
           ctx.restore();
         }
       }
@@ -245,17 +281,24 @@ export const WorkingProcess: React.FC = () => {
 
   const triggerRevealWithParty = useCallback(() => {
     if (fadingOut || revealed) return;
+
     setFadingOut(true);
+
     if (!celebrationTriggeredRef.current) {
       celebrationTriggeredRef.current = true;
       setShowPartyOverlay(true);
     }
-    setTimeout(() => {
+
+    window.setTimeout(() => {
       setRevealed(true);
     }, 280);
   }, [fadingOut, revealed]);
 
-  const scratchAt = (clientX: number, clientY: number, pointerType: string) => {
+  const scratchAt = (
+    clientX: number,
+    clientY: number,
+    pointerType: string,
+  ) => {
     const canvas = canvasRef.current;
     if (!canvas || revealed || fadingOut) return;
 
@@ -273,9 +316,14 @@ export const WorkingProcess: React.FC = () => {
     ctx.lineWidth = pointerType === 'touch' ? 68 : 82;
 
     ctx.beginPath();
+
     if (lastPointRef.current) {
-      const dist = Math.hypot(x - lastPointRef.current.x, y - lastPointRef.current.y);
-      // Ignore giant cursor entry jumps (> 120px in one frame); accumulate real scratch distance only
+      const dist = Math.hypot(
+        x - lastPointRef.current.x,
+        y - lastPointRef.current.y,
+      );
+
+      // Ignore large cursor jumps.
       if (dist > 0 && dist < 120) {
         scratchDistanceRef.current += dist;
         ctx.moveTo(lastPointRef.current.x, lastPointRef.current.y);
@@ -288,13 +336,15 @@ export const WorkingProcess: React.FC = () => {
       ctx.moveTo(x, y);
       ctx.lineTo(x + 0.1, y + 0.1);
     }
+
     ctx.stroke();
     ctx.restore();
 
     lastPointRef.current = { x, y };
 
-    // Only genuine light scratch movement (not a single tap) reveals the full steps + launches party burst
+    // Require genuine scratch movement, not a single tap.
     const threshold = pointerType === 'touch' ? 95 : 145;
+
     if (scratchDistanceRef.current >= threshold) {
       triggerRevealWithParty();
     }
@@ -317,7 +367,9 @@ export const WorkingProcess: React.FC = () => {
     if (e.pointerType === 'mouse') {
       isDrawingRef.current = true;
     }
+
     if (!isDrawingRef.current) return;
+
     scratchAt(e.clientX, e.clientY, e.pointerType);
   };
 
@@ -327,39 +379,39 @@ export const WorkingProcess: React.FC = () => {
   };
 
   return (
-    <section className="pt-14 sm:pt-20 border-y border-white/[0.08] bg-[#141415]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8 sm:mb-10">
-        {/* Clean Header: Title & Description Only */}
+    <section className="border-y border-white/[0.08] bg-[#141415] pt-14 sm:pt-20">
+      <div className="mx-auto mb-8 max-w-7xl px-4 sm:mb-10 sm:px-8">
         <div className="max-w-2xl">
-          <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.025em] text-[#ededed] mb-3">
+          <h2 className="mb-3 text-3xl font-medium tracking-[-0.025em] text-[#ededed] md:text-4xl">
             Our working process
           </h2>
-          <p className="text-[#a1a1a6] text-sm sm:text-base leading-relaxed">
+          <p className="text-sm leading-relaxed text-[#a1a1a6] sm:text-base">
             Every project follows four focused stages from kickoff to live launch.
           </p>
         </div>
       </div>
 
-      {/* Full-Edge Borderless Scratch Stage */}
+      {/* Scratch-to-reveal stage. */}
       <div
         ref={containerRef}
-        className={`relative w-full border-t border-white/[0.08] bg-[#0f0f10] overflow-hidden transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`relative w-full overflow-hidden border-t border-white/[0.08] bg-[#0f0f10] transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           revealed ? 'max-h-[1600px]' : 'max-h-[210px] sm:max-h-[300px]'
         }`}
       >
-        {/* Clean Open Editorial Process Columns (No Boxes) */}
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+        <div className="mx-auto max-w-7xl px-4 py-9 sm:px-8 sm:py-16">
+          {/* Two columns on phones; four columns on large screens. */}
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-8 lg:grid-cols-4 lg:gap-10">
             {PROCESS_STEPS.map((item) => (
-              <div key={item.step} className="space-y-3">
-                <span className="text-lg font-medium font-mono text-[#34d399] block tabular-nums">
+              <div key={item.step} className="min-w-0 space-y-2 sm:space-y-3">
+                <span className="block font-mono text-base font-medium tabular-nums text-[#34d399] sm:text-lg">
                   {item.step}
                 </span>
+
                 <div>
-                  <h3 className="text-lg font-medium text-[#ededed] mb-2 tracking-tight">
+                  <h3 className="mb-2 text-sm font-medium leading-snug tracking-tight text-[#ededed] sm:text-lg">
                     {item.title}
                   </h3>
-                  <p className="text-sm text-[#a1a1a6] leading-relaxed">
+                  <p className="text-xs leading-relaxed text-[#a1a1a6] sm:text-sm">
                     {item.description}
                   </p>
                 </div>
@@ -368,7 +420,6 @@ export const WorkingProcess: React.FC = () => {
           </div>
         </div>
 
-        {/* Full-Edge HTML5 Scratch Foil Overlay */}
         {!revealed && (
           <canvas
             ref={canvasRef}
@@ -380,19 +431,18 @@ export const WorkingProcess: React.FC = () => {
             onPointerLeave={handlePointerUpOrLeave}
             style={{ touchAction: 'pan-y' }}
             aria-label="Scratch across the foil to reveal our working process steps"
-            className={`absolute inset-0 w-full h-full z-30 cursor-pointer transition-opacity duration-300 ${
-              fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            className={`absolute inset-0 z-30 h-full w-full cursor-pointer transition-opacity duration-300 ${
+              fadingOut ? 'pointer-events-none opacity-0' : 'opacity-100'
             }`}
           />
         )}
       </div>
 
-      {/* Full-Screen Animated Party Bomber Confetti Layer */}
       {showPartyOverlay && (
         <canvas
           ref={confettiCanvasRef}
           aria-hidden="true"
-          className="fixed inset-0 z-[99999] pointer-events-none w-screen h-screen"
+          className="pointer-events-none fixed inset-0 z-[99999] h-screen w-screen"
         />
       )}
     </section>
