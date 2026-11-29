@@ -13,7 +13,6 @@ import {
 } from '@/components/ui/StudioSymbols';
 import type { ClientReview } from '@/lib/review-store';
 import { StarRadioRating } from '@/components/StarRadioRating';
-import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 export function LiveReviewsSection() {
@@ -23,6 +22,7 @@ export function LiveReviewsSection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
 
   // New review form state
   const [name, setName] = useState('');
@@ -67,6 +67,37 @@ export function LiveReviewsSection() {
       window.removeEventListener('swd-review-submitted', handleLocalSubmit);
     };
   }, [fetchReviews]);
+
+  // Smooth continuous left-to-right kinetic horizontal glide with seamless loop
+  useEffect(() => {
+    const el = scrollRef.current;
+    if (!el || reviews.length === 0) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || isPaused || isModalOpen) return;
+
+    let rafId: number;
+    let lastTime = performance.now();
+    const speedPxPerSec = 34;
+
+    const step = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (el.scrollWidth > el.clientWidth) {
+        const halfWidth = el.scrollWidth / 2;
+        el.scrollLeft += speedPxPerSec * dt;
+        if (el.scrollLeft >= halfWidth) {
+          el.scrollLeft -= halfWidth;
+        }
+      }
+
+      rafId = requestAnimationFrame(step);
+    };
+
+    rafId = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(rafId);
+  }, [reviews.length, isPaused, isModalOpen]);
 
   const handleScroll = (direction: 'left' | 'right') => {
     if (!scrollRef.current) return;
@@ -141,24 +172,26 @@ export function LiveReviewsSection() {
     }
   };
 
+  // Duplicate cards when non-empty so continuous left-to-right marquee wraps seamlessly
+  const displayReviews = reviews.length > 1 ? [...reviews, ...reviews] : reviews;
+
   return (
     <section
       id="reviews"
-      className="py-20 sm:py-28 border-b border-white/[0.08] bg-[#141415] relative overflow-hidden"
+      className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#141415] relative overflow-hidden"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
-        {/* Centered Header, Stars & Review Action Layout */}
-        <div className="max-w-3xl mx-auto text-center mb-12 space-y-5">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-tight">
+        {/* Centered Title, Description, Stars & Review Button */}
+        <div className="max-w-2xl mx-auto text-center mb-10 sm:mb-12 space-y-4">
+          <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#ededed] leading-tight">
             What founders &amp; leaders say
           </h2>
-          <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed max-w-2xl mx-auto">
-            Feedback from founders, partners, and organizations who commissioned bespoke flagships with Shivam Web Designs.
+          <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
+            Verified experiences from founders and brands who launched with ShivamWebDesigns.
           </p>
 
-          {/* Centered Stars Rating + Action Controls */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5 sm:gap-4">
-            {/* Centered 5-Star Rating Summary */}
+          {/* Centered 5-Star Score + Write Review CTA */}
+          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
             <div className="inline-flex items-center justify-center gap-2.5 h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
               <div className="flex items-center justify-center gap-1" aria-label={`Rated ${averageRating.toFixed(1)} out of 5 stars`}>
                 {[...Array(5)].map((_, i) => (
@@ -172,8 +205,7 @@ export function LiveReviewsSection() {
               </span>
             </div>
 
-            {/* Write a Review Button & Scroll Controls */}
-            <div className="flex items-center justify-center gap-2.5 w-full sm:w-auto">
+            <div className="flex items-center justify-center gap-2 w-full sm:w-auto">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(true)}
@@ -183,58 +215,58 @@ export function LiveReviewsSection() {
                 <span>Write a review</span>
               </button>
 
-              <div className="flex items-center gap-1.5">
-                <button
-                  type="button"
-                  onClick={() => handleScroll('left')}
-                  className="w-11 h-11 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-[#a1a1a6] hover:text-[#ededed] flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.96]"
-                  aria-label="Scroll reviews left"
-                >
-                  <ChevronLeftSymbol className="w-4 h-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => handleScroll('right')}
-                  className="w-11 h-11 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-[#a1a1a6] hover:text-[#ededed] flex items-center justify-center transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.96]"
-                  aria-label="Scroll reviews right"
-                >
-                  <ChevronRightSymbol className="w-4 h-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => handleScroll('left')}
+                className="w-11 h-11 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-[#a1a1a6] hover:text-[#ededed] flex items-center justify-center transition-colors active:scale-[0.96]"
+                aria-label="Scroll reviews left"
+              >
+                <ChevronLeftSymbol className="w-4 h-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => handleScroll('right')}
+                className="w-11 h-11 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-[#a1a1a6] hover:text-[#ededed] flex items-center justify-center transition-colors active:scale-[0.96]"
+                aria-label="Scroll reviews right"
+              >
+                <ChevronRightSymbol className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </div>
 
-        {/* Scrollable Reviews Cards Track */}
+        {/* Continuous Moving Review Stream with Card Lift Interaction */}
         <div
           ref={scrollRef}
-          className="flex gap-5 sm:gap-6 overflow-x-auto pb-4 pt-1 snap-x snap-mandatory scrollbar-none overscroll-x-contain -mx-6 px-6 sm:mx-0 sm:px-0"
-          style={{ scrollBehavior: 'smooth' }}
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+          onTouchStart={() => setIsPaused(true)}
+          onTouchEnd={() => setTimeout(() => setIsPaused(false), 1800)}
+          className="flex gap-5 overflow-x-auto pb-4 pt-2 scrollbar-none -mx-6 px-6 sm:mx-0 sm:px-0"
         >
           {loading && reviews.length === 0 ? (
-            <div className="w-full py-16 flex items-center justify-center text-xs text-[#85858b]">
+            <div className="w-full py-12 flex items-center justify-center text-xs text-[#85858b]">
               Loading client reviews…
             </div>
           ) : (
-            reviews.map((rev) => (
-              <Spatial3DCard
-                key={rev.id}
-                intensity={4}
-                className="w-[85vw] max-w-[360px] sm:w-[380px] lg:w-[410px] sm:max-w-none flex-shrink-0 snap-start p-6 sm:p-7 rounded-2xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.14] flex flex-col justify-between group shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[background-color,border-color] duration-200"
+            displayReviews.map((rev, idx) => (
+              <article
+                key={`${rev.id}-${idx}`}
+                className="w-[82vw] max-w-[340px] sm:w-[370px] sm:max-w-none flex-shrink-0 p-6 sm:p-7 rounded-2xl bg-[#19191b] hover:bg-[#212124] border border-white/[0.08] hover:border-white/[0.18] flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)]"
               >
-                <div className="relative z-20">
-                  {/* Centered 5 Stars Header */}
-                  <div className="flex flex-col items-center justify-center gap-2 pb-4 mb-5 border-b border-white/[0.06]">
+                <div>
+                  {/* Centered 5 Stars */}
+                  <div className="flex flex-col items-center justify-center gap-1.5 pb-4 mb-4 border-b border-white/[0.06]">
                     <div
                       className="flex items-center justify-center gap-1.5"
                       aria-label={`Rated ${rev.rating} out of 5 stars`}
                     >
-                      {[...Array(5)].map((_, idx) => (
+                      {[...Array(5)].map((_, sIdx) => (
                         <StarSymbol
-                          key={idx}
-                          filled={idx < rev.rating}
+                          key={sIdx}
+                          filled={sIdx < rev.rating}
                           className={`w-4 h-4 ${
-                            idx < rev.rating ? 'text-[#34d399]' : 'text-[#2e2e32]'
+                            sIdx < rev.rating ? 'text-[#34d399]' : 'text-[#2e2e32]'
                           }`}
                         />
                       ))}
@@ -243,43 +275,31 @@ export function LiveReviewsSection() {
                     {rev.verified && (
                       <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#34d399]">
                         <ShieldSealSymbol className="w-3.5 h-3.5" />
-                        <span>Verified client</span>
+                        <span>Verified</span>
                       </span>
                     )}
                   </div>
 
-                  {/* Review Quote */}
-                  <blockquote className="text-sm sm:text-[15px] text-[#ededed] leading-relaxed mb-6 line-clamp-5 text-center sm:text-left">
+                  {/* Genuine Review Description */}
+                  <blockquote className="text-sm sm:text-[15px] text-[#ededed] leading-relaxed mb-5 line-clamp-5 text-center sm:text-left">
                     &ldquo;{rev.comment}&rdquo;
                   </blockquote>
                 </div>
 
-                {/* Reviewer & Package */}
-                <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between gap-3 relative z-20">
-                  <div className="min-w-0">
-                    <h4 className="text-sm font-medium text-[#ededed] tracking-tight leading-tight truncate">
-                      {rev.name}
-                    </h4>
-                    <p className="text-xs text-[#85858b] mt-0.5 truncate">
-                      {rev.role && rev.company
-                        ? `${rev.role}, ${rev.company}`
-                        : rev.company || rev.role || 'Client Founder'}
-                    </p>
-                  </div>
-
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-md bg-[#141415] border border-white/[0.08] text-[#a1a1a6] flex-shrink-0 max-w-[140px] truncate">
-                    {rev.packageName?.split('(')[0].trim() || 'Web Build'}
-                  </span>
+                {/* Reviewer Identity */}
+                <div className="pt-4 border-t border-white/[0.06] text-center sm:text-left">
+                  <h3 className="text-sm font-medium text-[#ededed] tracking-tight leading-tight truncate">
+                    {rev.name}
+                  </h3>
+                  <p className="text-xs text-[#85858b] mt-0.5 truncate">
+                    {rev.role && rev.company
+                      ? `${rev.role}, ${rev.company}`
+                      : rev.company || rev.role || 'Client Founder'}
+                  </p>
                 </div>
-              </Spatial3DCard>
+              </article>
             ))
           )}
-        </div>
-
-        {/* Scroll Helper Hint on Mobile */}
-        <div className="flex items-center justify-between pt-3 text-xs text-[#85858b] sm:hidden">
-          <span>Swipe horizontally to explore</span>
-          <span className="text-[#34d399] font-medium tabular-nums">{reviews.length} reviews</span>
         </div>
       </div>
 
@@ -292,7 +312,6 @@ export function LiveReviewsSection() {
           className="fixed inset-0 z-[99999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4"
         >
           <div className="relative w-full max-w-lg max-h-[90dvh] overflow-y-auto overscroll-contain rounded-2xl bg-[#141415] border border-white/[0.08] p-6 sm:p-8 shadow-2xl shadow-black space-y-5">
-            {/* Close Button */}
             <button
               type="button"
               onClick={() => setIsModalOpen(false)}

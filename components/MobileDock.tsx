@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import {
   StudioFrameSymbol,
   PackageCubeSymbol,
-  ProjectsGridSymbol,
+  FounderNodeSymbol,
   CreditCard3DSymbol,
   ChatBubbleSymbol,
   SpeedWaveSymbol,
@@ -19,7 +19,7 @@ export function MobileDock() {
   const navItems = [
     { label: 'Studio', href: '/', icon: StudioFrameSymbol, isExternal: false },
     { label: 'Packages', href: '/packages', icon: PackageCubeSymbol, isExternal: false },
-    { label: 'Projects', href: '/projects', icon: ProjectsGridSymbol, isExternal: false },
+    { label: 'About', href: '/about', icon: FounderNodeSymbol, isExternal: false },
     { label: '3D Card', href: '/businesscard', icon: CreditCard3DSymbol, isExternal: false },
     { label: 'WhatsApp', href: siteConfig.contact.whatsapp, icon: ChatBubbleSymbol, isExternal: true },
   ];

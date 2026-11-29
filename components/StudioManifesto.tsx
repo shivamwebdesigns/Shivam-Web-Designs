@@ -84,15 +84,8 @@ export function StudioManifesto() {
       id="manifesto"
       className="py-16 sm:py-24 bg-[#141415] border-t border-white/[0.08] relative overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 w-full">
         <div className="max-w-4xl">
-          {/* Eyebrow */}
-          <div className="mb-6 sm:mb-8">
-            <span className="text-xs font-medium tracking-wide text-[#85858b] block">
-              Studio standard
-            </span>
-          </div>
-
           {/* Scroll-Scrubbed Text Reveal */}
           <h2 className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.25] sm:leading-[1.2] text-balance">
             {words.map((word, i) => {
@@ -130,14 +123,6 @@ export function StudioManifesto() {
               );
             })}
           </h2>
-
-          {/* Bottom Indicator */}
-          <div className="pt-6 sm:pt-8 flex items-center gap-3 text-xs text-[#85858b]">
-            <span className="text-[#ededed] font-medium">Scroll to explore</span>
-            <div className="scroll-indicator-line" aria-hidden="true">
-              <span className="scroll-indicator-highlight" />
-            </div>
-          </div>
         </div>
       </div>
     </section>

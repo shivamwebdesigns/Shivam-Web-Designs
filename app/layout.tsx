@@ -9,6 +9,7 @@ import { ClientOverlays } from '@/components/ClientOverlays';
 import { Ambient3DStage } from '@/components/ui/Ambient3DStage';
 import { siteConfig } from '@/data/siteConfig';
 import { founderData } from '@/data/founder';
+import { FAQS } from '@/data/packages';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -27,11 +28,9 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#000000',
+  themeColor: '#0f0f10',
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
 };
 
 export const metadata: Metadata = {
@@ -254,6 +253,7 @@ export default function RootLayout({
                   '@type': 'Person',
                   '@id': `${siteConfig.url}/#founder`,
                   name: 'Shivam Purohit',
+                  url: `${siteConfig.url}/about#founder`,
                   jobTitle: 'Founder & Creative Director',
                   worksFor: {
                     '@id': `${siteConfig.url}/#organization`,
@@ -275,12 +275,24 @@ export default function RootLayout({
                     founderData.social.whatsapp,
                   ],
                 },
+                {
+                  '@type': 'FAQPage',
+                  '@id': `${siteConfig.url}/#faq`,
+                  mainEntity: FAQS.map((faq) => ({
+                    '@type': 'Question',
+                    name: faq.q,
+                    acceptedAnswer: {
+                      '@type': 'Answer',
+                      text: faq.a,
+                    },
+                  })),
+                },
               ],
             }),
           }}
         />
       </head>
-      <body className="min-h-screen bg-black text-white font-sans antialiased selection:bg-white selection:text-black flex flex-col">
+      <body className="min-h-screen bg-[#0f0f10] text-[#ededed] font-sans antialiased selection:bg-[#34d399] selection:text-[#0f0f10] flex flex-col">
         <Ambient3DStage />
         <ScrollAnimationProvider />
         <Navbar />

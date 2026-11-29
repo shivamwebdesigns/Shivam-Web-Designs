@@ -2,13 +2,10 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { Hero } from '@/components/Hero';
 import { StudioManifesto } from '@/components/StudioManifesto';
-import { ServicesSection } from '@/components/ServicesSection';
 import { PackagesSection } from '@/components/PackagesSection';
-import { SpatialStack } from '@/components/SpatialStack';
-import { FeaturedProjects } from '@/components/FeaturedProjects';
 import { WhyChooseUs } from '@/components/WhyChooseUs';
 import { WorkingProcess } from '@/components/WorkingProcess';
-import { FounderPreview } from '@/components/FounderPreview';
+import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { InquiryCTA } from '@/components/InquiryCTA';
 import { siteConfig } from '@/data/siteConfig';
 
@@ -46,13 +43,10 @@ export default function HomePage() {
     <div className="flex flex-col">
       <Hero />
       <StudioManifesto />
-      <ServicesSection />
       <PackagesSection />
-      <SpatialStack />
-      <FeaturedProjects />
       <WhyChooseUs />
       <WorkingProcess />
-      <FounderPreview />
+      <LiveReviewsSection />
       <InquiryCTA />
     </div>
   );

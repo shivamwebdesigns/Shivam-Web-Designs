@@ -56,15 +56,15 @@ export const siteConfig: SiteConfig = {
   description:
     'We craft premium websites and immersive digital experiences that elevate brands and bring ideas to life.',
   seo: {
-    title: 'Shivam Web Designs | Digital Experiences, Crafted with Precision',
+    title: 'ShivamWebDesigns | Custom Websites & Digital Flagships',
     description:
-      'We craft premium websites and immersive digital experiences that elevate brands and bring ideas to life.',
-    ogTitle: 'Shivam Web Designs | Where Design Meets Digital Excellence.',
+      'Independent web design studio crafting bespoke, sub-second websites, interactive 3D identities, and high-converting digital flagships for ambitious founders and brands.',
+    ogTitle: 'ShivamWebDesigns | Digital Craftsmanship & Flagship Websites',
     ogDescription:
-      'Thoughtfully designed websites, seamless digital experiences and creative web solutions built to elevate your brand.',
-    twitterTitle: 'Shivam Web Designs | Digital Design & Development',
+      'Hand-built, lightning-fast websites and 3D digital experiences engineered for credibility, speed, and growth.',
+    twitterTitle: 'ShivamWebDesigns | Web Design & Engineering Studio',
     twitterDescription:
-      'Crafting exceptional digital experiences through design, innovation and technology.',
+      'Bespoke websites, interactive 3D cards, and transparent packages starting at ₹999.',
   },
   url: 'https://shivamwebdesigns.devs.li',
   assets: {
@@ -93,9 +93,7 @@ export const siteConfig: SiteConfig = {
     { label: 'Home', href: '/' },
     { label: 'Packages', href: '/packages' },
     { label: 'About', href: '/about' },
-    { label: 'Services', href: '/services' },
-    { label: 'Projects', href: '/projects' },
-    { label: 'Founder', href: '/founder' },
+    { label: 'Reviews', href: '/review-us' },
     { label: 'Contact', href: '/contact' },
   ],
 };

@@ -2,193 +2,68 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { siteConfig } from '@/data/siteConfig';
-import { ArrowUpRightSymbol, StarSymbol } from '@/components/ui/StudioSymbols';
+import { StarSymbol } from '@/components/ui/StudioSymbols';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
+  const quickLinks = [
+    { label: 'Home', href: '/' },
+    { label: 'Packages', href: '/packages' },
+    { label: 'About & Founder', href: '/about' },
+    { label: '3D Card', href: '/businesscard' },
+    { label: 'Contact', href: '/contact' },
+  ];
+
   return (
     <footer className="bg-[#0f0f10] border-t border-white/[0.08] text-[#a1a1a6]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-36 sm:pb-32 lg:pb-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
-          {/* Brand Column */}
-          <div className="lg:col-span-2 space-y-5">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-10 pb-28 sm:pb-14">
+        {/* Top Row: Minimal Brand + Essential Links */}
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div className="flex items-center gap-3.5 max-w-md">
             <Link
               href="/"
-              className="inline-flex items-center group transition-transform duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-neutral-400 focus-visible:ring-offset-2 focus-visible:ring-offset-black rounded-lg p-0.5"
+              className="inline-flex items-center flex-shrink-0 rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
               aria-label="ShivamWebDesigns — Home"
             >
-              <div className="relative flex items-center">
-                <Image
-                  src={siteConfig.assets.logoPng}
-                  alt="ShivamWebDesigns Bespoke Monogram"
-                  width={72}
-                  height={48}
-                  className="h-10 sm:h-12 w-auto object-contain transition-opacity duration-200 group-hover:opacity-90"
-                />
-              </div>
+              <Image
+                src={siteConfig.assets.logoPng}
+                alt="ShivamWebDesigns Monogram"
+                width={54}
+                height={36}
+                className="h-9 w-auto object-contain"
+              />
             </Link>
-            <p className="text-sm text-neutral-400 max-w-sm leading-relaxed">
-              {siteConfig.supportingText}
+            <p className="text-xs sm:text-sm text-[#85858b] leading-snug">
+              Independent digital studio building fast, minimal flagship websites.
             </p>
           </div>
 
-          {/* Quick Navigation */}
-          <div>
-            <p className="text-xs uppercase tracking-widest font-mono text-neutral-200 mb-4 font-semibold">
-              Navigation
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/" className="hover:text-white transition-colors">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href="/packages" className="hover:text-white transition-colors">
-                  Packages &amp; Pricing
-                </Link>
-              </li>
-              <li>
-                <Link href="/about" className="hover:text-white transition-colors">
-                  About Agency
-                </Link>
-              </li>
-              <li>
-                <Link href="/services" className="hover:text-white transition-colors">
-                  Our Services
-                </Link>
-              </li>
-              <li>
-                <Link href="/projects" className="hover:text-white transition-colors">
-                  Projects
-                </Link>
-              </li>
-              <li>
-                <Link href="/founder" className="hover:text-white transition-colors">
-                  Founder Profile
-                </Link>
-              </li>
-              <li>
-                <Link href="/businesscard" className="hover:text-white transition-colors flex items-center">
-                  3D Business Card
-                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Core Services */}
-          <div>
-            <p className="text-xs uppercase tracking-widest font-mono text-neutral-200 mb-4 font-semibold">
-              Services
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link href="/services#website-design" className="hover:text-white transition-colors">
-                  Website Design
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#website-development" className="hover:text-white transition-colors">
-                  Website Development
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#ui-ux-design" className="hover:text-white transition-colors">
-                  UI/UX Architecture
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#website-redesign" className="hover:text-white transition-colors">
-                  Website Redesign
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#landing-page-development" className="hover:text-white transition-colors">
-                  Landing Page Funnels
-                </Link>
-              </li>
-              <li>
-                <Link href="/services#website-maintenance" className="hover:text-white transition-colors">
-                  Website Maintenance
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Channels & Inquiries */}
-          <div>
-            <p className="text-xs uppercase tracking-widest font-mono text-neutral-200 mb-4 font-semibold">
-              Connect
-            </p>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <a
-                  href={siteConfig.social.email}
-                  aria-label="Email ShivamWebDesigns Studio directly"
-                  className="hover:text-white transition-colors flex items-center"
-                >
-                  Direct Email
-                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.social.linkedin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ShivamWebDesigns Studio LinkedIn Company Page"
-                  className="hover:text-white transition-colors flex items-center"
-                >
-                  LinkedIn
-                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.social.github}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ShivamWebDesigns Studio GitHub Organization"
-                  className="hover:text-white transition-colors flex items-center"
-                >
-                  GitHub
-                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
-                </a>
-              </li>
-              <li>
-                <a
-                  href={siteConfig.social.instagram}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="ShivamWebDesigns Studio Instagram Profile"
-                  className="hover:text-white transition-colors flex items-center"
-                >
-                  Instagram
-                  <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
-                </a>
-              </li>
-              {siteConfig.social.whatsapp && (
-                <li>
-                  <a
-                    href={siteConfig.social.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Chat with ShivamWebDesigns on WhatsApp"
-                    className="hover:text-white transition-colors flex items-center"
-                  >
-                    WhatsApp
-                    <ArrowUpRightSymbol className="ml-1 h-3 w-3 opacity-60" />
-                  </a>
-                </li>
-              )}
-            </ul>
-          </div>
+          <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs sm:text-sm">
+            {quickLinks.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[#a1a1a6] hover:text-[#ededed] transition-colors py-1"
+              >
+                {item.label}
+              </Link>
+            ))}
+            {siteConfig.social.whatsapp && (
+              <a
+                href={siteConfig.social.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#34d399] hover:text-[#4cc38a] transition-colors py-1"
+              >
+                WhatsApp
+              </a>
+            )}
+          </nav>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="mt-14 pt-8 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between text-xs text-[#85858b] gap-4">
+        {/* Minimal Bottom Bar */}
+        <div className="mt-8 pt-6 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between text-xs text-[#85858b] gap-4">
           <p>&copy; {currentYear} {siteConfig.name}. All rights reserved.</p>
           <div className="flex flex-wrap items-center justify-center sm:justify-end gap-3 sm:gap-5">
             <Link

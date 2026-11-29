@@ -271,6 +271,12 @@ npm run build
 ## 9. Changelog
 
 ### Changed & Improved
+- **Ultra-Minimal Titles & Descriptions, Scratch Working Process, Moving Reviews & Unified About+Founder:**
+  - **Streamlined Homepage Cadence (`app/page.tsx`):** Removed `Showcase & Reputation` (`SpatialStack`), `Services` / `Capabilities` (`ServicesSection`), `Client Case Studies & Reputation` (`FeaturedProjects`), and standalone `FounderPreview`, keeping purely minimal titles, genuine descriptions, clear `*9` pricing packages, interactive working process, live moving client reviews, and direct inquiry CTAs.
+  - **Interactive Foil Scratch Card (`components/WorkingProcess.tsx`):** Removed `Methodology` labels and day counts; wrapped the 4 working process steps inside an interactive HTML5 canvas brushed-metal scratch card (`destination-out` pointer/touch erasing + instant `"Reveal steps"` / `"Cover card again"` accessibility toggle).
+  - **Moving Left-to-Right Reviews with Card Lift (`components/LiveReviewsSection.tsx`):** Added smooth `requestAnimationFrame` horizontal glide across verified review cards with vertical lift hover states (`hover:-translate-y-1.5`), pause on hover/touch, and seamless loop right on the homepage ahead of direct contacts (`InquiryCTA`).
+  - **Unified About & Founder Experience (`app/about/page.tsx` &amp; `app/founder/page.tsx`):** Consolidated Studio Story, Mission/Vision, Core Principles, and Founder Shivam Purohit onto one tight, mobile-friendly view on `/about` (with `/founder` redirecting cleanly to `/about#founder`).
+  - **Minimal Navigation, Minimal Footer & Enhanced SEO (`data/siteConfig.ts`, `Footer.tsx`, `MobileDock.tsx`, `app/layout.tsx`, `public/sitemap.xml`):** Removed Services from navigation and footer, compacted footer to two clean rows, re-enabled accessible viewport pinch-to-zoom, and expanded Schema.org JSON-LD `@graph` with `FAQPage` rich results and updated sitemap entries.
 - **Proprietary Symbols, Centered Review UI, `*9` Pricing & Mobile Accessibility:**
   - Created custom vector symbol suite (`components/ui/StudioSymbols.tsx`) and rebuilt `StarRadioRating` with centered animated SVG stars and keyboard focus states.
   - Removed noisy `CLIENT ENDORSEMENTS // LIVE SYNC`, `LIVE FEED`, `PACKAGES // FIXED PRICES`, and `//` eyebrow slashes across UI components, `/packages`, `/about`, `/founder`, `/services`, `/projects`, and legacy static HTML.

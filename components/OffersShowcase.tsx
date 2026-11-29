@@ -31,17 +31,13 @@ export function OffersShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           {/* Left Copy & Action */}
           <div className="lg:col-span-7 space-y-4">
-            <span className="text-xs font-mono text-[#34d399] block">
-              {discount ? 'Client Reward Active' : 'Client Referral Reward'}
-            </span>
-
             {discount ? (
               <>
                 <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#ededed] leading-snug">
                   Your 10% review discount is active in your cart
                 </h3>
                 <p className="text-sm text-[#a1a1a6] leading-relaxed max-w-xl">
-                  Verified for <span className="text-[#ededed] font-mono">{discount.email}</span>. Every package and modular add-on is automatically reduced by 10% at checkout.
+                  Verified for <span className="text-[#ededed] font-mono">{discount.email}</span>. Every selection in your cart is automatically reduced by 10% at checkout.
                 </p>
                 <div className="pt-2 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
                   <button
@@ -64,7 +60,7 @@ export function OffersShowcase() {
                   Leave a quick review and take <span className="text-[#34d399]">10% off</span> your build
                 </h3>
                 <p className="text-sm text-[#a1a1a6] leading-relaxed max-w-xl">
-                  Submit a verified review with your Name and Email ID. Your 10% reward applies directly across every website package and add-on in your cart.
+                  Submit a verified review with your Name and Email ID to unlock a 10% reward directly in your cart.
                 </p>
                 <div className="pt-2 flex flex-col sm:flex-row items-center gap-3 sm:gap-4">
                   <Link
@@ -74,9 +70,6 @@ export function OffersShowcase() {
                     <span>Claim 10% review offer</span>
                     <ArrowRightSymbol className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
                   </Link>
-                  <span className="text-xs font-mono text-[#85858b]">
-                    Applies to all sprints &amp; add-ons
-                  </span>
                 </div>
               </>
             )}
@@ -105,7 +98,7 @@ export function OffersShowcase() {
                     10<span className="text-[#34d399]">%</span> Off
                   </div>
                   <p className="text-xs text-[#85858b] mt-1.5 leading-relaxed">
-                    Valid on Starter, Growth, Pro tiers and modular add-ons.
+                    Unlocked automatically with your review email.
                   </p>
                 </div>
 
