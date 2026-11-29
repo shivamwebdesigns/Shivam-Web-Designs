@@ -3,8 +3,6 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   StarSymbol,
-  ChevronLeftSymbol,
-  ChevronRightSymbol,
   ShieldSealSymbol,
   ReviewQuillSymbol,
   CheckSymbol,
@@ -18,7 +16,6 @@ import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 export function LiveReviewsSection() {
   const [reviews, setReviews] = useState<ClientReview[]>([]);
   const [loading, setLoading] = useState(true);
-  const [averageRating, setAverageRating] = useState(5.0);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
@@ -43,7 +40,6 @@ export function LiveReviewsSection() {
         const data = await res.json();
         if (Array.isArray(data.reviews)) {
           setReviews(data.reviews);
-          if (data.averageRating) setAverageRating(data.averageRating);
         }
       }
     } catch (err) {
@@ -98,15 +94,6 @@ export function LiveReviewsSection() {
     rafId = requestAnimationFrame(step);
     return () => cancelAnimationFrame(rafId);
   }, [reviews.length, isPaused, isModalOpen]);
-
-  const handleScroll = (direction: 'left' | 'right') => {
-    if (!scrollRef.current) return;
-    const step = Math.min(380, scrollRef.current.clientWidth * 0.85);
-    scrollRef.current.scrollBy({
-      left: direction === 'left' ? -step : step,
-      behavior: 'smooth',
-    });
-  };
 
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -190,59 +177,29 @@ export function LiveReviewsSection() {
             Verified experiences from founders and brands who launched with ShivamWebDesigns.
           </p>
 
-          {/* Centered 5-Star Score + Write Review CTA */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-            <div className="inline-flex items-center justify-center gap-2.5 h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] tabular-nums shadow-[inset_0_1px_0_rgba(255,255,255,0.05)]">
-              <div className="flex items-center justify-center gap-1" aria-label={`Rated ${averageRating.toFixed(1)} out of 5 stars`}>
-                {[...Array(5)].map((_, i) => (
-                  <StarSymbol key={i} filled className="w-3.5 h-3.5 text-[#34d399]" />
-                ))}
-              </div>
-              <span className="h-3.5 w-px bg-white/[0.1]" aria-hidden="true" />
-              <span className="text-xs font-mono">
-                <strong className="text-[#ededed] font-medium">{averageRating.toFixed(1)}</strong>{' '}
-                <span className="text-[#85858b]">/ 5.0</span>
-              </span>
-            </div>
-
-            <div className="flex items-center justify-center gap-2 w-full sm:w-auto">
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(true)}
-                className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-xs font-medium transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
-              >
-                <ReviewQuillSymbol className="w-3.5 h-3.5 text-[#0f0f10]" />
-                <span>Write a review</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => handleScroll('left')}
-                className="w-11 h-11 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-[#a1a1a6] hover:text-[#ededed] flex items-center justify-center transition-colors active:scale-[0.96]"
-                aria-label="Scroll reviews left"
-              >
-                <ChevronLeftSymbol className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => handleScroll('right')}
-                className="w-11 h-11 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] text-[#a1a1a6] hover:text-[#ededed] flex items-center justify-center transition-colors active:scale-[0.96]"
-                aria-label="Scroll reviews right"
-              >
-                <ChevronRightSymbol className="w-4 h-4" />
-              </button>
-            </div>
+          {/* Centered Write Review CTA */}
+          <div className="pt-2 flex justify-center">
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(true)}
+              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-xs font-medium transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] active:scale-[0.98]"
+            >
+              <ReviewQuillSymbol className="w-3.5 h-3.5 text-[#0f0f10]" />
+              <span>Write a review</span>
+            </button>
           </div>
         </div>
 
-        {/* Continuous Moving Review Stream with Card Lift Interaction */}
+        {/* Centered Single Card or Continuous Moving Stream with Lift */}
         <div
           ref={scrollRef}
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
           onTouchStart={() => setIsPaused(true)}
           onTouchEnd={() => setTimeout(() => setIsPaused(false), 1800)}
-          className="flex gap-5 overflow-x-auto pb-4 pt-2 scrollbar-none -mx-6 px-6 sm:mx-0 sm:px-0"
+          className={`flex gap-5 overflow-x-auto pb-4 pt-2 scrollbar-none -mx-6 px-6 sm:mx-0 sm:px-0 ${
+            reviews.length <= 1 ? 'justify-center' : ''
+          }`}
         >
           {loading && reviews.length === 0 ? (
             <div className="w-full py-12 flex items-center justify-center text-xs text-[#85858b]">
@@ -355,7 +312,7 @@ export function LiveReviewsSection() {
                 {/* Centered Rating Stars Selection */}
                 <div className="flex flex-col items-center justify-center text-center gap-2 pb-4 border-b border-white/[0.08]">
                   <span className="text-xs font-medium text-[#ededed]">
-                    Rate your experience ({rating}.0 / 5.0)
+                    Rate your experience
                   </span>
                   <StarRadioRating value={rating} onChange={setRating} name="modal-rate" />
                   <span className="text-xs text-[#34d399]">

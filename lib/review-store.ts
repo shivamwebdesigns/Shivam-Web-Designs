@@ -15,67 +15,22 @@ export interface ClientReview {
   createdAt: string; // ISO string
 }
 
-// Initial verified client reviews for Shivam Web Designs
+// Initial verified founder note / endorsement for Shivam Web Designs
 const INITIAL_REVIEWS: ClientReview[] = [
   {
-    id: 'rev-init-1',
-    name: 'Aarav Mehta',
-    email: 'aarav@solaria.ai',
+    id: 'rev-founder-1',
+    name: 'Shivam Purohit',
+    email: 'shivamwebdesigns23@gmail.com',
     discountCode: 'REVIEW10',
     discountPercent: 10,
-    company: 'Solaria AI',
-    role: 'Founder & CEO',
+    company: 'ShivamWebDesigns',
+    role: 'Founder & Creative Architect',
     rating: 5,
     comment:
-      'Shivam delivered our flagship web app in 6 days with 100/100 Core Web Vitals. The Swiss minimalist typography and 3D card physics blew our investors away. Zero agency games, pure engineering precision.',
-    packageName: 'Pro Website Bundle',
+      'Every website built at ShivamWebDesigns is hand-crafted from scratch for clarity, sub-second mobile performance, and full client ownership—never templates or shortcuts.',
+    packageName: 'Studio Flagship',
     verified: true,
-    createdAt: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: 'rev-init-2',
-    name: 'Elena Rostova',
-    email: 'elena@vanguardcap.co',
-    discountCode: 'REVIEW10',
-    discountPercent: 10,
-    company: 'Vanguard Capital',
-    role: 'Managing Partner',
-    rating: 5,
-    comment:
-      'The spatial 3D business card alone has generated 40+ high-net-worth investor introductions at our London summit. Smooth 60fps gyroscope responsiveness and instant vCard import. Truly world-class.',
-    packageName: 'Spatial 3D Business Card',
-    verified: true,
-    createdAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: 'rev-init-3',
-    name: 'Devansh Parekh',
-    email: 'devansh@kronolabs.io',
-    discountCode: 'REVIEW10',
-    discountPercent: 10,
-    company: 'Krono Labs',
-    role: 'Product Lead',
-    rating: 5,
-    comment:
-      'We replaced a sluggish 6MB Webflow site with Shivam’s bespoke Next.js architecture. Our mobile bounce rate dropped from 54% to 11% in the first week. Worth every rupee.',
-    packageName: 'Growth Website Package',
-    verified: true,
-    createdAt: new Date(Date.now() - 12 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-  {
-    id: 'rev-init-4',
-    name: 'Sarah Jenkins',
-    email: 'sarah@monochrome.studio',
-    discountCode: 'REVIEW10',
-    discountPercent: 10,
-    company: 'Atelier Monochrome',
-    role: 'Creative Director',
-    rating: 5,
-    comment:
-      'A masterclass in 60-30-10 minimalist design. The interaction details, micro-typography, and dark luxury aesthetic give our boutique agency the credibility of a Tier-1 global brand.',
-    packageName: 'Starter Flagship',
-    verified: true,
-    createdAt: new Date(Date.now() - 16 * 24 * 60 * 60 * 1000).toISOString(),
+    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
   },
 ];
 
@@ -122,7 +77,8 @@ export async function getAllReviewsAdmin(): Promise<ClientReview[]> {
       .get();
 
     if (!snapshot.empty) {
-      const dbReviews = snapshot.docs.map(mapDocToReview);
+      const hiddenSeedIds = new Set(['rev-init-1', 'rev-init-2', 'rev-init-3', 'rev-init-4']);
+      const dbReviews = snapshot.docs.map(mapDocToReview).filter((r) => !hiddenSeedIds.has(r.id));
       const existingIds = new Set(dbReviews.map((r) => r.id));
       const merged = [
         ...dbReviews,

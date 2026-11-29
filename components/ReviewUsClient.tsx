@@ -183,7 +183,7 @@ export function ReviewUsClient() {
                     </span>
                     <StarRadioRating value={rating} onChange={setRating} name="review-us-rate" size={30} />
                     <span className={`text-xs font-mono font-medium transition-colors tabular-nums ${ratingMeta.tone}`}>
-                      {rating}.0 / 5.0 · {ratingMeta.label}
+                      {rating} {rating === 1 ? 'star' : 'stars'} · {ratingMeta.label}
                     </span>
                   </div>
 
