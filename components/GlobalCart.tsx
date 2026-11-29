@@ -67,7 +67,7 @@ export function GlobalCart() {
         if (q?.phone && !clientPhone) setClientPhone(q.phone);
         if (q?.existingSite && !existingSite) setExistingSite(q.existingSite);
       }
-    } catch (_) {}
+    } catch (_) { }
   };
 
   useEffect(() => {
@@ -165,7 +165,7 @@ export function GlobalCart() {
     try {
       localStorage.setItem('swd-cart', JSON.stringify({ pkg, add, existingSite, clientName, clientEmail, clientPhone }));
       window.dispatchEvent(new Event('swd-cart-change'));
-    } catch (_) {}
+    } catch (_) { }
   };
 
   const removePackage = () => { setSelectedPkg(null); persist(null, addons); };
@@ -180,7 +180,7 @@ export function GlobalCart() {
 
   const clearCart = () => {
     setSelectedPkg(null); setAddons({});
-    try { localStorage.removeItem('swd-cart'); window.dispatchEvent(new Event('swd-cart-change')); } catch (_) {}
+    try { localStorage.removeItem('swd-cart'); window.dispatchEvent(new Event('swd-cart-change')); } catch (_) { }
     setCartOpen(false);
   };
 
@@ -196,7 +196,7 @@ export function GlobalCart() {
           JSON.stringify({ name: clientName, email: clientEmail, phone: clientPhone, existingSite })
         );
       }
-    } catch (_) {}
+    } catch (_) { }
   };
 
   /* ── Profile fields ── */
@@ -216,7 +216,7 @@ export function GlobalCart() {
         localStorage.removeItem('swd-client-profile');
       }
       localStorage.setItem('swd-cart', JSON.stringify({ pkg: selectedPkg, add: addons, existingSite: s, clientName: n, clientEmail: e, clientPhone: ph }));
-    } catch (_) {}
+    } catch (_) { }
   };
 
   /* ── WhatsApp message builder ── */
@@ -280,9 +280,9 @@ export function GlobalCart() {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, phone, subject: `[Package Order] ${calc.pkgItem ? `${calc.pkgItem.name} Package` : 'Add-ons Only'} (${fmt(calc.totalOneTime)}) - ${name}`, message: orderText }),
       });
-    } catch (_) {}
+    } catch (_) { }
     setTimeout(() => {
-      try { window.open(waUrl, '_blank', 'noopener,noreferrer'); } catch (_) {}
+      try { window.open(waUrl, '_blank', 'noopener,noreferrer'); } catch (_) { }
       setIsSubmitting(false); setOrderModalStatus('success');
     }, 700);
   };
@@ -294,9 +294,8 @@ export function GlobalCart() {
     <>
       {/* ── Backdrop — subtle dim, page visible behind drawer ── */}
       <div
-        className={`fixed inset-0 z-[9998] bg-black/50 transition-opacity duration-300 ${
-          cartOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
+        className={`fixed inset-0 z-[9998] bg-black/50 transition-opacity duration-300 ${cartOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
         onClick={() => setCartOpen(false)}
         onTouchMove={(e) => e.preventDefault()}
         aria-hidden="true"
@@ -305,9 +304,8 @@ export function GlobalCart() {
       {/* ── Cart Drawer — slides in from RIGHT edge ── */}
       <div
         data-lenis-prevent
-        className={`fixed inset-y-0 right-0 w-full sm:w-[460px] z-[9999] bg-neutral-950 border-l border-neutral-800/80 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-          cartOpen ? 'translate-x-0' : 'translate-x-full'
-        }`}
+        className={`fixed inset-y-0 right-0 w-full sm:w-[460px] z-[9999] bg-neutral-950 border-l border-neutral-800/80 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${cartOpen ? 'translate-x-0' : 'translate-x-full'
+          }`}
         style={{ height: '100dvh', maxHeight: '100dvh', boxShadow: '-24px 0 80px rgba(0,0,0,0.9)' }}
         role="dialog"
         aria-modal="true"
@@ -610,11 +608,10 @@ export function GlobalCart() {
                   aria-pressed={rememberDetails}
                 >
                   <div
-                    className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${
-                      rememberDetails
+                    className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${rememberDetails
                         ? 'bg-emerald-500 border-emerald-400 text-black shadow-sm shadow-emerald-500/20'
                         : 'bg-neutral-900 border-neutral-700 text-transparent group-hover:border-neutral-500'
-                    }`}
+                      }`}
                   >
                     <Check className="w-3 h-3 stroke-[3]" />
                   </div>
@@ -709,11 +706,13 @@ export function GlobalCart() {
         isOpen={orderModalOpen}
         status={orderModalStatus}
         waUrl={waOrderUrl}
+        clientName={clientName}
+        packageName={selectedPkg ? PACKAGES.find((p) => p.id === selectedPkg)?.name : 'Bespoke Package'}
         onClose={() => setOrderModalOpen(false)}
         onBuyAgain={() => {
           setSelectedPkg(null); setAddons({}); setExistingSite('');
           setOrderModalOpen(false);
-          try { localStorage.removeItem('swd-cart'); window.dispatchEvent(new Event('swd-cart-change')); } catch (_) {}
+          try { localStorage.removeItem('swd-cart'); window.dispatchEvent(new Event('swd-cart-change')); } catch (_) { }
         }}
         onCancelOrder={() => setOrderModalStatus('cancelled')}
         onResumeCart={() => { setOrderModalOpen(false); setCartOpen(true); }}

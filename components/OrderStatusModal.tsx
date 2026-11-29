@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   CheckCircle2,
@@ -10,6 +10,8 @@ import {
   RotateCcw,
   ExternalLink,
   X,
+  Star,
+  Send,
 } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 
@@ -75,6 +77,8 @@ export interface OrderStatusModalProps {
   isOpen: boolean;
   status: 'loading' | 'success' | 'cancelled';
   waUrl: string;
+  clientName?: string;
+  packageName?: string;
   onClose: () => void;
   onBuyAgain: () => void;
   onCancelOrder: () => void;
@@ -85,12 +89,45 @@ export function OrderStatusModal({
   isOpen,
   status,
   waUrl,
+  clientName = '',
+  packageName = 'Bespoke Web Package',
   onClose,
   onBuyAgain,
   onCancelOrder,
   onResumeCart,
 }: OrderStatusModalProps) {
   const router = useRouter();
+
+  // Post-order review form state
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewSubmitted, setReviewSubmitted] = useState(false);
+  const [submittingReview, setSubmittingReview] = useState(false);
+
+  const handleSubmitReview = async () => {
+    if (!reviewComment.trim()) return;
+    setSubmittingReview(true);
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: clientName.trim() || 'Verified Client',
+          rating: reviewRating,
+          comment: reviewComment.trim(),
+          packageName,
+        }),
+      });
+      if (res.ok) {
+        setReviewSubmitted(true);
+        window.dispatchEvent(new CustomEvent('swd-review-submitted'));
+      }
+    } catch (err) {
+      console.warn('Failed to submit post-order review', err);
+    } finally {
+      setSubmittingReview(false);
+    }
+  };
 
   // Lock background scroll while the modal is open
   useScrollLock(isOpen);
@@ -209,6 +246,77 @@ export function OrderStatusModal({
               <span>Send Message on WhatsApp</span>
               <ExternalLink className="w-3.5 h-3.5 opacity-80" />
             </a>
+
+            {/* Post-Order Client Review Card */}
+            <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/70 border border-neutral-800 text-left space-y-3 shadow-inner">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-semibold block">
+                  ★ Rate Your Experience
+                </span>
+                <span className="text-[10px] font-mono text-neutral-500">Live Studio Feed</span>
+              </div>
+              <p className="text-xs text-neutral-300 font-light">
+                Leave a quick review. It will be published live to our studio wall instantly!
+              </p>
+
+              {reviewSubmitted ? (
+                <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-mono flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
+                  <span>✓ Review published live! Thank you for your feedback.</span>
+                </div>
+              ) : (
+                <div className="space-y-3 pt-1">
+                  {/* Star Rating Selection */}
+                  <div className="flex items-center gap-1.5">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <button
+                        type="button"
+                        key={star}
+                        onClick={() => setReviewRating(star)}
+                        className="p-1 text-emerald-400 hover:scale-110 transition-transform"
+                        title={`${star} Star`}
+                      >
+                        <Star
+                          className={`w-5 h-5 ${
+                            star <= reviewRating
+                              ? 'fill-emerald-400 text-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.4)]'
+                              : 'fill-neutral-900 text-neutral-800'
+                          }`}
+                        />
+                      </button>
+                    ))}
+                    <span className="text-xs font-mono text-neutral-400 ml-2">
+                      {reviewRating} of 5 Stars
+                    </span>
+                  </div>
+
+                  {/* Comment input */}
+                  <textarea
+                    rows={2}
+                    value={reviewComment}
+                    onChange={(e) => setReviewComment(e.target.value)}
+                    placeholder="Share a quick note about your order or expectations..."
+                    className="w-full px-3 py-2 rounded-xl bg-black/60 border border-neutral-800 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500 resize-none font-mono"
+                  />
+
+                  <button
+                    type="button"
+                    disabled={submittingReview || !reviewComment.trim()}
+                    onClick={handleSubmitReview}
+                    className="w-full py-2.5 px-4 rounded-xl bg-neutral-800 hover:bg-neutral-700 disabled:opacity-40 border border-neutral-700 text-white font-mono text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition-all active:scale-98"
+                  >
+                    {submittingReview ? (
+                      <span>Publishing…</span>
+                    ) : (
+                      <>
+                        <Send className="w-3.5 h-3.5 text-emerald-400" />
+                        <span>Publish Review Live</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              )}
+            </div>
 
             {/* Social Media Links as Buttons */}
             <div className="space-y-2 pt-1 border-t border-neutral-900">

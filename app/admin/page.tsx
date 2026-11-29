@@ -27,7 +27,11 @@ import {
   ShieldCheck,
   CheckCircle2,
   Check,
+  Trash2,
+  Star,
+  MessageSquare,
 } from 'lucide-react';
+import type { ClientReview } from '@/lib/review-store';
 
 type InquiryEmailStatus = 'pending' | 'sent' | 'not_configured' | 'failed';
 
@@ -105,6 +109,59 @@ export default function AdminPage() {
   const [error, setError] = useState('');
   const [selectedFilter, setSelectedFilter] = useState<'all' | 'project' | 'contact'>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'done'>('all');
+
+  // Client Reviews Management State
+  const [activeTab, setActiveTab] = useState<'inquiries' | 'reviews'>('inquiries');
+  const [reviews, setReviews] = useState<ClientReview[]>([]);
+  const [reviewsLoading, setReviewsLoading] = useState(false);
+  const [deletingReviewId, setDeletingReviewId] = useState<string | null>(null);
+
+  const loadReviews = useCallback(async (activeUser: User) => {
+    setReviewsLoading(true);
+    try {
+      const token = await activeUser.getIdToken();
+      const res = await fetch('/api/admin/reviews', {
+        headers: { Authorization: `Bearer ${token}` },
+        cache: 'no-store',
+      });
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data.reviews)) {
+          setReviews(data.reviews);
+        }
+      }
+    } catch (err) {
+      console.warn('Failed to load reviews for admin', err);
+    } finally {
+      setReviewsLoading(false);
+    }
+  }, []);
+
+  const handleDeleteReview = async (reviewId: string) => {
+    if (!user) return;
+    const ok = window.confirm(
+      'Are you sure you want to permanently delete this client review from the live website?'
+    );
+    if (!ok) return;
+
+    setDeletingReviewId(reviewId);
+    try {
+      const token = await user.getIdToken();
+      const res = await fetch(`/api/admin/reviews?id=${encodeURIComponent(reviewId)}`, {
+        method: 'DELETE',
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (res.ok) {
+        setReviews((prev) => prev.filter((r) => r.id !== reviewId));
+      } else {
+        alert('Failed to delete review from server.');
+      }
+    } catch {
+      alert('Error connecting to review deletion endpoint.');
+    } finally {
+      setDeletingReviewId(null);
+    }
+  };
 
   const loadInquiries = useCallback(
     async (activeUser: User, cursor?: string, append = false) => {
@@ -191,8 +248,9 @@ export default function AdminPage() {
   useEffect(() => {
     if (user) {
       void loadInquiries(user);
+      void loadReviews(user);
     }
-  }, [loadInquiries, user]);
+  }, [loadInquiries, loadReviews, user]);
 
   async function handleSignIn() {
     setError('');
@@ -419,9 +477,43 @@ export default function AdminPage() {
             </button>
           </section>
         ) : (
-          /* State 4: Authenticated Inquiries Vault */
+          /* State 4: Authenticated Inquiries Vault & Reviews */
           <div className="space-y-5">
+            {/* Main Admin Section Tabs */}
+            <div className="flex items-center gap-2 border-b border-neutral-800 pb-3">
+              <button
+                type="button"
+                onClick={() => setActiveTab('inquiries')}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-all ${
+                  activeTab === 'inquiries'
+                    ? 'bg-white text-black shadow-lg shadow-white/10'
+                    : 'bg-neutral-900/60 hover:bg-neutral-800 text-neutral-400 hover:text-white border border-neutral-800'
+                }`}
+              >
+                <Inbox className="w-3.5 h-3.5" />
+                <span>Inquiries ({inquiries.length})</span>
+              </button>
 
+              <button
+                type="button"
+                onClick={() => {
+                  setActiveTab('reviews');
+                  if (reviews.length === 0 && user) void loadReviews(user);
+                }}
+                className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-mono font-bold tracking-wider uppercase transition-all ${
+                  activeTab === 'reviews'
+                    ? 'bg-emerald-500 text-black shadow-lg shadow-emerald-500/20'
+                    : 'bg-neutral-900/60 hover:bg-neutral-800 text-neutral-400 hover:text-white border border-neutral-800'
+                }`}
+              >
+                <Star className="w-3.5 h-3.5 fill-current" />
+                <span>Client Reviews ({reviews.length})</span>
+              </button>
+            </div>
+
+            {/* TAB 1: INQUIRIES VIEW */}
+            {activeTab === 'inquiries' && (
+              <div className="space-y-5">
             {/* Quick Metrics Bar: 4 Columns with Done Stats */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
               <div className="bg-neutral-950/70 border border-neutral-800/80 rounded-xl p-3.5 sm:p-4 space-y-1">
@@ -808,6 +900,164 @@ export default function AdminPage() {
                 >
                   {listLoading ? 'Loading next page…' : 'Load More Inquiries'}
                 </button>
+              </div>
+            )}
+              </div>
+            )}
+
+            {/* TAB 2: CLIENT REVIEWS VIEW */}
+            {activeTab === 'reviews' && (
+              <div className="space-y-5">
+                {/* Review Metrics Bar */}
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5">
+                  <div className="bg-neutral-950/70 border border-neutral-800/80 rounded-xl p-3.5 sm:p-4 space-y-1">
+                    <div className="flex items-center justify-between text-neutral-400">
+                      <span className="text-[10px] font-mono uppercase tracking-wider">Total Reviews</span>
+                      <MessageSquare className="w-3.5 h-3.5 text-neutral-500" />
+                    </div>
+                    <div className="text-xl sm:text-2xl font-extrabold font-mono text-white">
+                      {reviews.length}
+                    </div>
+                    <span className="text-[10px] font-mono text-neutral-500 block">Published live</span>
+                  </div>
+
+                  <div className="bg-neutral-950/70 border border-neutral-800/80 rounded-xl p-3.5 sm:p-4 space-y-1">
+                    <div className="flex items-center justify-between text-neutral-400">
+                      <span className="text-[10px] font-mono uppercase tracking-wider">Rating</span>
+                      <Star className="w-3.5 h-3.5 fill-emerald-400 text-emerald-400" />
+                    </div>
+                    <div className="text-xl sm:text-2xl font-extrabold font-mono text-emerald-400">
+                      {reviews.length > 0
+                        ? (
+                            reviews.reduce((sum, r) => sum + (r.rating || 5), 0) / reviews.length
+                          ).toFixed(1)
+                        : '5.0'} ★
+                    </div>
+                    <span className="text-[10px] font-mono text-neutral-500 block">Average score</span>
+                  </div>
+
+                  <div className="bg-neutral-950/70 border border-neutral-800/80 rounded-xl p-3.5 sm:p-4 space-y-1">
+                    <div className="flex items-center justify-between text-neutral-400">
+                      <span className="text-[10px] font-mono uppercase tracking-wider">Verified</span>
+                      <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+                    </div>
+                    <div className="text-xl sm:text-2xl font-extrabold font-mono text-emerald-400">
+                      {reviews.filter((r) => r.verified).length}
+                    </div>
+                    <span className="text-[10px] font-mono text-neutral-500 block">Verified clients</span>
+                  </div>
+
+                  <div className="bg-neutral-950/70 border border-neutral-800/80 rounded-xl p-3.5 sm:p-4 space-y-1">
+                    <div className="flex items-center justify-between text-neutral-400">
+                      <span className="text-[10px] font-mono uppercase tracking-wider">Status</span>
+                      <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                    </div>
+                    <div className="text-xl sm:text-2xl font-extrabold font-mono text-white">
+                      Live
+                    </div>
+                    <span className="text-[10px] font-mono text-neutral-500 block">Connected to Firestore</span>
+                  </div>
+                </div>
+
+                {/* Reviews Controls Bar */}
+                <div className="bg-neutral-950/60 border border-neutral-800/80 rounded-xl p-2.5 sm:p-3 flex items-center justify-between">
+                  <span className="text-xs font-mono text-neutral-400">
+                    Live Client Reviews on <code className="text-white">/about</code>
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={() => user && void loadReviews(user)}
+                    disabled={reviewsLoading}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-neutral-900 hover:bg-neutral-800 border border-neutral-800 hover:border-neutral-700 text-xs font-mono text-neutral-300 hover:text-white transition-all active:scale-95"
+                  >
+                    <RefreshCw className={`w-3 h-3 ${reviewsLoading ? 'animate-spin' : ''}`} />
+                    <span>Refresh</span>
+                  </button>
+                </div>
+
+                {/* Reviews List */}
+                {reviews.length === 0 ? (
+                  <div className="bg-neutral-950/80 border border-neutral-800/80 rounded-2xl p-12 text-center space-y-3">
+                    <MessageSquare className="w-8 h-8 text-neutral-600 mx-auto" />
+                    <h3 className="text-base font-semibold text-white">No Client Reviews Found</h3>
+                    <p className="text-xs text-neutral-500 font-mono">
+                      Reviews submitted on the website or after checkout will appear here.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="space-y-3 sm:space-y-4">
+                    {reviews.map((rev) => (
+                      <article
+                        key={rev.id}
+                        className="bg-neutral-950/80 border border-neutral-800/80 rounded-2xl p-4 sm:p-6 space-y-4 shadow-xl transition-all hover:border-neutral-700"
+                      >
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-neutral-900 pb-3">
+                          <div className="flex items-center gap-3">
+                            <div className="flex items-center gap-1">
+                              {[...Array(5)].map((_, idx) => (
+                                <Star
+                                  key={idx}
+                                  className={`w-3.5 h-3.5 ${
+                                    idx < rev.rating
+                                      ? 'text-emerald-400 fill-emerald-400'
+                                      : 'text-neutral-800 fill-neutral-800'
+                                  }`}
+                                />
+                              ))}
+                            </div>
+                            <span className="text-xs font-mono text-neutral-400">
+                              {rev.rating}.0 / 5.0
+                            </span>
+                            {rev.verified && (
+                              <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+                                Verified Client
+                              </span>
+                            )}
+                          </div>
+
+                          {/* Delete Review Button */}
+                          <button
+                            type="button"
+                            disabled={deletingReviewId === rev.id}
+                            onClick={() => handleDeleteReview(rev.id)}
+                            className="self-end sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-red-950/40 hover:bg-red-500/20 border border-red-900/50 hover:border-red-500/60 text-red-400 hover:text-red-200 text-xs font-mono font-medium transition-all active:scale-95 disabled:opacity-40"
+                            title="Delete this review"
+                          >
+                            <Trash2 className="w-3.5 h-3.5" />
+                            <span>{deletingReviewId === rev.id ? 'Deleting…' : 'Delete Review'}</span>
+                          </button>
+                        </div>
+
+                        {/* Review Content */}
+                        <blockquote className="text-sm text-neutral-200 font-light leading-relaxed italic">
+                          &ldquo;{rev.comment}&rdquo;
+                        </blockquote>
+
+                        {/* Reviewer Details */}
+                        <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs font-mono text-neutral-400 border-t border-neutral-900">
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-white">{rev.name}</span>
+                            {(rev.role || rev.company) && (
+                              <span className="text-neutral-500">
+                                · {[rev.role, rev.company].filter(Boolean).join(', ')}
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="flex items-center gap-3">
+                            <span className="text-neutral-500">
+                              Package: <span className="text-neutral-300">{rev.packageName || 'Web Design'}</span>
+                            </span>
+                            <span className="text-neutral-600">
+                              {formatDate(rev.createdAt)}
+                            </span>
+                          </div>
+                        </div>
+                      </article>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
           </div>

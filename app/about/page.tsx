@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { ArrowRight, CheckCircle2, Shield, Sparkles, UserCheck, Zap } from 'lucide-react';
 import { founderData } from '@/data/founder';
 import { InquiryCTA } from '@/components/InquiryCTA';
+import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -93,20 +94,20 @@ export default function AboutPage() {
                   Our Mission
                 </h3>
                 <p className="text-neutral-400 text-sm leading-relaxed mb-6 font-light">
-                  To liberate ambitious brands from generic templates by engineering bespoke, lightning-fast digital flagships that communicate authority, evoke emotional resonance, and generate measurable commercial results.
+                  To liberate ambitious brands from generic templates by engineering bespoke, <span className="text-emerald-400 font-normal drop-shadow-[0_0_12px_rgba(52,211,153,0.3)]">lightning-fast</span> digital flagships that communicate authority, evoke emotional resonance, and generate measurable commercial results.
                 </p>
               </div>
               <ul className="space-y-2 pt-6 border-t border-neutral-900 text-xs font-mono text-neutral-300">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Bespoke craftsmanship for every client</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Sub-second page loading speed as standard</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Zero unnecessary runtime framework bloat</span>
                 </li>
               </ul>
@@ -126,15 +127,15 @@ export default function AboutPage() {
               </div>
               <ul className="space-y-2 pt-6 border-t border-neutral-900 text-xs font-mono text-neutral-300">
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Setting new benchmarks for minimalist digital craft</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Long-term technical partnerships over one-off transactions</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                   <span>Global reach with boutique agency care</span>
                 </li>
               </ul>
@@ -235,6 +236,9 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      {/* Live Client Reviews Section */}
+      <LiveReviewsSection />
 
       {/* Inquiry CTA */}
       <InquiryCTA />

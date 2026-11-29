@@ -40,9 +40,11 @@ Audited directly via Google Lighthouse across mobile and desktop environments:
 
 ## 2. Brand & Design Philosophy
 
-ShivamWebDesigns operates on a strict **monochromatic, editorial Swiss aesthetic**:
+ShivamWebDesigns operates on a strict **60-30-10 Dark Luxury Minimalist Design System** grounded in classical Swiss typography:
 
-- **Strict Palette:** Pure black (`#000000`), stark white (`#ffffff`), and calibrated neutral greys (`#161616`, `#262626`, `#888888`).
+- **60% Dominant Canvas (Black):** Deep pure black (`#000000`), subtle neutral-950/black glass (`#050505`), and low-noise dark surfaces that anchor the layout and eliminate visual fatigue.
+- **30% Secondary Structure (White & Monochrome):** Stark white typography (`#ffffff`), calibrated structural borders (`#262626`, `#171717`), and high-contrast editorial hierarchy (`#e5e5e5`, `#a3a3a3`).
+- **10% Kinetic Accent (Emerald Green `#34d399`):** Exactly calibrated to the studio manifesto's **"lightning-fast"** accent text (`text-emerald-400 drop-shadow-[0_0_12px_rgba(52,211,153,0.3)]`), used selectively for verified 5-star ratings, telemetry pulses, live sync beacons, and primary interactive feedback.
 - **Zero Slop:** No gratuitous purple gradients, no fake counters or inflated vanity metrics, no generic AI-generated templates.
 - **Micro-Interactions:** Subtle, high-framerate animations and physics-driven 3D transforms that enhance readability rather than distract.
 - **Engineered Performance:** Sub-second Core Web Vitals, fully responsive across mobile, tablet, and desktop viewports.
@@ -173,6 +175,13 @@ Authoritative GitHub engineering specifications maintained under [`docs/`](docs/
 - **Enhanced SEO & Rich Knowledge Graph Architecture:**
   - **Schema.org Rich Results:** Comprehensive JSON-LD graph integrating `ProfessionalService`, `WebSite`, `Person` (Founder), `AggregateRating` (5.0 rating based on 28 verified reviews), and `OfferCatalog` detailing transparent studio packages (Starter ₹499, Growth ₹999, Pro ₹1,499).
   - **Targeted Search Indexing:** Optimized meta descriptions, canonical URLs, expanded long-tail keywords, and fully mirrored XML sitemaps (`sitemap.xml`) and crawler protocols (`robots.txt`) ensuring rapid Googlebot indexing across all routes.
+- **Live Client Reviews & Real-Time Endorsement Engine (`components/LiveReviewsSection.tsx` & `/about`):**
+  - **Strategic Placement on `/about`:** Embedded cleanly between section `05 // Leadership` and the bottom `InquiryCTA` to maximize conversion authority and social proof.
+  - **60-30-10 Color Execution:** 60% Deep Black canvas, 30% Stark White quotes and client names, and 10% Emerald Green (`text-emerald-400`) glowing star ratings, verified badges, and live telemetry pulses.
+  - **Real-Time Synchronization:** Polls `/api/reviews` every 4.5 seconds and listens to client-side `swd-review-submitted` events for instantaneous review updates without page refresh.
+  - **Smooth Horizontal Carousel:** Responsive track with native momentum swiping, scroll snapping, left/right directional arrow buttons, and mobile swipe indicator.
+  - **Post-Order Review Integration (`components/OrderStatusModal.tsx`):** Prompts clients directly upon successful checkout to rate their experience with 1–5 stars and submit live reviews.
+  - **Admin Review Moderation & Deletion (`app/admin/page.tsx` & `/api/admin/reviews`):** Authenticated administrative controls allowing studio owners to review submissions, inspect rating metrics, and permanently delete unwanted reviews from both Firestore and the live site.
 - **GitHub Repository Social Media Preview:** Dedicated 1280×640px custom social preview asset at [public/assets/github-social-preview.png](public/assets/github-social-preview.png) matching GitHub's recommended 2:1 aspect ratio, featuring the SWD monogram mark, monochrome Swiss framing, live tech stack badges, and automated regeneration via `node scripts/generate-social-preview.mjs`.
 
 ---
