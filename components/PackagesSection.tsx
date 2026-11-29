@@ -1,12 +1,10 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import Link from 'next/link';
 import {
   CheckSymbol,
   PlusSymbol,
   MinusSymbol,
-  ArrowRightSymbol,
 } from '@/components/ui/StudioSymbols';
 import { PACKAGES, ADDONS, FAQS } from '@/data/packages';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
@@ -251,20 +249,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
           {/* Animated 10% Review Reward Offer Banner */}
           <OffersShowcase />
 
-          {!isPage ? (
-            <div className="pt-4 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-white/[0.08]">
-              <p className="text-xs sm:text-sm text-[#a1a1a6] text-center sm:text-left">
-                Need modular add-ons (SEO, Subdomain, Logo) or package FAQs?
-              </p>
-              <Link
-                href="/packages"
-                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-4 py-2 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] text-xs font-medium text-[#ededed] hover:text-[#34d399] transition-[background-color,color,transform] duration-150 active:scale-[0.98] group w-full sm:w-auto"
-              >
-                <span>Explore packages, add-ons &amp; FAQ</span>
-                <ArrowRightSymbol className="w-3.5 h-3.5 text-[#34d399] transition-transform group-hover:translate-x-0.5" />
-              </Link>
-            </div>
-          ) : (
+          {isPage && (
             <>
               {/* Modular Add-ons */}
               <div className="pt-6">
