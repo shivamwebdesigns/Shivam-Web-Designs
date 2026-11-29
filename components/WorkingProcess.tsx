@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
-import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
 interface ProcessStep {
   step: string;
@@ -271,13 +270,13 @@ export const WorkingProcess: React.FC = () => {
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = pointerType === 'touch' ? 78 : 96;
+    ctx.lineWidth = pointerType === 'touch' ? 68 : 82;
 
     ctx.beginPath();
     if (lastPointRef.current) {
       const dist = Math.hypot(x - lastPointRef.current.x, y - lastPointRef.current.y);
-      // Ignore giant pointer entry jumps (> 120px in a single frame)
-      if (dist < 120) {
+      // Ignore giant cursor entry jumps (> 120px in one frame); accumulate real scratch distance only
+      if (dist > 0 && dist < 120) {
         scratchDistanceRef.current += dist;
         ctx.moveTo(lastPointRef.current.x, lastPointRef.current.y);
         ctx.lineTo(x, y);
@@ -294,8 +293,8 @@ export const WorkingProcess: React.FC = () => {
 
     lastPointRef.current = { x, y };
 
-    // A quick, light scratch immediately unveils the full steps & launches the party burst
-    const threshold = pointerType === 'touch' ? 52 : 95;
+    // Only genuine light scratch movement (not a single tap) reveals the full steps + launches party burst
+    const threshold = pointerType === 'touch' ? 95 : 145;
     if (scratchDistanceRef.current >= threshold) {
       triggerRevealWithParty();
     }
@@ -311,9 +310,6 @@ export const WorkingProcess: React.FC = () => {
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     isDrawingRef.current = true;
     lastPointRef.current = null;
-    if (e.pointerType === 'mouse') {
-      scratchDistanceRef.current += 25;
-    }
     scratchAt(e.clientX, e.clientY, e.pointerType);
   };
 
@@ -331,10 +327,10 @@ export const WorkingProcess: React.FC = () => {
   };
 
   return (
-    <section className="py-16 sm:py-24 border-y border-white/[0.08] bg-[#141415]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <section className="pt-14 sm:pt-20 border-y border-white/[0.08] bg-[#141415]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8 sm:mb-10">
         {/* Clean Header: Title & Description Only */}
-        <div className="max-w-2xl mb-10 sm:mb-12">
+        <div className="max-w-2xl">
           <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.025em] text-[#ededed] mb-3">
             Our working process
           </h2>
@@ -342,58 +338,53 @@ export const WorkingProcess: React.FC = () => {
             Every project follows four focused stages from kickoff to live launch.
           </p>
         </div>
+      </div>
 
-        {/* Interactive Scratch Foil Container holding all 4 Process Steps */}
-        <div
-          ref={containerRef}
-          className={`relative rounded-2xl border border-white/[0.1] bg-[#0f0f10] p-5 sm:p-8 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            revealed ? 'max-h-[1600px]' : 'max-h-[210px] sm:max-h-[420px]'
-          }`}
-        >
-          {/* Underlying Process Steps */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+      {/* Full-Edge Borderless Scratch Stage */}
+      <div
+        ref={containerRef}
+        className={`relative w-full border-t border-white/[0.08] bg-[#0f0f10] overflow-hidden transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          revealed ? 'max-h-[1600px]' : 'max-h-[210px] sm:max-h-[300px]'
+        }`}
+      >
+        {/* Clean Open Editorial Process Columns (No Boxes) */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 py-12 sm:py-16">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
             {PROCESS_STEPS.map((item) => (
-              <Spatial3DCard
-                key={item.step}
-                intensity={4}
-                glowColor="white"
-                className="border border-white/[0.08] hover:border-white/[0.16] bg-[#19191b] rounded-2xl p-6 flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group"
-              >
-                <div className="relative z-20 space-y-4">
-                  <span className="text-xl font-medium font-mono text-[#34d399] block tabular-nums">
-                    {item.step}
-                  </span>
-                  <div>
-                    <h3 className="text-lg font-medium text-[#ededed] mb-2 tracking-tight">
-                      {item.title}
-                    </h3>
-                    <p className="text-sm text-[#a1a1a6] leading-relaxed">
-                      {item.description}
-                    </p>
-                  </div>
+              <div key={item.step} className="space-y-3">
+                <span className="text-lg font-medium font-mono text-[#34d399] block tabular-nums">
+                  {item.step}
+                </span>
+                <div>
+                  <h3 className="text-lg font-medium text-[#ededed] mb-2 tracking-tight">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-[#a1a1a6] leading-relaxed">
+                    {item.description}
+                  </p>
                 </div>
-              </Spatial3DCard>
+              </div>
             ))}
           </div>
-
-          {/* Interactive HTML5 Scratch Foil Overlay */}
-          {!revealed && (
-            <canvas
-              ref={canvasRef}
-              onPointerEnter={handlePointerEnter}
-              onPointerDown={handlePointerDown}
-              onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUpOrLeave}
-              onPointerCancel={handlePointerUpOrLeave}
-              onPointerLeave={handlePointerUpOrLeave}
-              style={{ touchAction: 'pan-y' }}
-              aria-label="Scratch to reveal working process steps"
-              className={`absolute inset-0 w-full h-full z-30 cursor-pointer transition-opacity duration-300 ${
-                fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
-              }`}
-            />
-          )}
         </div>
+
+        {/* Full-Edge HTML5 Scratch Foil Overlay */}
+        {!revealed && (
+          <canvas
+            ref={canvasRef}
+            onPointerEnter={handlePointerEnter}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUpOrLeave}
+            onPointerCancel={handlePointerUpOrLeave}
+            onPointerLeave={handlePointerUpOrLeave}
+            style={{ touchAction: 'pan-y' }}
+            aria-label="Scratch across the foil to reveal our working process steps"
+            className={`absolute inset-0 w-full h-full z-30 cursor-pointer transition-opacity duration-300 ${
+              fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+            }`}
+          />
+        )}
       </div>
 
       {/* Full-Screen Animated Party Bomber Confetti Layer */}
