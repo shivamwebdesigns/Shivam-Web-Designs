@@ -9,7 +9,6 @@ import { PACKAGES, ADDONS } from '@/data/packages';
 import {
   MenuBarsSymbol,
   CloseXSymbol,
-  ArrowUpRightSymbol,
   OrdersBagSymbol,
 } from '@/components/ui/StudioSymbols';
 
@@ -153,7 +152,7 @@ export function Navbar() {
           </nav>
 
           {/* Right Action Cluster */}
-          <div className="hidden md:flex items-center space-x-3">
+          <div className="hidden md:flex items-center">
             <button
               type="button"
               onClick={handleCartClick}
@@ -169,42 +168,35 @@ export function Navbar() {
                 {cartCount}
               </span>
             </button>
-
-            <Link
-              href="/start-project"
-              className="inline-flex items-center justify-center min-h-[44px] px-5 py-2 text-xs font-medium text-[#0f0f10] bg-[#ededed] hover:bg-white rounded-xl transition-[background-color,transform] duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 group"
-            >
-              <span>Start a project</span>
-              <ArrowUpRightSymbol className="ml-1.5 h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
           </div>
 
           {/* Mobile Action Cluster */}
           <div className="flex md:hidden items-center gap-2 flex-shrink-0">
-            <Link
-              href="/start-project"
-              className="inline-flex items-center justify-center min-h-[42px] px-3.5 py-1.5 text-xs font-medium text-[#0f0f10] bg-[#ededed] hover:bg-white rounded-xl transition-[background-color,transform] duration-150 active:scale-[0.98] group"
-            >
-              <span>Inquire</span>
-              <ArrowUpRightSymbol className="ml-1 h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </Link>
-
-            {/* Menu Button with item count */}
             <button
               type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-h-[42px] min-w-[42px] px-2.5 py-1.5 inline-flex items-center justify-center text-[#a1a1a6] hover:text-[#ededed] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] rounded-xl transition-[background-color,transform] duration-150 active:scale-[0.95] gap-1.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 relative"
-              aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : `Open navigation menu${cartCount > 0 ? `, ${cartCount} items in orders` : ''}`}
+              onClick={handleCartClick}
+              className="min-h-[42px] px-3 py-1.5 inline-flex items-center justify-center text-[#a1a1a6] hover:text-[#ededed] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] rounded-xl transition-[background-color,transform] duration-150 active:scale-[0.96] gap-1.5"
+              aria-label="Open Your Orders"
             >
-              <div className={`transition-transform duration-200 ${mobileMenuOpen ? 'rotate-90' : 'rotate-0'}`}>
-                {mobileMenuOpen ? <CloseXSymbol className="h-5 w-5" /> : <MenuBarsSymbol className="h-5 w-5" />}
-              </div>
+              <OrdersBagSymbol className="w-4 h-4 text-[#ededed]" />
               {cartCount > 0 && (
                 <span className="font-mono text-[10px] font-medium bg-[#34d399] text-[#0f0f10] px-1.5 py-0.5 rounded-full leading-none flex items-center justify-center min-w-[18px] tabular-nums">
                   {cartCount}
                 </span>
               )}
+            </button>
+
+            {/* Menu Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="min-h-[42px] min-w-[42px] px-2.5 py-1.5 inline-flex items-center justify-center text-[#a1a1a6] hover:text-[#ededed] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] rounded-xl transition-[background-color,transform] duration-150 active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              <div className={`transition-transform duration-200 ${mobileMenuOpen ? 'rotate-90' : 'rotate-0'}`}>
+                {mobileMenuOpen ? <CloseXSymbol className="h-5 w-5" /> : <MenuBarsSymbol className="h-5 w-5" />}
+              </div>
             </button>
           </div>
         </div>
@@ -269,25 +261,16 @@ export function Navbar() {
             })}
           </div>
 
-          <div className="pt-4 border-t border-white/[0.08] flex flex-col gap-2.5">
-            <Link
-              href="/start-project"
-              className="w-full min-h-[48px] flex items-center justify-center px-4 py-3 text-sm font-medium text-[#0f0f10] bg-[#ededed] hover:bg-white rounded-xl transition-colors active:scale-[0.98]"
-            >
-              <span>Start a project</span>
-              <ArrowUpRightSymbol className="ml-1.5 h-4 w-4" />
+          <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-[#85858b] px-2 font-mono">
+            <a href={siteConfig.social.email} className="min-h-[40px] inline-flex items-center hover:text-[#ededed] transition-colors">
+              Email
+            </a>
+            <Link href="/review-us" className="min-h-[40px] inline-flex items-center text-[#34d399] hover:text-[#4cc38a] transition-colors">
+              Review Us →
             </Link>
-            <div className="flex items-center justify-between pt-2 text-xs text-[#85858b] px-2 font-mono">
-              <a href={siteConfig.social.email} className="min-h-[36px] inline-flex items-center hover:text-[#ededed] transition-colors">
-                Email
-              </a>
-              <Link href="/review-us" className="min-h-[36px] inline-flex items-center text-[#34d399] hover:text-[#4cc38a] transition-colors">
-                Review Us →
-              </Link>
-              <Link href="/businesscard" className="min-h-[36px] inline-flex items-center hover:text-[#ededed] transition-colors">
-                3D Card →
-              </Link>
-            </div>
+            <Link href="/businesscard" className="min-h-[40px] inline-flex items-center hover:text-[#ededed] transition-colors">
+              3D Card →
+            </Link>
           </div>
         </div>
       )}

@@ -3,7 +3,12 @@
 import React, { useState, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { ArrowRight, CheckCircle2, ShieldCheck, Sparkles, AlertCircle } from 'lucide-react';
+import {
+  ArrowRightSymbol,
+  CheckSealSymbol,
+  ShieldSealSymbol,
+  CloseXSymbol,
+} from '@/components/ui/StudioSymbols';
 
 function StartProjectForm() {
   const searchParams = useSearchParams();
@@ -56,7 +61,6 @@ function StartProjectForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Honeypot check
     if (formData.honeypot) {
       setStatus('success');
       setInquiryId('SWD-' + Math.floor(100000 + Math.random() * 900000));
@@ -99,7 +103,7 @@ function StartProjectForm() {
       }
 
       if (typeof data.inquiryId !== 'string' || !data.inquiryId) {
-        throw new Error('Your brief could not be saved. Please try again.');
+        throw new Error('Your details could not be saved. Please try again.');
       }
 
       setInquiryId(data.inquiryId);
@@ -113,79 +117,71 @@ function StartProjectForm() {
   };
 
   return (
-    <div className="flex flex-col">
+    <div className="flex flex-col bg-[#0f0f10]">
       {/* Header */}
-      <section className="pt-32 pb-10 border-b border-neutral-900 bg-neutral-950/60">
-        <div className="max-w-7xl mx-auto px-6">
+      <section className="pt-28 pb-10 sm:pt-36 sm:pb-12 border-b border-white/[0.08] bg-[#141415]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="max-w-3xl">
-            <div className="mb-4">
-              <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-                Client Intake System
-              </span>
-            </div>
-            <h1 className="text-4xl sm:text-6xl font-light tracking-tight text-white mb-6 leading-tight">
-              Initiate a Project Brief
+            <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] mb-4 leading-tight">
+              Start a project
             </h1>
-            <p className="text-lg text-neutral-400 font-light leading-relaxed">
-              Complete the intake specification below. Shivam personally reviews every brief, conducts preliminary technical feasibility research, and delivers a tailored proposal within 24 to 48 hours.
+            <p className="text-base sm:text-lg text-[#a1a1a6] leading-relaxed">
+              Share your goals and scope below. Shivam personally reviews every submission and responds within 24 to 48 hours.
             </p>
           </div>
         </div>
       </section>
 
       {/* Main Intake Section */}
-      <section className="pt-10 pb-24 border-b border-neutral-900 bg-black min-h-screen">
-        <div className="max-w-4xl mx-auto px-6">
+      <section className="pt-10 pb-24 border-b border-white/[0.08] bg-[#0f0f10] min-h-screen">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8">
           {status === 'success' ? (
-            <div className="p-10 md:p-16 border border-neutral-800 bg-neutral-950 text-center space-y-6">
-              <div className="w-16 h-16 rounded-full bg-white text-black flex items-center justify-center mx-auto shadow-2xl">
-                <CheckCircle2 className="w-8 h-8" />
+            <div className="p-8 sm:p-14 rounded-2xl border border-white/[0.08] bg-[#141415] text-center space-y-6">
+              <div className="w-14 h-14 rounded-full bg-[#142921] border border-[#34d399]/40 text-[#34d399] flex items-center justify-center mx-auto">
+                <CheckSealSymbol className="w-7 h-7" />
               </div>
 
               <div>
-                <span className="text-xs font-mono uppercase tracking-widest text-neutral-400">
-                  Inquiry Saved
-                </span>
-                <h2 className="text-3xl font-light text-white tracking-tight mt-1">
-                  Brief Received
+                <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-tight">
+                  Inquiry received
                 </h2>
-                <div className="mt-3 inline-block px-4 py-1.5 bg-neutral-900 border border-neutral-800 text-xs font-mono text-neutral-300">
-                  Tracking ID: {inquiryId}
+                <div className="mt-3 inline-block px-4 py-1.5 rounded-lg bg-[#19191b] border border-white/[0.08] text-xs font-mono text-[#a1a1a6]">
+                  Reference: {inquiryId}
                 </div>
               </div>
 
-              <div className="space-y-3 text-sm text-neutral-300 font-light max-w-xl mx-auto leading-relaxed pt-4 border-t border-neutral-900">
+              <div className="space-y-3 text-sm text-[#a1a1a6] max-w-xl mx-auto leading-relaxed pt-4 border-t border-white/[0.06]">
                 <p>
-                  Thank you, <span className="text-white font-medium">{formData.fullName}</span>. Your brief for a{' '}
-                  <span className="text-white font-medium">
+                  Thank you, <span className="text-[#ededed] font-medium">{formData.fullName}</span>. Your{' '}
+                  <span className="text-[#ededed] font-medium">
                     {formData.projectType === 'Other / Custom'
                       ? formData.customProjectType
                       : formData.projectType}
                   </span>{' '}
-                  project has been saved for studio review.
+                  inquiry has been saved for review.
                 </p>
-                <p className="text-neutral-400 text-xs">
-                  Shivam Purohit will review your timeline and requirements, assess our sprint capacity, and respond directly to <span className="text-white font-mono">{formData.email}</span> within 24 to 48 hours.
+                <p className="text-xs">
+                  Shivam Purohit will respond directly to <span className="text-[#ededed] font-mono">{formData.email}</span> within 24 to 48 hours.
                 </p>
               </div>
 
-              <div className="pt-6 flex flex-wrap items-center justify-center gap-4">
+              <div className="pt-4 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
                 <Link
                   href="/"
-                  className="px-6 py-3 bg-white text-black hover:bg-neutral-200 transition-colors text-xs font-mono uppercase tracking-wider font-semibold"
+                  className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-xs font-medium"
                 >
-                  Return to Homepage
+                  Return to homepage
                 </Link>
                 <Link
-                  href="/projects"
-                  className="px-6 py-3 border border-neutral-800 text-white hover:bg-neutral-900 transition-colors text-xs font-mono uppercase tracking-wider"
+                  href="/packages"
+                  className="inline-flex items-center justify-center h-11 px-6 rounded-xl border border-white/[0.08] bg-[#19191b] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
                 >
-                  Browse Case Studies
+                  View packages
                 </Link>
               </div>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="border border-neutral-900 bg-neutral-950/40 p-8 md:p-12 space-y-12">
+            <form onSubmit={handleSubmit} className="rounded-2xl border border-white/[0.08] bg-[#141415] p-6 sm:p-10 space-y-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               {/* Honeypot field */}
               <div className="hidden" aria-hidden="true">
                 <label htmlFor="intake_hp">Do not fill this field</label>
@@ -200,13 +196,13 @@ function StartProjectForm() {
               </div>
 
               {status === 'error' && (
-                <div className="p-4 bg-red-950/30 border border-red-900/60 text-red-300 text-xs font-mono flex items-start gap-2">
-                  <AlertCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                <div className="p-4 rounded-xl bg-red-950/30 border border-red-900/60 text-red-300 text-xs font-mono flex items-start gap-2">
+                  <CloseXSymbol className="w-4 h-4 flex-shrink-0 mt-0.5" />
                   <span>
                     {errorMessage}{' '}
                     <Link
                       href="/contact"
-                      className="text-white underline underline-offset-2"
+                      className="text-[#ededed] underline underline-offset-2"
                     >
                       Contact us
                     </Link>
@@ -216,17 +212,13 @@ function StartProjectForm() {
               )}
 
               {/* 1. Identity */}
-              <div className="space-y-6">
-                <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 flex items-center gap-2">
-                  <span>01</span>
-                  <span className="text-neutral-400">//</span>
-                  <span>Contact Information</span>
-                </div>
+              <div className="space-y-5">
+                <h2 className="text-sm font-medium text-[#ededed]">Contact details</h2>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="brief-name" className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                      Full Name <span className="text-red-400">*</span>
+                    <label htmlFor="brief-name" className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Full name *
                     </label>
                     <input
                       id="brief-name"
@@ -238,13 +230,13 @@ function StartProjectForm() {
                       value={formData.fullName}
                       onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
                       placeholder="Your full name"
-                      className="w-full px-4 py-3 bg-black border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-white text-sm transition-colors"
+                      className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="brief-email" className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                      Email Address <span className="text-red-400">*</span>
+                    <label htmlFor="brief-email" className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Email address *
                     </label>
                     <input
                       id="brief-email"
@@ -256,14 +248,14 @@ function StartProjectForm() {
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="you@example.com"
-                      className="w-full px-4 py-3 bg-black border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-white text-sm transition-colors"
+                      className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label htmlFor="brief-company" className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                    Company or Brand Name <span className="text-neutral-400">(Optional)</span>
+                  <label htmlFor="brief-company" className="block text-xs text-[#a1a1a6] mb-1.5">
+                    Company or brand name (optional)
                   </label>
                   <input
                     id="brief-company"
@@ -273,76 +265,62 @@ function StartProjectForm() {
                     value={formData.company}
                     onChange={(e) => setFormData({ ...formData, company: e.target.value })}
                     placeholder="Your company or brand"
-                    className="w-full px-4 py-3 bg-black border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-white text-sm transition-colors"
+                    className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
                   />
                 </div>
               </div>
 
               {/* 2. Scope & Project Type */}
-              <div className="space-y-6 pt-6 border-t border-neutral-900">
-                <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 flex items-center gap-2">
-                  <span>02</span>
-                  <span className="text-neutral-400">//</span>
-                  <span>Project Classification</span>
+              <div className="space-y-4 pt-6 border-t border-white/[0.08]">
+                <h2 className="text-sm font-medium text-[#ededed]">Project type *</h2>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                  {projectTypes.map((type) => (
+                    <button
+                      type="button"
+                      key={type}
+                      onClick={() => setFormData({ ...formData, projectType: type })}
+                      className={`min-h-[44px] p-3 rounded-xl text-xs text-left transition-colors border ${
+                        formData.projectType === type
+                          ? 'bg-[#ededed] text-[#0f0f10] border-[#ededed] font-medium'
+                          : 'bg-[#19191b] text-[#a1a1a6] border-white/[0.08] hover:border-white/[0.16] hover:text-[#ededed]'
+                      }`}
+                    >
+                      {type}
+                    </button>
+                  ))}
                 </div>
 
-                <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3">
-                    Primary Service Needed <span className="text-red-400">*</span>
-                  </label>
-                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    {projectTypes.map((type) => (
-                      <button
-                        type="button"
-                        key={type}
-                        onClick={() => setFormData({ ...formData, projectType: type })}
-                        className={`p-3 text-xs font-mono uppercase tracking-wider text-left transition-all border ${
-                          formData.projectType === type
-                            ? 'bg-white text-black border-white font-semibold'
-                            : 'bg-black text-neutral-400 border-neutral-800 hover:border-neutral-700 hover:text-white'
-                        }`}
-                      >
-                        {type}
-                      </button>
-                    ))}
+                {formData.projectType === 'Other / Custom' && (
+                  <div className="pt-2">
+                    <label
+                      htmlFor="custom-project-type"
+                      className="block text-xs text-[#a1a1a6] mb-1.5"
+                    >
+                      Describe what you need *
+                    </label>
+                    <input
+                      id="custom-project-type"
+                      type="text"
+                      required
+                      maxLength={80}
+                      value={formData.customProjectType}
+                      onChange={(e) =>
+                        setFormData({ ...formData, customProjectType: e.target.value })
+                      }
+                      placeholder="What would you like to build?"
+                      className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
+                    />
                   </div>
-                  {formData.projectType === 'Other / Custom' && (
-                    <div className="mt-4">
-                      <label
-                        htmlFor="custom-project-type"
-                        className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2"
-                      >
-                        Describe the service or project type <span className="text-red-400">*</span>
-                      </label>
-                      <input
-                        id="custom-project-type"
-                        type="text"
-                        required
-                        maxLength={80}
-                        value={formData.customProjectType}
-                        onChange={(e) =>
-                          setFormData({ ...formData, customProjectType: e.target.value })
-                        }
-                        placeholder="What would you like to build?"
-                        className="w-full px-4 py-3 bg-black border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-white text-sm transition-colors"
-                      />
-                    </div>
-                  )}
-                </div>
+                )}
               </div>
 
               {/* 3. Budget & Timeline */}
-              <div className="space-y-6 pt-6 border-t border-neutral-900">
-                <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 flex items-center gap-2">
-                  <span>03</span>
-                  <span className="text-neutral-400">//</span>
-                  <span>Parameters & Investment</span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+              <div className="space-y-4 pt-6 border-t border-white/[0.08]">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3">
-                      Estimated Investment Budget (INR)
+                    <label className="block text-sm font-medium text-[#ededed] mb-3">
+                      Estimated budget (INR)
                     </label>
                     <div className="space-y-2">
                       {budgetTiers.map((tier) => (
@@ -350,10 +328,10 @@ function StartProjectForm() {
                           type="button"
                           key={tier}
                           onClick={() => setFormData({ ...formData, budget: tier })}
-                          className={`w-full p-3 text-xs font-mono uppercase tracking-wider text-left transition-all border ${
+                          className={`w-full min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-mono text-left transition-colors border ${
                             formData.budget === tier
-                              ? 'bg-white text-black border-white font-semibold'
-                              : 'bg-black text-neutral-400 border-neutral-800 hover:border-neutral-700 hover:text-white'
+                              ? 'bg-[#ededed] text-[#0f0f10] border-[#ededed] font-medium'
+                              : 'bg-[#19191b] text-[#a1a1a6] border-white/[0.08] hover:border-white/[0.16] hover:text-[#ededed]'
                           }`}
                         >
                           {tier}
@@ -363,8 +341,8 @@ function StartProjectForm() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-3">
-                      Expected Timeline
+                    <label className="block text-sm font-medium text-[#ededed] mb-3">
+                      Expected timeline
                     </label>
                     <div className="space-y-2">
                       {timelines.map((time) => (
@@ -372,10 +350,10 @@ function StartProjectForm() {
                           type="button"
                           key={time}
                           onClick={() => setFormData({ ...formData, timeline: time })}
-                          className={`w-full p-3 text-xs font-mono uppercase tracking-wider text-left transition-all border ${
+                          className={`w-full min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-mono text-left transition-colors border ${
                             formData.timeline === time
-                              ? 'bg-white text-black border-white font-semibold'
-                              : 'bg-black text-neutral-400 border-neutral-800 hover:border-neutral-700 hover:text-white'
+                              ? 'bg-[#ededed] text-[#0f0f10] border-[#ededed] font-medium'
+                              : 'bg-[#19191b] text-[#a1a1a6] border-white/[0.08] hover:border-white/[0.16] hover:text-[#ededed]'
                           }`}
                         >
                           {time}
@@ -387,31 +365,26 @@ function StartProjectForm() {
               </div>
 
               {/* 4. Details & References */}
-              <div className="space-y-6 pt-6 border-t border-neutral-900">
-                <div className="text-xs font-mono uppercase tracking-widest text-neutral-400 flex items-center gap-2">
-                  <span>04</span>
-                  <span className="text-neutral-400">//</span>
-                  <span>Project Specification</span>
-                </div>
-
+              <div className="space-y-4 pt-6 border-t border-white/[0.08]">
                 <div>
-                  <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                    Project Description & Objectives <span className="text-red-400">*</span>
+                  <label htmlFor="brief-desc" className="block text-xs text-[#a1a1a6] mb-1.5">
+                    Project description *
                   </label>
                   <textarea
+                    id="brief-desc"
                     required
-                    rows={6}
+                    rows={5}
                     value={formData.description}
                     onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                    placeholder="Tell us about what you want to build, the key problems to solve, target audience, and primary objectives..."
-                    className="w-full px-4 py-3 bg-black border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-white text-sm transition-colors resize-none"
+                    placeholder="Tell us what you want to build, your audience, and your goals..."
+                    className="w-full px-4 py-3 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors resize-none"
                   />
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="brief-url" className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                      Reference Website <span className="text-neutral-400">(Optional)</span>
+                    <label htmlFor="brief-url" className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Reference website (optional)
                     </label>
                     <input
                       id="brief-url"
@@ -422,13 +395,13 @@ function StartProjectForm() {
                       value={formData.referenceUrl}
                       onChange={(e) => setFormData({ ...formData, referenceUrl: e.target.value })}
                       placeholder="https://example.com"
-                      className="w-full px-4 py-3 bg-black border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-white text-sm transition-colors"
+                      className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
                     />
                   </div>
 
                   <div>
-                    <label htmlFor="brief-notes" className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                      Additional Notes <span className="text-neutral-400">(Optional)</span>
+                    <label htmlFor="brief-notes" className="block text-xs text-[#a1a1a6] mb-1.5">
+                      Additional notes (optional)
                     </label>
                     <input
                       id="brief-notes"
@@ -438,32 +411,32 @@ function StartProjectForm() {
                       value={formData.additionalRequirements}
                       onChange={(e) => setFormData({ ...formData, additionalRequirements: e.target.value })}
                       placeholder="e.g. Existing brand assets available"
-                      className="w-full px-4 py-3 bg-black border border-neutral-800 text-white placeholder-neutral-600 focus:outline-none focus:border-white text-sm transition-colors"
+                      className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
                     />
                   </div>
                 </div>
               </div>
 
               {/* Submit CTA */}
-              <div className="pt-6 border-t border-neutral-900 space-y-4">
+              <div className="pt-4 border-t border-white/[0.08] space-y-4">
                 <button
                   type="submit"
                   disabled={status === 'loading'}
-                  className="w-full inline-flex items-center justify-center gap-3 px-8 py-4 bg-white text-black hover:bg-neutral-200 transition-colors text-xs font-mono uppercase tracking-wider font-semibold disabled:opacity-50 shadow-2xl"
+                  className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-sm font-medium disabled:opacity-50 active:scale-[0.99]"
                 >
                   {status === 'loading' ? (
-                    <span>Sending Brief for Quotation...</span>
+                    <span>Sending inquiry…</span>
                   ) : (
                     <>
-                      <span>Send Brief for Quotation</span>
-                      <ArrowRight className="w-4 h-4" />
+                      <span>Send inquiry</span>
+                      <ArrowRightSymbol className="w-4 h-4" />
                     </>
                   )}
                 </button>
 
-                <div className="flex items-center justify-center gap-2 text-xs font-mono text-neutral-400">
-                  <ShieldCheck className="w-3.5 h-3.5 text-neutral-400" />
-                  <span>Strict Confidentiality • No Spam • Direct Founder Review</span>
+                <div className="flex items-center justify-center gap-2 text-xs font-mono text-[#85858b]">
+                  <ShieldSealSymbol className="w-3.5 h-3.5 text-[#34d399]" />
+                  <span>Direct founder review within 24–48 hours</span>
                 </div>
               </div>
             </form>
@@ -476,7 +449,7 @@ function StartProjectForm() {
 
 export default function StartProjectPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen pt-32 text-center text-xs font-mono text-neutral-400">Loading intake form...</div>}>
+    <Suspense fallback={<div className="min-h-screen pt-32 text-center text-xs font-mono text-[#85858b]">Loading form…</div>}>
       <StartProjectForm />
     </Suspense>
   );
