@@ -1,11 +1,24 @@
 import { NextResponse } from 'next/server';
-import { getApprovedReviews, saveClientReview } from '@/lib/review-store';
+import {
+  checkDiscountByEmail,
+  getApprovedReviews,
+  saveClientReview,
+} from '@/lib/review-store';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-export async function GET() {
+export async function GET(request: Request) {
   try {
+    const { searchParams } = new URL(request.url);
+    const emailParam = searchParams.get('email');
+
+    // If checking reviewer 10% discount eligibility by email
+    if (emailParam) {
+      const discountStatus = await checkDiscountByEmail(emailParam);
+      return NextResponse.json(discountStatus);
+    }
+
     const reviews = await getApprovedReviews();
     const count = reviews.length;
     const averageRating =
@@ -32,10 +45,22 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { name, rating, comment, company, role, packageName } = body || {};
+    const { name, email, rating, comment, company, role, packageName } = body || {};
 
     if (!name || typeof name !== 'string' || !name.trim()) {
       return NextResponse.json({ error: 'Name is required.' }, { status: 400 });
+    }
+
+    if (
+      !email ||
+      typeof email !== 'string' ||
+      email.trim().length > 254 ||
+      !/^\S+@\S+\.\S+$/.test(email.trim())
+    ) {
+      return NextResponse.json(
+        { error: 'A valid Email ID is required to unlock your 10% review discount.' },
+        { status: 400 }
+      );
     }
 
     if (!comment || typeof comment !== 'string' || !comment.trim()) {
@@ -47,8 +72,10 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Rating must be between 1 and 5 stars.' }, { status: 400 });
     }
 
+    const normalizedEmail = email.trim().toLowerCase().slice(0, 254);
     const saved = await saveClientReview({
       name: name.slice(0, 80),
+      email: normalizedEmail,
       rating: numericRating,
       comment: comment.slice(0, 1000),
       company: typeof company === 'string' ? company.slice(0, 80) : '',
@@ -56,10 +83,18 @@ export async function POST(request: Request) {
       packageName: typeof packageName === 'string' ? packageName.slice(0, 80) : 'Bespoke Web Design',
     });
 
+    const { email: _omitEmail, ...publicReview } = saved;
+
     return NextResponse.json({
       success: true,
-      review: saved,
-      message: 'Thank you! Your review is now live on our website.',
+      review: publicReview,
+      discount: {
+        code: saved.discountCode || 'REVIEW10',
+        percent: saved.discountPercent || 10,
+        email: normalizedEmail,
+        name: saved.name,
+      },
+      message: 'Thank you! Your review is live and your 10% cart discount (REVIEW10) is unlocked.',
     });
   } catch (error) {
     console.error('[SWD_REVIEWS_POST_ERROR]', error);

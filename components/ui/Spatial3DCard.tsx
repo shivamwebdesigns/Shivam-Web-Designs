@@ -7,6 +7,7 @@ interface Spatial3DCardProps {
   className?: string;
   intensity?: number;
   glowColor?: 'emerald' | 'white';
+  borderBeam?: boolean;
   as?: 'div' | 'article';
   id?: string;
   style?: React.CSSProperties;
@@ -22,6 +23,7 @@ export function Spatial3DCard({
   className = '',
   intensity = 7,
   glowColor = 'white',
+  borderBeam = false,
   as: Component = 'div',
   id,
   style,
@@ -73,7 +75,7 @@ export function Spatial3DCard({
 
   const glareGradient =
     glowColor === 'emerald'
-      ? 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.12), transparent 60%)'
+      ? 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(52, 211, 153, 0.14), transparent 60%)'
       : 'radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.08), transparent 60%)';
 
   return (
@@ -85,12 +87,15 @@ export function Spatial3DCard({
       style={{
         transform:
           'perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px))',
-        transition: 'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease',
+        transition:
+          'transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease, box-shadow 0.3s ease',
         transformStyle: 'preserve-3d',
         willChange: 'transform',
         ...style,
       }}
-      className={`relative overflow-hidden transform-gpu active:scale-[0.985] ${className}`}
+      className={`relative overflow-hidden transform-gpu active:scale-[0.985] ${
+        borderBeam ? 'border-beam-card' : ''
+      } ${className}`}
     >
       {/* Dynamic Cursor Specular Glint */}
       <div

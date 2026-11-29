@@ -15,6 +15,7 @@ import {
 import type { ClientReview } from '@/lib/review-store';
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
+import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 export function LiveReviewsSection() {
   const [reviews, setReviews] = useState<ClientReview[]>([]);
@@ -26,11 +27,12 @@ export function LiveReviewsSection() {
 
   // New review form state
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
-  const [packageName, setPackageName] = useState('Growth Website Package');
+  const [packageName, setPackageName] = useState('Growth Website Package (₹1,998)');
   const [formError, setFormError] = useState('');
 
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -84,6 +86,10 @@ export function LiveReviewsSection() {
       setFormError('Please enter your name.');
       return;
     }
+    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setFormError('Please enter a valid Email ID to unlock your 10% cart discount.');
+      return;
+    }
     if (!comment.trim()) {
       setFormError('Please enter your review feedback.');
       return;
@@ -98,6 +104,7 @@ export function LiveReviewsSection() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          email: email.trim().toLowerCase(),
           company: company.trim(),
           role: role.trim(),
           rating,
@@ -106,24 +113,32 @@ export function LiveReviewsSection() {
         }),
       });
 
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        throw new Error('Failed to submit review');
+        throw new Error(data.error || 'Failed to submit review');
       }
 
+      unlockLocalReviewDiscount({
+        code: data.discount?.code || 'REVIEW10',
+        percent: data.discount?.percent || 10,
+        email: email.trim().toLowerCase(),
+        name: name.trim(),
+      });
+
       setSubmitSuccess(true);
-      window.dispatchEvent(new CustomEvent('swd-review-submitted'));
       await fetchReviews();
 
       setTimeout(() => {
         setIsModalOpen(false);
         setSubmitSuccess(false);
         setName('');
+        setEmail('');
         setCompany('');
         setRole('');
         setComment('');
-      }, 1800);
-    } catch {
-      setFormError('Failed to publish review. Please try again.');
+      }, 2200);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : 'Failed to publish review. Please try again.');
     } finally {
       setSubmitting(false);
     }
@@ -322,9 +337,9 @@ export function LiveReviewsSection() {
                 <div className="w-12 h-12 rounded-full bg-emerald-950 border border-emerald-500/50 text-emerald-400 flex items-center justify-center mx-auto">
                   <Check className="w-6 h-6 text-emerald-400" />
                 </div>
-                <h4 className="text-lg font-bold text-white">Review Published Live!</h4>
+                <h4 className="text-lg font-bold text-white">Review Published · 10% Off Unlocked!</h4>
                 <p className="text-xs text-neutral-400">
-                  Thank you for supporting independent web engineering craft.
+                  Your 10% cart discount (<span className="text-emerald-400 font-mono">REVIEW10</span>) is now active for your email.
                 </p>
               </div>
             ) : (
@@ -336,19 +351,19 @@ export function LiveReviewsSection() {
                 )}
 
                 {/* Rating Stars Selection (Interactive CSS Star Radio Pattern) */}
-                <div>
-                  <label className="block text-xs font-mono text-neutral-400 uppercase tracking-wider mb-2">
-                    Rating (1–5 Stars)
-                  </label>
-                  <div className="flex items-center gap-3">
-                    <StarRadioRating value={rating} onChange={setRating} name="modal-rate" />
-                    <span className="text-xs font-mono text-neutral-400">
-                      {rating} of 5 Stars
+                <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-neutral-900">
+                  <div>
+                    <label className="block text-xs font-mono text-neutral-400 uppercase tracking-wider mb-1">
+                      Rating (1–5 Stars)
+                    </label>
+                    <span className="text-[11px] font-mono text-emerald-400">
+                      ★ Unlocks 10% Cart Discount
                     </span>
                   </div>
+                  <StarRadioRating value={rating} onChange={setRating} name="modal-rate" />
                 </div>
 
-                {/* Name & Company */}
+                {/* Name & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1">
@@ -365,6 +380,23 @@ export function LiveReviewsSection() {
                   </div>
                   <div>
                     <label className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1">
+                      Email ID (10% Off) *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@company.com"
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-xs font-mono placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500"
+                    />
+                  </div>
+                </div>
+
+                {/* Company & Role */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1">
                       Company / Organization
                     </label>
                     <input
@@ -375,10 +407,6 @@ export function LiveReviewsSection() {
                       className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-xs font-mono placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
-                </div>
-
-                {/* Role & Commission Package */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
                     <label className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1">
                       Role / Title
@@ -391,22 +419,24 @@ export function LiveReviewsSection() {
                       className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-xs font-mono placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500"
                     />
                   </div>
-                  <div>
-                    <label className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1">
-                      Package / Project
-                    </label>
-                    <select
-                      value={packageName}
-                      onChange={(e) => setPackageName(e.target.value)}
-                      className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
-                    >
-                      <option value="Starter Flagship (₹499)">Starter Flagship (₹499)</option>
-                      <option value="Growth Website Package (₹999)">Growth Website Package (₹999)</option>
-                      <option value="Pro Website Bundle (₹1,499)">Pro Website Bundle (₹1,499)</option>
-                      <option value="Spatial 3D Business Card">Spatial 3D Business Card</option>
-                      <option value="Custom Enterprise Commission">Custom Enterprise Commission</option>
-                    </select>
-                  </div>
+                </div>
+
+                {/* Commission Package */}
+                <div>
+                  <label className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1">
+                    Package / Project
+                  </label>
+                  <select
+                    value={packageName}
+                    onChange={(e) => setPackageName(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-xs font-mono focus:outline-none focus:border-emerald-500"
+                  >
+                    <option value="Starter Flagship (₹998)">Starter Flagship (₹998)</option>
+                    <option value="Growth Website Package (₹1,998)">Growth Website Package (₹1,998)</option>
+                    <option value="Pro Website Bundle (₹2,998)">Pro Website Bundle (₹2,998)</option>
+                    <option value="Spatial 3D Business Card">Spatial 3D Business Card</option>
+                    <option value="Custom Enterprise Commission">Custom Enterprise Commission</option>
+                  </select>
                 </div>
 
                 {/* Review Text */}

@@ -3,6 +3,9 @@ import { FieldValue, getFirebaseAdminDb } from '@/lib/firebase/admin';
 export interface ClientReview {
   id: string;
   name: string;
+  email?: string;
+  discountCode?: string;
+  discountPercent?: number;
   company?: string;
   role?: string;
   rating: number; // 1 to 5
@@ -17,6 +20,9 @@ const INITIAL_REVIEWS: ClientReview[] = [
   {
     id: 'rev-init-1',
     name: 'Aarav Mehta',
+    email: 'aarav@solaria.ai',
+    discountCode: 'REVIEW10',
+    discountPercent: 10,
     company: 'Solaria AI',
     role: 'Founder & CEO',
     rating: 5,
@@ -29,6 +35,9 @@ const INITIAL_REVIEWS: ClientReview[] = [
   {
     id: 'rev-init-2',
     name: 'Elena Rostova',
+    email: 'elena@vanguardcap.co',
+    discountCode: 'REVIEW10',
+    discountPercent: 10,
     company: 'Vanguard Capital',
     role: 'Managing Partner',
     rating: 5,
@@ -41,6 +50,9 @@ const INITIAL_REVIEWS: ClientReview[] = [
   {
     id: 'rev-init-3',
     name: 'Devansh Parekh',
+    email: 'devansh@kronolabs.io',
+    discountCode: 'REVIEW10',
+    discountPercent: 10,
     company: 'Krono Labs',
     role: 'Product Lead',
     rating: 5,
@@ -53,6 +65,9 @@ const INITIAL_REVIEWS: ClientReview[] = [
   {
     id: 'rev-init-4',
     name: 'Sarah Jenkins',
+    email: 'sarah@monochrome.studio',
+    discountCode: 'REVIEW10',
+    discountPercent: 10,
     company: 'Atelier Monochrome',
     role: 'Creative Director',
     rating: 5,
@@ -67,39 +82,47 @@ const INITIAL_REVIEWS: ClientReview[] = [
 // In-memory cache to ensure instant live fallback if Firestore is momentarily unreachable
 let inMemoryReviews: ClientReview[] = [...INITIAL_REVIEWS];
 
-export async function getApprovedReviews(): Promise<ClientReview[]> {
+function mapDocToReview(doc: FirebaseFirestore.QueryDocumentSnapshot): ClientReview {
+  const data = doc.data();
+  let createdAtIso = new Date().toISOString();
+  if (data.createdAt?.toDate) {
+    createdAtIso = data.createdAt.toDate().toISOString();
+  } else if (typeof data.createdAt === 'string') {
+    createdAtIso = data.createdAt;
+  }
+
+  return {
+    id: doc.id,
+    name: data.name || 'Anonymous Client',
+    email: typeof data.email === 'string' ? data.email : undefined,
+    discountCode: typeof data.discountCode === 'string' ? data.discountCode : 'REVIEW10',
+    discountPercent: typeof data.discountPercent === 'number' ? data.discountPercent : 10,
+    company: data.company || '',
+    role: data.role || '',
+    rating: Number(data.rating) || 5,
+    comment: data.comment || '',
+    packageName: data.packageName || 'Bespoke Web Design',
+    verified: data.verified !== false,
+    createdAt: createdAtIso,
+  };
+}
+
+function stripPrivateFields(review: ClientReview): ClientReview {
+  const { email: _omitEmail, ...publicReview } = review;
+  return publicReview;
+}
+
+export async function getAllReviewsAdmin(): Promise<ClientReview[]> {
   try {
     const db = getFirebaseAdminDb();
     const snapshot = await db
       .collection('reviews')
       .orderBy('createdAt', 'desc')
-      .limit(50)
+      .limit(100)
       .get();
 
     if (!snapshot.empty) {
-      const dbReviews: ClientReview[] = snapshot.docs.map((doc) => {
-        const data = doc.data();
-        let createdAtIso = new Date().toISOString();
-        if (data.createdAt?.toDate) {
-          createdAtIso = data.createdAt.toDate().toISOString();
-        } else if (typeof data.createdAt === 'string') {
-          createdAtIso = data.createdAt;
-        }
-
-        return {
-          id: doc.id,
-          name: data.name || 'Anonymous Client',
-          company: data.company || '',
-          role: data.role || '',
-          rating: Number(data.rating) || 5,
-          comment: data.comment || '',
-          packageName: data.packageName || 'Bespoke Web Design',
-          verified: data.verified !== false,
-          createdAt: createdAtIso,
-        };
-      });
-
-      // Combine with initial baseline reviews if fewer than initial
+      const dbReviews = snapshot.docs.map(mapDocToReview);
       const existingIds = new Set(dbReviews.map((r) => r.id));
       const merged = [
         ...dbReviews,
@@ -109,23 +132,33 @@ export async function getApprovedReviews(): Promise<ClientReview[]> {
       return merged;
     }
   } catch (error) {
-    console.warn('[SWD_REVIEWS_FIRESTORE_READ_FALLBACK]', error);
+    console.warn('[SWD_REVIEWS_ADMIN_READ_FALLBACK]', error);
   }
 
   return inMemoryReviews;
 }
 
+export async function getApprovedReviews(): Promise<ClientReview[]> {
+  const all = await getAllReviewsAdmin();
+  return all.slice(0, 50).map(stripPrivateFields);
+}
+
 export async function saveClientReview(input: {
   name: string;
+  email: string;
   company?: string;
   role?: string;
   rating: number;
   comment: string;
   packageName?: string;
 }): Promise<ClientReview> {
+  const normalizedEmail = input.email.trim().toLowerCase();
   const newReview: ClientReview = {
     id: `rev-${Date.now()}-${Math.random().toString(36).substring(2, 7)}`,
     name: input.name.trim(),
+    email: normalizedEmail,
+    discountCode: 'REVIEW10',
+    discountPercent: 10,
     company: input.company?.trim() || '',
     role: input.role?.trim() || '',
     rating: Math.min(Math.max(Math.round(input.rating), 1), 5),
@@ -149,6 +182,53 @@ export async function saveClientReview(input: {
   // Prepend to in-memory list so it reflects immediately
   inMemoryReviews = [newReview, ...inMemoryReviews.filter((r) => r.id !== newReview.id)];
   return newReview;
+}
+
+export async function checkDiscountByEmail(email: string): Promise<{
+  eligible: boolean;
+  code: string;
+  percent: number;
+  reviewerName?: string;
+}> {
+  const normalized = email.trim().toLowerCase();
+  if (!normalized) {
+    return { eligible: false, code: 'REVIEW10', percent: 0 };
+  }
+
+  try {
+    const db = getFirebaseAdminDb();
+    const snapshot = await db
+      .collection('reviews')
+      .where('email', '==', normalized)
+      .limit(1)
+      .get();
+
+    if (!snapshot.empty) {
+      const docData = snapshot.docs[0].data();
+      return {
+        eligible: true,
+        code: typeof docData.discountCode === 'string' ? docData.discountCode : 'REVIEW10',
+        percent: typeof docData.discountPercent === 'number' ? docData.discountPercent : 10,
+        reviewerName: typeof docData.name === 'string' ? docData.name : undefined,
+      };
+    }
+  } catch (error) {
+    console.warn('[SWD_REVIEWS_DISCOUNT_CHECK_FALLBACK]', error);
+  }
+
+  const localMatch = inMemoryReviews.find(
+    (r) => r.email?.trim().toLowerCase() === normalized
+  );
+  if (localMatch) {
+    return {
+      eligible: true,
+      code: localMatch.discountCode || 'REVIEW10',
+      percent: localMatch.discountPercent || 10,
+      reviewerName: localMatch.name,
+    };
+  }
+
+  return { eligible: false, code: 'REVIEW10', percent: 0 };
 }
 
 export async function deleteClientReviewAdmin(reviewId: string): Promise<boolean> {

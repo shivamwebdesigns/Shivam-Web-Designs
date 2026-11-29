@@ -15,7 +15,7 @@ function StartProjectForm() {
     company: '',
     projectType: initialService || 'Website Design',
     customProjectType: '',
-    budget: '₹2,000 – ₹3,000',
+    budget: '₹4,000 – ₹6,000',
     timeline: '1 Month',
     description: '',
     referenceUrl: '',
@@ -39,11 +39,11 @@ function StartProjectForm() {
   ];
 
   const budgetTiers = [
-    '₹500 – ₹1,000',
     '₹1,000 – ₹2,000',
-    '₹2,000 – ₹3,000',
-    '₹3,000 – ₹4,000',
-    '₹4,000 – ₹5,000',
+    '₹2,000 – ₹4,000',
+    '₹4,000 – ₹6,000',
+    '₹6,000 – ₹8,000',
+    '₹8,000 – ₹10,000',
   ];
 
   const timelines = [

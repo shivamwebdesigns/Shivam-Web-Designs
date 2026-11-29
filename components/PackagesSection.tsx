@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { PACKAGES, ADDONS, FAQS } from '@/data/packages';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
+import { OffersShowcase } from '@/components/OffersShowcase';
 
 interface PackagesSectionProps {
   isPage?: boolean;
@@ -117,11 +118,11 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
         <div className="max-w-3xl mb-8 sm:mb-12">
           {isPage ? (
             <h1 className="text-3xl sm:text-5xl font-light tracking-tight text-white mb-4 leading-tight">
-              Website Packages Starting at ₹499
+              Website Packages Starting at ₹998
             </h1>
           ) : (
             <h2 className="text-3xl sm:text-5xl font-light tracking-tight text-white mb-4 leading-tight">
-              Website Packages Starting at ₹499
+              Website Packages Starting at ₹998
             </h2>
           )}
           <p className="text-base sm:text-lg text-neutral-400 font-light leading-relaxed mb-4">
@@ -146,6 +147,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                   key={pkg.id}
                   as="article"
                   intensity={7}
+                  borderBeam={isSelected || isPro}
                   glowColor={isSelected || isPro ? 'emerald' : 'white'}
                   className={`relative flex flex-col rounded-2xl p-6 sm:p-7 backdrop-blur-xl ${
                     isSelected
@@ -252,6 +254,9 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
               );
             })}
           </div>
+
+          {/* Animated 10% Review Reward Offer Banner */}
+          <OffersShowcase />
 
           {!isPage ? (
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-neutral-900">

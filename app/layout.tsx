@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { MobileDock } from '@/components/MobileDock';
 import { ScrollAnimationProvider } from '@/components/ScrollAnimationProvider';
 import { ClientOverlays } from '@/components/ClientOverlays';
+import { Ambient3DStage } from '@/components/ui/Ambient3DStage';
 import { siteConfig } from '@/data/siteConfig';
 import { founderData } from '@/data/founder';
 
@@ -55,9 +56,9 @@ export const metadata: Metadata = {
     'creative agency India',
     'affordable web design India',
     '3D interactive business card',
-    'starter website package ₹499',
-    'growth website package ₹999',
-    'pro website package ₹1499',
+    'starter website package ₹998',
+    'growth website package ₹1998',
+    'pro website package ₹2998',
     'freelance web developer portfolio',
     'vibe coding studio',
     'mobile responsive web design',
@@ -206,7 +207,7 @@ export default function RootLayout({
                           name: 'Starter Package',
                           description: '1-page essential launchpad for local businesses, portfolios, and rapid online presence.',
                         },
-                        price: '499',
+                        price: '998',
                         priceCurrency: 'INR',
                       },
                       {
@@ -216,7 +217,7 @@ export default function RootLayout({
                           name: 'Growth Package',
                           description: 'Complete multi-section business flagship with high-converting sections and animations.',
                         },
-                        price: '999',
+                        price: '1998',
                         priceCurrency: 'INR',
                       },
                       {
@@ -226,7 +227,7 @@ export default function RootLayout({
                           name: 'Pro Package',
                           description: 'High-performance multi-page digital flagship with interactive 3D physics and custom sub-pages.',
                         },
-                        price: '1499',
+                        price: '2998',
                         priceCurrency: 'INR',
                       },
                     ],
@@ -280,9 +281,10 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen bg-black text-white font-sans antialiased selection:bg-white selection:text-black flex flex-col">
+        <Ambient3DStage />
         <ScrollAnimationProvider />
         <Navbar />
-        <main className="flex-1 pb-20 md:pb-0">
+        <main className="flex-1 pb-20 md:pb-0 relative z-10">
           {children}
         </main>
         <Footer />

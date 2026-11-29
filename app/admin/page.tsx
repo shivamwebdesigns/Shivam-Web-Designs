@@ -1014,6 +1014,9 @@ export default function AdminPage() {
                                 Verified Client
                               </span>
                             )}
+                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-950/60 text-emerald-300 border border-emerald-500/30">
+                              {rev.discountPercent || 10}% Off ({rev.discountCode || 'REVIEW10'})
+                            </span>
                           </div>
 
                           {/* Delete Review Button */}
@@ -1036,8 +1039,17 @@ export default function AdminPage() {
 
                         {/* Reviewer Details */}
                         <div className="flex flex-wrap items-center justify-between gap-2 pt-2 text-xs font-mono text-neutral-400 border-t border-neutral-900">
-                          <div className="flex items-center gap-2">
+                          <div className="flex flex-wrap items-center gap-2.5">
                             <span className="font-bold text-white">{rev.name}</span>
+                            {rev.email && (
+                              <a
+                                href={`mailto:${rev.email}`}
+                                className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-neutral-900 border border-neutral-800 text-emerald-400 hover:border-emerald-500/50 transition-colors"
+                              >
+                                <Mail className="w-3 h-3" />
+                                <span>{rev.email}</span>
+                              </a>
+                            )}
                             {(rev.role || rev.company) && (
                               <span className="text-neutral-500">
                                 · {[rev.role, rev.company].filter(Boolean).join(', ')}

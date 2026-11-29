@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import { verifyAdminIdToken } from '@/lib/admin-auth';
-import { deleteClientReviewAdmin, getApprovedReviews } from '@/lib/review-store';
+import { deleteClientReviewAdmin, getAllReviewsAdmin } from '@/lib/review-store';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -20,7 +20,7 @@ export async function GET(request: Request) {
       return unauthorized();
     }
 
-    const reviews = await getApprovedReviews();
+    const reviews = await getAllReviewsAdmin();
     return NextResponse.json({ reviews });
   } catch (error) {
     console.error('[SWD_ADMIN_REVIEWS_GET_ERROR]', error);

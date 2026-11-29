@@ -14,6 +14,7 @@ import {
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
+import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 const RATING_LABELS: Record<number, { label: string; tone: string }> = {
   5: { label: 'Exceptional Flagship', tone: 'text-emerald-400' },
@@ -25,9 +26,10 @@ const RATING_LABELS: Record<number, { label: string; tone: string }> = {
 
 export function ReviewUsClient() {
   const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
-  const [packageName, setPackageName] = useState('Growth Website Package (₹999)');
+  const [packageName, setPackageName] = useState('Growth Website Package (₹1,998)');
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
 
@@ -41,6 +43,10 @@ export function ReviewUsClient() {
     e.preventDefault();
     if (!name.trim()) {
       setError('Please enter your name to publish your review.');
+      return;
+    }
+    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setError('Please enter a valid Email ID to unlock your 10% cart discount.');
       return;
     }
     if (!comment.trim()) {
@@ -57,6 +63,7 @@ export function ReviewUsClient() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
+          email: email.trim().toLowerCase(),
           company: company.trim(),
           role: role.trim(),
           rating,
@@ -65,13 +72,19 @@ export function ReviewUsClient() {
         }),
       });
 
+      const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const data = await res.json().catch(() => ({}));
         throw new Error(data.error || 'Could not submit your review.');
       }
 
+      unlockLocalReviewDiscount({
+        code: data.discount?.code || 'REVIEW10',
+        percent: data.discount?.percent || 10,
+        email: email.trim().toLowerCase(),
+        name: name.trim(),
+      });
+
       setSubmitted(true);
-      window.dispatchEvent(new CustomEvent('swd-review-submitted'));
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Something went wrong. Please try again.');
     } finally {
@@ -82,6 +95,7 @@ export function ReviewUsClient() {
   const handleReset = () => {
     setSubmitted(false);
     setName('');
+    setEmail('');
     setCompany('');
     setRole('');
     setComment('');
@@ -133,23 +147,30 @@ export function ReviewUsClient() {
 
                   <div className="space-y-2">
                     <span className="text-[11px] font-mono uppercase tracking-widest text-emerald-400 font-semibold block">
-                      ✓ Published to Live Feed
+                      ✓ Published Live · 10% Off Unlocked (REVIEW10)
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-light text-white tracking-tight">
-                      Thank you for reviewing us!
+                      Thank you! Your 10% Discount is Ready.
                     </h2>
                     <p className="text-sm text-neutral-400 font-light max-w-md mx-auto">
-                      Your endorsement is now live below and on our Studio About showcase. We truly appreciate your partnership.
+                      Your endorsement is live below and <strong className="text-emerald-400">10% OFF</strong> is automatically applied to your order cart for <span className="text-white font-mono">{email}</span>.
                     </p>
                   </div>
 
                   <div className="flex flex-wrap items-center justify-center gap-3 pt-4">
                     <Link
-                      href="/about#reviews"
-                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-mono uppercase tracking-wider font-bold transition-all active:scale-95"
+                      href="/packages"
+                      className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-emerald-500 text-black hover:bg-emerald-400 text-xs font-mono uppercase tracking-wider font-bold transition-all active:scale-95 shadow-lg shadow-emerald-500/20"
                     >
-                      <span>View on About Showcase</span>
+                      <span>Apply 10% Off in Packages</span>
                       <ArrowRight className="w-3.5 h-3.5" />
+                    </Link>
+
+                    <Link
+                      href="/about#reviews"
+                      className="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-black hover:bg-neutral-200 text-xs font-mono uppercase tracking-wider font-bold transition-all active:scale-95"
+                    >
+                      <span>View About Showcase</span>
                     </Link>
 
                     <button
@@ -183,7 +204,7 @@ export function ReviewUsClient() {
                     <StarRadioRating value={rating} onChange={setRating} name="review-us-rate" />
                   </div>
 
-                  {/* Name & Company */}
+                  {/* Name & Email ID (Required to unlock 10% Cart Discount & stored in Admin) */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="rev-name" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
@@ -200,6 +221,24 @@ export function ReviewUsClient() {
                       />
                     </div>
                     <div>
+                      <label htmlFor="rev-email" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
+                        Email ID (For 10% Discount) <span className="text-red-400">*</span>
+                      </label>
+                      <input
+                        id="rev-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@company.com"
+                        className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500 transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Company & Role */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
                       <label htmlFor="rev-company" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
                         Company / Brand
                       </label>
@@ -212,10 +251,6 @@ export function ReviewUsClient() {
                         className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500 transition-colors"
                       />
                     </div>
-                  </div>
-
-                  {/* Role & Package */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="rev-role" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
                         Your Role
@@ -229,23 +264,25 @@ export function ReviewUsClient() {
                         className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm placeholder:text-neutral-600 focus:outline-none focus:border-emerald-500 transition-colors"
                       />
                     </div>
-                    <div>
-                      <label htmlFor="rev-package" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
-                        Project / Sprint Package
-                      </label>
-                      <select
-                        id="rev-package"
-                        value={packageName}
-                        onChange={(e) => setPackageName(e.target.value)}
-                        className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors"
-                      >
-                        <option value="Starter Flagship (₹499)">Starter Flagship (₹499)</option>
-                        <option value="Growth Website Package (₹999)">Growth Website Package (₹999)</option>
-                        <option value="Pro Website Bundle (₹1,499)">Pro Website Bundle (₹1,499)</option>
-                        <option value="Spatial 3D Business Card">Spatial 3D Business Card</option>
-                        <option value="Custom Enterprise Flagship">Custom Enterprise Flagship</option>
-                      </select>
-                    </div>
+                  </div>
+
+                  {/* Package */}
+                  <div>
+                    <label htmlFor="rev-package" className="block text-[11px] font-mono text-neutral-400 uppercase tracking-wider mb-1.5">
+                      Project / Sprint Package
+                    </label>
+                    <select
+                      id="rev-package"
+                      value={packageName}
+                      onChange={(e) => setPackageName(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl bg-black/70 border border-neutral-800 text-white text-sm focus:outline-none focus:border-emerald-500 transition-colors"
+                    >
+                      <option value="Starter Flagship (₹998)">Starter Flagship (₹998)</option>
+                      <option value="Growth Website Package (₹1,998)">Growth Website Package (₹1,998)</option>
+                      <option value="Pro Website Bundle (₹2,998)">Pro Website Bundle (₹2,998)</option>
+                      <option value="Spatial 3D Business Card">Spatial 3D Business Card</option>
+                      <option value="Custom Enterprise Flagship">Custom Enterprise Flagship</option>
+                    </select>
                   </div>
 
                   {/* Review Quote */}
@@ -297,6 +334,7 @@ export function ReviewUsClient() {
               <Spatial3DCard
                 intensity={10}
                 glowColor="emerald"
+                borderBeam={true}
                 className="p-7 sm:p-8 rounded-3xl bg-neutral-950 border border-neutral-800/90 shadow-2xl shadow-black flex flex-col justify-between min-h-[290px]"
               >
                 {/* Top glare beam */}

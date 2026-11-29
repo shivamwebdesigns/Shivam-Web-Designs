@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { siteConfig } from '@/data/siteConfig';
 import { StarRadioRating } from '@/components/StarRadioRating';
+import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 /**
  * Locks background page scroll while `locked` is true.
@@ -79,6 +80,7 @@ export interface OrderStatusModalProps {
   status: 'loading' | 'success' | 'cancelled';
   waUrl: string;
   clientName?: string;
+  clientEmail?: string;
   packageName?: string;
   onClose: () => void;
   onBuyAgain: () => void;
@@ -91,6 +93,7 @@ export function OrderStatusModal({
   status,
   waUrl,
   clientName = '',
+  clientEmail = '',
   packageName = 'Bespoke Web Package',
   onClose,
   onBuyAgain,
@@ -99,32 +102,65 @@ export function OrderStatusModal({
 }: OrderStatusModalProps) {
   const router = useRouter();
 
-  // Post-order review form state
+  // Post-order review form state (Name & Email fillable + synced)
+  const [reviewName, setReviewName] = useState(clientName);
+  const [reviewEmail, setReviewEmail] = useState(clientEmail);
   const [reviewRating, setReviewRating] = useState(5);
   const [reviewComment, setReviewComment] = useState('');
   const [reviewSubmitted, setReviewSubmitted] = useState(false);
   const [submittingReview, setSubmittingReview] = useState(false);
+  const [reviewError, setReviewError] = useState('');
+
+  useEffect(() => {
+    if (clientName && !reviewName) setReviewName(clientName);
+    if (clientEmail && !reviewEmail) setReviewEmail(clientEmail);
+  }, [clientName, clientEmail, reviewName, reviewEmail]);
 
   const handleSubmitReview = async () => {
-    if (!reviewComment.trim()) return;
+    const finalName = reviewName.trim();
+    const finalEmail = reviewEmail.trim().toLowerCase();
+
+    if (!finalName) {
+      setReviewError('Please enter your name.');
+      return;
+    }
+    if (!finalEmail || !/^\S+@\S+\.\S+$/.test(finalEmail)) {
+      setReviewError('Please enter a valid Email ID to unlock 10% off.');
+      return;
+    }
+    if (!reviewComment.trim()) {
+      setReviewError('Please enter your review.');
+      return;
+    }
+
+    setReviewError('');
     setSubmittingReview(true);
     try {
       const res = await fetch('/api/reviews', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          name: clientName.trim() || 'Verified Client',
+          name: finalName,
+          email: finalEmail,
           rating: reviewRating,
           comment: reviewComment.trim(),
           packageName,
         }),
       });
+      const data = await res.json().catch(() => ({}));
       if (res.ok) {
+        unlockLocalReviewDiscount({
+          code: data.discount?.code || 'REVIEW10',
+          percent: data.discount?.percent || 10,
+          email: finalEmail,
+          name: finalName,
+        });
         setReviewSubmitted(true);
-        window.dispatchEvent(new CustomEvent('swd-review-submitted'));
+      } else {
+        setReviewError(data.error || 'Could not publish review.');
       }
-    } catch (err) {
-      console.warn('Failed to submit post-order review', err);
+    } catch {
+      setReviewError('Network error submitting review.');
     } finally {
       setSubmittingReview(false);
     }
@@ -252,27 +288,49 @@ export function OrderStatusModal({
             <div className="p-4 sm:p-5 rounded-2xl bg-neutral-900/70 border border-neutral-800 text-left space-y-3 shadow-inner">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono uppercase tracking-widest text-emerald-400 font-semibold block">
-                  ★ Rate Your Experience
+                  ★ Rate &amp; Unlock 10% Off Next Order
                 </span>
                 <span className="text-[10px] font-mono text-neutral-500">Live Studio Feed</span>
               </div>
               <p className="text-xs text-neutral-300 font-light">
-                Leave a quick review. It will be published live to our studio wall instantly!
+                Leave a quick review with your Email ID to unlock <strong className="text-emerald-400">10% OFF (REVIEW10)</strong> in your cart!
               </p>
 
               {reviewSubmitted ? (
                 <div className="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-mono flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400 flex-shrink-0" />
-                  <span>✓ Review published live! Thank you for your feedback.</span>
+                  <span>✓ Review live! 10% Discount (REVIEW10) unlocked for {reviewEmail}.</span>
                 </div>
               ) : (
-                <div className="space-y-3 pt-1">
+                <div className="space-y-2.5 pt-1">
+                  {reviewError && (
+                    <p className="text-[11px] font-mono text-rose-400">{reviewError}</p>
+                  )}
+
                   {/* Star Rating Selection (Interactive CSS Star Radio Pattern) */}
                   <div className="flex items-center gap-3">
                     <StarRadioRating value={reviewRating} onChange={setReviewRating} name="order-rate" />
                     <span className="text-xs font-mono text-neutral-400">
                       {reviewRating} of 5 Stars
                     </span>
+                  </div>
+
+                  {/* Name & Email Inputs */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <input
+                      type="text"
+                      value={reviewName}
+                      onChange={(e) => setReviewName(e.target.value)}
+                      placeholder="Your Name *"
+                      className="w-full px-3 py-2 rounded-xl bg-black/60 border border-neutral-800 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500 font-mono"
+                    />
+                    <input
+                      type="email"
+                      value={reviewEmail}
+                      onChange={(e) => setReviewEmail(e.target.value)}
+                      placeholder="Email ID (10% Off) *"
+                      className="w-full px-3 py-2 rounded-xl bg-black/60 border border-neutral-800 text-xs text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-500 font-mono"
+                    />
                   </div>
 
                   {/* Comment input */}
@@ -295,7 +353,7 @@ export function OrderStatusModal({
                     ) : (
                       <>
                         <Send className="w-3.5 h-3.5 text-emerald-400" />
-                        <span>Publish Review Live</span>
+                        <span>Publish Review &amp; Unlock 10% Off</span>
                       </>
                     )}
                   </button>

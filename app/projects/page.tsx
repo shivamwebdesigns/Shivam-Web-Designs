@@ -81,7 +81,7 @@ export default function ProjectsPage() {
                 <ShieldCheck className="w-5 h-5 text-white mb-1" />
                 <span className="text-sm font-bold text-white block">Transparent Milestones</span>
                 <p className="text-xs text-neutral-400 leading-relaxed font-light">
-                  Fixed pricing starting from ₹499 with clear deliverables, guaranteed timelines, and zero surprises.
+                  Fixed pricing starting from ₹998 with clear deliverables, guaranteed timelines, and zero surprises.
                 </p>
               </div>
             </div>
@@ -93,7 +93,7 @@ export default function ProjectsPage() {
               Ready to engineer your website?
             </h2>
             <p className="text-xs sm:text-sm text-neutral-400 max-w-lg mx-auto leading-relaxed font-light">
-              Explore our fixed-price transparent packages starting from ₹499 or submit a custom project brief.
+              Explore our fixed-price transparent packages starting from ₹998 or submit a custom project brief.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link

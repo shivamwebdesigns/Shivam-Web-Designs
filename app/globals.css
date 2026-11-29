@@ -166,6 +166,41 @@
   }
 }
 
+@keyframes borderBeamSpin {
+  0% {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.border-beam-card::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg 290deg,
+    rgba(52, 211, 153, 0.45) 330deg,
+    rgba(255, 255, 255, 0.5) 350deg,
+    transparent 360deg
+  );
+  animation: borderBeamSpin 6.5s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  -webkit-mask-composite: xor;
+  padding: 1px;
+  border-radius: inherit;
+}
+
 /* Silky GPU Keyframes with iOS-Style Spring Physics */
 @keyframes fadeIn {
   from {

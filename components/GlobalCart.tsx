@@ -11,9 +11,16 @@ import {
   Trash2,
   ChevronDown,
   Check,
+  Sparkles,
+  Tag,
 } from 'lucide-react';
 import { PACKAGES, ADDONS, AddonItem } from '@/data/packages';
 import { OrderStatusModal } from '@/components/OrderStatusModal';
+import {
+  getLocalReviewDiscount,
+  unlockLocalReviewDiscount,
+  type ReviewDiscountInfo,
+} from '@/lib/review-discount';
 
 const fmt = (num: number) =>
   new Intl.NumberFormat('en-IN', {
@@ -37,7 +44,44 @@ export function GlobalCart() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [canScrollDown, setCanScrollDown] = useState(false);
   const [rememberDetails, setRememberDetails] = useState(true);
+  const [reviewDiscount, setReviewDiscount] = useState<ReviewDiscountInfo | null>(null);
   const scrollBodyRef = useRef<HTMLDivElement>(null);
+
+  /* ── Sync 10% Review Discount Reward ── */
+  useEffect(() => {
+    setReviewDiscount(getLocalReviewDiscount());
+    const onDiscountUnlock = () => setReviewDiscount(getLocalReviewDiscount());
+    window.addEventListener('swd-discount-unlocked', onDiscountUnlock);
+    return () => window.removeEventListener('swd-discount-unlocked', onDiscountUnlock);
+  }, []);
+
+  /* ── Verify 10% Review Discount automatically when user types a valid email ── */
+  useEffect(() => {
+    const email = clientEmail.trim().toLowerCase();
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) return;
+    if (reviewDiscount && reviewDiscount.email === email) return;
+
+    const timer = setTimeout(async () => {
+      try {
+        const res = await fetch(`/api/reviews?email=${encodeURIComponent(email)}`, {
+          cache: 'no-store',
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (data.eligible && data.percent > 0) {
+            unlockLocalReviewDiscount({
+              code: data.code || 'REVIEW10',
+              percent: data.percent,
+              email,
+              name: data.reviewerName || clientName,
+            });
+          }
+        }
+      } catch (_) {}
+    }, 450);
+
+    return () => clearTimeout(timer);
+  }, [clientEmail, clientName, reviewDiscount]);
 
   /* ── Sync cart from localStorage ── */
   const syncCartFromStorage = () => {
@@ -142,23 +186,41 @@ export function GlobalCart() {
     };
   }, [cartOpen, checkScroll, selectedPkg, addons]);
 
-  /* ── Calculations ── */
+  /* ── Calculations (with 10% Review Discount) ── */
   const calc = useMemo(() => {
     const pkgItem = PACKAGES.find((p) => p.id === selectedPkg);
-    let totalOneTime = pkgItem?.price || 0;
-    let monthly = 0;
+    let subtotalOneTime = pkgItem?.price || 0;
+    let rawMonthly = 0;
     const activeAddons: { item: AddonItem; qty: number }[] = [];
     ADDONS.forEach((addon) => {
       const qty = addons[addon.id] || 0;
       if (qty > 0) {
         activeAddons.push({ item: addon, qty });
-        if (addon.monthly) monthly += addon.price * qty;
-        else totalOneTime += addon.price * qty;
+        if (addon.monthly) rawMonthly += addon.price * qty;
+        else subtotalOneTime += addon.price * qty;
       }
     });
+
+    const discountPercent = reviewDiscount ? reviewDiscount.percent : 0;
+    const discountAmount =
+      discountPercent > 0 ? Math.round(subtotalOneTime * (discountPercent / 100)) : 0;
+    const totalOneTime = Math.max(0, subtotalOneTime - discountAmount);
+    const monthlyDiscount =
+      discountPercent > 0 ? Math.round(rawMonthly * (discountPercent / 100)) : 0;
+    const monthly = Math.max(0, rawMonthly - monthlyDiscount);
     const itemCount = (pkgItem ? 1 : 0) + activeAddons.reduce((s, a) => s + a.qty, 0);
-    return { pkgItem, totalOneTime, monthly, activeAddons, itemCount };
-  }, [selectedPkg, addons]);
+
+    return {
+      pkgItem,
+      subtotalOneTime,
+      discountPercent,
+      discountAmount,
+      totalOneTime,
+      monthly,
+      activeAddons,
+      itemCount,
+    };
+  }, [selectedPkg, addons, reviewDiscount]);
 
   /* ── Cart mutations ── */
   const persist = (pkg: string | null, add: Record<string, number>) => {
@@ -235,7 +297,11 @@ export function GlobalCart() {
     if (clientEmail) lines.push(`Client Email: ${clientEmail}`);
     if (clientPhone) lines.push(`Client Phone/WA: ${clientPhone}`);
     if (existingSite) lines.push(`Existing Website: ${existingSite}`);
-    lines.push('', `Estimated Total: ${fmt(calc.totalOneTime)}${calc.monthly > 0 ? ` + ${fmt(calc.monthly)} / month` : ''}`);
+    if (calc.discountPercent > 0) {
+      lines.push('', `Subtotal: ${fmt(calc.subtotalOneTime)}`);
+      lines.push(`Offer Applied: ${calc.discountPercent}% Review Discount (${reviewDiscount?.code || 'REVIEW10'}) -> -${fmt(calc.discountAmount)}`);
+    }
+    lines.push('', `Final Estimated Total: ${fmt(calc.totalOneTime)}${calc.monthly > 0 ? ` + ${fmt(calc.monthly)} / month` : ''}`);
     lines.push('', 'Please confirm and share the next steps.');
     return lines.join('\n');
   };
@@ -278,7 +344,13 @@ export function GlobalCart() {
     try {
       await fetch('/api/contact', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, phone, subject: `[Package Order] ${calc.pkgItem ? `${calc.pkgItem.name} Package` : 'Add-ons Only'} (${fmt(calc.totalOneTime)}) - ${name}`, message: orderText }),
+        body: JSON.stringify({
+          name,
+          email,
+          phone,
+          subject: `[Package Order] ${calc.pkgItem ? `${calc.pkgItem.name} Package` : 'Add-ons Only'} (${fmt(calc.totalOneTime)}${calc.discountPercent > 0 ? ' · 10% Review Discount Applied' : ''}) - ${name}`,
+          message: orderText,
+        }),
       });
     } catch (_) { }
     setTimeout(() => {
@@ -469,6 +541,66 @@ export function GlobalCart() {
               </div>
             )}
 
+            {/* ── Animated 10% Review Reward Offer Card ── */}
+            {calc.itemCount > 0 && (
+              <div
+                className={`relative overflow-hidden rounded-2xl border p-3.5 transition-all duration-300 ${
+                  calc.discountPercent > 0
+                    ? 'bg-emerald-950/35 border-emerald-500/45 shadow-lg shadow-emerald-950/20'
+                    : 'bg-neutral-900/50 border-neutral-800/80 hover:border-emerald-500/40'
+                }`}
+              >
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                />
+                {calc.discountPercent > 0 ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center flex-shrink-0 text-emerald-400">
+                        <Tag className="w-4 h-4" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-mono font-bold text-emerald-400 uppercase tracking-wider flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                          {calc.discountPercent}% Review Offer Active ({reviewDiscount?.code || 'REVIEW10'})
+                        </span>
+                        <span className="text-[10px] font-mono text-neutral-400 block truncate mt-0.5">
+                          Unlocked for {reviewDiscount?.email}
+                        </span>
+                      </div>
+                    </div>
+                    <span className="text-xs font-mono font-extrabold text-emerald-400 flex-shrink-0">
+                      -{fmt(calc.discountAmount)}
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <div className="w-8 h-8 rounded-xl bg-neutral-950 border border-neutral-800 flex items-center justify-center flex-shrink-0 text-emerald-400">
+                        <Sparkles className="w-4 h-4 animate-pulse" />
+                      </div>
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-mono font-bold text-white block">
+                          Get <span className="text-emerald-400">10% OFF</span> instantly
+                        </span>
+                        <span className="text-[10px] font-mono text-neutral-400 block truncate mt-0.5">
+                          Submit a quick review with your Email ID
+                        </span>
+                      </div>
+                    </div>
+                    <Link
+                      href="/review-us"
+                      onClick={() => setCartOpen(false)}
+                      className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-mono text-[10px] font-bold uppercase tracking-wider flex-shrink-0 transition-all active:scale-95"
+                    >
+                      Review Us →
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+
             {/* ── Client Profile ── */}
             {calc.itemCount > 0 && (
               <div className="bg-neutral-900/40 border border-neutral-800/60 rounded-2xl p-3.5 sm:p-4 space-y-3">
@@ -648,14 +780,28 @@ export function GlobalCart() {
         {/* ── Drawer Footer — always visible ── */}
         {calc.itemCount > 0 && (
           <div className="flex-shrink-0 border-t border-neutral-800/80 bg-black/60 px-5 py-4 space-y-3">
-            {/* Total row */}
+            {/* Total row with transparent 10% review discount */}
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-[10px] font-mono text-neutral-600 uppercase tracking-wider block">Estimated Total</span>
-                <div className="flex items-baseline gap-1.5 mt-0.5">
+                <div className="flex items-center gap-2">
+                  <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">
+                    Estimated Total
+                  </span>
+                  {calc.discountAmount > 0 && (
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold">
+                      -{calc.discountPercent}% OFF (-{fmt(calc.discountAmount)})
+                    </span>
+                  )}
+                </div>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  {calc.discountAmount > 0 && (
+                    <span className="text-xs font-mono text-neutral-500 line-through">
+                      {fmt(calc.subtotalOneTime)}
+                    </span>
+                  )}
                   <span className="text-xl font-mono font-extrabold text-white">{fmt(calc.totalOneTime)}</span>
                   {calc.monthly > 0 && (
-                    <span className="text-[11px] font-mono text-neutral-500">+{fmt(calc.monthly)}/mo</span>
+                    <span className="text-[11px] font-mono text-neutral-400">+{fmt(calc.monthly)}/mo</span>
                   )}
                 </div>
               </div>
@@ -707,6 +853,7 @@ export function GlobalCart() {
         status={orderModalStatus}
         waUrl={waOrderUrl}
         clientName={clientName}
+        clientEmail={clientEmail}
         packageName={selectedPkg ? PACKAGES.find((p) => p.id === selectedPkg)?.name : 'Bespoke Package'}
         onClose={() => setOrderModalOpen(false)}
         onBuyAgain={() => {
