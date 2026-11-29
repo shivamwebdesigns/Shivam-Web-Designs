@@ -68,10 +68,11 @@ export const WorkingProcess: React.FC = () => {
 
   const isDrawingRef = useRef(false);
   const lastPointRef = useRef<{ x: number; y: number } | null>(null);
-  const strokeCountRef = useRef(0);
+  const scratchDistanceRef = useRef(0);
   const celebrationTriggeredRef = useRef(false);
 
   const [revealed, setRevealed] = useState(false);
+  const [fadingOut, setFadingOut] = useState(false);
   const [showPartyOverlay, setShowPartyOverlay] = useState(false);
 
   const drawFoilLayer = useCallback(() => {
@@ -243,37 +244,21 @@ export const WorkingProcess: React.FC = () => {
     };
   }, [showPartyOverlay]);
 
-  const computeScratchRatio = useCallback(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return 0;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) return 0;
-
-    const { width, height } = canvas;
-    const data = ctx.getImageData(0, 0, width, height).data;
-    const stride = 28;
-    let total = 0;
-    let cleared = 0;
-
-    for (let i = 3; i < data.length; i += 4 * stride) {
-      total++;
-      if (data[i] < 128) cleared++;
-    }
-
-    return total > 0 ? Math.round((cleared / total) * 100) : 0;
-  }, []);
-
   const triggerRevealWithParty = useCallback(() => {
-    setRevealed(true);
+    if (fadingOut || revealed) return;
+    setFadingOut(true);
     if (!celebrationTriggeredRef.current) {
       celebrationTriggeredRef.current = true;
       setShowPartyOverlay(true);
     }
-  }, []);
+    setTimeout(() => {
+      setRevealed(true);
+    }, 280);
+  }, [fadingOut, revealed]);
 
-  const scratchAt = (clientX: number, clientY: number) => {
+  const scratchAt = (clientX: number, clientY: number, pointerType: string) => {
     const canvas = canvasRef.current;
-    if (!canvas || revealed) return;
+    if (!canvas || revealed || fadingOut) return;
 
     const rect = canvas.getBoundingClientRect();
     const x = clientX - rect.left;
@@ -286,12 +271,20 @@ export const WorkingProcess: React.FC = () => {
     ctx.globalCompositeOperation = 'destination-out';
     ctx.lineCap = 'round';
     ctx.lineJoin = 'round';
-    ctx.lineWidth = rect.width < 520 ? 60 : 76;
+    ctx.lineWidth = pointerType === 'touch' ? 78 : 96;
 
     ctx.beginPath();
     if (lastPointRef.current) {
-      ctx.moveTo(lastPointRef.current.x, lastPointRef.current.y);
-      ctx.lineTo(x, y);
+      const dist = Math.hypot(x - lastPointRef.current.x, y - lastPointRef.current.y);
+      // Ignore giant pointer entry jumps (> 120px in a single frame)
+      if (dist < 120) {
+        scratchDistanceRef.current += dist;
+        ctx.moveTo(lastPointRef.current.x, lastPointRef.current.y);
+        ctx.lineTo(x, y);
+      } else {
+        ctx.moveTo(x, y);
+        ctx.lineTo(x + 0.1, y + 0.1);
+      }
     } else {
       ctx.moveTo(x, y);
       ctx.lineTo(x + 0.1, y + 0.1);
@@ -300,37 +293,41 @@ export const WorkingProcess: React.FC = () => {
     ctx.restore();
 
     lastPointRef.current = { x, y };
-    strokeCountRef.current += 1;
 
-    // A quick light scratch (>= 10%) cleanly unveils all 4 steps + triggers full-screen party burst
-    if (strokeCountRef.current % 3 === 0) {
-      const pct = computeScratchRatio();
-      if (pct >= 10) {
-        triggerRevealWithParty();
-      }
+    // A quick, light scratch immediately unveils the full steps & launches the party burst
+    const threshold = pointerType === 'touch' ? 52 : 95;
+    if (scratchDistanceRef.current >= threshold) {
+      triggerRevealWithParty();
+    }
+  };
+
+  const handlePointerEnter = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === 'mouse') {
+      lastPointRef.current = null;
+      isDrawingRef.current = true;
     }
   };
 
   const handlePointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
-    e.currentTarget.setPointerCapture(e.pointerId);
     isDrawingRef.current = true;
     lastPointRef.current = null;
-    scratchAt(e.clientX, e.clientY);
+    if (e.pointerType === 'mouse') {
+      scratchDistanceRef.current += 25;
+    }
+    scratchAt(e.clientX, e.clientY, e.pointerType);
   };
 
   const handlePointerMove = (e: React.PointerEvent<HTMLCanvasElement>) => {
+    if (e.pointerType === 'mouse') {
+      isDrawingRef.current = true;
+    }
     if (!isDrawingRef.current) return;
-    scratchAt(e.clientX, e.clientY);
+    scratchAt(e.clientX, e.clientY, e.pointerType);
   };
 
-  const handlePointerUp = () => {
-    if (!isDrawingRef.current) return;
+  const handlePointerUpOrLeave = () => {
     isDrawingRef.current = false;
     lastPointRef.current = null;
-    const pct = computeScratchRatio();
-    if (pct >= 8) {
-      triggerRevealWithParty();
-    }
   };
 
   return (
@@ -349,7 +346,9 @@ export const WorkingProcess: React.FC = () => {
         {/* Interactive Scratch Foil Container holding all 4 Process Steps */}
         <div
           ref={containerRef}
-          className="relative rounded-2xl border border-white/[0.1] bg-[#0f0f10] p-5 sm:p-8 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)]"
+          className={`relative rounded-2xl border border-white/[0.1] bg-[#0f0f10] p-5 sm:p-8 overflow-hidden shadow-[0_24px_60px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.06)] transition-[max-height] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+            revealed ? 'max-h-[1600px]' : 'max-h-[210px] sm:max-h-[420px]'
+          }`}
         >
           {/* Underlying Process Steps */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -381,12 +380,17 @@ export const WorkingProcess: React.FC = () => {
           {!revealed && (
             <canvas
               ref={canvasRef}
+              onPointerEnter={handlePointerEnter}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
-              onPointerUp={handlePointerUp}
-              onPointerCancel={handlePointerUp}
-              aria-label="Scratch across card to reveal the working process steps"
-              className="absolute inset-0 w-full h-full z-30 cursor-crosshair touch-none transition-opacity duration-500"
+              onPointerUp={handlePointerUpOrLeave}
+              onPointerCancel={handlePointerUpOrLeave}
+              onPointerLeave={handlePointerUpOrLeave}
+              style={{ touchAction: 'pan-y' }}
+              aria-label="Scratch to reveal working process steps"
+              className={`absolute inset-0 w-full h-full z-30 cursor-pointer transition-opacity duration-300 ${
+                fadingOut ? 'opacity-0 pointer-events-none' : 'opacity-100'
+              }`}
             />
           )}
         </div>
