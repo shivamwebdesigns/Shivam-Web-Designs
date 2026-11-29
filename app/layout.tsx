@@ -296,7 +296,7 @@ export default function RootLayout({
         <Ambient3DStage />
         <ScrollAnimationProvider />
         <Navbar />
-        <main className="flex-1 pb-20 md:pb-0 relative z-10">
+        <main className="flex-1 relative z-10">
           {children}
         </main>
         <Footer />
