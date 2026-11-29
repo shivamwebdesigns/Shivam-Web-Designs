@@ -11,7 +11,7 @@ import React, { useEffect, useRef, useState } from 'react';
  * - Honors prefers-reduced-motion.
  */
 export function StudioManifesto() {
-  const sectionRef = useRef<HTMLElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
   const targetProgressRef = useRef(0);
   const currentProgressRef = useRef(0);
   const [displayProgress, setDisplayProgress] = useState(0);
@@ -79,33 +79,31 @@ export function StudioManifesto() {
   }, []);
 
   return (
-    <section
+    <div
       ref={sectionRef}
       id="manifesto"
-      className="py-16 sm:py-24 bg-[#141415] border-t border-white/[0.08] relative overflow-hidden"
+      className="py-10 sm:py-16 w-full"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 w-full">
-        <div className="max-w-4xl">
-          {/* Scroll-Scrubbed Text Reveal */}
-          <h2 className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.25] sm:leading-[1.2] text-balance">
-            {words.map((word, i) => {
-              const wordStart = i / words.length;
-              const wordEnd = (i + 1) / words.length;
-              const wordProgress = Math.min(
-                Math.max((displayProgress - wordStart) / (wordEnd - wordStart), 0),
-                1
-              );
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
+        <p className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.25] sm:leading-[1.2] text-balance">
+          {words.map((word, i) => {
+            const wordStart = i / words.length;
+            const wordEnd = (i + 1) / words.length;
+            const wordProgress = Math.min(
+              Math.max((displayProgress - wordStart) / (wordEnd - wordStart), 0),
+              1
+            );
 
-              const opacity = 0.15 + 0.85 * wordProgress;
-              const blur = 6 * (1 - wordProgress);
-              const translateY = 8 * (1 - wordProgress);
-              const isAccent =
-                word.includes('hand-built') || word.includes('lightning-fast');
+            const opacity = 0.15 + 0.85 * wordProgress;
+            const blur = 6 * (1 - wordProgress);
+            const translateY = 8 * (1 - wordProgress);
+            const isAccent =
+              word.includes('hand-built') || word.includes('lightning-fast');
 
-              return (
+            return (
+              <React.Fragment key={`${word}-${i}`}>
                 <span
-                  key={`${word}-${i}`}
-                  className={`scroll-scrub-word inline-block mr-[0.28em] transform-gpu will-change-[transform,opacity,filter] ${
+                  className={`scroll-scrub-word inline-block transform-gpu will-change-[transform,opacity,filter] ${
                     wordProgress > 0.55
                       ? isAccent
                         ? 'text-[#34d399]'
@@ -120,11 +118,12 @@ export function StudioManifesto() {
                 >
                   {word}
                 </span>
-              );
-            })}
-          </h2>
-        </div>
+                {i < words.length - 1 ? ' ' : null}
+              </React.Fragment>
+            );
+          })}
+        </p>
       </div>
-    </section>
+    </div>
   );
 }
