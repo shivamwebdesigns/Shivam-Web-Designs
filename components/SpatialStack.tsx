@@ -136,7 +136,7 @@ export function SpatialStack() {
         {/* Header Row + Switcher Tabs */}
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-mono text-[#34d399] block">
+            <span className="text-xs font-mono text-[#FFFFFF] block">
               Showcase &amp; Reputation
             </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-tight">
@@ -151,7 +151,7 @@ export function SpatialStack() {
           <div
             role="tablist"
             aria-label="Work showcase categories"
-            className="inline-flex flex-wrap gap-2 p-1.5 rounded-xl bg-[#0f0f10] border border-white/[0.08] self-start lg:self-auto"
+            className="inline-flex flex-wrap gap-2 p-1.5 rounded-xl bg-[#080808] border border-white/[0.08] self-start lg:self-auto"
           >
             {showcaseItems.map((item) => {
               const isSelected = activeId === item.id;
@@ -181,7 +181,7 @@ export function SpatialStack() {
             {/* Left: Narrative & Outcomes */}
             <div className="lg:col-span-5 space-y-6">
               <div className="space-y-3">
-                <span className="text-xs font-mono text-[#34d399] block">
+                <span className="text-xs font-mono text-[#FFFFFF] block">
                   {activeItem.tag}
                 </span>
                 <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#ededed] leading-snug">
@@ -196,7 +196,7 @@ export function SpatialStack() {
               <ul className="space-y-2.5 pt-2 border-t border-white/[0.06]">
                 {activeItem.outcomes.map((point) => (
                   <li key={point} className="flex items-start gap-2.5 text-sm text-[#ededed]">
-                    <CheckSymbol className="w-4 h-4 text-[#34d399] flex-shrink-0 mt-0.5" />
+                    <CheckSymbol className="w-4 h-4 text-[#FFFFFF] flex-shrink-0 mt-0.5" />
                     <span className="text-[#a1a1a6] leading-snug">{point}</span>
                   </li>
                 ))}
@@ -231,7 +231,7 @@ export function SpatialStack() {
                 <Spatial3DCard
                   intensity={5}
                   glowColor="white"
-                  className="bg-[#0f0f10] border border-white/[0.08] rounded-2xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                  className="bg-[#080808] border border-white/[0.08] rounded-2xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
                 >
                   {/* Realistic Browser Window Header */}
                   <div className="flex items-center justify-between gap-2 pb-4 mb-6 border-b border-white/[0.06] relative z-20">
@@ -241,10 +241,10 @@ export function SpatialStack() {
                       <span className="w-2.5 h-2.5 rounded-full bg-white/15" />
                     </div>
                     <div className="flex items-center gap-2 px-3 py-1 rounded-md bg-[#19191b] border border-white/[0.06] text-xs font-mono text-[#85858b] truncate">
-                      <GlobeGridSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
+                      <GlobeGridSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                       <span className="truncate">client-flagship.studio</span>
                     </div>
-                    <span className="text-xs font-mono text-[#34d399] tabular-nums flex-shrink-0">
+                    <span className="text-xs font-mono text-[#FFFFFF] tabular-nums flex-shrink-0">
                       0.7s LCP
                     </span>
                   </div>
@@ -265,7 +265,7 @@ export function SpatialStack() {
                     </div>
 
                     <div className="p-6 rounded-xl bg-[#19191b] border border-white/[0.06] space-y-4">
-                      <span className="text-xs font-mono text-[#34d399]">
+                      <span className="text-xs font-mono text-[#FFFFFF]">
                         Strategic Capital Partner
                       </span>
                       <h4 className="text-xl sm:text-2xl font-medium text-[#ededed] leading-snug max-w-md">
@@ -281,7 +281,7 @@ export function SpatialStack() {
                     <div className="grid grid-cols-3 gap-3">
                       <div className="p-3.5 rounded-xl bg-[#141415] border border-white/[0.06]">
                         <div className="text-xs font-mono text-[#85858b]">Performance</div>
-                        <div className="text-base font-mono font-medium text-[#34d399] mt-1 tabular-nums">
+                        <div className="text-base font-mono font-medium text-[#FFFFFF] mt-1 tabular-nums">
                           99 / 100
                         </div>
                       </div>
@@ -310,7 +310,7 @@ export function SpatialStack() {
                     setIsDraggingCard(false);
                     setCardTilt(null);
                   }}
-                  className="bg-[#0f0f10] border border-white/[0.08] rounded-2xl p-8 sm:p-12 flex flex-col items-center justify-center cursor-crosshair min-h-[340px]"
+                  className="bg-[#080808] border border-white/[0.08] rounded-2xl p-8 sm:p-12 flex flex-col items-center justify-center cursor-crosshair min-h-[340px]"
                 >
                   {/* Tactile 3D Rotating Physical Card Object */}
                   <div
@@ -349,7 +349,7 @@ export function SpatialStack() {
                         </div>
                       </div>
                       <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs font-mono">
-                        <span className="text-[#34d399] inline-flex items-center gap-1">
+                        <span className="text-[#FFFFFF] inline-flex items-center gap-1">
                           <CreditCard3DSymbol className="w-3.5 h-3.5" />
                           Tap to save contact
                         </span>
@@ -370,21 +370,21 @@ export function SpatialStack() {
                 <Spatial3DCard
                   intensity={5}
                   glowColor="white"
-                  className="bg-[#0f0f10] border border-white/[0.08] rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
+                  className="bg-[#080808] border border-white/[0.08] rounded-2xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.5)]"
                 >
                   <div className="relative z-20 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
                     {/* Mobile Device View */}
                     <div className="mx-auto w-full max-w-[240px] rounded-2xl bg-[#19191b] border border-white/[0.1] p-4 space-y-4 shadow-xl">
                       <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
                         <span className="text-xs font-medium text-[#ededed] flex items-center gap-1.5">
-                          <PhoneFrameSymbol className="w-3.5 h-3.5 text-[#34d399]" />
+                          <PhoneFrameSymbol className="w-3.5 h-3.5 text-[#FFFFFF]" />
                           Mobile Funnel
                         </span>
                         <span className="text-[11px] font-mono text-[#85858b]">4G Fast</span>
                       </div>
 
                       <div className="space-y-2">
-                        <div className="text-xs font-mono text-[#34d399]">Growth Sprint</div>
+                        <div className="text-xs font-mono text-[#FFFFFF]">Growth Sprint</div>
                         <div className="text-lg font-medium text-[#ededed] tabular-nums">
                           ₹1,999 <span className="text-xs text-[#85858b] font-normal">fixed</span>
                         </div>
@@ -397,7 +397,7 @@ export function SpatialStack() {
                         <div className="h-8 rounded-lg bg-[#ededed] text-[#0f0f10] text-xs font-medium flex items-center justify-center">
                           Book This Build
                         </div>
-                        <div className="text-[11px] font-mono text-center text-[#34d399]">
+                        <div className="text-[11px] font-mono text-center text-[#FFFFFF]">
                           -10% with Review Reward
                         </div>
                       </div>
@@ -411,7 +411,7 @@ export function SpatialStack() {
                             <StarSymbol
                               key={idx}
                               filled
-                              className="w-3.5 h-3.5 text-[#34d399]"
+                              className="w-3.5 h-3.5 text-[#FFFFFF]"
                             />
                           ))}
                         </div>
@@ -419,7 +419,7 @@ export function SpatialStack() {
                           &ldquo;Our mobile bounce rate dropped from 54% to 11% in week one after launching our Next.js build.&rdquo;
                         </p>
                         <div className="flex items-center justify-center gap-1.5 text-xs font-medium text-[#ededed]">
-                          <ShieldSealSymbol className="w-3.5 h-3.5 text-[#34d399]" />
+                          <ShieldSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF]" />
                           <span>Devansh Parekh · Krono Labs</span>
                         </div>
                       </div>
@@ -433,7 +433,7 @@ export function SpatialStack() {
                         </div>
                         <Link
                           href="/review-us"
-                          className="inline-flex items-center gap-1 text-xs font-medium text-[#34d399] hover:underline"
+                          className="inline-flex items-center gap-1 text-xs font-medium text-[#FFFFFF] hover:underline"
                         >
                           <span>Reviews</span>
                           <ArrowUpRightSymbol className="w-3.5 h-3.5" />

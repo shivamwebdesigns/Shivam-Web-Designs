@@ -312,7 +312,7 @@ export default function OrdersPage() {
         <div className="w-full px-5 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Active Selection & Checkout */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-6 sm:p-8 space-y-6">
+            <div className="rounded-2xl bg-[#080808]/55 backdrop-blur-md border border-white/15 p-6 sm:p-8 space-y-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
                   <OrdersBagSymbol className="w-5 h-5 text-white" />
@@ -343,7 +343,7 @@ export default function OrdersPage() {
                         className={`min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors flex items-center justify-between gap-2 ${
                           active
                             ? 'bg-white text-black border-white'
-                            : 'bg-black/40 text-[#D0D0D0] border-white/15 hover:border-white/35 hover:text-white'
+                            : 'bg-[#080808]/40 text-[#D0D0D0] border-white/15 hover:border-white/35 hover:text-white'
                         }`}
                       >
                         <span className="text-xs font-medium">{pkg.name}</span>
@@ -559,7 +559,7 @@ export default function OrdersPage() {
                     )}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full min-h-[44px] rounded-xl bg-black/50 hover:bg-[#1C1C1C] border border-white/20 text-white text-sm font-medium inline-flex items-center justify-center transition-colors"
+                    className="w-full min-h-[44px] rounded-xl bg-[#080808]/50 hover:bg-[#1C1C1C] border border-white/20 text-white text-sm font-medium inline-flex items-center justify-center transition-colors"
                   >
                     Send Order on WhatsApp &rarr;
                   </a>
@@ -580,7 +580,7 @@ export default function OrdersPage() {
           </div>
 
           {/* Persisted Customer Order History (Real Only — Never Sample Data) */}
-          <div className="lg:col-span-5 rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-6 sm:p-8 space-y-5">
+          <div className="lg:col-span-5 rounded-2xl bg-[#080808]/55 backdrop-blur-md border border-white/15 p-6 sm:p-8 space-y-5">
             <h2 className="text-lg font-medium text-white border-b border-white/10 pb-4">
               Submitted Orders
             </h2>

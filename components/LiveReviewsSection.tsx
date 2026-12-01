@@ -149,7 +149,7 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
                 setFormError('');
                 setIsModalOpen(true);
               }}
-              className="min-h-[44px] px-5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-medium transition-colors"
+              className="min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
             >
               Share your experience
             </button>
@@ -197,7 +197,7 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
                           key={idx}
                           filled={idx < (review.rating || 5)}
                           className={`w-4 h-4 ${
-                            idx < (review.rating || 5) ? 'text-[#FACC15]' : 'text-[#262626]'
+                            idx < (review.rating || 5) ? 'text-[#FFFFFF]' : 'text-[#262626]'
                           }`}
                         />
                       ))}
@@ -224,7 +224,7 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
       {/* Review Submission Modal */}
       {isModalOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080808]/80 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
           aria-labelledby="review-modal-title"

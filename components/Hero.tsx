@@ -23,7 +23,7 @@ export function Hero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
           <Link
             href="/start-project"
-            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 text-sm font-medium text-black bg-[#D4AF37] hover:bg-[#E5C158] rounded-xl shadow-[0_8px_24px_rgba(212,175,55,0.25)] transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
+            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 text-sm font-medium text-black bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 rounded-xl shadow-[0_8px_24px_rgba(212,175,55,0.25)] transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]"
           >
             <span>Start a Project</span>
             <ArrowRightSymbol className="ml-2 h-4 w-4" />
@@ -31,7 +31,7 @@ export function Hero() {
 
           <Link
             href="/projects"
-            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 text-sm font-medium text-white bg-[#0B0B0D]/75 backdrop-blur-xl hover:bg-white/[0.12] border border-white/[0.18] rounded-xl transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 text-sm font-medium text-white bg-[#080808]/75 backdrop-blur-xl hover:bg-white/[0.12] border border-white/[0.18] rounded-xl transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           >
             <span>Explore Our Work</span>
             <ArrowUpRightSymbol className="ml-2 h-4 w-4 text-[#D0D0D0]" />

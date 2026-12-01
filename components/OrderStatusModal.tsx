@@ -187,7 +187,7 @@ export function OrderStatusModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/85 backdrop-blur-md animate-fade-in overflow-hidden"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-[#080808]/85 backdrop-blur-md animate-fade-in overflow-hidden"
       role="dialog"
       aria-modal="true"
       aria-label="Order Status"
@@ -218,7 +218,7 @@ export function OrderStatusModal({
           <div className="py-8 space-y-6 flex flex-col items-center">
             {/* Smooth Circling Status Spinner */}
             <div className="relative w-14 h-14 flex items-center justify-center">
-              <div className="w-14 h-14 rounded-full border-2 border-white/[0.1] border-t-[#D4AF37] animate-spin" />
+              <div className="w-14 h-14 rounded-full border-2 border-white/[0.1] border-t-[#FFFFFF] animate-spin" />
             </div>
 
             <div className="space-y-2">
@@ -244,12 +244,12 @@ export function OrderStatusModal({
         {status === 'success' && (
           <div className="space-y-6 pt-2">
             {/* Animated Tick Symbol */}
-            <div className="w-14 h-14 rounded-full bg-[#1c1608] border border-[#D4AF37]/40 text-[#D4AF37] flex items-center justify-center mx-auto">
+            <div className="w-14 h-14 rounded-full bg-[#080808] border border-[#777777]/40 text-[#FFFFFF] flex items-center justify-center mx-auto">
               <CheckSealSymbol className="w-8 h-8" />
             </div>
 
             <div className="space-y-1.5">
-              <span className="text-xs font-mono text-[#D4AF37] font-medium">
+              <span className="text-xs font-mono text-[#FFFFFF] font-medium">
                 Order placed successfully
               </span>
               <h3 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#FFFFFF]">
@@ -263,7 +263,7 @@ export function OrderStatusModal({
             {/* 24-48 Hours Contact Commitment Card */}
             <div className="p-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-left space-y-1">
               <div className="flex items-center gap-2 text-xs font-mono text-[#FFFFFF] font-medium">
-                <span className="w-2 h-2 rounded-full bg-[#D4AF37]" />
+                <span className="w-2 h-2 rounded-full bg-[#FFFFFF]" />
                 <span>Next step: 24–48 hours review</span>
               </div>
               <p className="text-xs text-[#a1a1a6] leading-relaxed">
@@ -276,7 +276,7 @@ export function OrderStatusModal({
               href={waUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-full h-12 px-6 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-[#000000] font-medium text-sm flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.98]"
+              className="w-full h-12 px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#000000] font-medium text-sm flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.98]"
             >
               <ChatBubbleSymbol className="w-4 h-4" />
               <span>Send message on WhatsApp</span>
@@ -286,16 +286,16 @@ export function OrderStatusModal({
             {/* Post-Order Client Review Card */}
             <div className="p-4 sm:p-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-center space-y-3">
               <div className="space-y-1">
-                <span className="text-xs font-mono text-[#D4AF37] font-medium block">
+                <span className="text-xs font-mono text-[#FFFFFF] font-medium block">
                   Rate &amp; unlock 10% off next order
                 </span>
                 <p className="text-xs text-[#a1a1a6]">
-                  Leave a quick review with your Email ID to unlock <strong className="text-[#D4AF37]">10% OFF</strong> in your cart.
+                  Leave a quick review with your Email ID to unlock <strong className="text-[#FFFFFF]">10% OFF</strong> in your cart.
                 </p>
               </div>
 
               {reviewSubmitted ? (
-                <div className="p-3 rounded-xl bg-[#1c1608] border border-[#D4AF37]/35 text-[#D4AF37] text-xs font-mono flex items-center justify-center gap-2">
+                <div className="p-3 rounded-xl bg-[#080808] border border-[#777777]/35 text-[#FFFFFF] text-xs font-mono flex items-center justify-center gap-2">
                   <CheckSealSymbol className="w-4 h-4 flex-shrink-0" />
                   <span>Review live · 10% discount unlocked for {reviewEmail}</span>
                 </div>
@@ -320,14 +320,14 @@ export function OrderStatusModal({
                       value={reviewName}
                       onChange={(e) => setReviewName(e.target.value)}
                       placeholder="Your name *"
-                      className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#D4AF37] font-mono"
+                      className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] font-mono"
                     />
                     <input
                       type="email"
                       value={reviewEmail}
                       onChange={(e) => setReviewEmail(e.target.value)}
                       placeholder="Email ID (10% off) *"
-                      className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#D4AF37] font-mono"
+                      className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] font-mono"
                     />
                   </div>
 
@@ -337,7 +337,7 @@ export function OrderStatusModal({
                     value={reviewComment}
                     onChange={(e) => setReviewComment(e.target.value)}
                     placeholder="Share a quick note about your order or expectations..."
-                    className="w-full px-3 py-2.5 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#D4AF37] resize-none font-mono"
+                    className="w-full px-3 py-2.5 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] resize-none font-mono"
                   />
 
                   <button

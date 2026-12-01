@@ -67,13 +67,13 @@ export const WorkingProcess: React.FC = () => {
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                   aria-expanded={isOpen}
-                  className="w-full py-4 sm:py-5 px-2 flex items-center justify-between gap-4 text-left transition-colors hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/60"
+                  className="w-full py-4 sm:py-5 px-2 flex items-center justify-between gap-4 text-left transition-colors hover:bg-white/[0.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]/60"
                 >
                   <div className="flex flex-col sm:flex-row sm:items-baseline gap-1 sm:gap-4 min-w-0">
                     <div className="flex items-baseline gap-3.5">
                       <span
                         className={`text-xs font-mono transition-colors ${
-                          isOpen ? 'text-[#D4AF37]' : 'text-[#777777]'
+                          isOpen ? 'text-[#FFFFFF]' : 'text-[#777777]'
                         }`}
                       >
                         {stage.step}
@@ -93,7 +93,7 @@ export const WorkingProcess: React.FC = () => {
 
                   <span
                     className={`font-mono text-base flex-shrink-0 transition-transform duration-200 ${
-                      isOpen ? 'text-[#D4AF37] rotate-180' : 'text-[#777777]'
+                      isOpen ? 'text-[#FFFFFF] rotate-180' : 'text-[#777777]'
                     }`}
                   >
                     {isOpen ? '−' : '+'}
@@ -102,7 +102,7 @@ export const WorkingProcess: React.FC = () => {
 
                 {isOpen && (
                   <div className="px-2 pb-5 pt-1 sm:pl-10">
-                    <div className="p-4 sm:p-5 rounded-xl border border-[#D4AF37]/25 bg-white/[0.03]">
+                    <div className="p-4 sm:p-5 rounded-xl border border-[#777777]/25 bg-white/[0.03]">
                       <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
                         {stage.description}
                       </p>

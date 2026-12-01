@@ -49,7 +49,7 @@ export default function AboutPage() {
       <section className="py-14 sm:py-16 border-b border-white/[0.08]">
         <div className="w-full px-5 sm:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-6 sm:p-8 rounded-2xl border border-white/[0.1] space-y-4">
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#D4AF37]">Mission</p>
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FFFFFF]">Mission</p>
             <h2 className="text-2xl font-medium text-white tracking-tight">
               Build digital flagships that earn trust immediately
             </h2>
@@ -58,18 +58,18 @@ export default function AboutPage() {
             </p>
             <ul className="space-y-2 pt-3 border-t border-white/[0.08] text-xs font-mono text-[#D0D0D0]">
               <li className="flex items-center gap-2">
-                <CheckSealSymbol className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
+                <CheckSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                 <span>Hand-built code for every engagement</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckSealSymbol className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
+                <CheckSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                 <span>Sub-second mobile performance</span>
               </li>
             </ul>
           </div>
 
           <div className="p-6 sm:p-8 rounded-2xl border border-white/[0.1] space-y-4">
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#D4AF37]">Vision</p>
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FFFFFF]">Vision</p>
             <h2 className="text-2xl font-medium text-white tracking-tight">
               An independent standard for clarity and ownership
             </h2>
@@ -78,11 +78,11 @@ export default function AboutPage() {
             </p>
             <ul className="space-y-2 pt-3 border-t border-white/[0.08] text-xs font-mono text-[#D0D0D0]">
               <li className="flex items-center gap-2">
-                <CheckSealSymbol className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
+                <CheckSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                 <span>Long-term technical reliability</span>
               </li>
               <li className="flex items-center gap-2">
-                <CheckSealSymbol className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0" />
+                <CheckSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                 <span>100% source code &amp; domain ownership</span>
               </li>
             </ul>
@@ -94,7 +94,7 @@ export default function AboutPage() {
       <section className="py-14 sm:py-16 border-b border-white/[0.08]">
         <div className="w-full px-5 sm:px-10 lg:px-14 space-y-10">
           <div className="max-w-3xl space-y-2">
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#D4AF37]">
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FFFFFF]">
               Design Philosophy
             </p>
             <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight leading-snug">
@@ -108,7 +108,7 @@ export default function AboutPage() {
                 key={p.headline}
                 className="p-6 rounded-2xl border border-white/[0.1] space-y-2"
               >
-                <span className="text-xs font-mono text-[#D4AF37]">0{idx + 1}</span>
+                <span className="text-xs font-mono text-[#FFFFFF]">0{idx + 1}</span>
                 <h3 className="text-lg font-medium text-white">{p.headline}</h3>
                 <p className="text-sm text-[#D0D0D0] leading-relaxed">{p.description}</p>
               </div>
@@ -139,7 +139,7 @@ export default function AboutPage() {
           <div className="pt-2 flex flex-wrap items-center gap-3">
             <Link
               href="/founder"
-              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-medium transition-colors"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
             >
               <span>Meet the Founder</span>
               <ArrowRightSymbol className="w-4 h-4" />

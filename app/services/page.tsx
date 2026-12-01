@@ -35,7 +35,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Services Detailed Breakdown */}
-      <section className="py-14 sm:py-20 lg:py-24 border-b border-neutral-900 bg-black">
+      <section className="py-14 sm:py-20 lg:py-24 border-b border-neutral-900 bg-[#080808]">
         <div className="max-w-7xl mx-auto px-6">
           <div className="space-y-24">
             {servicesData.map((service, index) => (
@@ -49,11 +49,11 @@ export default function ServicesPage() {
                   <div className="lg:col-span-5 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between mb-4">
-                        <span className="text-xs font-mono text-[#34d399]">
+                        <span className="text-xs font-mono text-[#FFFFFF]">
                           0{index + 1} · {service.subtitle}
                         </span>
                         <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-[#19191b] border border-white/[0.08] text-xs font-mono text-[#a1a1a6]">
-                          <ClockRingSymbol className="w-3.5 h-3.5 text-[#34d399]" />
+                          <ClockRingSymbol className="w-3.5 h-3.5 text-[#FFFFFF]" />
                           {service.timeline}
                         </span>
                       </div>
@@ -91,7 +91,7 @@ export default function ServicesPage() {
                   <div className="lg:col-span-7 flex flex-col justify-between lg:border-l lg:border-white/[0.08] lg:pl-10">
                     <div>
                       <div className="text-xs font-mono text-[#a1a1a6] mb-4 flex items-center gap-2">
-                        <LayersStackSymbol className="w-4 h-4 text-[#34d399]" />
+                        <LayersStackSymbol className="w-4 h-4 text-[#FFFFFF]" />
                         <span>Included deliverables</span>
                       </div>
 
@@ -101,7 +101,7 @@ export default function ServicesPage() {
                             key={dIdx}
                             className="flex items-start gap-3 p-3.5 rounded-xl bg-[#19191b] border border-white/[0.08]"
                           >
-                            <CheckSealSymbol className="w-4 h-4 text-[#34d399] mt-0.5 flex-shrink-0" />
+                            <CheckSealSymbol className="w-4 h-4 text-[#FFFFFF] mt-0.5 flex-shrink-0" />
                             <span className="text-sm text-[#ededed]">
                               {item}
                             </span>

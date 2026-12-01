@@ -17,10 +17,10 @@ import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 const RATING_LABELS: Record<number, { label: string; tone: string }> = {
-  5: { label: 'Exceptional flagship', tone: 'text-[#34d399]' },
+  5: { label: 'Exceptional flagship', tone: 'text-[#FFFFFF]' },
   4: { label: 'Impressive execution', tone: 'text-[#6ee7b7]' },
   3: { label: 'Solid experience', tone: 'text-[#ededed]' },
-  2: { label: 'Room to improve', tone: 'text-amber-300' },
+  2: { label: 'Room to improve', tone: 'text-[#FFFFFF]' },
   1: { label: 'Needs attention', tone: 'text-rose-400' },
 };
 
@@ -104,7 +104,7 @@ export function ReviewUsClient() {
   };
 
   return (
-    <div className="flex flex-col bg-[#0f0f10] min-h-screen">
+    <div className="flex flex-col bg-[#080808] min-h-screen">
       {/* Clean Review Studio Header */}
       <section className="relative pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
@@ -116,7 +116,7 @@ export function ReviewUsClient() {
 
             <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
               Your review publishes live to our studio showcase and automatically unlocks a{' '}
-              <span className="text-[#34d399] font-medium">10% discount</span> across your next order in the cart.
+              <span className="text-[#FFFFFF] font-medium">10% discount</span> across your next order in the cart.
             </p>
           </div>
 
@@ -126,26 +126,26 @@ export function ReviewUsClient() {
             <div className="lg:col-span-7 bg-[#141415] border border-white/[0.08] rounded-2xl p-6 sm:p-8 lg:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
               {submitted ? (
                 <div className="py-10 text-center space-y-6">
-                  <div className="w-14 h-14 rounded-full bg-[#142921] border border-[#34d399]/40 text-[#34d399] flex items-center justify-center mx-auto">
+                  <div className="w-14 h-14 rounded-full bg-[#080808] border border-[#777777]/40 text-[#FFFFFF] flex items-center justify-center mx-auto">
                     <CheckSealSymbol className="w-7 h-7" />
                   </div>
 
                   <div className="space-y-2">
-                    <span className="text-xs font-mono text-[#34d399] font-medium block">
+                    <span className="text-xs font-mono text-[#FFFFFF] font-medium block">
                       Published live · 10% off unlocked (REVIEW10)
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-tight">
                       Thank you — your 10% discount is ready
                     </h2>
                     <p className="text-sm text-[#a1a1a6] max-w-md mx-auto">
-                      Your endorsement is live below and <strong className="text-[#34d399]">10% OFF</strong> is automatically applied to your order cart for <span className="text-[#ededed] font-mono">{email}</span>.
+                      Your endorsement is live below and <strong className="text-[#FFFFFF]">10% OFF</strong> is automatically applied to your order cart for <span className="text-[#ededed] font-mono">{email}</span>.
                     </p>
                   </div>
 
                   <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-4">
                     <Link
                       href="/packages"
-                      className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#34d399] text-[#0f0f10] hover:bg-[#4cc38a] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                      className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#FFFFFF] text-[#080808] hover:bg-[#FFFFFF]/90 text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
                     >
                       <span>Apply 10% off in packages</span>
                       <ArrowRightSymbol className="w-4 h-4" />
@@ -200,7 +200,7 @@ export function ReviewUsClient() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Aarav Mehta"
-                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors"
+                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] transition-colors"
                       />
                     </div>
                     <div>
@@ -214,7 +214,7 @@ export function ReviewUsClient() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="you@company.com"
-                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors"
+                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] transition-colors"
                       />
                     </div>
                   </div>
@@ -231,7 +231,7 @@ export function ReviewUsClient() {
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="e.g. Solaria AI"
-                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors"
+                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] transition-colors"
                       />
                     </div>
                     <div>
@@ -244,7 +244,7 @@ export function ReviewUsClient() {
                         value={role}
                         onChange={(e) => setRole(e.target.value)}
                         placeholder="e.g. Founder & CEO"
-                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors"
+                        className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] transition-colors"
                       />
                     </div>
                   </div>
@@ -258,7 +258,7 @@ export function ReviewUsClient() {
                       id="rev-package"
                       value={packageName}
                       onChange={(e) => setPackageName(e.target.value)}
-                      className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm focus:outline-none focus:border-[#34d399] transition-colors"
+                      className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm focus:outline-none focus:border-[#FFFFFF] transition-colors"
                     >
                       <option value="Starter Flagship (₹999)">Starter Flagship (₹999)</option>
                       <option value="Growth Website Package (₹1,999)">Growth Website Package (₹1,999)</option>
@@ -280,7 +280,7 @@ export function ReviewUsClient() {
                       value={comment}
                       onChange={(e) => setComment(e.target.value)}
                       placeholder="How did the design quality, loading speed, and collaboration impact your business?"
-                      className="w-full px-4 py-3 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] transition-colors resize-none"
+                      className="w-full px-4 py-3 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] transition-colors resize-none"
                     />
                   </div>
 
@@ -306,7 +306,7 @@ export function ReviewUsClient() {
             <div className="lg:col-span-5 space-y-4 lg:sticky lg:top-28">
               <div className="flex items-center justify-between px-1">
                 <span className="text-xs font-mono text-[#a1a1a6] flex items-center gap-1.5">
-                  <BespokeDiamondSymbol className="w-3.5 h-3.5 text-[#34d399]" />
+                  <BespokeDiamondSymbol className="w-3.5 h-3.5 text-[#FFFFFF]" />
                   <span>Live 3D card preview</span>
                 </span>
                 <span className="text-xs font-mono text-[#85858b] hidden sm:inline">
@@ -328,12 +328,12 @@ export function ReviewUsClient() {
                           key={idx}
                           filled={idx < rating}
                           className={`w-4 h-4 transition-colors duration-150 ${
-                            idx < rating ? 'text-[#34d399]' : 'text-[#2e2e32]'
+                            idx < rating ? 'text-[#FFFFFF]' : 'text-[#2e2e32]'
                           }`}
                         />
                       ))}
                     </div>
-                    <span className="inline-flex items-center gap-1 text-xs font-mono text-[#34d399]">
+                    <span className="inline-flex items-center gap-1 text-xs font-mono text-[#FFFFFF]">
                       <ShieldSealSymbol className="w-3.5 h-3.5" />
                       <span>Verified client</span>
                     </span>

@@ -142,7 +142,7 @@ export function WelcomeScratchCard() {
 
         <div
           ref={containerRef}
-          className="relative w-full md:w-[380px] h-24 rounded-2xl border border-white/20 bg-black/60 backdrop-blur-md overflow-hidden flex items-center justify-between px-5 select-none"
+          className="relative w-full md:w-[380px] h-24 rounded-2xl border border-white/20 bg-[#080808]/60 backdrop-blur-md overflow-hidden flex items-center justify-between px-5 select-none"
         >
           {revealed ? (
             <>

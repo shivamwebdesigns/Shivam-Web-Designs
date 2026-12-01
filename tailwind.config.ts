@@ -11,7 +11,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#000000',
+        background: '#080808',
         foreground: '#FFFFFF',
         chess: {
           black: '#000000',

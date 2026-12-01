@@ -28,7 +28,7 @@ export function FeaturedProjects() {
           </Link>
           <Link
             href="/start-project"
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-medium transition-colors"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
           >
             <span>Start Your Build</span>
             <ArrowRightSymbol className="w-4 h-4" />

@@ -7,14 +7,14 @@ import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 export function ServicesSection() {
   return (
     <section
-      className="py-20 sm:py-28 bg-[#0f0f10] border-t border-white/[0.08]"
+      className="py-20 sm:py-28 bg-[#080808] border-t border-white/[0.08]"
       id="services"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Clean Editorial Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div className="space-y-3 max-w-2xl">
-            <span className="text-xs font-mono text-[#34d399] block">
+            <span className="text-xs font-mono text-[#FFFFFF] block">
               Capabilities
             </span>
             <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#ededed] leading-tight">
@@ -27,10 +27,10 @@ export function ServicesSection() {
 
           <Link
             href="/services"
-            className="inline-flex items-center min-h-[40px] text-sm font-medium text-[#ededed] hover:text-[#34d399] transition-colors duration-150 group"
+            className="inline-flex items-center min-h-[40px] text-sm font-medium text-[#ededed] hover:text-[#FFFFFF] transition-colors duration-150 group"
           >
             <span>All service specifications</span>
-            <ArrowUpRightSymbol className="ml-1.5 h-4 w-4 text-[#34d399] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            <ArrowUpRightSymbol className="ml-1.5 h-4 w-4 text-[#FFFFFF] transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
 
@@ -49,7 +49,7 @@ export function ServicesSection() {
                   <span className="text-xs font-mono text-[#85858b]">
                     {(index + 1).toString().padStart(2, '0')}
                   </span>
-                  <span className="text-xs font-mono text-[#34d399]">
+                  <span className="text-xs font-mono text-[#FFFFFF]">
                     {service.timeline}
                   </span>
                 </div>
@@ -71,7 +71,7 @@ export function ServicesSection() {
                 <Link
                   href={`/start-project?service=${service.slug}`}
                   aria-label={`Inquire about ${service.title}`}
-                  className="text-xs font-medium text-[#ededed] hover:text-[#34d399] transition-colors duration-150 inline-flex items-center gap-1 min-h-[36px] px-2 -mr-2 rounded-lg"
+                  className="text-xs font-medium text-[#ededed] hover:text-[#FFFFFF] transition-colors duration-150 inline-flex items-center gap-1 min-h-[36px] px-2 -mr-2 rounded-lg"
                 >
                   <span>Inquire</span>
                   <ArrowUpRightSymbol className="w-3.5 h-3.5" />

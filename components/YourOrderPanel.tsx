@@ -60,7 +60,7 @@ export function YourOrderPanel({
   // Rendered in <body> so no parent transform/filter can trap the overlay
   return createPortal(
     <div
-      className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm overflow-hidden"
+      className="fixed inset-0 z-50 bg-[#080808]/60 backdrop-blur-sm overflow-hidden"
       onClick={onClose}
     >
       <aside

@@ -26,14 +26,14 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative z-10 bg-black border-t border-white/[0.08] text-[#D0D0D0]">
+    <footer className="relative z-10 bg-[#080808] border-t border-white/[0.08] text-[#D0D0D0]">
       <div className="w-full px-5 sm:px-10 lg:px-14 pt-14 pb-10">
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-10">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-6 space-y-4">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 group rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]/60"
+              className="inline-flex items-center gap-2.5 group rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]/60"
               aria-label="ShivamWebDesigns — Home"
             >
               <Image
@@ -54,7 +54,7 @@ export function Footer() {
 
           {/* Discover Column */}
           <div className="col-span-1 md:col-span-3">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#D4AF37] mb-3.5 font-medium">
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#FFFFFF] mb-3.5 font-medium">
               Discover
             </p>
             <ul className="space-y-1.5 text-xs sm:text-sm">
@@ -73,7 +73,7 @@ export function Footer() {
 
           {/* Connect Column */}
           <div className="col-span-1 md:col-span-3">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#D4AF37] mb-3.5 font-medium">
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#FFFFFF] mb-3.5 font-medium">
               Connect
             </p>
             <ul className="space-y-1.5 text-xs sm:text-sm">
@@ -105,7 +105,7 @@ export function Footer() {
       </div>
 
       {/* Bottom Legal & Action Bar */}
-      <div className="border-t border-white/[0.08] bg-black">
+      <div className="border-t border-white/[0.08] bg-[#080808]">
         <div className="w-full px-5 sm:px-10 lg:px-14 pt-5 pb-28 md:pb-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#777777] gap-4">
           <p className="text-center sm:text-left">
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
@@ -126,7 +126,7 @@ export function Footer() {
             </Link>
             <Link
               href="/start-project"
-              className="inline-flex items-center min-h-[36px] text-[#D4AF37] hover:text-[#E5C158] font-medium transition-colors"
+              className="inline-flex items-center min-h-[36px] text-[#FFFFFF] hover:text-[#FFFFFF] font-medium transition-colors"
             >
               Start a Project &rarr;
             </Link>

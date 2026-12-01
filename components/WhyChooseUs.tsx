@@ -37,7 +37,7 @@ export const WhyChooseUs: React.FC = () => {
   ];
 
   return (
-    <section className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#0f0f10]">
+    <section className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#080808]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="max-w-2xl mb-10 sm:mb-12">
           <h2 className="text-3xl md:text-4xl font-medium tracking-[-0.025em] text-[#ededed] mb-3">
@@ -60,7 +60,7 @@ export const WhyChooseUs: React.FC = () => {
                 className="bg-[#19191b] border border-white/[0.08] hover:border-white/[0.16] rounded-2xl p-6 flex flex-col justify-between shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group"
               >
                 <div className="relative z-20 space-y-4">
-                  <div className="w-9 h-9 rounded-lg bg-[#232325] border border-white/[0.08] flex items-center justify-center text-[#a1a1a6] group-hover:text-[#34d399] transition-colors duration-150">
+                  <div className="w-9 h-9 rounded-lg bg-[#232325] border border-white/[0.08] flex items-center justify-center text-[#a1a1a6] group-hover:text-[#FFFFFF] transition-colors duration-150">
                     <Icon className="w-4 h-4" />
                   </div>
 

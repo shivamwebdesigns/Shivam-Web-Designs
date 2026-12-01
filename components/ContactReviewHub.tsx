@@ -18,7 +18,7 @@ const RATING_LABELS: Record<number, { label: string; tone: string }> = {
   5: { label: 'Exceptional flagship', tone: 'text-[#FFFFFF]' },
   4: { label: 'Impressive execution', tone: 'text-[#F5F5F5]' },
   3: { label: 'Solid experience', tone: 'text-[#FFFFFF]' },
-  2: { label: 'Room to improve', tone: 'text-amber-300' },
+  2: { label: 'Room to improve', tone: 'text-[#FFFFFF]' },
   1: { label: 'Needs attention', tone: 'text-rose-400' },
 };
 
@@ -208,7 +208,7 @@ export function ContactReviewHub({
         <div className="w-full px-5 sm:px-10 lg:px-14">
           <div className="rounded-2xl border border-white/[0.1] p-5 sm:p-10">
                     <div className="mb-7 space-y-1">
-                      <span className="text-xs font-mono text-[#D4AF37] block">
+                      <span className="text-xs font-mono text-[#FFFFFF] block">
                         Send enquiry
                       </span>
                       <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
@@ -218,7 +218,7 @@ export function ContactReviewHub({
 
                     {contactStatus === 'success' ? (
                       <div className="p-8 rounded-2xl border border-white/[0.08] text-center space-y-4">
-                        <div className="w-12 h-12 rounded-full bg-[#1c1608] border border-[#D4AF37]/50 text-[#D4AF37] flex items-center justify-center mx-auto">
+                        <div className="w-12 h-12 rounded-full bg-[#080808] border border-[#777777]/50 text-[#FFFFFF] flex items-center justify-center mx-auto">
                           <CheckSealSymbol className="w-6 h-6" />
                         </div>
                         <h3 className="text-xl font-medium text-[#FFFFFF]">
@@ -375,7 +375,7 @@ export function ContactReviewHub({
           <div className="w-full px-5 sm:px-10 lg:px-14">
             <div className="rounded-2xl border border-white/[0.1] p-5 sm:p-10">
                     <div className="mb-6 space-y-1 text-center">
-                      <span className="text-xs font-mono text-[#D4AF37] block">
+                      <span className="text-xs font-mono text-[#FFFFFF] block">
                         Write a review
                       </span>
                       <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
@@ -383,13 +383,13 @@ export function ContactReviewHub({
                       </h2>
                       <p className="text-xs sm:text-sm text-[#D0D0D0]">
                         Publishes live and unlocks a{' '}
-                        <span className="text-[#D4AF37] font-medium">10% discount</span> in your cart.
+                        <span className="text-[#FFFFFF] font-medium">10% discount</span> in your cart.
                       </p>
                     </div>
 
                     {revSubmitted ? (
                       <div className="py-8 text-center space-y-5">
-                        <div className="w-12 h-12 rounded-full bg-[#1c1608] border border-[#D4AF37]/50 text-[#D4AF37] flex items-center justify-center mx-auto">
+                        <div className="w-12 h-12 rounded-full bg-[#080808] border border-[#777777]/50 text-[#FFFFFF] flex items-center justify-center mx-auto">
                           <CheckSealSymbol className="w-6 h-6" />
                         </div>
                         <div className="space-y-1.5">

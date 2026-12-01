@@ -21,7 +21,7 @@ export const InquiryCTA: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
           <Link
             href="/start-project"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#D4AF37] text-black hover:bg-[#E5C158] transition-colors text-sm font-medium active:scale-[0.98]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#FFFFFF] text-[#080808] hover:bg-[#FFFFFF]/90 transition-colors text-sm font-medium active:scale-[0.98]"
           >
             <span>Start a Project</span>
             <ArrowRightSymbol className="w-4 h-4" />

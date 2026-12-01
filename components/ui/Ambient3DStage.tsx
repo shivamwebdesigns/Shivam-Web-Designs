@@ -145,7 +145,7 @@ export function Ambient3DStage() {
   }, []);
 
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 bg-[#000000]">
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 bg-[#080808]">
       <canvas ref={canvasRef} className="w-full h-full" />
     </div>
   );

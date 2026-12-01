@@ -150,16 +150,16 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                 key={pkg.id}
                 className={`relative flex flex-col rounded-2xl p-6 sm:p-7 border transition-colors ${
                   isSelected
-                    ? 'border-[#D4AF37] bg-white/[0.04]'
+                    ? 'border-[#FFFFFF] bg-white/[0.04]'
                     : isRecommended
-                    ? 'border-[#D4AF37]/40 hover:border-[#D4AF37]/75'
+                    ? 'border-[#777777]/40 hover:border-[#777777]'
                     : 'border-white/[0.1] hover:border-white/25'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <h3 className="text-2xl font-medium tracking-tight text-white">{pkg.name}</h3>
                   {pkg.badge && (
-                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#D4AF37] text-black font-medium">
+                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#FFFFFF] text-[#080808] font-medium">
                       {pkg.badge}
                     </span>
                   )}
@@ -195,7 +195,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                 <ul className="space-y-2.5 text-xs text-[#D0D0D0] flex-1 my-6">
                   {pkg.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5">
-                      <CheckSymbol className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
+                      <CheckSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0 mt-0.5" />
                       <span className="leading-snug">{feature}</span>
                     </li>
                   ))}

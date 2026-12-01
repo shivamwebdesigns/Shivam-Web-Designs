@@ -30,7 +30,7 @@ export default function FounderPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 max-w-sm mx-auto lg:max-w-none w-full">
               <div className="relative rounded-2xl border border-white/[0.12] p-2">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-black">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#080808]">
                   <Image
                     src={founderData.image}
                     alt={founderData.name}
@@ -40,9 +40,9 @@ export default function FounderPage() {
                     priority
                   />
                   <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/90 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/15">
+                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-[#080808]/80 backdrop-blur-md border border-white/15">
                     <div className="text-sm font-medium text-white">{founderData.name}</div>
-                    <div className="text-xs font-mono text-[#D4AF37] mt-0.5">
+                    <div className="text-xs font-mono text-[#FFFFFF] mt-0.5">
                       {founderData.role} &middot; {founderData.company}
                     </div>
                   </div>
@@ -59,7 +59,7 @@ export default function FounderPage() {
                 {founderData.intro}
               </p>
 
-              <blockquote className="border-l-2 border-[#D4AF37]/70 pl-5 py-1">
+              <blockquote className="border-l-2 border-[#777777]/70 pl-5 py-1">
                 <p className="text-base sm:text-lg text-white leading-relaxed">
                   &ldquo;{founderData.founderNote.quote}&rdquo;
                 </p>
@@ -68,7 +68,7 @@ export default function FounderPage() {
               <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/start-project"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-medium transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
                 >
                   <span>Start a Project</span>
                   <ArrowRightSymbol className="w-4 h-4" />
@@ -78,7 +78,7 @@ export default function FounderPage() {
                   href="/businesscard"
                   className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl border border-white/15 hover:border-white/35 text-white text-xs font-medium transition-colors"
                 >
-                  <CreditCard3DSymbol className="w-4 h-4 text-[#D4AF37]" />
+                  <CreditCard3DSymbol className="w-4 h-4 text-[#FFFFFF]" />
                   <span>3D Business Card</span>
                 </Link>
               </div>
@@ -166,7 +166,7 @@ export default function FounderPage() {
                 <ul className="space-y-1.5 text-sm text-[#D0D0D0]">
                   {group.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <span className="text-[#D4AF37] font-mono">&mdash;</span>
+                      <span className="text-[#FFFFFF] font-mono">&mdash;</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -188,7 +188,7 @@ export default function FounderPage() {
               <p key={idx}>{p}</p>
             ))}
           </div>
-          <p className="text-xs font-mono text-[#D4AF37] pt-1">
+          <p className="text-xs font-mono text-[#FFFFFF] pt-1">
             {founderData.founderNote.signoff}
           </p>
         </div>
