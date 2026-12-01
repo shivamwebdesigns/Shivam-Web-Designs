@@ -7,7 +7,6 @@ import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/data/siteConfig';
 import { PACKAGES, ADDONS } from '@/data/packages';
 import { MenuBarsSymbol, CloseXSymbol, OrdersBagSymbol } from '@/components/ui/StudioSymbols';
-import { MoodToggle } from '@/components/MoodToggle';
 import { useScrollLock } from '@/hooks/useScrollLock';
 
 const fmt = (num: number) =>
@@ -190,8 +189,6 @@ export function Navbar() {
                 {cartCount}
               </span>
             </button>
-
-            <MoodToggle variant="compact" />
           </div>
 
           {/* Mobile Action Cluster */}
@@ -268,11 +265,6 @@ export function Navbar() {
               </span>
             </Link>
           </nav>
-
-          {/* Mood Toggle inside Mobile Menu */}
-          <div className="pt-3 border-t border-white/10 px-1">
-            <MoodToggle variant="expanded" />
-          </div>
 
           <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#777777] px-2">
             <Link

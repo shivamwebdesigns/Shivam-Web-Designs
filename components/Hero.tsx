@@ -8,7 +8,7 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[82svh] flex items-center justify-center pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden"
+      className="relative flex items-center justify-center pt-24 pb-12 sm:pt-32 sm:pb-16 overflow-hidden"
     >
       <div className="max-w-3xl mx-auto px-6 sm:px-10 relative z-10 text-center space-y-7">
         <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-medium tracking-[-0.03em] text-white leading-[1.05] text-balance animate-slide-up">

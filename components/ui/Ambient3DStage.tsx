@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef } from 'react';
-import { useTheme } from '@/components/MoodProvider';
 
 interface Star {
   x: number;
@@ -21,13 +20,7 @@ interface ShootingStar {
   maxLife: number;
 }
 
-/**
- * Monochrome Shooting Stars Backdrop
- * - Dark Mode: Pure black (#000000) with crisp white stars & shooting stars
- * - Light Mode: Clean soft white (#F8F8F8) with crisp dark-graphite stars & shooting stars
- */
 export function Ambient3DStage() {
-  const { theme } = useTheme();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   useEffect(() => {
@@ -78,7 +71,6 @@ export function Ambient3DStage() {
       });
     };
 
-    // Spawn one right away so user sees it immediately
     if (!prefersReducedMotion) {
       spawnShootingStar();
     }
@@ -93,14 +85,9 @@ export function Ambient3DStage() {
       tick += 1;
       ctx.clearRect(0, 0, width, height);
 
-      const isLight = theme === 'light';
-      const starRgb = isLight ? '20, 20, 20' : '255, 255, 255';
-
-      // Subtle monochrome starfield
       for (const s of stars) {
         const twinkle = prefersReducedMotion ? 1 : 0.7 + 0.3 * Math.sin(tick * 0.025 + s.phase);
-        const opacity = (isLight ? s.alpha * 0.45 : s.alpha) * twinkle;
-        ctx.fillStyle = `rgba(${starRgb}, ${opacity.toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${(s.alpha * twinkle).toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
         ctx.fill();
@@ -108,7 +95,6 @@ export function Ambient3DStage() {
 
       if (prefersReducedMotion) return;
 
-      // Spawn shooting stars regularly
       if (tick % 85 === 0 && shootingStars.length < 3) {
         spawnShootingStar();
       }
@@ -120,15 +106,15 @@ export function Ambient3DStage() {
         sh.life += 1;
 
         const progress = sh.life / sh.maxLife;
-        const alpha = Math.sin(progress * Math.PI) * (isLight ? 0.55 : 0.9);
+        const alpha = Math.sin(progress * Math.PI) * 0.9;
 
         const norm = Math.hypot(sh.vx, sh.vy) || 1;
         const tailX = sh.x - (sh.vx / norm) * sh.length;
         const tailY = sh.y - (sh.vy / norm) * sh.length;
 
         const grad = ctx.createLinearGradient(sh.x, sh.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(${starRgb}, ${alpha.toFixed(3)})`);
-        grad.addColorStop(1, `rgba(${starRgb}, 0)`);
+        grad.addColorStop(0, `rgba(255, 255, 255, ${alpha.toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.6;
@@ -138,8 +124,7 @@ export function Ambient3DStage() {
         ctx.lineTo(tailX, tailY);
         ctx.stroke();
 
-        // Crisp head glint
-        ctx.fillStyle = `rgba(${starRgb}, ${alpha.toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
         ctx.beginPath();
         ctx.arc(sh.x, sh.y, 1.5, 0, Math.PI * 2);
         ctx.fill();
@@ -157,15 +142,10 @@ export function Ambient3DStage() {
       cancelAnimationFrame(rafId);
       window.removeEventListener('resize', resize);
     };
-  }, [theme]);
+  }, []);
 
   return (
-    <div
-      aria-hidden="true"
-      className={`pointer-events-none fixed inset-0 z-0 transition-colors duration-300 ${
-        theme === 'light' ? 'bg-[#F8F8F8]' : 'bg-[#000000]'
-      }`}
-    >
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 bg-[#000000]">
       <canvas ref={canvasRef} className="w-full h-full" />
     </div>
   );
