@@ -11,10 +11,6 @@ export function Hero() {
       className="relative flex items-center justify-center pt-28 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24 overflow-hidden"
     >
       <div className="w-full px-5 sm:px-10 lg:px-14 relative z-10 text-center space-y-6 sm:space-y-7">
-        <span className="inline-block text-[11px] font-mono uppercase tracking-[0.18em] text-[#777777]">
-          {siteConfig.name} · {siteConfig.tagline}
-        </span>
-
         <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-medium tracking-[-0.03em] text-[#FFFFFF] leading-[1.06] text-balance animate-slide-up max-w-5xl mx-auto">
           {siteConfig.headline}
         </h1>

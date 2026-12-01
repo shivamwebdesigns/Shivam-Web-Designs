@@ -48,7 +48,7 @@ export function Footer() {
               </span>
             </Link>
             <p className="text-xs sm:text-sm text-[#777777] max-w-xs leading-relaxed">
-              Hand-built, sub-second websites engineered for clarity, credibility, and full source ownership.
+              Custom-crafted websites designed for speed, clarity, and lasting digital presence.
             </p>
             <div className="pt-2">
               <div className="inline-flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-xl bg-[#080808] border border-[#777777]/30">
