@@ -7,7 +7,6 @@ import {
   CheckSealSymbol,
   CloseXSymbol,
   SendPlaneSymbol,
-  StarSymbol,
   ResetArcSymbol,
   ArrowRightSymbol,
 } from '@/components/ui/StudioSymbols';
@@ -204,54 +203,13 @@ export function ContactReviewHub({
         </div>
       </section>
 
-      {/* Centered Unified Inquiry & Review Form */}
-      <section className="py-12 sm:py-20 border-b border-white/[0.08]">
+      {/* Part 1: Send Enquiry */}
+      <section id="send-enquiry" className="py-12 sm:py-16 border-b border-white/[0.08]">
         <div className="max-w-3xl mx-auto px-4 sm:px-8">
           <div className="rounded-2xl bg-[#0B0B0D]/80 backdrop-blur-xl border border-white/[0.1] p-5 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-                {/* Clean Switcher when both Contact & Review are enabled */}
-                {!hideReviewTab && (
-                  <div
-                    role="tablist"
-                    aria-label="Contact or review mode"
-                    className="grid grid-cols-2 gap-1.5 p-1 rounded-xl border border-white/[0.08] mb-8"
-                  >
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === 'contact'}
-                      onClick={() => setActiveTab('contact')}
-                      className={`h-10 rounded-lg text-xs font-medium transition-[background-color,color] duration-150 ${activeTab === 'contact'
-                          ? 'bg-[#FFFFFF] text-[#000000]'
-                          : 'text-[#D0D0D0] hover:text-[#FFFFFF]'
-                        }`}
-                    >
-                      Send a message
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === 'review'}
-                      onClick={() => setActiveTab('review')}
-                      className={`h-10 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${activeTab === 'review'
-                          ? 'bg-[#FFFFFF] text-[#000000]'
-                          : 'text-[#D0D0D0] hover:text-[#FFFFFF]'
-                        }`}
-                    >
-                      <StarSymbol
-                        filled={activeTab === 'review'}
-                        className={`w-3.5 h-3.5 ${activeTab === 'review' ? 'text-[#000000]' : 'text-[#FFFFFF]'}`}
-                      />
-                      <span>Write a Review</span>
-                    </button>
-                  </div>
-                )}
-
-                {/* TAB 1: Minimal "Send a message" / "General Contact & Inquiries" */}
-                {activeTab === 'contact' && (
-                  <>
                     <div className="mb-7 space-y-1">
-                      <span className="text-xs font-mono text-[#FFFFFF] block">
-                        Send a message
+                      <span className="text-xs font-mono text-[#D4AF37] block">
+                        Send enquiry
                       </span>
                       <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
                         General Contact &amp; Inquiries
@@ -260,7 +218,7 @@ export function ContactReviewHub({
 
                     {contactStatus === 'success' ? (
                       <div className="p-8 rounded-2xl border border-white/[0.08] text-center space-y-4">
-                        <div className="w-12 h-12 rounded-full bg-[#142921] border border-[#FFFFFF]/40 text-[#FFFFFF] flex items-center justify-center mx-auto">
+                        <div className="w-12 h-12 rounded-full bg-[#1c1608] border border-[#D4AF37]/50 text-[#D4AF37] flex items-center justify-center mx-auto">
                           <CheckSealSymbol className="w-6 h-6" />
                         </div>
                         <h3 className="text-xl font-medium text-[#FFFFFF]">
@@ -407,25 +365,31 @@ export function ContactReviewHub({
                         </button>
                       </form>
                     )}
-                  </>
-                )}
+          </div>
+        </div>
+      </section>
 
-                {/* TAB 2: Integrated Verified Review Form */}
-                {!hideReviewTab && activeTab === 'review' && (
-                  <>
+      {/* Part 2: Separate Write a Review Section */}
+      {!hideReviewTab && (
+        <section id="write-review" className="py-12 sm:py-16 border-b border-white/[0.08]">
+          <div className="max-w-3xl mx-auto px-4 sm:px-8">
+            <div className="rounded-2xl bg-[#0B0B0D]/80 backdrop-blur-xl border border-white/[0.1] p-5 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                     <div className="mb-6 space-y-1 text-center">
+                      <span className="text-xs font-mono text-[#D4AF37] block">
+                        Write a review
+                      </span>
                       <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
                         Share your experience
                       </h2>
                       <p className="text-xs sm:text-sm text-[#D0D0D0]">
                         Publishes live and unlocks a{' '}
-                        <span className="text-[#FFFFFF] font-medium">10% discount</span> in your cart.
+                        <span className="text-[#D4AF37] font-medium">10% discount</span> in your cart.
                       </p>
                     </div>
 
                     {revSubmitted ? (
                       <div className="py-8 text-center space-y-5">
-                        <div className="w-12 h-12 rounded-full bg-[#142921] border border-[#FFFFFF]/40 text-[#FFFFFF] flex items-center justify-center mx-auto">
+                        <div className="w-12 h-12 rounded-full bg-[#1c1608] border border-[#D4AF37]/50 text-[#D4AF37] flex items-center justify-center mx-auto">
                           <CheckSealSymbol className="w-6 h-6" />
                         </div>
                         <div className="space-y-1.5">
@@ -587,11 +551,10 @@ export function ContactReviewHub({
                         </button>
                       </form>
                     )}
-                  </>
-                )}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {showReviewsWall && <LiveReviewsSection />}
     </div>
