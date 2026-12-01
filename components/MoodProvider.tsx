@@ -2,95 +2,74 @@
 
 import React, { createContext, useContext, useEffect, useState, useCallback } from 'react';
 
-export type MoodMode = 'dark' | 'weather' | 'space';
-export type WeatherVariant = 'rain' | 'snow' | 'sakura';
+export type ThemeMode = 'dark' | 'light';
 
-interface MoodContextValue {
-  mood: MoodMode;
-  weatherVariant: WeatherVariant;
-  setMood: (mode: MoodMode) => void;
-  setWeatherVariant: (variant: WeatherVariant) => void;
-  cycleMood: () => void;
-  reducedMotion: boolean;
+interface ThemeContextValue {
+  theme: ThemeMode;
+  setTheme: (mode: ThemeMode) => void;
+  toggleTheme: () => void;
 }
 
-const MoodContext = createContext<MoodContextValue>({
-  mood: 'dark',
-  weatherVariant: 'rain',
-  setMood: () => {},
-  setWeatherVariant: () => {},
-  cycleMood: () => {},
-  reducedMotion: false,
+const ThemeContext = createContext<ThemeContextValue>({
+  theme: 'dark',
+  setTheme: () => {},
+  toggleTheme: () => {},
 });
 
-const STORAGE_MOOD_KEY = 'swd-mood-mode';
-const STORAGE_WEATHER_KEY = 'swd-weather-variant';
+const STORAGE_THEME_KEY = 'swd-theme-mode';
+
+function applyThemeToDom(mode: ThemeMode) {
+  const root = document.documentElement;
+  if (mode === 'light') {
+    root.classList.add('light');
+    root.classList.remove('dark');
+    root.style.colorScheme = 'light';
+  } else {
+    root.classList.add('dark');
+    root.classList.remove('light');
+    root.style.colorScheme = 'dark';
+  }
+}
 
 export function MoodProvider({ children }: { children: React.ReactNode }) {
-  const [mood, setMoodState] = useState<MoodMode>('dark');
-  const [weatherVariant, setWeatherVariantState] = useState<WeatherVariant>('rain');
-  const [reducedMotion, setReducedMotion] = useState(false);
+  const [theme, setThemeState] = useState<ThemeMode>('dark');
 
   useEffect(() => {
     try {
-      const savedMood = localStorage.getItem(STORAGE_MOOD_KEY) as MoodMode | null;
-      if (savedMood === 'dark' || savedMood === 'weather' || savedMood === 'space') {
-        setMoodState(savedMood);
-      }
-      const savedWeather = localStorage.getItem(STORAGE_WEATHER_KEY) as WeatherVariant | null;
-      if (savedWeather === 'rain' || savedWeather === 'snow' || savedWeather === 'sakura') {
-        setWeatherVariantState(savedWeather);
-      }
+      const saved = localStorage.getItem(STORAGE_THEME_KEY) as ThemeMode | null;
+      const initial: ThemeMode = saved === 'light' ? 'light' : 'dark';
+      setThemeState(initial);
+      applyThemeToDom(initial);
     } catch {
-      // Ignore storage access errors
+      applyThemeToDom('dark');
     }
 
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setReducedMotion(mq.matches);
-    const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener('change', onChange);
-
     const onStorage = (e: StorageEvent) => {
-      if (e.key === STORAGE_MOOD_KEY && (e.newValue === 'dark' || e.newValue === 'weather' || e.newValue === 'space')) {
-        setMoodState(e.newValue);
-      }
-      if (e.key === STORAGE_WEATHER_KEY && (e.newValue === 'rain' || e.newValue === 'snow' || e.newValue === 'sakura')) {
-        setWeatherVariantState(e.newValue);
+      if (e.key === STORAGE_THEME_KEY && (e.newValue === 'dark' || e.newValue === 'light')) {
+        setThemeState(e.newValue);
+        applyThemeToDom(e.newValue);
       }
     };
     window.addEventListener('storage', onStorage);
-
-    return () => {
-      mq.removeEventListener('change', onChange);
-      window.removeEventListener('storage', onStorage);
-    };
+    return () => window.removeEventListener('storage', onStorage);
   }, []);
 
-  const setMood = useCallback((mode: MoodMode) => {
-    setMoodState(mode);
+  const setTheme = useCallback((mode: ThemeMode) => {
+    setThemeState(mode);
+    applyThemeToDom(mode);
     try {
-      localStorage.setItem(STORAGE_MOOD_KEY, mode);
+      localStorage.setItem(STORAGE_THEME_KEY, mode);
     } catch {
-      // Ignore
+      // Ignore storage errors
     }
   }, []);
 
-  const setWeatherVariant = useCallback((variant: WeatherVariant) => {
-    setWeatherVariantState(variant);
-    setMoodState('weather');
-    try {
-      localStorage.setItem(STORAGE_WEATHER_KEY, variant);
-      localStorage.setItem(STORAGE_MOOD_KEY, 'weather');
-    } catch {
-      // Ignore
-    }
-  }, []);
-
-  const cycleMood = useCallback(() => {
-    setMoodState((prev) => {
-      const next: MoodMode = prev === 'dark' ? 'weather' : prev === 'weather' ? 'space' : 'dark';
+  const toggleTheme = useCallback(() => {
+    setThemeState((prev) => {
+      const next: ThemeMode = prev === 'dark' ? 'light' : 'dark';
+      applyThemeToDom(next);
       try {
-        localStorage.setItem(STORAGE_MOOD_KEY, next);
+        localStorage.setItem(STORAGE_THEME_KEY, next);
       } catch {
         // Ignore
       }
@@ -99,14 +78,12 @@ export function MoodProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   return (
-    <MoodContext.Provider
-      value={{ mood, weatherVariant, setMood, setWeatherVariant, cycleMood, reducedMotion }}
-    >
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
-    </MoodContext.Provider>
+    </ThemeContext.Provider>
   );
 }
 
-export function useMood() {
-  return useContext(MoodContext);
+export function useTheme() {
+  return useContext(ThemeContext);
 }
