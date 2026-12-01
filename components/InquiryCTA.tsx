@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRightSymbol, ChatBubbleSymbol } from '@/components/ui/StudioSymbols';
 import { siteConfig } from '@/data/siteConfig';
+import { SectionChessPiece } from '@/components/chess/SectionChessPiece';
 
 export const InquiryCTA: React.FC = () => {
   return (
@@ -10,9 +11,9 @@ export const InquiryCTA: React.FC = () => {
       className="relative py-20 sm:py-28 border-t border-white/10 scroll-mt-24"
     >
       <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
-        <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
-          Scene 07 &middot; Final Move
-        </p>
+        <div className="flex justify-center">
+          <SectionChessPiece piece="king" />
+        </div>
 
         <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-white leading-tight text-balance">
           YOUR NEXT MOVE STARTS HERE.

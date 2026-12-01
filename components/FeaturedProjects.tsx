@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { ArrowRightSymbol, CreditCard3DSymbol } from '@/components/ui/StudioSymbols';
+import { SectionChessPiece } from '@/components/chess/SectionChessPiece';
 
 export function FeaturedProjects() {
   return (
@@ -10,16 +11,16 @@ export function FeaturedProjects() {
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl space-y-3">
-            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
-              Scene 03 &middot; Projects
-            </p>
-            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
-              Built for permanence and speed
-            </h2>
-            <p className="text-base text-[#D0D0D0] leading-relaxed">
-              We publish only verified, live work. Client case studies are released as NDAs clear.
-            </p>
+          <div className="flex items-center gap-5 max-w-2xl">
+            <SectionChessPiece piece="rook" />
+            <div className="space-y-3">
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+                Built for permanence and speed
+              </h2>
+              <p className="text-base text-[#D0D0D0] leading-relaxed">
+                We publish only verified, live work. Client case studies are released as NDAs clear.
+              </p>
+            </div>
           </div>
 
           <Link

@@ -278,9 +278,6 @@ export default function OrdersPage() {
     <div className="flex flex-col min-h-screen">
       <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-3">
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
-            Order &amp; Checkout
-          </p>
           <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-white">
             Your Orders
           </h1>

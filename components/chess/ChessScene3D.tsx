@@ -3,128 +3,175 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
-interface ChessScene3DProps {
-  /** Normalized scroll progress 0..1 across the homepage story */
-  scrollProgressRef: React.MutableRefObject<number>;
-  className?: string;
-}
+export type ChessPieceType = 'king' | 'queen' | 'rook' | 'bishop' | 'knight' | 'pawn';
 
-function createKingGeometry(): THREE.BufferGeometry {
-  const points = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.38, 0.0),
-    new THREE.Vector2(0.38, 0.08),
-    new THREE.Vector2(0.32, 0.14),
-    new THREE.Vector2(0.24, 0.24),
-    new THREE.Vector2(0.17, 0.55),
-    new THREE.Vector2(0.14, 0.95),
-    new THREE.Vector2(0.24, 1.05),
-    new THREE.Vector2(0.18, 1.12),
-    new THREE.Vector2(0.26, 1.32),
-    new THREE.Vector2(0.2, 1.38),
-    new THREE.Vector2(0.08, 1.42),
-    new THREE.Vector2(0.08, 1.62),
-    new THREE.Vector2(0.0, 1.62),
-  ];
-  return new THREE.LatheGeometry(points, 28);
-}
-
-function createQueenGeometry(): THREE.BufferGeometry {
-  const points = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.36, 0.0),
-    new THREE.Vector2(0.36, 0.08),
-    new THREE.Vector2(0.28, 0.16),
-    new THREE.Vector2(0.18, 0.5),
-    new THREE.Vector2(0.13, 0.92),
-    new THREE.Vector2(0.22, 1.02),
-    new THREE.Vector2(0.16, 1.1),
-    new THREE.Vector2(0.25, 1.28),
-    new THREE.Vector2(0.14, 1.34),
-    new THREE.Vector2(0.09, 1.44),
-    new THREE.Vector2(0.0, 1.44),
-  ];
-  return new THREE.LatheGeometry(points, 28);
-}
-
-function createRookGeometry(): THREE.BufferGeometry {
-  const points = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.34, 0.0),
-    new THREE.Vector2(0.34, 0.08),
-    new THREE.Vector2(0.27, 0.16),
-    new THREE.Vector2(0.21, 0.45),
-    new THREE.Vector2(0.18, 0.85),
-    new THREE.Vector2(0.26, 0.94),
-    new THREE.Vector2(0.26, 1.14),
-    new THREE.Vector2(0.19, 1.14),
-    new THREE.Vector2(0.19, 1.05),
-    new THREE.Vector2(0.0, 1.05),
-  ];
-  return new THREE.LatheGeometry(points, 24);
-}
-
-function createKnightGroup(material: THREE.Material): THREE.Group {
+export function buildStauntonPiece(
+  type: ChessPieceType,
+  material: THREE.Material,
+  accentMaterial: THREE.Material
+): THREE.Group {
   const group = new THREE.Group();
-  const basePoints = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.34, 0.0),
-    new THREE.Vector2(0.34, 0.08),
-    new THREE.Vector2(0.27, 0.16),
-    new THREE.Vector2(0.22, 0.28),
-    new THREE.Vector2(0.0, 0.28),
-  ];
-  const base = new THREE.Mesh(new THREE.LatheGeometry(basePoints, 24), material);
-  group.add(base);
 
-  const shape = new THREE.Shape();
-  shape.moveTo(-0.18, 0.24);
-  shape.lineTo(0.18, 0.24);
-  shape.lineTo(0.14, 0.65);
-  shape.lineTo(0.24, 0.92);
-  shape.lineTo(0.08, 1.16);
-  shape.lineTo(-0.04, 1.24);
-  shape.lineTo(-0.22, 1.05);
-  shape.lineTo(-0.26, 0.88);
-  shape.lineTo(-0.08, 0.82);
-  shape.lineTo(-0.14, 0.55);
-  shape.closePath();
+  if (type === 'king') {
+    const bodyPts = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.42, 0.0),
+      new THREE.Vector2(0.42, 0.09),
+      new THREE.Vector2(0.35, 0.14),
+      new THREE.Vector2(0.36, 0.2),
+      new THREE.Vector2(0.24, 0.34),
+      new THREE.Vector2(0.17, 0.72),
+      new THREE.Vector2(0.14, 1.02),
+      new THREE.Vector2(0.27, 1.08),
+      new THREE.Vector2(0.2, 1.15),
+      new THREE.Vector2(0.26, 1.38),
+      new THREE.Vector2(0.18, 1.44),
+      new THREE.Vector2(0.06, 1.48),
+      new THREE.Vector2(0.0, 1.48),
+    ];
+    group.add(new THREE.Mesh(new THREE.LatheGeometry(bodyPts, 32), material));
 
-  const extrude = new THREE.ExtrudeGeometry(shape, {
-    depth: 0.22,
-    bevelEnabled: true,
-    bevelThickness: 0.03,
-    bevelSize: 0.03,
-    bevelSegments: 2,
-  });
-  extrude.translate(0, 0, -0.11);
-  const body = new THREE.Mesh(extrude, material);
-  group.add(body);
+    const vBar = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.32, 0.07), accentMaterial);
+    vBar.position.y = 1.62;
+    group.add(vBar);
+
+    const hBar = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.07, 0.07), accentMaterial);
+    hBar.position.y = 1.66;
+    group.add(hBar);
+  } else if (type === 'queen') {
+    const bodyPts = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.4, 0.0),
+      new THREE.Vector2(0.4, 0.09),
+      new THREE.Vector2(0.33, 0.14),
+      new THREE.Vector2(0.34, 0.2),
+      new THREE.Vector2(0.22, 0.32),
+      new THREE.Vector2(0.16, 0.68),
+      new THREE.Vector2(0.13, 0.98),
+      new THREE.Vector2(0.25, 1.05),
+      new THREE.Vector2(0.18, 1.12),
+      new THREE.Vector2(0.27, 1.34),
+      new THREE.Vector2(0.14, 1.38),
+      new THREE.Vector2(0.0, 1.4),
+    ];
+    group.add(new THREE.Mesh(new THREE.LatheGeometry(bodyPts, 32), material));
+
+    const orbGeo = new THREE.SphereGeometry(0.045, 12, 12);
+    for (let i = 0; i < 8; i++) {
+      const angle = (i / 8) * Math.PI * 2;
+      const point = new THREE.Mesh(orbGeo, accentMaterial);
+      point.position.set(Math.cos(angle) * 0.23, 1.4, Math.sin(angle) * 0.23);
+      group.add(point);
+    }
+    const topOrb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 16, 16), accentMaterial);
+    topOrb.position.y = 1.47;
+    group.add(topOrb);
+  } else if (type === 'rook') {
+    const bodyPts = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.37, 0.0),
+      new THREE.Vector2(0.37, 0.09),
+      new THREE.Vector2(0.3, 0.15),
+      new THREE.Vector2(0.23, 0.3),
+      new THREE.Vector2(0.19, 0.65),
+      new THREE.Vector2(0.17, 0.9),
+      new THREE.Vector2(0.27, 0.98),
+      new THREE.Vector2(0.27, 1.08),
+      new THREE.Vector2(0.0, 1.08),
+    ];
+    group.add(new THREE.Mesh(new THREE.LatheGeometry(bodyPts, 28), material));
+
+    const merlonGeo = new THREE.BoxGeometry(0.1, 0.14, 0.1);
+    for (let i = 0; i < 6; i++) {
+      const angle = (i / 6) * Math.PI * 2;
+      const merlon = new THREE.Mesh(merlonGeo, material);
+      merlon.position.set(Math.cos(angle) * 0.21, 1.15, Math.sin(angle) * 0.21);
+      merlon.rotation.y = -angle;
+      group.add(merlon);
+    }
+  } else if (type === 'bishop') {
+    const bodyPts = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.35, 0.0),
+      new THREE.Vector2(0.35, 0.08),
+      new THREE.Vector2(0.28, 0.14),
+      new THREE.Vector2(0.2, 0.28),
+      new THREE.Vector2(0.14, 0.65),
+      new THREE.Vector2(0.12, 0.88),
+      new THREE.Vector2(0.22, 0.94),
+      new THREE.Vector2(0.16, 1.0),
+      new THREE.Vector2(0.22, 1.18),
+      new THREE.Vector2(0.15, 1.32),
+      new THREE.Vector2(0.0, 1.38),
+    ];
+    group.add(new THREE.Mesh(new THREE.LatheGeometry(bodyPts, 28), material));
+
+    const topOrb = new THREE.Mesh(new THREE.SphereGeometry(0.06, 14, 14), accentMaterial);
+    topOrb.position.y = 1.43;
+    group.add(topOrb);
+  } else if (type === 'knight') {
+    const basePts = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.37, 0.0),
+      new THREE.Vector2(0.37, 0.09),
+      new THREE.Vector2(0.3, 0.15),
+      new THREE.Vector2(0.26, 0.26),
+      new THREE.Vector2(0.0, 0.26),
+    ];
+    group.add(new THREE.Mesh(new THREE.LatheGeometry(basePts, 28), material));
+
+    const shape = new THREE.Shape();
+    shape.moveTo(-0.18, 0.24);
+    shape.lineTo(0.2, 0.24);
+    shape.lineTo(0.17, 0.56);
+    shape.lineTo(0.26, 0.84);
+    shape.lineTo(0.14, 1.14);
+    shape.lineTo(0.04, 1.34);
+    shape.lineTo(-0.04, 1.24);
+    shape.lineTo(-0.12, 1.3);
+    shape.lineTo(-0.16, 1.14);
+    shape.lineTo(-0.32, 0.94);
+    shape.lineTo(-0.27, 0.82);
+    shape.lineTo(-0.06, 0.8);
+    shape.lineTo(-0.14, 0.54);
+    shape.closePath();
+
+    const extrude = new THREE.ExtrudeGeometry(shape, {
+      depth: 0.22,
+      bevelEnabled: true,
+      bevelThickness: 0.04,
+      bevelSize: 0.035,
+      bevelSegments: 3,
+    });
+    extrude.translate(0, 0, -0.11);
+    group.add(new THREE.Mesh(extrude, material));
+  } else {
+    const bodyPts = [
+      new THREE.Vector2(0.0, 0.0),
+      new THREE.Vector2(0.3, 0.0),
+      new THREE.Vector2(0.3, 0.07),
+      new THREE.Vector2(0.23, 0.14),
+      new THREE.Vector2(0.14, 0.45),
+      new THREE.Vector2(0.11, 0.65),
+      new THREE.Vector2(0.18, 0.7),
+      new THREE.Vector2(0.13, 0.76),
+      new THREE.Vector2(0.0, 0.78),
+    ];
+    group.add(new THREE.Mesh(new THREE.LatheGeometry(bodyPts, 24), material));
+
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.155, 20, 20), material);
+    head.position.y = 0.91;
+    group.add(head);
+  }
 
   return group;
 }
 
-function createPawnGeometry(): THREE.BufferGeometry {
-  const points = [
-    new THREE.Vector2(0.0, 0.0),
-    new THREE.Vector2(0.28, 0.0),
-    new THREE.Vector2(0.28, 0.07),
-    new THREE.Vector2(0.2, 0.16),
-    new THREE.Vector2(0.13, 0.45),
-    new THREE.Vector2(0.11, 0.65),
-    new THREE.Vector2(0.17, 0.72),
-    new THREE.Vector2(0.16, 0.88),
-    new THREE.Vector2(0.0, 0.95),
-  ];
-  return new THREE.LatheGeometry(points, 20);
+interface ChessScene3DProps {
+  scrollProgressRef: React.MutableRefObject<number>;
+  className?: string;
 }
 
-/**
- * Architectural Monochrome 3D Chess Stage
- * - Single shared WebGLRenderer, lazy-loaded off SSR
- * - Scroll-linked camera & piece choreography across 7 strategic scenes
- * - Graceful CSS fallback when WebGL is unavailable or reduced-motion is preferred
- */
 export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3DProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [fallbackMode, setFallbackMode] = useState(false);
@@ -157,59 +204,57 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.25;
     container.appendChild(renderer.domElement);
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.FogExp2(0x000000, 0.055);
+    scene.fog = new THREE.FogExp2(0x000000, 0.045);
 
     const camera = new THREE.PerspectiveCamera(
-      isMobile ? 46 : 38,
+      isMobile ? 44 : 36,
       container.clientWidth / Math.max(container.clientHeight, 1),
       0.1,
       100
     );
-    camera.position.set(0, 4.4, 8.6);
+    camera.position.set(0, 4.2, 8.4);
 
     // Studio Lighting
-    const ambient = new THREE.AmbientLight(0xffffff, 0.45);
-    scene.add(ambient);
+    scene.add(new THREE.AmbientLight(0xffffff, 0.55));
 
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(5, 9, 6);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.4);
+    keyLight.position.set(5, 10, 6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd0d0d0, 1.35);
+    const rimLight = new THREE.DirectionalLight(0xd0d0d0, 1.6);
     rimLight.position.set(-6, 5, -5);
     scene.add(rimLight);
 
-    const underFill = new THREE.PointLight(0xffffff, 0.6, 18);
-    underFill.position.set(0, 2.5, 4);
-    scene.add(underFill);
+    const frontFill = new THREE.PointLight(0xffffff, 0.85, 22);
+    frontFill.position.set(0, 3, 5);
+    scene.add(frontFill);
 
-    // Materials — Polished Black Marble, Matte Black, Frosted White, Brushed Metal
     const blackMarbleMat = new THREE.MeshStandardMaterial({
-      color: 0x0b0b0b,
-      roughness: 0.18,
-      metalness: 0.35,
+      color: 0x111111,
+      roughness: 0.16,
+      metalness: 0.42,
     });
 
     const matteBlackMat = new THREE.MeshStandardMaterial({
-      color: 0x161616,
-      roughness: 0.62,
+      color: 0x1a1a1a,
+      roughness: 0.55,
       metalness: 0.15,
     });
 
     const frostedWhiteMat = new THREE.MeshStandardMaterial({
-      color: 0xf2f2f2,
-      roughness: 0.24,
-      metalness: 0.18,
+      color: 0xf4f4f4,
+      roughness: 0.22,
+      metalness: 0.2,
     });
 
     const brushedSilverMat = new THREE.MeshStandardMaterial({
       color: 0xd0d0d0,
-      roughness: 0.28,
-      metalness: 0.72,
+      roughness: 0.24,
+      metalness: 0.78,
     });
 
     // Chessboard Group
@@ -220,81 +265,66 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
     for (let x = 0; x < 8; x++) {
       for (let z = 0; z < 8; z++) {
         const isLight = (x + z) % 2 === 0;
-        const tile = new THREE.Mesh(
-          tileGeo,
-          isLight ? frostedWhiteMat : matteBlackMat
-        );
+        const tile = new THREE.Mesh(tileGeo, isLight ? frostedWhiteMat : matteBlackMat);
         tile.position.set((x - 3.5) * squareSize, -0.06, (z - 3.5) * squareSize);
         boardGroup.add(tile);
       }
     }
 
-    // Outer metallic board rim
-    const frameGeo = new THREE.BoxGeometry(8 * squareSize + 0.36, 0.18, 8 * squareSize + 0.36);
+    const frameGeo = new THREE.BoxGeometry(8 * squareSize + 0.38, 0.18, 8 * squareSize + 0.38);
     const frameMesh = new THREE.Mesh(frameGeo, blackMarbleMat);
     frameMesh.position.y = -0.14;
     boardGroup.add(frameMesh);
 
-    const rimLineGeo = new THREE.EdgesGeometry(
-      new THREE.BoxGeometry(8 * squareSize + 0.38, 0.19, 8 * squareSize + 0.38)
-    );
-    const rimLine = new THREE.LineSegments(
-      rimLineGeo,
-      new THREE.LineBasicMaterial({ color: 0x444444 })
-    );
-    rimLine.position.y = -0.14;
-    boardGroup.add(rimLine);
-
     scene.add(boardGroup);
 
-    // Key Chess Pieces
-    const kingMesh = new THREE.Mesh(createKingGeometry(), frostedWhiteMat);
-    // King cross finial bar
-    const crossBar = new THREE.Mesh(
-      new THREE.BoxGeometry(0.24, 0.06, 0.06),
-      brushedSilverMat
-    );
-    crossBar.position.y = 1.54;
-    kingMesh.add(crossBar);
-    kingMesh.position.set(0, 0, 0.52);
-    boardGroup.add(kingMesh);
+    // Full Staunton Pieces on Board
+    const kingPiece = buildStauntonPiece('king', frostedWhiteMat, brushedSilverMat);
+    kingPiece.position.set(0, 0, 0.52);
+    boardGroup.add(kingPiece);
 
-    const queenMesh = new THREE.Mesh(createQueenGeometry(), brushedSilverMat);
-    queenMesh.position.set(-1.58, 0, -0.52);
-    boardGroup.add(queenMesh);
+    const queenPiece = buildStauntonPiece('queen', brushedSilverMat, frostedWhiteMat);
+    queenPiece.position.set(-1.58, 0, -0.52);
+    boardGroup.add(queenPiece);
 
-    const knightGroup = createKnightGroup(frostedWhiteMat);
-    knightGroup.position.set(1.58, 0, 1.58);
-    knightGroup.rotation.y = -Math.PI * 0.25;
-    boardGroup.add(knightGroup);
+    const knightPiece = buildStauntonPiece('knight', frostedWhiteMat, brushedSilverMat);
+    knightPiece.position.set(1.58, 0, 1.58);
+    knightPiece.rotation.y = -Math.PI * 0.25;
+    boardGroup.add(knightPiece);
 
-    const rookMesh = new THREE.Mesh(createRookGeometry(), blackMarbleMat);
-    rookMesh.position.set(-2.62, 0, 1.58);
-    boardGroup.add(rookMesh);
+    const rookDark = buildStauntonPiece('rook', blackMarbleMat, brushedSilverMat);
+    rookDark.position.set(-2.62, 0, 1.58);
+    boardGroup.add(rookDark);
 
-    const rookMesh2 = new THREE.Mesh(createRookGeometry(), frostedWhiteMat);
-    rookMesh2.position.set(2.62, 0, -1.58);
-    boardGroup.add(rookMesh2);
+    const rookLight = buildStauntonPiece('rook', frostedWhiteMat, brushedSilverMat);
+    rookLight.position.set(2.62, 0, -1.58);
+    boardGroup.add(rookLight);
 
-    const pawnGeo = createPawnGeometry();
+    const bishopPiece = buildStauntonPiece('bishop', blackMarbleMat, brushedSilverMat);
+    bishopPiece.position.set(-0.52, 0, -1.58);
+    boardGroup.add(bishopPiece);
+
     const pawnPositions: [number, number, boolean][] = [
       [-1.58, 2.62, false],
       [0.52, 2.62, false],
       [1.58, -2.62, true],
-      [-0.52, -2.62, true],
+      [-2.62, -2.62, true],
     ];
     pawnPositions.forEach(([px, pz, isDark]) => {
-      const pawn = new THREE.Mesh(pawnGeo, isDark ? blackMarbleMat : frostedWhiteMat);
+      const pawn = buildStauntonPiece(
+        'pawn',
+        isDark ? blackMarbleMat : frostedWhiteMat,
+        brushedSilverMat
+      );
       pawn.position.set(px, 0, pz);
       boardGroup.add(pawn);
     });
 
-    // Pointer subtle parallax
     const pointer = { x: 0, y: 0 };
     const onPointerMove = (e: PointerEvent) => {
       if (isMobile || prefersReducedMotion) return;
-      pointer.x = (e.clientX / window.innerWidth - 0.5) * 0.5;
-      pointer.y = (e.clientY / window.innerHeight - 0.5) * 0.3;
+      pointer.x = (e.clientX / window.innerWidth - 0.5) * 0.55;
+      pointer.y = (e.clientY / window.innerHeight - 0.5) * 0.35;
     };
     window.addEventListener('pointermove', onPointerMove, { passive: true });
 
@@ -308,7 +338,6 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
     };
     window.addEventListener('resize', onResize, { passive: true });
 
-    // Smooth interpolated scroll progress
     let smoothScroll = scrollProgressRef.current;
     let rafId = 0;
     let clockTime = 0;
@@ -316,58 +345,49 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
     const animate = () => {
       rafId = requestAnimationFrame(animate);
       if (document.hidden) return;
-
-      if (!prefersReducedMotion) {
-        clockTime += 0.012;
-      }
+      if (!prefersReducedMotion) clockTime += 0.012;
 
       const targetScroll = scrollProgressRef.current;
       smoothScroll += (targetScroll - smoothScroll) * 0.08;
 
-      // 7-Scene Scroll-Linked Camera & Piece Choreography
       const camAngle = smoothScroll * Math.PI * 1.15;
       const camRadius =
         smoothScroll < 0.15
-          ? THREE.MathUtils.lerp(8.8, 6.2, smoothScroll / 0.15)
+          ? THREE.MathUtils.lerp(8.4, 6.0, smoothScroll / 0.15)
           : smoothScroll > 0.85
-          ? THREE.MathUtils.lerp(6.4, 9.5, (smoothScroll - 0.85) / 0.15)
-          : 6.2 + Math.sin(smoothScroll * Math.PI) * 1.1;
+          ? THREE.MathUtils.lerp(6.2, 9.2, (smoothScroll - 0.85) / 0.15)
+          : 6.0 + Math.sin(smoothScroll * Math.PI) * 1.1;
 
       const camY =
         smoothScroll < 0.15
-          ? THREE.MathUtils.lerp(4.4, 3.2, smoothScroll / 0.15)
-          : THREE.MathUtils.lerp(3.2, 4.8, smoothScroll);
+          ? THREE.MathUtils.lerp(4.2, 3.1, smoothScroll / 0.15)
+          : THREE.MathUtils.lerp(3.1, 4.6, smoothScroll);
 
       camera.position.x = Math.sin(camAngle) * camRadius * 0.65 + pointer.x * 0.9;
       camera.position.z = Math.cos(camAngle) * camRadius;
       camera.position.y = camY - pointer.y * 0.6;
       camera.lookAt(0, 0.55, 0);
 
-      // Scene 1: King rises subtly on opening
       const kingLift =
         smoothScroll < 0.2
           ? Math.sin((1 - smoothScroll / 0.2) * Math.PI * 0.5) * 0.22
           : 0;
-      kingMesh.position.y = kingLift + (prefersReducedMotion ? 0 : Math.sin(clockTime) * 0.03);
+      kingPiece.position.y = kingLift + (prefersReducedMotion ? 0 : Math.sin(clockTime) * 0.03);
 
-      // Scene 2: Knight L-move arc
       const knightT = THREE.MathUtils.clamp((smoothScroll - 0.1) / 0.22, 0, 1);
-      knightGroup.position.x = THREE.MathUtils.lerp(1.58, 0.52, knightT);
-      knightGroup.position.z = THREE.MathUtils.lerp(1.58, -0.52, knightT);
-      knightGroup.position.y = Math.sin(knightT * Math.PI) * 0.65;
+      knightPiece.position.x = THREE.MathUtils.lerp(1.58, 0.52, knightT);
+      knightPiece.position.z = THREE.MathUtils.lerp(1.58, -0.52, knightT);
+      knightPiece.position.y = Math.sin(knightT * Math.PI) * 0.65;
 
-      // Scene 3: Rook slides along rank
       const rookT = THREE.MathUtils.clamp((smoothScroll - 0.26) / 0.2, 0, 1);
-      rookMesh.position.z = THREE.MathUtils.lerp(1.58, -1.58, rookT);
+      rookDark.position.z = THREE.MathUtils.lerp(1.58, -1.58, rookT);
 
-      // Scene 4: Queen diagonal sweep
       const queenT = THREE.MathUtils.clamp((smoothScroll - 0.4) / 0.22, 0, 1);
-      queenMesh.position.x = THREE.MathUtils.lerp(-1.58, 1.58, queenT);
-      queenMesh.position.z = THREE.MathUtils.lerp(-0.52, 1.58, queenT);
+      queenPiece.position.x = THREE.MathUtils.lerp(-1.58, 1.58, queenT);
+      queenPiece.position.z = THREE.MathUtils.lerp(-0.52, 1.58, queenT);
 
-      // Gentle board presence
       if (!prefersReducedMotion) {
-        boardGroup.rotation.y = Math.sin(clockTime * 0.25) * 0.04;
+        boardGroup.rotation.y = Math.sin(clockTime * 0.22) * 0.04;
       }
 
       renderer.render(scene, camera);
@@ -382,8 +402,6 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
       renderer.dispose();
       tileGeo.dispose();
       frameGeo.dispose();
-      rimLineGeo.dispose();
-      pawnGeo.dispose();
       blackMarbleMat.dispose();
       matteBlackMat.dispose();
       frostedWhiteMat.dispose();
@@ -400,15 +418,13 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
         aria-hidden="true"
         className={`pointer-events-none flex items-center justify-center ${className}`}
       >
-        <div className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-full border border-white/10 bg-gradient-to-b from-[#1C1C1C]/40 to-black flex items-center justify-center">
-          <div className="grid grid-cols-4 grid-rows-4 w-44 h-44 rotate-12 border border-white/15 opacity-40">
-            {Array.from({ length: 16 }).map((_, i) => (
-              <div
-                key={i}
-                className={(Math.floor(i / 4) + i) % 2 === 0 ? 'bg-white/15' : 'bg-black'}
-              />
-            ))}
-          </div>
+        <div className="grid grid-cols-4 grid-rows-4 w-56 h-56 rotate-12 border border-white/15 opacity-35">
+          {Array.from({ length: 16 }).map((_, i) => (
+            <div
+              key={i}
+              className={(Math.floor(i / 4) + i) % 2 === 0 ? 'bg-white/15' : 'bg-black'}
+            />
+          ))}
         </div>
       </div>
     );

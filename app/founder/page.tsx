@@ -51,10 +51,6 @@ export default function FounderPage() {
             </div>
 
             <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
-              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
-                Founder Profile
-              </p>
-
               <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-white leading-tight">
                 {founderData.name}
               </h1>

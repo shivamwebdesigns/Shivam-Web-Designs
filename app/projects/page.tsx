@@ -54,9 +54,6 @@ export default function ProjectsPage() {
       {/* Header */}
       <section className="pt-28 pb-14 sm:pt-36 sm:pb-18 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-4">
-          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
-            Portfolio &amp; Studio Work
-          </p>
           <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] text-white leading-tight">
             Built with purpose and precision
           </h1>

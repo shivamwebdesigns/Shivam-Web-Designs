@@ -7,23 +7,10 @@ const ChessScene3D = dynamic(
   () => import('@/components/chess/ChessScene3D').then((m) => m.ChessScene3D),
   {
     ssr: false,
-    loading: () => (
-      <div
-        aria-hidden="true"
-        className="w-full h-full flex items-center justify-center opacity-30"
-      >
-        <div className="w-56 h-56 rounded-full border border-white/10" />
-      </div>
-    ),
+    loading: () => null,
   }
 );
 
-/**
- * Fixed 3D Chess Backdrop with Scroll-Driven Progress
- * - Lazy-loads Three.js off the critical SSR path
- * - Never traps or hijacks scrolling
- * - Content remains 100% readable above with subtle dark vignette
- */
 export function ChessBackdrop() {
   const scrollProgressRef = useRef(0);
 
@@ -53,14 +40,14 @@ export function ChessBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden opacity-55 sm:opacity-65"
+      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden opacity-75 sm:opacity-80"
     >
       <ChessScene3D scrollProgressRef={scrollProgressRef} />
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 45%, rgba(0,0,0,0.22) 0%, rgba(0,0,0,0.72) 65%, rgba(0,0,0,0.94) 100%)',
+            'radial-gradient(circle at 50% 45%, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.52) 70%, rgba(0,0,0,0.82) 100%)',
         }}
       />
     </div>
