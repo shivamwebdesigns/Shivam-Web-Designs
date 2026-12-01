@@ -328,7 +328,7 @@ export function ReviewUsClient() {
                           key={idx}
                           filled={idx < rating}
                           className={`w-4 h-4 transition-colors duration-150 ${
-                            idx < rating ? 'text-[#FFFFFF]' : 'text-[#2e2e32]'
+                            idx < rating ? 'text-[#FACC15]' : 'text-[#777777]/40'
                           }`}
                         />
                       ))}

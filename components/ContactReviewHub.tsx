@@ -16,10 +16,10 @@ import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 import { siteConfig } from '@/data/siteConfig';
 
 const RATING_LABELS: Record<number, { label: string; tone: string }> = {
-  5: { label: 'Exceptional flagship', tone: 'text-[#FFFFFF]' },
-  4: { label: 'Impressive execution', tone: 'text-[#F5F5F5]' },
+  5: { label: 'Exceptional flagship', tone: 'text-[#FACC15]' },
+  4: { label: 'Impressive execution', tone: 'text-[#FACC15]' },
   3: { label: 'Solid experience', tone: 'text-[#FFFFFF]' },
-  2: { label: 'Room to improve', tone: 'text-[#FFFFFF]' },
+  2: { label: 'Room to improve', tone: 'text-[#777777]' },
   1: { label: 'Needs attention', tone: 'text-rose-400' },
 };
 
@@ -226,9 +226,9 @@ export function ContactReviewHub({
       </section>
 
       {/* Section 1: Enquiry with Direct Contact Links */}
-      <section id="send-enquiry" className="py-12 sm:py-16 border-b border-[#777777]/25 scroll-mt-20">
+      <section id="send-enquiry" className="py-14 sm:py-20 border-b border-[#777777]/25 scroll-mt-20">
         <div className="w-full px-5 sm:px-10 lg:px-14">
-          <div className="mb-7 space-y-1.5">
+          <div className="mb-8 sm:mb-10 space-y-1.5">
             <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
               01 · Enquiry
             </span>
@@ -495,9 +495,9 @@ export function ContactReviewHub({
 
       {/* Section 2: Reviews (Review Form + Review Messages) */}
       {!hideReviewTab && (
-        <section id="reviews" className="pt-12 sm:pt-16 border-b border-[#777777]/25 scroll-mt-20">
-          <div className="w-full px-5 sm:px-10 lg:px-14">
-            <div className="mb-7 space-y-1.5">
+        <section id="reviews" className="pt-14 sm:pt-20 border-b border-[#777777]/25 scroll-mt-20">
+          <div className="w-full px-5 sm:px-10 lg:px-14 pb-14 sm:pb-20">
+            <div className="mb-8 sm:mb-10 space-y-1.5">
               <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
                 02 · Reviews
               </span>

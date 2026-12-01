@@ -127,16 +127,19 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
 
   return (
     <section
-      id="reviews"
-      className="relative py-16 sm:py-20 border-t border-white/[0.08]"
+      id="reviews-wall"
+      className="relative py-16 sm:py-24 border-t border-[#777777]/25"
     >
       <div className="w-full px-5 sm:px-10 lg:px-14">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div className="max-w-2xl space-y-3">
-            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+            <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+              Verified Feedback
+            </span>
+            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
               Client &amp; studio reviews
             </h2>
-            <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
               Share your experience. Every honest review unlocks a single-use 10% reward regardless of rating.
             </p>
           </div>
@@ -157,7 +160,7 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
             {limit > 0 && (
               <Link
                 href="/reviews"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-xs font-medium text-white transition-colors"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] hover:border-[#FFFFFF] border border-[#777777]/40 text-xs font-medium text-[#FFFFFF] transition-colors"
               >
                 <span>Show all reviews</span>
                 <ArrowRightSymbol className="w-4 h-4" />
@@ -167,53 +170,61 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
         </div>
 
         {loading ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="h-48 rounded-2xl bg-[#111111] border border-white/10 animate-pulse p-6"
+                className="h-56 rounded-2xl bg-[#080808] border border-[#777777]/25 animate-pulse p-7"
               />
             ))}
           </div>
         ) : visibleReviews.length === 0 ? (
-          <div className="rounded-2xl bg-[#080808] border border-white/10 p-10 text-center space-y-3">
-            <p className="text-base font-medium text-white">No published reviews yet</p>
+          <div className="rounded-2xl bg-[#080808] border border-[#777777]/30 p-12 text-center space-y-3">
+            <p className="text-base font-medium text-[#FFFFFF]">No published reviews yet</p>
             <p className="text-sm text-[#777777] max-w-md mx-auto">
               Be the first to share your honest experience working with ShivamWebDesigns.
             </p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
             {visibleReviews.map((review) => (
               <article
                 key={review.id}
-                className="rounded-2xl border border-white/[0.1] hover:border-white/25 p-6 flex flex-col justify-between space-y-5 transition-colors text-center"
+                className="rounded-2xl bg-[#080808] border border-[#777777]/30 hover:border-[#FFFFFF]/45 p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-200 text-center"
               >
-                <div className="space-y-4">
+                <div className="space-y-5">
                   <div className="flex items-center justify-center">
-                    <div className="flex items-center justify-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
+                    <div
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/[0.03] border border-[#777777]/25"
+                      aria-label={`${review.rating} out of 5 stars`}
+                    >
                       {Array.from({ length: 5 }).map((_, idx) => (
                         <StarSymbol
                           key={idx}
                           filled={idx < (review.rating || 5)}
                           className={`w-4 h-4 ${
-                            idx < (review.rating || 5) ? 'text-[#FFFFFF]' : 'text-[#262626]'
+                            idx < (review.rating || 5) ? 'text-[#FACC15]' : 'text-[#777777]/35'
                           }`}
                         />
                       ))}
                     </div>
                   </div>
 
-                  <p className="text-sm text-[#F5F5F5] leading-relaxed">
+                  <p className="text-sm sm:text-[15px] text-[#FFFFFF]/90 leading-[1.7]">
                     &ldquo;{review.comment}&rdquo;
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex flex-col items-center gap-1">
-                  <p className="text-sm font-medium text-white truncate max-w-full">{review.name}</p>
+                <div className="pt-5 border-t border-[#777777]/25 flex flex-col items-center gap-1.5">
+                  <p className="text-sm font-medium text-[#FFFFFF] truncate max-w-full">{review.name}</p>
                   <p className="text-xs text-[#777777] truncate max-w-full">
                     {[review.role, review.company].filter(Boolean).join(' · ') || 'Client'}
                   </p>
+                  {review.packageName && (
+                    <span className="mt-1 text-[11px] font-mono text-[#777777] truncate max-w-full">
+                      {review.packageName}
+                    </span>
+                  )}
                 </div>
               </article>
             ))}

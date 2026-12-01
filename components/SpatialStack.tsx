@@ -411,7 +411,7 @@ export function SpatialStack() {
                             <StarSymbol
                               key={idx}
                               filled
-                              className="w-3.5 h-3.5 text-[#FFFFFF]"
+                              className="w-3.5 h-3.5 text-[#FACC15]"
                             />
                           ))}
                         </div>
