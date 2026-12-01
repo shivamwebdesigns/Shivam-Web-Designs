@@ -13,6 +13,7 @@ export function Footer() {
     { label: 'Packages', href: '/packages' },
     { label: 'Founder', href: '/founder' },
     { label: 'Contact', href: '/contact' },
+    { label: 'Reviews', href: '/reviews' },
     { label: 'About Us', href: '/about' },
   ];
 

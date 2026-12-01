@@ -30,6 +30,8 @@ interface ContactReviewHubProps {
   defaultTab?: 'contact' | 'review';
   showReviewsWall?: boolean;
   hideReviewTab?: boolean;
+  hideContactSection?: boolean;
+  reviewsLimit?: number;
   heading?: string;
   description?: string;
 }
@@ -38,6 +40,8 @@ export function ContactReviewHub({
   defaultTab = 'contact',
   showReviewsWall = true,
   hideReviewTab = false,
+  hideContactSection = false,
+  reviewsLimit = 3,
   heading = "Let's start a conversation",
   description = 'Send a direct inquiry or share feedback on working with ShivamWebDesigns.',
 }: ContactReviewHubProps) {
@@ -206,7 +210,7 @@ export function ContactReviewHub({
               </p>
             </div>
 
-            {!hideReviewTab && (
+            {!hideReviewTab && !hideContactSection && (
               <div className="flex flex-wrap items-center gap-2.5">
                 <a
                   href="#send-enquiry"
@@ -229,7 +233,8 @@ export function ContactReviewHub({
       </section>
 
       {/* Section 1: Enquiry with Direct Contact Links */}
-      <section id="send-enquiry" className="py-14 sm:py-20 border-b border-[#777777]/25 scroll-mt-20">
+      {!hideContactSection && (
+        <section id="send-enquiry" className="py-14 sm:py-20 border-b border-[#777777]/25 scroll-mt-20">
         <div className="w-full px-5 sm:px-10 lg:px-14">
           <div className="mb-8 sm:mb-10 space-y-1.5">
             <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
@@ -525,7 +530,8 @@ export function ContactReviewHub({
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      )}
 
       {/* Section 2: Reviews (Review Form + Review Messages) */}
       {!hideReviewTab && (
@@ -721,7 +727,7 @@ export function ContactReviewHub({
             </div>
           </div>
 
-          {showReviewsWall && <LiveReviewsSection />}
+          {showReviewsWall && <LiveReviewsSection limit={reviewsLimit} />}
         </section>
       )}
     </div>

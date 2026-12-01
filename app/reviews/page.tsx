@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
-import { LiveReviewsSection } from '@/components/LiveReviewsSection';
+import { ContactReviewHub } from '@/components/ContactReviewHub';
 
 export const metadata: Metadata = {
   title: 'Reviews | ShivamWebDesigns',
@@ -11,8 +11,21 @@ export const metadata: Metadata = {
 
 export default function ReviewsPage() {
   return (
-    <div className="flex flex-col pt-16 sm:pt-20">
-      <LiveReviewsSection limit={0} />
-    </div>
+    <Suspense
+      fallback={
+        <div className="min-h-screen pt-32 text-center text-xs font-mono text-[#777777]">
+          Loading…
+        </div>
+      }
+    >
+      <ContactReviewHub
+        defaultTab="review"
+        hideContactSection={true}
+        showReviewsWall={true}
+        reviewsLimit={0}
+        heading="Reviews"
+        description="Read verified client feedback or publish your review below to unlock a 10% discount in your cart."
+      />
+    </Suspense>
   );
 }
