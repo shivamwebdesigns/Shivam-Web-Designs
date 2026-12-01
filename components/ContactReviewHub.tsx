@@ -507,14 +507,14 @@ export function ContactReviewHub({
             </div>
 
             <div id="write-review" className="rounded-2xl bg-[#080808] border border-[#777777]/30 p-5 sm:p-10 scroll-mt-24">
-                    <div className="mb-6 space-y-1 text-center">
+                    <div className="mb-6 flex flex-col items-center justify-center space-y-1.5 text-center">
                       <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
                         Write a review
                       </span>
                       <h3 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
                         Share your experience
                       </h3>
-                      <p className="text-xs sm:text-sm text-[#777777]">
+                      <p className="text-xs sm:text-sm text-[#777777] max-w-md mx-auto text-center">
                         Publishes live below and unlocks a{' '}
                         <span className="text-[#FFFFFF] font-medium">10% discount</span> in your cart.
                       </p>

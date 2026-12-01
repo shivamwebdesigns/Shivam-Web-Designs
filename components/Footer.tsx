@@ -50,6 +50,25 @@ export function Footer() {
             <p className="text-xs sm:text-sm text-[#777777] max-w-xs leading-relaxed">
               Hand-built, sub-second websites engineered for clarity, credibility, and full source ownership.
             </p>
+            <div className="pt-2">
+              <div className="inline-flex flex-col sm:flex-row sm:items-center gap-3 p-4 rounded-xl bg-[#080808] border border-[#777777]/30">
+                <div className="space-y-0.5">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[#777777] block">
+                    Send Enquiry
+                  </span>
+                  <p className="text-xs sm:text-sm font-medium text-[#FFFFFF]">
+                    Project or General Inquiry
+                  </p>
+                </div>
+                <Link
+                  href="/contact#send-enquiry"
+                  className="inline-flex items-center justify-center gap-1.5 min-h-[38px] px-4 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors whitespace-nowrap"
+                >
+                  <span>Send enquiry</span>
+                  <ArrowUpRightSymbol className="w-3.5 h-3.5" />
+                </Link>
+              </div>
+            </div>
           </div>
 
           {/* Discover Column */}
