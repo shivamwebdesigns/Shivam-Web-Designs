@@ -237,9 +237,11 @@ export function ContactReviewHub({
         <section id="send-enquiry" className="py-14 sm:py-20 border-b border-[#777777]/25 scroll-mt-20">
         <div className="w-full px-5 sm:px-10 lg:px-14">
           <div className="mb-8 sm:mb-10 space-y-1.5">
-            <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
-              01 · Enquiry
-            </span>
+            {!hideReviewTab && (
+              <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+                01 · Enquiry
+              </span>
+            )}
             <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
               Direct Contact &amp; Enquiry
             </h2>

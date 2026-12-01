@@ -12,9 +12,10 @@ export default function ContactPage() {
     >
       <ContactReviewHub
         defaultTab="contact"
-        showReviewsWall={true}
-        heading="Contact & Reviews"
-        description="Send a direct enquiry to ShivamWebDesigns or share a review about your build."
+        showReviewsWall={false}
+        hideReviewTab={true}
+        heading="Contact"
+        description="Reach ShivamWebDesigns directly via email, WhatsApp, or the enquiry form below."
       />
     </Suspense>
   );
