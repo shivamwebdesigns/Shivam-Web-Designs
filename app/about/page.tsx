@@ -35,7 +35,7 @@ export default function AboutPage() {
     <div className="flex flex-col">
       {/* Agency Journey Header */}
       <section className="pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-white/[0.08]">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-4">
+        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-4">
           <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-white leading-tight max-w-3xl">
             Why ShivamWebDesigns was created
           </h1>
@@ -47,7 +47,7 @@ export default function AboutPage() {
 
       {/* Mission & Vision */}
       <section className="py-14 sm:py-16 border-b border-white/[0.08]">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="w-full px-5 sm:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="p-6 sm:p-8 rounded-2xl border border-white/[0.1] space-y-4">
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#D4AF37]">Mission</p>
             <h2 className="text-2xl font-medium text-white tracking-tight">
@@ -92,7 +92,7 @@ export default function AboutPage() {
 
       {/* Design Philosophy & Guiding Principles */}
       <section className="py-14 sm:py-16 border-b border-white/[0.08]">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-10">
+        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-10">
           <div className="max-w-3xl space-y-2">
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#D4AF37]">
               Design Philosophy
@@ -119,7 +119,7 @@ export default function AboutPage() {
 
       {/* Why Clients Choose SWD */}
       <section className="py-14 sm:py-16">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-8">
+        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-8">
           <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Why clients choose ShivamWebDesigns
           </h2>

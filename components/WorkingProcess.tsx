@@ -48,7 +48,7 @@ export const WorkingProcess: React.FC = () => {
       id="strategy"
       className="relative py-16 sm:py-22 border-t border-white/[0.08] scroll-mt-20"
     >
-      <div className="max-w-4xl mx-auto px-6 sm:px-10">
+      <div className="w-full px-5 sm:px-10 lg:px-14">
         <div className="mb-10 space-y-2">
           <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-white leading-tight">
             How your flagship comes to life

@@ -103,7 +103,7 @@ export function Navbar() {
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-10">
+      <div className="w-full px-5 sm:px-10 lg:px-14">
         <div className="flex items-center justify-between h-16 sm:h-[68px] gap-3">
           {/* Brand */}
           <Link

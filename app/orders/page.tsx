@@ -298,7 +298,7 @@ export default function OrdersPage() {
   return (
     <div className="flex flex-col min-h-screen">
       <section className="pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-white/[0.08]">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-3">
+        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-3">
           <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-white">
             Your Orders
           </h1>
@@ -309,7 +309,7 @@ export default function OrdersPage() {
       </section>
 
       <section className="py-12 sm:py-16">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="w-full px-5 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Active Selection & Checkout */}
           <div className="lg:col-span-7 space-y-6">
             <div className="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-6 sm:p-8 space-y-6">

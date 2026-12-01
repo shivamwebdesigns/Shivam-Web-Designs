@@ -10,7 +10,7 @@ export function FounderPreview() {
       id="founder-about"
       className="relative py-16 sm:py-20 border-t border-white/[0.08]"
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-10">
+      <div className="w-full px-5 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Portrait */}
           <div className="lg:col-span-4 max-w-xs sm:max-w-sm mx-auto lg:max-w-none w-full">

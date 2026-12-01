@@ -26,7 +26,7 @@ export default function FounderPage() {
     <div className="flex flex-col">
       {/* Founder Hero */}
       <section className="pt-28 pb-14 sm:pt-32 sm:pb-16 border-b border-white/[0.08]">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10">
+        <div className="w-full px-5 sm:px-10 lg:px-14">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 max-w-sm mx-auto lg:max-w-none w-full">
               <div className="relative rounded-2xl border border-white/[0.12] p-2">
@@ -135,7 +135,7 @@ export default function FounderPage() {
 
       {/* Biography & Story */}
       <section className="py-14 sm:py-16 border-b border-white/[0.08]">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="w-full px-5 sm:px-10 lg:px-14 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4">
             <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
               {founderData.story.title}
@@ -151,7 +151,7 @@ export default function FounderPage() {
 
       {/* Capabilities */}
       <section className="py-14 sm:py-16 border-b border-white/[0.08]">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-8">
+        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-8">
           <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Skills &amp; Expertise
           </h2>
@@ -179,7 +179,7 @@ export default function FounderPage() {
 
       {/* Personal Note */}
       <section className="py-14 sm:py-16">
-        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-5">
+        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-5">
           <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             {founderData.founderNote.title}
           </h2>

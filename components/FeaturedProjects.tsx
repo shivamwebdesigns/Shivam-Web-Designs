@@ -8,7 +8,7 @@ export function FeaturedProjects() {
       id="projects-preview"
       className="relative py-16 sm:py-20 border-t border-white/[0.08]"
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
+      <div className="w-full px-5 sm:px-10 lg:px-14 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div className="max-w-2xl space-y-3">
           <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-white leading-tight">
             Client Case Studies Coming Soon

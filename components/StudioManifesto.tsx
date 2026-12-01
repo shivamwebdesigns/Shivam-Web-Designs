@@ -68,7 +68,7 @@ export function StudioManifesto() {
       id="philosophy"
       className="py-16 sm:py-20 w-full border-t border-white/10"
     >
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
+      <div className="w-full px-5 sm:px-10 lg:px-14 text-center">
         <p className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.24] text-balance">
           {words.map((word, i) => {
             const wordStart = i / words.length;
