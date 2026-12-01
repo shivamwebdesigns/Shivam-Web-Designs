@@ -8,10 +8,10 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative min-h-[86svh] flex items-center justify-center pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden"
+      className="relative min-h-[82svh] flex items-center justify-center pt-28 pb-16 sm:pt-36 sm:pb-24 overflow-hidden"
     >
-      <div className="max-w-4xl mx-auto px-6 sm:px-10 relative z-10 text-center space-y-8">
-        <h1 className="text-4xl sm:text-6xl lg:text-[76px] font-medium tracking-[-0.025em] text-white leading-[1.03] text-balance animate-slide-up drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
+      <div className="max-w-3xl mx-auto px-6 sm:px-10 relative z-10 text-center space-y-7">
+        <h1 className="text-4xl sm:text-6xl lg:text-[68px] font-medium tracking-[-0.03em] text-white leading-[1.05] text-balance animate-slide-up">
           {siteConfig.headline}
         </h1>
 

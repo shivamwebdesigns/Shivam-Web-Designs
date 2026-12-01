@@ -148,12 +148,12 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
             return (
               <article
                 key={pkg.id}
-                className={`relative flex flex-col rounded-2xl p-6 sm:p-8 border backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${
+                className={`relative flex flex-col rounded-2xl p-6 sm:p-7 border transition-colors ${
                   isSelected
-                    ? 'bg-[#141417]/95 border-[#D4AF37]'
+                    ? 'border-[#D4AF37] bg-white/[0.04]'
                     : isRecommended
-                    ? 'bg-[#0B0B0D]/90 border-[#D4AF37]/40 hover:border-[#D4AF37]/75'
-                    : 'bg-[#0B0B0D]/80 border-white/[0.1] hover:border-[#D4AF37]/40'
+                    ? 'border-[#D4AF37]/40 hover:border-[#D4AF37]/75'
+                    : 'border-white/[0.1] hover:border-white/25'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-4">
