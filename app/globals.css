@@ -47,6 +47,7 @@
   body {
     background-color: #000000;
     color: #FFFFFF;
+    font-family: 'Times New Roman', Times, Georgia, serif;
     font-size: clamp(1rem, 1.05vw, 1.0625rem);
     line-height: 1.6;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';

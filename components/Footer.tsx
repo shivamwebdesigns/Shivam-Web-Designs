@@ -26,7 +26,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative z-10 bg-transparent backdrop-blur-sm border-t border-white/15 text-[#D0D0D0]">
+    <footer className="relative z-10 bg-black border-t border-white/15 text-[#D0D0D0]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-14 sm:pt-16 pb-10 sm:pb-12">
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-10">
           {/* Brand Column */}
@@ -34,17 +34,17 @@ export function Footer() {
             <Link
               href="/"
               className="inline-flex items-center gap-2.5 group rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-              aria-label="ShivamWebDesigns | Web Agency — Home"
+              aria-label="ShivamWebDesigns — Home"
             >
               <Image
                 src={siteConfig.assets.logoPng}
                 alt="ShivamWebDesigns Monogram"
                 width={52}
                 height={34}
-                className="h-9 w-auto object-contain brightness-0 invert opacity-85 group-hover:opacity-100 transition-opacity"
+                className="h-9 w-auto object-contain mix-blend-screen opacity-90 group-hover:opacity-100 transition-opacity"
               />
               <span className="text-sm font-medium text-white tracking-tight">
-                {siteConfig.name} <span className="text-[#777777] font-normal">| Web Agency</span>
+                {siteConfig.name}
               </span>
             </Link>
             <p className="text-xs sm:text-sm text-[#777777] max-w-sm leading-relaxed">

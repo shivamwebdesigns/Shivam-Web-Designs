@@ -542,13 +542,13 @@ export default function OrdersPage() {
                   >
                     Send Order on WhatsApp &rarr;
                   </a>
-                  <p className="text-[11px] text-[#777777] text-center">
+                  <p className="max-w-none text-xs text-[#A3A3A3] text-left leading-relaxed pt-2">
                     By submitting, you consent to our{' '}
-                    <Link href="/privacy" className="underline text-[#D0D0D0] hover:text-white">
+                    <Link href="/privacy" className="underline text-white hover:text-[#D0D0D0]">
                       Privacy Policy
                     </Link>{' '}
                     and{' '}
-                    <Link href="/terms" className="underline text-[#D0D0D0] hover:text-white">
+                    <Link href="/terms" className="underline text-white hover:text-[#D0D0D0]">
                       Terms
                     </Link>
                     . We only collect details needed to respond to your order.

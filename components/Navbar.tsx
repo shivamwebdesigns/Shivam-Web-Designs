@@ -117,7 +117,7 @@ export function Navbar() {
               alt="ShivamWebDesigns Monogram"
               width={48}
               height={32}
-              className="h-8 w-auto object-contain flex-shrink-0 brightness-0 invert opacity-90 group-hover:opacity-100 transition-opacity"
+              className="h-8 w-auto object-contain flex-shrink-0 mix-blend-screen opacity-90 group-hover:opacity-100 transition-opacity"
               priority
             />
             <span className="font-medium text-sm text-white tracking-tight truncate">
@@ -172,31 +172,24 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Desktop Right Cluster: Your Orders + Mood Toggle */}
+          {/* Desktop Right Cluster: Your Orders (opens left-to-right drawer) + Mood Toggle */}
           <div className="hidden md:flex items-center gap-2 flex-shrink-0">
-            <Link
-              href="/orders"
-              className={`min-h-[44px] px-3.5 py-2 inline-flex items-center gap-2 rounded-xl border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
-                pathname === '/orders'
-                  ? 'bg-white text-black border-white'
-                  : 'bg-[#111111] hover:bg-[#1C1C1C] text-[#D0D0D0] hover:text-white border-white/10 hover:border-white/25'
-              }`}
-              aria-label="Your Orders"
+            <button
+              type="button"
+              onClick={openOrdersDrawer}
+              className="min-h-[44px] px-3.5 py-2 inline-flex items-center gap-2 rounded-xl border bg-[#111111] hover:bg-[#1C1C1C] text-[#D0D0D0] hover:text-white border-white/10 hover:border-white/25 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-label="Open Your Orders"
             >
               <OrdersBagSymbol className="w-4 h-4" />
               <span>Your Orders</span>
               <span
                 className={`w-5 h-5 rounded-full text-[11px] font-mono font-medium flex items-center justify-center tabular-nums ${
-                  pathname === '/orders'
-                    ? 'bg-black text-white'
-                    : cartCount > 0
-                    ? 'bg-white text-black'
-                    : 'bg-[#1C1C1C] text-[#777777]'
+                  cartCount > 0 ? 'bg-white text-black' : 'bg-[#1C1C1C] text-[#777777]'
                 }`}
               >
                 {cartCount}
               </span>
-            </Link>
+            </button>
 
             <MoodToggle variant="compact" />
           </div>
