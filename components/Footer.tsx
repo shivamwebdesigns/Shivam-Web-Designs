@@ -107,7 +107,7 @@ export function Footer() {
                   <p className="text-sm font-medium text-white">Get 10% off</p>
                 </div>
                 <Link
-                  href="/review-us"
+                  href="/reviews"
                   className={`${actionButton} border border-white/30 hover:border-white hover:bg-white/5 text-white`}
                 >
                   <span>Review</span>
