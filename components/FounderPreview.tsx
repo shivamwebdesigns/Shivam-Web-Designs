@@ -8,9 +8,9 @@ export function FounderPreview() {
   return (
     <section
       id="founder-about"
-      className="relative py-20 sm:py-28 border-t border-white/10"
+      className="relative py-24 sm:py-32 border-t border-white/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Portrait */}
           <div className="lg:col-span-4 max-w-xs sm:max-w-sm mx-auto lg:max-w-none w-full">

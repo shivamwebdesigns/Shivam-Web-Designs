@@ -27,7 +27,7 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 bg-black border-t border-white/15 text-[#D0D0D0]">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-14 sm:pt-16 pb-10 sm:pb-12">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-16 pb-12">
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-10">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-6 space-y-4">
@@ -106,7 +106,7 @@ export function Footer() {
 
       {/* Bottom Row with Black Background */}
       <div className="bg-black border-t border-white/15">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-6 pb-28 md:pb-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#777777] gap-4">
+        <div className="max-w-6xl mx-auto px-6 sm:px-10 pt-6 pb-28 md:pb-6 flex flex-col sm:flex-row items-center justify-between text-xs text-[#777777] gap-4">
           <p className="text-center sm:text-left">
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>

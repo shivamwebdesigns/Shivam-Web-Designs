@@ -108,10 +108,10 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
     <section
       id="packages"
       className={`relative text-white ${
-        isPage ? 'pt-28 pb-20 sm:pt-36 sm:pb-24' : 'py-20 sm:py-28 border-t border-white/10'
+        isPage ? 'pt-28 pb-24 sm:pt-36 sm:pb-28' : 'py-24 sm:py-32 border-t border-white/[0.08]'
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
             {isPage ? (
@@ -148,12 +148,12 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
             return (
               <article
                 key={pkg.id}
-                className={`relative flex flex-col rounded-2xl p-6 sm:p-8 border backdrop-blur-md transition-colors ${
+                className={`relative flex flex-col rounded-2xl p-6 sm:p-8 border backdrop-blur-xl transition-all shadow-[0_24px_60px_rgba(0,0,0,0.45)] ${
                   isSelected
-                    ? 'bg-black/65 border-white/60'
+                    ? 'bg-[#141417]/95 border-white/60'
                     : isRecommended
-                    ? 'bg-black/50 border-white/25 hover:border-white/40'
-                    : 'bg-black/40 border-white/15 hover:border-white/30'
+                    ? 'bg-[#0B0B0D]/90 border-white/25 hover:border-white/45'
+                    : 'bg-[#0B0B0D]/80 border-white/[0.1] hover:border-white/25'
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-4">

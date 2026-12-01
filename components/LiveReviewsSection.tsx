@@ -128,9 +128,9 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
   return (
     <section
       id="reviews"
-      className="relative py-20 sm:py-28 border-t border-white/10"
+      className="relative py-24 sm:py-32 border-t border-white/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
           <div className="max-w-2xl space-y-3">
             <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
@@ -187,7 +187,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
             {visibleReviews.map((review) => (
               <article
                 key={review.id}
-                className="rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 hover:border-white/30 p-6 flex flex-col justify-between space-y-5 transition-colors"
+                className="rounded-2xl bg-[#0B0B0D]/85 backdrop-blur-xl border border-white/[0.1] hover:border-white/25 p-6 sm:p-7 flex flex-col justify-between space-y-5 transition-colors shadow-[0_20px_50px_rgba(0,0,0,0.4)]"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">

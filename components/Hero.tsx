@@ -8,10 +8,10 @@ export function Hero() {
   return (
     <section
       id="hero"
-      className="relative pt-32 pb-20 sm:pt-44 sm:pb-28 lg:pt-48 lg:pb-32 overflow-hidden"
+      className="relative min-h-[86svh] flex items-center justify-center pt-28 pb-20 sm:pt-36 sm:pb-28 overflow-hidden"
     >
-      <div className="max-w-5xl mx-auto px-6 sm:px-8 relative z-10 text-center space-y-7">
-        <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-medium tracking-[-0.035em] text-white leading-[1.04] text-balance animate-slide-up">
+      <div className="max-w-4xl mx-auto px-6 sm:px-10 relative z-10 text-center space-y-8">
+        <h1 className="text-4xl sm:text-6xl lg:text-[76px] font-medium tracking-[-0.025em] text-white leading-[1.03] text-balance animate-slide-up drop-shadow-[0_4px_24px_rgba(0,0,0,0.65)]">
           {siteConfig.headline}
         </h1>
 
@@ -23,7 +23,7 @@ export function Hero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
           <Link
             href="/start-project"
-            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 text-sm font-medium text-black bg-white hover:bg-[#F5F5F5] rounded-xl transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 text-sm font-medium text-black bg-white hover:bg-[#EAEAEA] rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
           >
             <span>Start a Project</span>
             <ArrowRightSymbol className="ml-2 h-4 w-4" />
@@ -31,7 +31,7 @@ export function Hero() {
 
           <Link
             href="/projects"
-            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-7 text-sm font-medium text-white bg-[#111111]/90 hover:bg-[#1C1C1C] border border-white/15 hover:border-white/30 rounded-xl transition-colors active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 text-sm font-medium text-white bg-[#0B0B0D]/75 backdrop-blur-xl hover:bg-white/[0.12] border border-white/[0.18] rounded-xl transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
           >
             <span>Explore Our Work</span>
             <ArrowUpRightSymbol className="ml-2 h-4 w-4 text-[#D0D0D0]" />

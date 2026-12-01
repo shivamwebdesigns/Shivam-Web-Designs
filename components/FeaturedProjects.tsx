@@ -6,12 +6,12 @@ export function FeaturedProjects() {
   return (
     <section
       id="projects-preview"
-      className="relative py-20 sm:py-28 border-t border-white/10"
+      className="relative py-24 sm:py-32 border-t border-white/[0.08]"
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl space-y-3">
-            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.02em] text-white leading-tight">
               Built for permanence and speed
             </h2>
             <p className="text-base text-[#D0D0D0] leading-relaxed">
@@ -21,7 +21,7 @@ export function FeaturedProjects() {
 
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-xs font-medium text-white transition-colors self-start md:self-auto"
+            className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#0B0B0D]/80 backdrop-blur-xl hover:bg-white/[0.1] border border-white/[0.14] text-xs font-medium text-white transition-colors self-start md:self-auto"
           >
             <span>View Projects Page</span>
             <ArrowRightSymbol className="w-4 h-4" />
@@ -30,7 +30,7 @@ export function FeaturedProjects() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Live Existing Studio Product: 3D Business Card */}
-          <article className="lg:col-span-7 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <article className="lg:col-span-7 rounded-2xl bg-[#0B0B0D]/85 backdrop-blur-xl border border-white/[0.12] hover:border-white/[0.24] p-6 sm:p-9 flex flex-col justify-between space-y-6 transition-colors shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#D0D0D0]">
@@ -64,7 +64,7 @@ export function FeaturedProjects() {
           </article>
 
           {/* Intentional Coming Soon Frame */}
-          <article className="lg:col-span-5 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <article className="lg:col-span-5 rounded-2xl bg-[#0B0B0D]/75 backdrop-blur-xl border border-white/[0.1] hover:border-white/[0.2] p-6 sm:p-9 flex flex-col justify-between space-y-6 transition-colors">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777]">
