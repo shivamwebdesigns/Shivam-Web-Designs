@@ -9,7 +9,10 @@ import {
   SendPlaneSymbol,
   ResetArcSymbol,
   ArrowRightSymbol,
+  ArrowUpRightSymbol,
+  CreditCard3DSymbol,
 } from '@/components/ui/StudioSymbols';
+import { Linkedin, Github, Instagram, Mail, MessageCircle, MapPin } from 'lucide-react';
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
@@ -257,11 +260,16 @@ export function ContactReviewHub({
                   href={siteConfig.social.email}
                   className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#080808] border border-[#777777]/30 hover:border-[#FFFFFF] transition-colors group"
                 >
-                  <div className="min-w-0">
-                    <span className="text-[11px] font-mono text-[#777777] block">Email</span>
-                    <span className="text-sm text-[#FFFFFF] font-medium truncate block">
-                      {siteConfig.contact.email}
-                    </span>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-lg border border-[#777777]/30 flex items-center justify-center text-[#777777] group-hover:text-[#FFFFFF] group-hover:border-[#FFFFFF]/50 transition-colors flex-shrink-0">
+                      <Mail className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-mono text-[#777777] block">Email</span>
+                      <span className="text-sm text-[#FFFFFF] font-medium truncate block">
+                        {siteConfig.contact.email}
+                      </span>
+                    </div>
                   </div>
                   <ArrowRightSymbol className="w-4 h-4 text-[#777777] group-hover:text-[#FFFFFF] flex-shrink-0 transition-colors" />
                 </a>
@@ -272,57 +280,83 @@ export function ContactReviewHub({
                   rel="noopener noreferrer"
                   className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#080808] border border-[#777777]/30 hover:border-[#FFFFFF] transition-colors group"
                 >
-                  <div className="min-w-0">
-                    <span className="text-[11px] font-mono text-[#777777] block">WhatsApp &amp; Phone</span>
-                    <span className="text-sm text-[#FFFFFF] font-medium block">
-                      {siteConfig.contact.phone}
-                    </span>
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="w-9 h-9 rounded-lg border border-[#777777]/30 flex items-center justify-center text-[#777777] group-hover:text-[#FFFFFF] group-hover:border-[#FFFFFF]/50 transition-colors flex-shrink-0">
+                      <MessageCircle className="w-4 h-4" />
+                    </div>
+                    <div className="min-w-0">
+                      <span className="text-[11px] font-mono text-[#777777] block">WhatsApp &amp; Phone</span>
+                      <span className="text-sm text-[#FFFFFF] font-medium block">
+                        {siteConfig.contact.phone}
+                      </span>
+                    </div>
                   </div>
                   <ArrowRightSymbol className="w-4 h-4 text-[#777777] group-hover:text-[#FFFFFF] flex-shrink-0 transition-colors" />
                 </a>
 
-                <div className="p-3.5 rounded-xl bg-[#080808] border border-[#777777]/25">
-                  <span className="text-[11px] font-mono text-[#777777] block">Location</span>
-                  <span className="text-sm text-[#FFFFFF] block">
-                    {siteConfig.contact.location}
-                  </span>
+                <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#080808] border border-[#777777]/25">
+                  <div className="w-9 h-9 rounded-lg border border-[#777777]/25 flex items-center justify-center text-[#777777] flex-shrink-0">
+                    <MapPin className="w-4 h-4" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-mono text-[#777777] block">Location</span>
+                    <span className="text-sm text-[#FFFFFF] block">
+                      {siteConfig.contact.location}
+                    </span>
+                  </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#777777]/25 space-y-2.5">
+              <div className="pt-4 border-t border-[#777777]/25 space-y-3">
                 <span className="text-[11px] font-mono text-[#777777] uppercase tracking-wider block">
                   Profiles &amp; Links
                 </span>
-                <div className="flex flex-wrap gap-2">
+                <div className="grid grid-cols-2 gap-2.5">
                   <a
                     href={siteConfig.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#777777]/35 text-xs text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors"
+                    className="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[#777777]/35 text-xs font-medium text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors group"
                   >
-                    LinkedIn
+                    <span className="inline-flex items-center gap-2">
+                      <Linkedin className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#FFFFFF] transition-colors" />
+                      <span>LinkedIn</span>
+                    </span>
+                    <ArrowUpRightSymbol className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#FFFFFF] transition-colors" />
                   </a>
                   <a
                     href={siteConfig.social.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#777777]/35 text-xs text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors"
+                    className="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[#777777]/35 text-xs font-medium text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors group"
                   >
-                    Instagram
+                    <span className="inline-flex items-center gap-2">
+                      <Instagram className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#FFFFFF] transition-colors" />
+                      <span>Instagram</span>
+                    </span>
+                    <ArrowUpRightSymbol className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#FFFFFF] transition-colors" />
                   </a>
                   <a
                     href={siteConfig.social.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#777777]/35 text-xs text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors"
+                    className="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[#777777]/35 text-xs font-medium text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors group"
                   >
-                    GitHub
+                    <span className="inline-flex items-center gap-2">
+                      <Github className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#FFFFFF] transition-colors" />
+                      <span>GitHub</span>
+                    </span>
+                    <ArrowUpRightSymbol className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#FFFFFF] transition-colors" />
                   </a>
                   <Link
                     href="/businesscard"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#777777]/35 text-xs text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors"
+                    className="inline-flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border border-[#777777]/35 text-xs font-medium text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors group"
                   >
-                    3D Business Card
+                    <span className="inline-flex items-center gap-2">
+                      <CreditCard3DSymbol className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#FFFFFF] transition-colors" />
+                      <span>3D Card</span>
+                    </span>
+                    <ArrowRightSymbol className="w-3.5 h-3.5 text-[#777777] group-hover:text-[#FFFFFF] transition-colors" />
                   </Link>
                 </div>
               </div>
