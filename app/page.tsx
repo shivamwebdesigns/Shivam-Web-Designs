@@ -49,7 +49,7 @@ export default function HomePage() {
         <StudioManifesto />
         <PackagesSection />
         <FounderPreview />
-        <LiveReviewsSection limit={6} />
+        <LiveReviewsSection limit={3} />
         <InquiryCTA />
       </div>
     </div>

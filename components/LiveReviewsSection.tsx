@@ -18,7 +18,7 @@ interface LiveReviewsSectionProps {
   limit?: number;
 }
 
-export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
+export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
   const [reviews, setReviews] = useState<ClientReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -159,7 +159,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
                 href="/reviews"
                 className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-xs font-medium text-white transition-colors"
               >
-                <span>View All Reviews</span>
+                <span>Show all reviews</span>
                 <ArrowRightSymbol className="w-4 h-4" />
               </Link>
             )}
