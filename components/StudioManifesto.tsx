@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useRef, useState } from 'react';
-import { SectionChessPiece } from '@/components/chess/SectionChessPiece';
 
 export function StudioManifesto() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -69,11 +68,7 @@ export function StudioManifesto() {
       id="philosophy"
       className="py-20 sm:py-28 w-full border-t border-white/10"
     >
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
-        <div className="flex justify-center">
-          <SectionChessPiece piece="queen" />
-        </div>
-
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
         <p className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.24] text-balance">
           {words.map((word, i) => {
             const wordStart = i / words.length;

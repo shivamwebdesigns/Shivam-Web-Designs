@@ -3,7 +3,6 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { founderData } from '@/data/founder';
 import { ArrowRightSymbol } from '@/components/ui/StudioSymbols';
-import { SectionChessPiece } from '@/components/chess/SectionChessPiece';
 
 export function FounderPreview() {
   return (
@@ -33,12 +32,9 @@ export function FounderPreview() {
 
           {/* Founder & About Preview */}
           <div className="lg:col-span-8 space-y-6">
-            <div className="flex items-center gap-4">
-              <SectionChessPiece piece="king" />
-              <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-tight">
-                Direct collaboration with the person designing and engineering your website.
-              </h2>
-            </div>
+            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-tight">
+              Direct collaboration with the person designing and engineering your website.
+            </h2>
 
             <blockquote className="border-l-2 border-white/40 pl-5 py-1">
               <p className="text-base sm:text-lg text-[#F5F5F5] leading-relaxed">

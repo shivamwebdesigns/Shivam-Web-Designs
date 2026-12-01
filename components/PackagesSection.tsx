@@ -10,7 +10,6 @@ import {
 } from '@/components/ui/StudioSymbols';
 import { PACKAGES, ADDONS, FAQS } from '@/data/packages';
 import { OffersShowcase } from '@/components/OffersShowcase';
-import { SectionChessPiece } from '@/components/chess/SectionChessPiece';
 
 interface PackagesSectionProps {
   isPage?: boolean;
@@ -113,22 +112,19 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="flex items-center gap-5 max-w-2xl">
-            <SectionChessPiece piece="bishop" />
-            <div className="space-y-3">
-              {isPage ? (
-                <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
-                  Website packages starting at ₹999
-                </h1>
-              ) : (
-                <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
-                  Website packages starting at ₹999
-                </h2>
-              )}
-              <p className="text-base text-[#D0D0D0] leading-relaxed">
-                Fixed-price tiers engineered for founders, growing brands, and service businesses with zero hidden fees.
-              </p>
-            </div>
+          <div className="max-w-2xl space-y-3">
+            {isPage ? (
+              <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+                Website packages starting at ₹999
+              </h1>
+            ) : (
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+                Website packages starting at ₹999
+              </h2>
+            )}
+            <p className="text-base text-[#D0D0D0] leading-relaxed">
+              Fixed-price tiers engineered for founders, growing brands, and service businesses with zero hidden fees.
+            </p>
           </div>
 
           {!isPage && (

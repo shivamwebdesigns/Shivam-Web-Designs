@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useState } from 'react';
-import { SectionChessPiece } from '@/components/chess/SectionChessPiece';
 
 interface StrategyStage {
   step: string;
@@ -52,16 +51,13 @@ export const WorkingProcess: React.FC = () => {
       className="relative py-20 sm:py-28 border-t border-white/10 scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-12">
-          <div className="max-w-3xl space-y-3">
-            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
-              Three deliberate moves from concept to launch
-            </h2>
-            <p className="text-base text-[#D0D0D0] leading-relaxed">
-              Like a well-played opening, each stage sets up the next with precision and zero wasted motion.
-            </p>
-          </div>
-          <SectionChessPiece piece="knight" />
+        <div className="max-w-3xl mb-12 space-y-3">
+          <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+            Three deliberate moves from concept to launch
+          </h2>
+          <p className="text-base text-[#D0D0D0] leading-relaxed">
+            Like a well-played opening, each stage sets up the next with precision and zero wasted motion.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">

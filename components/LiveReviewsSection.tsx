@@ -12,7 +12,6 @@ import {
 import type { ClientReview } from '@/lib/review-store';
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
-import { SectionChessPiece } from '@/components/chess/SectionChessPiece';
 
 interface LiveReviewsSectionProps {
   /** On homepage show up to 6 latest reviews; on /reviews show all */
@@ -133,16 +132,13 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="flex items-center gap-5 max-w-2xl">
-            <SectionChessPiece piece="pawn" />
-            <div className="space-y-3">
-              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
-                Client &amp; studio reviews
-              </h2>
-              <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
-                Genuine published reviews only. Every honest review unlocks 10% off (<span className="font-mono text-white">REVIEW10</span>) regardless of rating.
-              </p>
-            </div>
+          <div className="max-w-2xl space-y-3">
+            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+              Client &amp; studio reviews
+            </h2>
+            <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+              Genuine published reviews only. Every honest review unlocks 10% off (<span className="font-mono text-white">REVIEW10</span>) regardless of rating.
+            </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -201,7 +197,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
                           key={idx}
                           filled={idx < (review.rating || 5)}
                           className={`w-3.5 h-3.5 ${
-                            idx < (review.rating || 5) ? 'text-white' : 'text-[#1C1C1C]'
+                            idx < (review.rating || 5) ? 'text-[#FACC15]' : 'text-[#262626]'
                           }`}
                         />
                       ))}
