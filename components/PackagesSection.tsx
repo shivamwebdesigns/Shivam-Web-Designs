@@ -159,7 +159,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                 <div className="flex items-center justify-between gap-2 mb-4">
                   <h3 className="text-2xl font-medium tracking-tight text-white">{pkg.name}</h3>
                   {pkg.badge && (
-                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-white text-black font-medium">
+                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-[#D4AF37] text-black font-medium">
                       {pkg.badge}
                     </span>
                   )}
@@ -195,7 +195,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                 <ul className="space-y-2.5 text-xs text-[#D0D0D0] flex-1 my-6">
                   {pkg.features.map((feature) => (
                     <li key={feature} className="flex items-start gap-2.5">
-                      <CheckSymbol className="w-3.5 h-3.5 text-white flex-shrink-0 mt-0.5" />
+                      <CheckSymbol className="w-3.5 h-3.5 text-[#D4AF37] flex-shrink-0 mt-0.5" />
                       <span className="leading-snug">{feature}</span>
                     </li>
                   ))}

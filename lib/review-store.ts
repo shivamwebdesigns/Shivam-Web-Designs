@@ -15,24 +15,7 @@ export interface ClientReview {
   createdAt: string; // ISO string
 }
 
-// Initial verified founder note / endorsement for Shivam Web Designs
-const INITIAL_REVIEWS: ClientReview[] = [
-  {
-    id: 'rev-founder-1',
-    name: 'Shivam Purohit',
-    email: 'shivamwebdesigns23@gmail.com',
-    discountCode: 'REVIEW10',
-    discountPercent: 10,
-    company: 'ShivamWebDesigns',
-    role: 'Founder & Creative Architect',
-    rating: 5,
-    comment:
-      'Every website built at ShivamWebDesigns is hand-crafted from scratch for clarity, sub-second mobile performance, and full client ownership—never templates or shortcuts.',
-    packageName: 'Studio Flagship',
-    verified: true,
-    createdAt: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
-  },
-];
+const INITIAL_REVIEWS: ClientReview[] = [];
 
 // In-memory cache to ensure instant live fallback if Firestore is momentarily unreachable
 let inMemoryReviews: ClientReview[] = [...INITIAL_REVIEWS];

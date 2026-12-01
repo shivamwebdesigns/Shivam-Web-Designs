@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Plus_Jakarta_Sans, Cormorant_Garamond, JetBrains_Mono } from 'next/font/google';
+import { Inter, JetBrains_Mono } from 'next/font/google';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -8,27 +8,16 @@ import { ScrollAnimationProvider } from '@/components/ScrollAnimationProvider';
 import { ClientOverlays } from '@/components/ClientOverlays';
 import { Ambient3DStage } from '@/components/ui/Ambient3DStage';
 import { MoodProvider } from '@/components/MoodProvider';
-import { ChessBackdrop } from '@/components/chess/ChessBackdrop';
 import { siteConfig } from '@/data/siteConfig';
 import { founderData } from '@/data/founder';
 import { FAQS } from '@/data/packages';
 
-const plusJakarta = Plus_Jakarta_Sans({
+const inter = Inter({
   subsets: ['latin'],
   variable: '--font-sans',
   display: 'swap',
   preload: true,
   fallback: ['system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-display',
-  display: 'swap',
-  preload: true,
-  fallback: ['Georgia', 'Times New Roman', 'serif'],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -151,7 +140,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${cormorant.variable} ${jetbrainsMono.variable} scroll-smooth dark`}>
+    <html lang="en" className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth dark`}>
       <head>
         {/* Preconnect & DNS-Prefetch for Fast Third-Party Dispatch */}
         <link rel="dns-prefetch" href="https://wa.me" />
@@ -307,7 +296,6 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#000000] text-[#FFFFFF] font-sans antialiased selection:bg-[#FFFFFF] selection:text-[#000000] flex flex-col">
         <MoodProvider>
           <Ambient3DStage />
-          <ChessBackdrop />
           <ScrollAnimationProvider />
           <Navbar />
           <main className="flex-1 relative z-10 min-w-0">

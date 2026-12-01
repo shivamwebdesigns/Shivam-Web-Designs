@@ -23,7 +23,7 @@ export function Hero() {
         <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
           <Link
             href="/start-project"
-            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 text-sm font-medium text-black bg-white hover:bg-[#EAEAEA] rounded-xl shadow-[0_8px_24px_rgba(0,0,0,0.35)] transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            className="w-full sm:w-auto inline-flex items-center justify-center h-12 px-8 text-sm font-medium text-black bg-[#D4AF37] hover:bg-[#E5C158] rounded-xl shadow-[0_8px_24px_rgba(212,175,55,0.25)] transition-all active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37]"
           >
             <span>Start a Project</span>
             <ArrowRightSymbol className="ml-2 h-4 w-4" />

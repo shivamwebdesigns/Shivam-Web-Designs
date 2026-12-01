@@ -56,7 +56,7 @@ export const WorkingProcess: React.FC = () => {
             Three deliberate moves from concept to launch
           </h2>
           <p className="text-base text-[#D0D0D0] leading-relaxed">
-            Like a well-played opening, each stage sets up the next with precision and zero wasted motion.
+            A clear, structured engineering workflow designed for speed, precision, and zero wasted motion.
           </p>
         </div>
 
@@ -101,7 +101,7 @@ export const WorkingProcess: React.FC = () => {
                 <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">
                   Stage {active.step}: {active.subtitle}
                 </span>
-                <span className="text-xs font-mono text-[#D0D0D0]">Knight Move</span>
+                <span className="text-xs font-mono text-[#D4AF37]">Step {active.step}</span>
               </div>
 
               <h3 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
