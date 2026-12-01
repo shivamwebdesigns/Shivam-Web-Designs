@@ -190,8 +190,8 @@ export function ContactReviewHub({
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
+      <section className="pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-white/[0.08]">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10">
           <div className="max-w-2xl space-y-3">
             <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
               {heading}
@@ -205,8 +205,8 @@ export function ContactReviewHub({
 
       {/* Part 1: Send Enquiry */}
       <section id="send-enquiry" className="py-12 sm:py-16 border-b border-white/[0.08]">
-        <div className="max-w-3xl mx-auto px-4 sm:px-8">
-          <div className="rounded-2xl bg-[#0B0B0D]/80 backdrop-blur-xl border border-white/[0.1] p-5 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+        <div className="max-w-3xl mx-auto px-6 sm:px-10">
+          <div className="rounded-2xl border border-white/[0.1] p-5 sm:p-10">
                     <div className="mb-7 space-y-1">
                       <span className="text-xs font-mono text-[#D4AF37] block">
                         Send enquiry
@@ -372,8 +372,8 @@ export function ContactReviewHub({
       {/* Part 2: Separate Write a Review Section */}
       {!hideReviewTab && (
         <section id="write-review" className="py-12 sm:py-16 border-b border-white/[0.08]">
-          <div className="max-w-3xl mx-auto px-4 sm:px-8">
-            <div className="rounded-2xl bg-[#0B0B0D]/80 backdrop-blur-xl border border-white/[0.1] p-5 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+          <div className="max-w-3xl mx-auto px-6 sm:px-10">
+            <div className="rounded-2xl border border-white/[0.1] p-5 sm:p-10">
                     <div className="mb-6 space-y-1 text-center">
                       <span className="text-xs font-mono text-[#D4AF37] block">
                         Write a review

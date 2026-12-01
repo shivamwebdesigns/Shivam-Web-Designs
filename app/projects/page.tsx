@@ -51,8 +51,8 @@ export default function ProjectsPage() {
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <section className="pt-28 pb-14 sm:pt-36 sm:pb-18 border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 space-y-4">
+      <section className="pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-white/[0.08]">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-4">
           <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] text-white leading-tight">
             Built with purpose and precision
           </h1>
@@ -63,8 +63,8 @@ export default function ProjectsPage() {
       </section>
 
       {/* Honest Coming Soon State */}
-      <section className="py-16 sm:py-24 border-b border-white/10">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10">
+      <section className="py-14 sm:py-16 border-b border-white/[0.08]">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10">
           <article className="rounded-2xl bg-[#0B0B0D]/80 backdrop-blur-xl border border-white/15 p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8">
             <div className="space-y-4 max-w-2xl">
               <span className="inline-block px-2.5 py-1 rounded-md bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-mono">
@@ -100,8 +100,8 @@ export default function ProjectsPage() {
       </section>
 
       {/* Standards */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-6xl mx-auto px-6 sm:px-10 space-y-10">
+      <section className="py-14 sm:py-16">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-8">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
               Standards across every build

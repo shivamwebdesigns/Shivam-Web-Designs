@@ -25,11 +25,11 @@ export default function FounderPage() {
   return (
     <div className="flex flex-col">
       {/* Founder Hero */}
-      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <section className="pt-28 pb-14 sm:pt-32 sm:pb-16 border-b border-white/[0.08]">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-5 max-w-sm mx-auto lg:max-w-none w-full">
-              <div className="relative rounded-2xl border border-white/15 bg-[#111111] p-2.5">
+              <div className="relative rounded-2xl border border-white/[0.12] p-2">
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-black">
                   <Image
                     src={founderData.image}
@@ -39,10 +39,10 @@ export default function FounderPage() {
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     priority
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/95 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/85 backdrop-blur-md border border-white/15">
+                  <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/90 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-4 left-4 right-4 p-3.5 rounded-xl bg-black/80 backdrop-blur-md border border-white/15">
                     <div className="text-sm font-medium text-white">{founderData.name}</div>
-                    <div className="text-xs font-mono text-[#D0D0D0] mt-0.5">
+                    <div className="text-xs font-mono text-[#D4AF37] mt-0.5">
                       {founderData.role} &middot; {founderData.company}
                     </div>
                   </div>
@@ -50,25 +50,25 @@ export default function FounderPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
+            <div className="lg:col-span-7 flex flex-col justify-center space-y-5">
               <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-white leading-tight">
                 {founderData.name}
               </h1>
 
-              <p className="text-base sm:text-lg text-[#D0D0D0] leading-relaxed">
+              <p className="text-base text-[#D0D0D0] leading-relaxed">
                 {founderData.intro}
               </p>
 
-              <blockquote className="border-l-2 border-white/40 pl-5 py-1">
+              <blockquote className="border-l-2 border-[#D4AF37]/70 pl-5 py-1">
                 <p className="text-base sm:text-lg text-white leading-relaxed">
                   &ldquo;{founderData.founderNote.quote}&rdquo;
                 </p>
               </blockquote>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <Link
                   href="/start-project"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-xs font-medium transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-medium transition-colors"
                 >
                   <span>Start a Project</span>
                   <ArrowRightSymbol className="w-4 h-4" />
@@ -76,9 +76,9 @@ export default function FounderPage() {
 
                 <Link
                   href="/businesscard"
-                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-white text-xs font-medium transition-colors"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl border border-white/15 hover:border-white/35 text-white text-xs font-medium transition-colors"
                 >
-                  <CreditCard3DSymbol className="w-4 h-4" />
+                  <CreditCard3DSymbol className="w-4 h-4 text-[#D4AF37]" />
                   <span>3D Business Card</span>
                 </Link>
               </div>
@@ -134,14 +134,14 @@ export default function FounderPage() {
       </section>
 
       {/* Biography & Story */}
-      <section className="py-16 sm:py-24 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <section className="py-14 sm:py-16 border-b border-white/[0.08]">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-8">
           <div className="lg:col-span-4">
             <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
               {founderData.story.title}
             </h2>
           </div>
-          <div className="lg:col-span-8 space-y-5 text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+          <div className="lg:col-span-8 space-y-4 text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
             {founderData.story.paragraphs.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
@@ -150,8 +150,8 @@ export default function FounderPage() {
       </section>
 
       {/* Capabilities */}
-      <section className="py-16 sm:py-24 border-b border-white/10">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
+      <section className="py-14 sm:py-16 border-b border-white/[0.08]">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-8">
           <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Skills &amp; Expertise
           </h2>
@@ -160,13 +160,13 @@ export default function FounderPage() {
             {founderData.skills.map((group) => (
               <div
                 key={group.category}
-                className="p-6 sm:p-8 rounded-2xl bg-[#111111] border border-white/10 space-y-4"
+                className="p-6 rounded-2xl border border-white/[0.1] space-y-3"
               >
                 <h3 className="text-lg font-medium text-white">{group.category}</h3>
-                <ul className="space-y-2 text-sm text-[#D0D0D0]">
+                <ul className="space-y-1.5 text-sm text-[#D0D0D0]">
                   {group.items.map((item) => (
                     <li key={item} className="flex items-start gap-2.5">
-                      <span className="text-[#777777] font-mono">&mdash;</span>
+                      <span className="text-[#D4AF37] font-mono">&mdash;</span>
                       <span>{item}</span>
                     </li>
                   ))}
@@ -178,17 +178,17 @@ export default function FounderPage() {
       </section>
 
       {/* Personal Note */}
-      <section className="py-16 sm:py-24">
-        <div className="max-w-4xl mx-auto px-6 sm:px-8 space-y-6">
+      <section className="py-14 sm:py-16">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 space-y-5">
           <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             {founderData.founderNote.title}
           </h2>
-          <div className="space-y-4 text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+          <div className="space-y-4 text-sm sm:text-base text-[#D0D0D0] leading-relaxed max-w-3xl">
             {founderData.founderNote.body.map((p, idx) => (
               <p key={idx}>{p}</p>
             ))}
           </div>
-          <p className="text-xs font-mono text-[#777777] pt-2">
+          <p className="text-xs font-mono text-[#D4AF37] pt-1">
             {founderData.founderNote.signoff}
           </p>
         </div>
