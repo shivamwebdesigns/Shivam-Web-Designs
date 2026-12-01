@@ -74,7 +74,7 @@ export function GlobalCart() {
             });
           }
         }
-      } catch (_) {}
+      } catch (_) { }
     }, 450);
 
     return () => clearTimeout(timer);
@@ -356,7 +356,7 @@ export function GlobalCart() {
       >
 
         {/* ── Drawer Header ── */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-neutral-800/80 bg-[#080808]/50 flex-shrink-0">
+        <div className="flex items-center justify-between px-4 sm:px-5 pb-4 pt-[max(1rem,env(safe-area-inset-top))] border-b border-neutral-800/80 bg-[#080808]/50 flex-shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-neutral-900 border border-neutral-800 flex items-center justify-center flex-shrink-0">
               <ShoppingCart className="w-4 h-4 text-white" />
@@ -375,7 +375,7 @@ export function GlobalCart() {
           <button
             type="button"
             onClick={() => setCartOpen(false)}
-            className="group relative w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center text-neutral-400 hover:text-red-400 transition-colors duration-200 active:scale-90 flex-shrink-0 cursor-pointer [perspective:1000px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/80 rounded-md"
+            className="group relative w-11 h-11 -mr-1.5 flex items-center justify-center text-neutral-400 hover:text-red-400 transition-colors duration-200 active:scale-90 flex-shrink-0 cursor-pointer [perspective:1000px] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-red-400/80 rounded-md"
             aria-label="Close orders panel"
             title="Close"
           >
@@ -429,11 +429,11 @@ export function GlobalCart() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-[#FFFFFF]">
+                      <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#FFFFFF]">
                         Base Package
                       </span>
                       {calc.pkgItem.badge && (
-                        <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-white text-black">
+                        <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-bold bg-white text-black">
                           {calc.pkgItem.badge}
                         </span>
                       )}
@@ -452,7 +452,7 @@ export function GlobalCart() {
                     <button
                       type="button"
                       onClick={removePackage}
-                      className="text-[10px] font-mono text-neutral-600 hover:text-rose-400 transition-colors mt-1 inline-flex items-center gap-1"
+                      className="text-[11px] font-mono text-neutral-400 hover:text-rose-400 transition-colors mt-0.5 -mr-1 px-1 min-h-[36px] inline-flex items-center gap-1"
                     >
                       <Trash2 className="w-3 h-3" />
                       Remove
@@ -469,7 +469,7 @@ export function GlobalCart() {
             {/* ── Add-ons ── */}
             {calc.activeAddons.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-neutral-500 block px-0.5">
+                <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-neutral-500 block px-0.5">
                   Add-on Services
                 </span>
                 {calc.activeAddons.map(({ item, qty }) => (
@@ -479,7 +479,7 @@ export function GlobalCart() {
                   >
                     <div className="min-w-0 flex-1">
                       <span className="text-xs font-semibold text-white block leading-tight truncate">{item.name}</span>
-                      <span className="text-[10px] font-mono text-neutral-500 block mt-0.5">
+                      <span className="text-[11px] font-mono text-neutral-500 block mt-0.5">
                         {fmt(item.price)}{item.monthly ? '/mo' : ' one-time'}
                       </span>
                     </div>
@@ -488,19 +488,19 @@ export function GlobalCart() {
                         <button
                           type="button"
                           onClick={() => updateAddonQty(item.id, -1)}
-                          className="w-7 h-7 flex items-center justify-center text-neutral-500 hover:text-white hover:bg-neutral-800 transition-colors"
+                          className="w-10 h-10 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
                           aria-label={`Decrease ${item.name}`}
                         >
-                          <Minus className="w-3 h-3" />
+                          <Minus className="w-3.5 h-3.5" />
                         </button>
-                        <span className="w-6 text-center font-mono text-xs font-bold text-white select-none">{qty}</span>
+                        <span className="w-7 text-center font-mono text-sm font-bold text-white select-none">{qty}</span>
                         <button
                           type="button"
                           onClick={() => updateAddonQty(item.id, 1)}
-                          className="w-7 h-7 flex items-center justify-center text-neutral-500 hover:text-white hover:bg-neutral-800 transition-colors"
+                          className="w-10 h-10 flex items-center justify-center text-neutral-400 hover:text-white hover:bg-neutral-800 transition-colors"
                           aria-label={`Increase ${item.name}`}
                         >
-                          <Plus className="w-3 h-3" />
+                          <Plus className="w-3.5 h-3.5" />
                         </button>
                       </div>
                       <span className="font-mono text-xs font-bold text-white w-14 text-right">
@@ -515,11 +515,10 @@ export function GlobalCart() {
             {/* ── Animated 10% Review Reward Offer Card ── */}
             {calc.itemCount > 0 && (
               <div
-                className={`relative overflow-hidden rounded-2xl border p-3.5 transition-all duration-300 ${
-                  calc.discountPercent > 0
+                className={`relative overflow-hidden rounded-2xl border p-3.5 transition-all duration-300 ${calc.discountPercent > 0
                     ? 'bg-[#FFFFFF]/[0.04] border-[#777777]/40 shadow-lg shadow-black/50'
                     : 'bg-neutral-900/50 border-neutral-800/80 hover:border-[#777777]/40'
-                }`}
+                  }`}
               >
                 <div
                   aria-hidden="true"
@@ -536,7 +535,7 @@ export function GlobalCart() {
                           <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF]" />
                           {calc.discountPercent}% Review Offer Active ({reviewDiscount?.code || 'REVIEW10'})
                         </span>
-                        <span className="text-[10px] font-mono text-[#85858b] block truncate mt-0.5">
+                        <span className="text-[11px] font-mono text-[#85858b] block truncate mt-0.5">
                           Unlocked for {reviewDiscount?.email}
                         </span>
                       </div>
@@ -551,14 +550,14 @@ export function GlobalCart() {
                       <span className="text-xs font-medium text-[#FFFFFF] block">
                         Get <span className="text-[#FFFFFF]">10% OFF</span> instantly
                       </span>
-                      <span className="text-[10px] font-mono text-[#85858b] block truncate mt-0.5">
+                      <span className="text-[11px] font-mono text-[#85858b] block truncate mt-0.5">
                         Submit a quick review with your Email ID
                       </span>
                     </div>
                     <Link
                       href="/review-us"
                       onClick={() => setCartOpen(false)}
-                      className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#000000] font-mono text-[11px] font-medium inline-flex items-center justify-center flex-shrink-0 transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                      className="min-h-[44px] px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#000000] font-mono text-[11px] font-medium inline-flex items-center justify-center flex-shrink-0 transition-[background-color,transform] duration-150 active:scale-[0.98]"
                     >
                       Review Us →
                     </Link>
@@ -571,7 +570,7 @@ export function GlobalCart() {
             {calc.itemCount > 0 && (
               <div className="bg-neutral-900/40 border border-neutral-800/60 rounded-2xl p-3.5 sm:p-4 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-neutral-400">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-neutral-400">
                     Your Details
                   </span>
                 </div>
@@ -579,7 +578,7 @@ export function GlobalCart() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   {/* Full Name */}
                   <div>
-                    <label htmlFor="cart-name" className="text-[10px] font-mono text-neutral-400 block mb-1">
+                    <label htmlFor="cart-name" className="text-[11px] font-mono text-neutral-400 block mb-1">
                       Full Name <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -604,13 +603,13 @@ export function GlobalCart() {
                         }
                       }}
                       placeholder="e.g. John Doe"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2 text-[16px] sm:text-xs text-white placeholder-neutral-700 focus:outline-none focus:border-neutral-500 transition-colors"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
 
                   {/* Phone / WhatsApp */}
                   <div>
-                    <label htmlFor="cart-phone" className="text-[10px] font-mono text-neutral-400 block mb-1">
+                    <label htmlFor="cart-phone" className="text-[11px] font-mono text-neutral-400 block mb-1">
                       Phone / WhatsApp <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -635,13 +634,13 @@ export function GlobalCart() {
                         }
                       }}
                       placeholder="e.g. +91 98765 43210"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2 text-[16px] sm:text-xs text-white placeholder-neutral-700 focus:outline-none focus:border-neutral-500 transition-colors"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
 
                   {/* Email Address */}
                   <div className="sm:col-span-2">
-                    <label htmlFor="cart-email" className="text-[10px] font-mono text-neutral-400 block mb-1">
+                    <label htmlFor="cart-email" className="text-[11px] font-mono text-neutral-400 block mb-1">
                       Email Address <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -666,13 +665,13 @@ export function GlobalCart() {
                         }
                       }}
                       placeholder="e.g. john@business.com"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2 text-[16px] sm:text-xs text-white placeholder-neutral-700 focus:outline-none focus:border-neutral-500 transition-colors"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
 
                   {/* Existing Website */}
                   <div className="sm:col-span-2">
-                    <label htmlFor="cart-site" className="text-[10px] font-mono text-neutral-400 block mb-1">
+                    <label htmlFor="cart-site" className="text-[11px] font-mono text-neutral-400 block mb-1">
                       Existing Website <span className="text-neutral-600">(Optional)</span>
                     </label>
                     <input
@@ -689,7 +688,7 @@ export function GlobalCart() {
                         }, 80);
                       }}
                       placeholder="e.g. https://mybrand.com"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2 text-[16px] sm:text-xs text-white placeholder-neutral-700 focus:outline-none focus:border-neutral-500 transition-colors"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
                 </div>
@@ -702,13 +701,13 @@ export function GlobalCart() {
                 <button
                   type="button"
                   onClick={() => handleToggleRemember(!rememberDetails)}
-                  className="flex items-center gap-2 pt-1 text-left cursor-pointer group select-none"
+                  className="flex items-center gap-2.5 min-h-[44px] text-left cursor-pointer group select-none"
                   aria-pressed={rememberDetails}
                 >
                   <div
-                    className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${rememberDetails
-                        ? 'bg-[#FFFFFF] border-[#FFFFFF] text-[#080808] shadow-sm shadow-white/10'
-                        : 'bg-neutral-900 border-neutral-700 text-transparent group-hover:border-neutral-500'
+                    className={`w-5 h-5 flex-shrink-0 rounded border flex items-center justify-center transition-all ${rememberDetails
+                      ? 'bg-[#FFFFFF] border-[#FFFFFF] text-[#080808] shadow-sm shadow-white/10'
+                      : 'bg-neutral-900 border-neutral-700 text-transparent group-hover:border-neutral-500'
                       }`}
                   >
                     <Check className="w-3 h-3 stroke-[3]" />
@@ -720,23 +719,23 @@ export function GlobalCart() {
               </div>
             )}
 
-            {/* Generous bottom clearance so all inputs and status indicators clear the fixed footer */}
-            <div className="h-20" aria-hidden="true" />
+            {/* Small bottom clearance above the drawer footer */}
+            <div className="h-8" aria-hidden="true" />
           </div>
         </div>
 
         {/* ── Drawer Footer — always visible ── */}
         {calc.itemCount > 0 && (
-          <div className="flex-shrink-0 border-t border-neutral-800/80 bg-[#080808]/60 px-5 py-4 space-y-3">
+          <div className="flex-shrink-0 border-t border-neutral-800/80 bg-[#080808]/95 px-4 sm:px-5 pt-4 pb-[max(1rem,env(safe-area-inset-bottom))] space-y-3">
             {/* Total row with transparent 10% review discount */}
             <div className="flex items-center justify-between">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono text-neutral-500 uppercase tracking-wider">
+                  <span className="text-[11px] font-mono text-neutral-500 uppercase tracking-wider">
                     Estimated Total
                   </span>
                   {calc.discountAmount > 0 && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-[#FFFFFF]/10 border border-[#777777]/40 text-[#FFFFFF] font-bold">
+                    <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-[#FFFFFF]/10 border border-[#777777]/40 text-[#FFFFFF] font-bold">
                       -{calc.discountPercent}% OFF (-{fmt(calc.discountAmount)})
                     </span>
                   )}
@@ -756,7 +755,7 @@ export function GlobalCart() {
               <button
                 type="button"
                 onClick={clearCart}
-                className="text-[11px] font-mono text-neutral-600 hover:text-rose-400 transition-colors flex items-center gap-1.5 py-1.5 px-2.5 rounded-lg hover:bg-neutral-900"
+                className="text-[11px] font-mono text-neutral-400 hover:text-rose-400 transition-colors flex items-center gap-1.5 min-h-[44px] px-3 rounded-lg hover:bg-neutral-900"
               >
                 <Trash2 className="w-3 h-3" />
                 Clear
@@ -768,7 +767,7 @@ export function GlobalCart() {
               <button
                 type="button"
                 onClick={() => setCartOpen(false)}
-                className="py-3 rounded-xl border border-neutral-800 hover:border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-white font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 active:scale-95"
+                className="min-h-[48px] py-3 rounded-xl border border-neutral-800 hover:border-neutral-700 bg-neutral-900 hover:bg-neutral-800 text-white font-mono text-xs font-semibold uppercase tracking-wider transition-all duration-200 active:scale-95"
               >
                 Continue
               </button>
@@ -776,7 +775,7 @@ export function GlobalCart() {
                 type="button"
                 onClick={handleDispatchOrder}
                 disabled={isSubmitting}
-                className="py-3 rounded-xl bg-white hover:bg-neutral-100 text-black font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 shadow-lg shadow-white/10 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
+                className="min-h-[48px] py-3 rounded-xl bg-white hover:bg-neutral-100 text-black font-mono text-xs font-bold uppercase tracking-wider transition-all duration-200 active:scale-95 shadow-lg shadow-white/10 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2"
               >
                 {isSubmitting ? (
                   <>
