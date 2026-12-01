@@ -7,6 +7,7 @@ import { MobileDock } from '@/components/MobileDock';
 import { ScrollAnimationProvider } from '@/components/ScrollAnimationProvider';
 import { ClientOverlays } from '@/components/ClientOverlays';
 import { Ambient3DStage } from '@/components/ui/Ambient3DStage';
+import { MoodProvider } from '@/components/MoodProvider';
 import { siteConfig } from '@/data/siteConfig';
 import { founderData } from '@/data/founder';
 import { FAQS } from '@/data/packages';
@@ -28,7 +29,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#0f0f10',
+  themeColor: '#000000',
   width: 'device-width',
   initialScale: 1,
 };
@@ -292,16 +293,18 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[#0f0f10] text-[#ededed] font-sans antialiased selection:bg-[#34d399] selection:text-[#0f0f10] flex flex-col">
-        <Ambient3DStage />
-        <ScrollAnimationProvider />
-        <Navbar />
-        <main className="flex-1 relative z-10">
-          {children}
-        </main>
-        <Footer />
-        <MobileDock />
-        <ClientOverlays />
+      <body className="min-h-screen bg-[#000000] text-[#FFFFFF] font-sans antialiased selection:bg-[#FFFFFF] selection:text-[#000000] flex flex-col">
+        <MoodProvider>
+          <Ambient3DStage />
+          <ScrollAnimationProvider />
+          <Navbar />
+          <main className="flex-1 relative z-10 min-w-0">
+            {children}
+          </main>
+          <Footer />
+          <MobileDock />
+          <ClientOverlays />
+        </MoodProvider>
       </body>
     </html>
   );

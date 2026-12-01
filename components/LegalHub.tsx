@@ -193,7 +193,16 @@ SOFTWARE.`}
 
             <section className="space-y-3">
               <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white border-b border-neutral-900 pb-2">
-                4. Studio Privacy Contact
+                4. Cookies &amp; Local Storage Policy
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                ShivamWebDesigns uses zero third-party advertising or cross-site tracking cookies. We only use essential browser local storage strictly on your device to remember your selected package order, atmosphere mood preference, and verified review reward status.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white border-b border-neutral-900 pb-2">
+                5. Studio Privacy Contact
               </h2>
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
                 For any privacy requests or data inquiries, contact Shivam Purohit directly at{' '}
@@ -241,6 +250,15 @@ SOFTWARE.`}
               </h2>
               <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
                 Every bespoke flagship website includes a 30-day post-launch warranty period at zero extra charge. Any browser rendering bugs or defects matching the agreed scope are remediated immediately.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-bold tracking-tight text-white border-b border-neutral-900 pb-2">
+                5. Refund &amp; Cancellation Policy
+              </h2>
+              <p className="text-sm sm:text-base text-neutral-400 leading-relaxed">
+                If a project is cancelled before design or engineering work begins, any unallocated kickoff deposit is refunded in full. Once milestone work has commenced, completed milestone deliverables are billed proportionally and any remaining unworked balance is refunded or waived.
               </p>
             </section>
 

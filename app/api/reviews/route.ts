@@ -4,6 +4,7 @@ import {
   getApprovedReviews,
   saveClientReview,
 } from '@/lib/review-store';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -43,6 +44,9 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
+  const limited = checkRateLimit(request, 'reviews', 5, 60_000);
+  if (limited) return limited;
+
   try {
     const body = await request.json();
     const { name, email, rating, comment, company, role, packageName } = body || {};

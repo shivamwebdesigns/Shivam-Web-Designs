@@ -11,19 +11,29 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#050505',
-        foreground: '#f5f5f5',
+        background: '#000000',
+        foreground: '#FFFFFF',
+        chess: {
+          black: '#000000',
+          deep: '#080808',
+          charcoal: '#111111',
+          darkGrey: '#1C1C1C',
+          mediumGrey: '#777777',
+          lightGrey: '#D0D0D0',
+          white: '#FFFFFF',
+          softWhite: '#F5F5F5',
+        },
         surface: {
-          DEFAULT: '#0a0a0a',
+          DEFAULT: '#080808',
           card: '#111111',
-          hover: '#181818',
-          border: '#222222',
-          borderHover: '#383838',
+          elevated: '#1C1C1C',
+          border: 'rgba(255,255,255,0.10)',
+          borderHover: 'rgba(255,255,255,0.24)',
         },
         muted: {
-          DEFAULT: '#888888',
-          foreground: '#a3a3a3',
-          border: '#1f1f1f',
+          DEFAULT: '#777777',
+          foreground: '#D0D0D0',
+          border: '#1C1C1C',
         },
       },
       fontFamily: {
@@ -32,7 +42,10 @@ const config: Config = {
       },
       letterSpacing: {
         tighter: '-0.04em',
-        tight: '-0.02em',
+        tight: '-0.025em',
+      },
+      transitionTimingFunction: {
+        strategic: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },

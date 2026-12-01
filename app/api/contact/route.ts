@@ -5,6 +5,7 @@ import {
   getFirebaseErrorCode,
 } from '@/lib/firebase/admin';
 import { saveInquiry, updateInquiryEmailStatus } from '@/lib/inquiry-store';
+import { checkRateLimit } from '@/lib/rate-limit';
 
 export const runtime = 'nodejs';
 
@@ -17,6 +18,9 @@ function singleLine(value: string, maxLength: number) {
 }
 
 export async function POST(request: Request) {
+  const limited = checkRateLimit(request, 'contact', 8, 60_000);
+  if (limited) return limited;
+
   let payload: unknown;
   try {
     payload = await request.json();

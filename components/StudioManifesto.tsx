@@ -2,14 +2,6 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 
-/**
- * StudioManifesto - Fluid Scroll-Revealed Text
- * - Balanced section padding allowing effortless navigation to adjacent sections.
- * - Words revealed one-by-one from opacity 0.15 + blur(6px) to opacity 1 + blur(0) with slight upward slide.
- * - Progress eased toward real scroll position with a 0.08 lerp loop.
- * - Key words highlighted in accent color.
- * - Honors prefers-reduced-motion.
- */
 export function StudioManifesto() {
   const sectionRef = useRef<HTMLDivElement>(null);
   const targetProgressRef = useRef(0);
@@ -35,28 +27,22 @@ export function StudioManifesto() {
     const handleScroll = () => {
       const rect = section.getBoundingClientRect();
       const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-
-      // Reveal smoothly across the section's viewport journey (wide range optimized for mobile & desktop)
-      const start = windowHeight * 0.95;
-      const end = windowHeight * 0.18;
-      const current = rect.top;
-      const rawProgress = (start - current) / (start - end);
+      const start = windowHeight * 0.92;
+      const end = windowHeight * 0.22;
+      const rawProgress = (start - rect.top) / (start - end);
       targetProgressRef.current = Math.min(Math.max(rawProgress, 0), 1);
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
     window.addEventListener('resize', handleScroll, { passive: true });
-    window.addEventListener('touchmove', handleScroll, { passive: true });
-    window.addEventListener('touchend', handleScroll, { passive: true });
     handleScroll();
 
-    // Lerp update loop (0.12 factor for silky smooth tracking on mobile touch & desktop)
     const updateLerp = () => {
       const target = targetProgressRef.current;
       const current = currentProgressRef.current;
       const diff = target - current;
 
-      if (Math.abs(diff) > 0.0002) {
+      if (Math.abs(diff) > 0.0005) {
         currentProgressRef.current = current + diff * 0.12;
         setDisplayProgress(currentProgressRef.current);
       } else if (current !== target) {
@@ -73,19 +59,21 @@ export function StudioManifesto() {
       cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
-      window.removeEventListener('touchmove', handleScroll);
-      window.removeEventListener('touchend', handleScroll);
     };
   }, []);
 
   return (
-    <div
+    <section
       ref={sectionRef}
-      id="manifesto"
-      className="py-10 sm:py-16 w-full"
+      id="philosophy"
+      className="py-20 sm:py-28 w-full border-t border-white/10 bg-[#080808]/75 backdrop-blur-sm"
     >
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
-        <p className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.25] sm:leading-[1.2] text-balance">
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
+        <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
+          Scene 04 &middot; Our Philosophy
+        </p>
+
+        <p className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.24] text-balance">
           {words.map((word, i) => {
             const wordStart = i / words.length;
             const wordEnd = (i + 1) / words.length;
@@ -94,25 +82,17 @@ export function StudioManifesto() {
               1
             );
 
-            const opacity = 0.15 + 0.85 * wordProgress;
-            const blur = 6 * (1 - wordProgress);
-            const translateY = 8 * (1 - wordProgress);
-            const isAccent =
-              word.includes('hand-built') || word.includes('lightning-fast');
+            const opacity = 0.18 + 0.82 * wordProgress;
+            const translateY = 6 * (1 - wordProgress);
 
             return (
               <React.Fragment key={`${word}-${i}`}>
                 <span
-                  className={`scroll-scrub-word inline-block transform-gpu will-change-[transform,opacity,filter] ${
-                    wordProgress > 0.55
-                      ? isAccent
-                        ? 'text-[#34d399]'
-                        : 'text-[#ededed]'
-                      : 'text-[#85858b]'
+                  className={`scroll-scrub-word inline-block transform-gpu ${
+                    wordProgress > 0.55 ? 'text-white' : 'text-[#777777]'
                   }`}
                   style={{
                     opacity,
-                    filter: blur > 0.25 ? `blur(${blur.toFixed(1)}px)` : 'none',
                     transform: `translate3d(0, ${translateY.toFixed(1)}px, 0)`,
                   }}
                 >
@@ -124,6 +104,6 @@ export function StudioManifesto() {
           })}
         </p>
       </div>
-    </div>
+    </section>
   );
 }

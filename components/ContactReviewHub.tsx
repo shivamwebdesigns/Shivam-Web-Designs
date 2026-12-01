@@ -19,9 +19,9 @@ import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 const RATING_LABELS: Record<number, { label: string; tone: string }> = {
-  5: { label: 'Exceptional flagship', tone: 'text-[#34d399]' },
-  4: { label: 'Impressive execution', tone: 'text-[#6ee7b7]' },
-  3: { label: 'Solid experience', tone: 'text-[#ededed]' },
+  5: { label: 'Exceptional flagship', tone: 'text-[#FFFFFF]' },
+  4: { label: 'Impressive execution', tone: 'text-[#F5F5F5]' },
+  3: { label: 'Solid experience', tone: 'text-[#FFFFFF]' },
   2: { label: 'Room to improve', tone: 'text-amber-300' },
   1: { label: 'Needs attention', tone: 'text-rose-400' },
 };
@@ -192,15 +192,15 @@ export function ContactReviewHub({
   };
 
   return (
-    <div className="flex flex-col bg-[#0f0f10]">
+    <div className="flex flex-col bg-[#000000]">
       {/* Header */}
-      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/[0.08] bg-[#141415]">
+      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/[0.08] bg-[#080808]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-2xl space-y-3">
-            <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] leading-tight">
+            <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
               {heading}
             </h1>
-            <p className="text-base sm:text-lg text-[#a1a1a6] leading-relaxed">
+            <p className="text-base sm:text-lg text-[#D0D0D0] leading-relaxed">
               {description}
             </p>
           </div>
@@ -208,16 +208,16 @@ export function ContactReviewHub({
       </section>
 
       {/* Minimal 2-Column Interactive Grid */}
-      <section className="py-12 sm:py-20 border-b border-white/[0.08] bg-[#0f0f10]">
+      <section className="py-12 sm:py-20 border-b border-white/[0.08] bg-[#000000]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Direct Contact Channels Column */}
             <div className="lg:col-span-5 space-y-5">
               <div>
-                <h2 className="text-xl sm:text-2xl font-medium text-[#ededed] tracking-tight mb-1.5">
+                <h2 className="text-xl sm:text-2xl font-medium text-[#FFFFFF] tracking-tight mb-1.5">
                   Direct channels
                 </h2>
-                <p className="text-sm text-[#a1a1a6]">
+                <p className="text-sm text-[#D0D0D0]">
                   Reach Shivam Purohit directly by email or WhatsApp.
                 </p>
               </div>
@@ -225,16 +225,16 @@ export function ContactReviewHub({
               <div className="space-y-3.5">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="flex items-start gap-4 p-5 rounded-2xl bg-[#141415] border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#19191b] transition-colors group"
+                  className="flex items-start gap-4 p-5 rounded-2xl bg-[#080808] border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#111111] transition-colors group"
                 >
-                  <div className="w-10 h-10 rounded-xl bg-[#19191b] border border-white/[0.08] flex items-center justify-center text-[#ededed] flex-shrink-0">
-                    <SendPlaneSymbol className="w-4 h-4 text-[#34d399]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#FFFFFF] flex-shrink-0">
+                    <SendPlaneSymbol className="w-4 h-4 text-[#FFFFFF]" />
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-mono text-[#85858b] mb-0.5">
+                    <div className="text-xs font-mono text-[#777777] mb-0.5">
                       Direct email
                     </div>
-                    <div className="text-sm font-medium text-[#ededed] group-hover:text-white truncate">
+                    <div className="text-sm font-medium text-[#FFFFFF] group-hover:text-white truncate">
                       {siteConfig.contact.email}
                     </div>
                   </div>
@@ -245,31 +245,31 @@ export function ContactReviewHub({
                     href={siteConfig.social.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start gap-4 p-5 rounded-2xl bg-[#141415] border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#19191b] transition-colors group"
+                    className="flex items-start gap-4 p-5 rounded-2xl bg-[#080808] border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#111111] transition-colors group"
                   >
-                    <div className="w-10 h-10 rounded-xl bg-[#19191b] border border-white/[0.08] flex items-center justify-center text-[#34d399] flex-shrink-0">
+                    <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#FFFFFF] flex-shrink-0">
                       <ChatBubbleSymbol className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-xs font-mono text-[#85858b] mb-0.5">
+                      <div className="text-xs font-mono text-[#777777] mb-0.5">
                         WhatsApp chat
                       </div>
-                      <div className="text-sm font-medium text-[#ededed] group-hover:text-white">
+                      <div className="text-sm font-medium text-[#FFFFFF] group-hover:text-white">
                         Message founder directly
                       </div>
                     </div>
                   </a>
                 )}
 
-                <div className="flex items-start gap-4 p-5 rounded-2xl bg-[#141415] border border-white/[0.08]">
-                  <div className="w-10 h-10 rounded-xl bg-[#19191b] border border-white/[0.08] flex items-center justify-center text-[#a1a1a6] flex-shrink-0">
+                <div className="flex items-start gap-4 p-5 rounded-2xl bg-[#080808] border border-white/[0.08]">
+                  <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#D0D0D0] flex-shrink-0">
                     <GlobeGridSymbol className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="text-xs font-mono text-[#85858b] mb-0.5">
+                    <div className="text-xs font-mono text-[#777777] mb-0.5">
                       Location
                     </div>
-                    <div className="text-sm font-medium text-[#ededed]">
+                    <div className="text-sm font-medium text-[#FFFFFF]">
                       {siteConfig.contact.location}
                     </div>
                   </div>
@@ -279,13 +279,13 @@ export function ContactReviewHub({
 
             {/* Minimal Unified Inquiry & Review Form Panel */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#141415] p-4 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-4 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                 {/* Clean Switcher when both Contact & Review are enabled */}
                 {!hideReviewTab && (
                   <div
                     role="tablist"
                     aria-label="Contact or review mode"
-                    className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#0f0f10] border border-white/[0.08] mb-8"
+                    className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#000000] border border-white/[0.08] mb-8"
                   >
                     <button
                       type="button"
@@ -293,8 +293,8 @@ export function ContactReviewHub({
                       aria-selected={activeTab === 'contact'}
                       onClick={() => setActiveTab('contact')}
                       className={`h-10 rounded-lg text-xs font-medium transition-[background-color,color] duration-150 ${activeTab === 'contact'
-                          ? 'bg-[#ededed] text-[#0f0f10]'
-                          : 'text-[#a1a1a6] hover:text-[#ededed]'
+                          ? 'bg-[#FFFFFF] text-[#000000]'
+                          : 'text-[#D0D0D0] hover:text-[#FFFFFF]'
                         }`}
                     >
                       Send a message
@@ -305,13 +305,13 @@ export function ContactReviewHub({
                       aria-selected={activeTab === 'review'}
                       onClick={() => setActiveTab('review')}
                       className={`h-10 rounded-lg text-xs font-medium inline-flex items-center justify-center gap-1.5 transition-[background-color,color] duration-150 ${activeTab === 'review'
-                          ? 'bg-[#ededed] text-[#0f0f10]'
-                          : 'text-[#a1a1a6] hover:text-[#ededed]'
+                          ? 'bg-[#FFFFFF] text-[#000000]'
+                          : 'text-[#D0D0D0] hover:text-[#FFFFFF]'
                         }`}
                     >
                       <StarSymbol
                         filled={activeTab === 'review'}
-                        className={`w-3.5 h-3.5 ${activeTab === 'review' ? 'text-[#0f0f10]' : 'text-[#34d399]'}`}
+                        className={`w-3.5 h-3.5 ${activeTab === 'review' ? 'text-[#000000]' : 'text-[#FFFFFF]'}`}
                       />
                       <span>Write a Review</span>
                     </button>
@@ -322,29 +322,29 @@ export function ContactReviewHub({
                 {activeTab === 'contact' && (
                   <>
                     <div className="mb-7 space-y-1">
-                      <span className="text-xs font-mono text-[#34d399] block">
+                      <span className="text-xs font-mono text-[#FFFFFF] block">
                         Send a message
                       </span>
-                      <h2 className="text-2xl font-medium text-[#ededed] tracking-tight">
+                      <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
                         General Contact &amp; Inquiries
                       </h2>
                     </div>
 
                     {contactStatus === 'success' ? (
-                      <div className="p-8 rounded-2xl bg-[#0f0f10] border border-white/[0.08] text-center space-y-4">
-                        <div className="w-12 h-12 rounded-full bg-[#142921] border border-[#34d399]/40 text-[#34d399] flex items-center justify-center mx-auto">
+                      <div className="p-8 rounded-2xl bg-[#000000] border border-white/[0.08] text-center space-y-4">
+                        <div className="w-12 h-12 rounded-full bg-[#142921] border border-[#FFFFFF]/40 text-[#FFFFFF] flex items-center justify-center mx-auto">
                           <CheckSealSymbol className="w-6 h-6" />
                         </div>
-                        <h3 className="text-xl font-medium text-[#ededed]">
+                        <h3 className="text-xl font-medium text-[#FFFFFF]">
                           Enquiry received
                         </h3>
-                        <p className="text-sm text-[#a1a1a6] max-w-md mx-auto">
+                        <p className="text-sm text-[#D0D0D0] max-w-md mx-auto">
                           Thank you for reaching out. Your enquiry has been saved and Shivam will respond shortly.
                         </p>
                         <button
                           type="button"
                           onClick={() => setContactStatus('idle')}
-                          className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] text-xs font-medium text-[#ededed] transition-colors"
+                          className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/[0.08] text-xs font-medium text-[#FFFFFF] transition-colors"
                         >
                           Send another enquiry
                         </button>
@@ -377,7 +377,7 @@ export function ContactReviewHub({
                           <div>
                             <label
                               htmlFor="contact-name"
-                              className="block text-xs text-[#a1a1a6] mb-1.5"
+                              className="block text-xs text-[#D0D0D0] mb-1.5"
                             >
                               Your name *
                             </label>
@@ -393,14 +393,14 @@ export function ContactReviewHub({
                                 setContactForm({ ...contactForm, name: e.target.value })
                               }
                               placeholder="Your name"
-                              className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
+                              className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] text-[16px] sm:text-sm transition-colors"
                             />
                           </div>
 
                           <div>
                             <label
                               htmlFor="contact-email"
-                              className="block text-xs text-[#a1a1a6] mb-1.5"
+                              className="block text-xs text-[#D0D0D0] mb-1.5"
                             >
                               Email address *
                             </label>
@@ -416,7 +416,7 @@ export function ContactReviewHub({
                                 setContactForm({ ...contactForm, email: e.target.value })
                               }
                               placeholder="you@example.com"
-                              className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
+                              className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] text-[16px] sm:text-sm transition-colors"
                             />
                           </div>
                         </div>
@@ -424,7 +424,7 @@ export function ContactReviewHub({
                         <div>
                           <label
                             htmlFor="contact-subject"
-                            className="block text-xs text-[#a1a1a6] mb-1.5"
+                            className="block text-xs text-[#D0D0D0] mb-1.5"
                           >
                             Subject
                           </label>
@@ -438,14 +438,14 @@ export function ContactReviewHub({
                               setContactForm({ ...contactForm, subject: e.target.value })
                             }
                             placeholder="e.g. Website project / Consultation"
-                            className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors"
+                            className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] text-[16px] sm:text-sm transition-colors"
                           />
                         </div>
 
                         <div>
                           <label
                             htmlFor="contact-message"
-                            className="block text-xs text-[#a1a1a6] mb-1.5"
+                            className="block text-xs text-[#D0D0D0] mb-1.5"
                           >
                             Message *
                           </label>
@@ -459,14 +459,14 @@ export function ContactReviewHub({
                               setContactForm({ ...contactForm, message: e.target.value })
                             }
                             placeholder="Tell us about your question, goals, or what you want to build..."
-                            className="w-full px-4 py-3 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] text-[16px] sm:text-sm transition-colors resize-none"
+                            className="w-full px-4 py-3 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] text-[16px] sm:text-sm transition-colors resize-none"
                           />
                         </div>
 
                         <button
                           type="submit"
                           disabled={contactStatus === 'loading'}
-                          className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-[background-color,transform] duration-150 text-sm font-medium active:scale-[0.98] disabled:opacity-50"
+                          className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-[#FFFFFF] text-[#000000] hover:bg-white transition-[background-color,transform] duration-150 text-sm font-medium active:scale-[0.98] disabled:opacity-50"
                         >
                           {contactStatus === 'loading' ? (
                             <span>Sending enquiry…</span>
@@ -486,33 +486,33 @@ export function ContactReviewHub({
                 {!hideReviewTab && activeTab === 'review' && (
                   <>
                     <div className="mb-6 space-y-1 text-center">
-                      <h2 className="text-2xl font-medium text-[#ededed] tracking-tight">
+                      <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
                         Share your experience
                       </h2>
-                      <p className="text-xs sm:text-sm text-[#a1a1a6]">
+                      <p className="text-xs sm:text-sm text-[#D0D0D0]">
                         Publishes live and unlocks a{' '}
-                        <span className="text-[#34d399] font-medium">10% discount</span> in your cart.
+                        <span className="text-[#FFFFFF] font-medium">10% discount</span> in your cart.
                       </p>
                     </div>
 
                     {revSubmitted ? (
                       <div className="py-8 text-center space-y-5">
-                        <div className="w-12 h-12 rounded-full bg-[#142921] border border-[#34d399]/40 text-[#34d399] flex items-center justify-center mx-auto">
+                        <div className="w-12 h-12 rounded-full bg-[#142921] border border-[#FFFFFF]/40 text-[#FFFFFF] flex items-center justify-center mx-auto">
                           <CheckSealSymbol className="w-6 h-6" />
                         </div>
                         <div className="space-y-1.5">
-                          <h3 className="text-xl font-medium text-[#ededed]">
+                          <h3 className="text-xl font-medium text-[#FFFFFF]">
                             Review published · 10% discount ready
                           </h3>
-                          <p className="text-sm text-[#a1a1a6] max-w-md mx-auto">
-                            Code <span className="text-[#34d399] font-mono">REVIEW10</span> is now applied to your cart for{' '}
-                            <span className="text-[#ededed] font-mono">{revEmail}</span>.
+                          <p className="text-sm text-[#D0D0D0] max-w-md mx-auto">
+                            Code <span className="text-[#FFFFFF] font-mono">REVIEW10</span> is now applied to your cart for{' '}
+                            <span className="text-[#FFFFFF] font-mono">{revEmail}</span>.
                           </p>
                         </div>
                         <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
                           <Link
                             href="/packages"
-                            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#34d399] text-[#0f0f10] hover:bg-[#4cc38a] text-xs font-medium"
+                            className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#FFFFFF] text-[#000000] hover:bg-[#D0D0D0] text-xs font-medium"
                           >
                             <span>View packages</span>
                             <ArrowRightSymbol className="w-4 h-4" />
@@ -520,7 +520,7 @@ export function ContactReviewHub({
                           <button
                             type="button"
                             onClick={resetReviewForm}
-                            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-xs font-medium text-[#ededed] hover:bg-[#232325]"
+                            className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#111111] border border-white/[0.08] text-xs font-medium text-[#FFFFFF] hover:bg-[#1C1C1C]"
                           >
                             <ResetArcSymbol className="w-4 h-4" />
                             <span>Submit another</span>
@@ -536,7 +536,7 @@ export function ContactReviewHub({
                         )}
 
                         <div className="pb-5 border-b border-white/[0.08] flex flex-col items-center justify-center text-center gap-2">
-                          <span className="text-xs font-mono text-[#a1a1a6]">
+                          <span className="text-xs font-mono text-[#D0D0D0]">
                             Overall rating
                           </span>
                           <StarRadioRating
@@ -552,7 +552,7 @@ export function ContactReviewHub({
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label htmlFor="hub-rev-name" className="block text-xs text-[#a1a1a6] mb-1.5">
+                            <label htmlFor="hub-rev-name" className="block text-xs text-[#D0D0D0] mb-1.5">
                               Your name *
                             </label>
                             <input
@@ -562,11 +562,11 @@ export function ContactReviewHub({
                               value={revName}
                               onChange={(e) => setRevName(e.target.value)}
                               placeholder="Your name"
-                              className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399]"
+                              className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF]"
                             />
                           </div>
                           <div>
-                            <label htmlFor="hub-rev-email" className="block text-xs text-[#a1a1a6] mb-1.5">
+                            <label htmlFor="hub-rev-email" className="block text-xs text-[#D0D0D0] mb-1.5">
                               Email ID (for 10% off) *
                             </label>
                             <input
@@ -576,14 +576,14 @@ export function ContactReviewHub({
                               value={revEmail}
                               onChange={(e) => setRevEmail(e.target.value)}
                               placeholder="you@company.com"
-                              className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399]"
+                              className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF]"
                             />
                           </div>
                         </div>
 
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
-                            <label htmlFor="hub-rev-company" className="block text-xs text-[#a1a1a6] mb-1.5">
+                            <label htmlFor="hub-rev-company" className="block text-xs text-[#D0D0D0] mb-1.5">
                               Company / brand
                             </label>
                             <input
@@ -592,11 +592,11 @@ export function ContactReviewHub({
                               value={revCompany}
                               onChange={(e) => setRevCompany(e.target.value)}
                               placeholder="e.g. Acme Co."
-                              className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399]"
+                              className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF]"
                             />
                           </div>
                           <div>
-                            <label htmlFor="hub-rev-role" className="block text-xs text-[#a1a1a6] mb-1.5">
+                            <label htmlFor="hub-rev-role" className="block text-xs text-[#D0D0D0] mb-1.5">
                               Your role
                             </label>
                             <input
@@ -605,20 +605,20 @@ export function ContactReviewHub({
                               value={revRole}
                               onChange={(e) => setRevRole(e.target.value)}
                               placeholder="e.g. Founder"
-                              className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399]"
+                              className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF]"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label htmlFor="hub-rev-pkg" className="block text-xs text-[#a1a1a6] mb-1.5">
+                          <label htmlFor="hub-rev-pkg" className="block text-xs text-[#D0D0D0] mb-1.5">
                             Package / project
                           </label>
                           <select
                             id="hub-rev-pkg"
                             value={revPackage}
                             onChange={(e) => setRevPackage(e.target.value)}
-                            className="w-full h-11 px-4 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm focus:outline-none focus:border-[#34d399]"
+                            className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] text-[16px] sm:text-sm focus:outline-none focus:border-[#FFFFFF]"
                           >
                             <option value="Starter Flagship (₹999)">Starter Flagship (₹999)</option>
                             <option value="Growth Website Package (₹1,999)">Growth Website Package (₹1,999)</option>
@@ -629,7 +629,7 @@ export function ContactReviewHub({
                         </div>
 
                         <div>
-                          <label htmlFor="hub-rev-comment" className="block text-xs text-[#a1a1a6] mb-1.5">
+                          <label htmlFor="hub-rev-comment" className="block text-xs text-[#D0D0D0] mb-1.5">
                             Your review *
                           </label>
                           <textarea
@@ -639,20 +639,20 @@ export function ContactReviewHub({
                             value={revComment}
                             onChange={(e) => setRevComment(e.target.value)}
                             placeholder="Share how the design quality, speed, and collaboration worked for your business..."
-                            className="w-full px-4 py-3 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#34d399] resize-none"
+                            className="w-full px-4 py-3 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] resize-none"
                           />
                         </div>
 
                         <button
                           type="submit"
                           disabled={revSubmitting}
-                          className="w-full h-12 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] font-medium text-sm flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.98] disabled:opacity-50"
+                          className="w-full h-12 rounded-xl bg-[#FFFFFF] hover:bg-white text-[#000000] font-medium text-sm flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.98] disabled:opacity-50"
                         >
                           {revSubmitting ? (
                             <span>Publishing review…</span>
                           ) : (
                             <>
-                              <SendPlaneSymbol className="w-4 h-4 text-[#0f0f10]" />
+                              <SendPlaneSymbol className="w-4 h-4 text-[#000000]" />
                               <span>Publish review live</span>
                             </>
                           )}

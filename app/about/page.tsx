@@ -1,272 +1,162 @@
-
 import React from 'react';
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
-
-import {
-  ArrowRightSymbol,
-  CheckSealSymbol,
-  CreditCard3DSymbol,
-  ChatBubbleSymbol,
-} from '@/components/ui/StudioSymbols';
-
+import { ArrowRightSymbol, CheckSealSymbol } from '@/components/ui/StudioSymbols';
 import { founderData } from '@/data/founder';
-import { InquiryCTA } from '@/components/InquiryCTA';
-import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 
 export const metadata: Metadata = {
-  title: 'About & Founder — Shivam Purohit',
+  title: 'About Us — ShivamWebDesigns',
   description:
-    'Learn about ShivamWebDesigns (SWD) and founder Shivam Purohit — independent web craft, core engineering principles, direct collaboration, and live verified client reviews.',
+    'Why ShivamWebDesigns was created, our mission, vision, design philosophy, working principles, and why founders partner with us.',
   alternates: { canonical: '/about' },
-  openGraph: {
-    title: 'About & Founder | ShivamWebDesigns',
-    description:
-      'Independent web engineering studio founded by Shivam Purohit. Craftsmanship, speed, and real-time client reviews.',
-    url: 'https://shivamwebdesigns.devs.li/about',
-    images: [{ url: founderData.image }],
-  },
 };
 
 export default function AboutPage() {
-  const connections = [
+  const reasons = [
     {
-      label: 'LinkedIn',
-      href: founderData.social.linkedin,
-      icon: <Linkedin className="w-4 h-4" />,
-      external: true,
+      title: 'Direct Founder Execution',
+      desc: 'Strategy, interface design, and frontend engineering are executed directly without account middlemen or junior handoffs.',
     },
     {
-      label: 'GitHub',
-      href: founderData.social.github,
-      icon: <Github className="w-4 h-4" />,
-      external: true,
+      title: 'Zero Template Bloat',
+      desc: 'Every website is hand-built for your brand from scratch—delivering sub-second load times and genuine visual distinction.',
     },
     {
-      label: 'Instagram',
-      href: founderData.social.instagram,
-      icon: <Instagram className="w-4 h-4" />,
-      external: true,
+      title: 'Transparent Fixed Pricing',
+      desc: 'Clear scope, clear timelines, and full source code ownership from day one with zero surprise retainers.',
     },
     {
-      label: 'WhatsApp',
-      href: founderData.social.whatsapp,
-      icon: <ChatBubbleSymbol className="w-4 h-4" />,
-      external: true,
-    },
-    {
-      label: 'Email',
-      href: `mailto:${founderData.social.email}`,
-      icon: <Mail className="w-4 h-4" />,
-      external: false,
+      title: 'Purposeful Strategy',
+      desc: 'Like chess, every element on the page exists to guide attention, establish trust, and drive real client inquiries.',
     },
   ];
 
   return (
-    <div className="flex flex-col bg-[#0f0f10]">
+    <div className="flex flex-col bg-[#000000]">
+      {/* Agency Journey Header */}
+      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10 bg-[#080808]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-5">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
+            About ShivamWebDesigns
+          </p>
+          <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] text-white leading-tight max-w-4xl">
+            Why ShivamWebDesigns was created
+          </h1>
+          <p className="text-base sm:text-lg text-[#D0D0D0] max-w-3xl leading-relaxed">
+            Too many businesses settle for slow, cookie-cutter templates that look identical to their competitors. ShivamWebDesigns was built as an independent studio focused on strategic design, disciplined monochrome clarity, and sub-second frontend craft.
+          </p>
+        </div>
+      </section>
 
-      {/* Story + Mission & Vision */}
-      <section className="pt-28 sm:pt-36 pb-12 sm:pb-16 border-b border-white/[0.08] bg-[#0f0f10]">
+      {/* Mission & Vision */}
+      <section className="py-16 sm:py-24 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="p-8 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">Mission</p>
+            <h2 className="text-2xl font-medium text-white tracking-tight">
+              Build digital flagships that earn trust immediately
+            </h2>
+            <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+              Engineer lightning-fast, custom-designed websites that communicate credibility from the first visit and convert visitor attention into meaningful business inquiries.
+            </p>
+            <ul className="space-y-2 pt-3 border-t border-white/10 text-xs font-mono text-[#D0D0D0]">
+              <li className="flex items-center gap-2">
+                <CheckSealSymbol className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                <span>Hand-built code for every engagement</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckSealSymbol className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                <span>Sub-second mobile performance</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="p-8 rounded-2xl bg-[#111111] border border-white/10 space-y-4">
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">Vision</p>
+            <h2 className="text-2xl font-medium text-white tracking-tight">
+              An independent standard for clarity and ownership
+            </h2>
+            <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+              Set a clear, honest benchmark for independent web studios—where refined aesthetic restraint, transparent pricing, and 100% client source ownership are the default.
+            </p>
+            <ul className="space-y-2 pt-3 border-t border-white/10 text-xs font-mono text-[#D0D0D0]">
+              <li className="flex items-center gap-2">
+                <CheckSealSymbol className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                <span>Long-term technical reliability</span>
+              </li>
+              <li className="flex items-center gap-2">
+                <CheckSealSymbol className="w-3.5 h-3.5 text-white flex-shrink-0" />
+                <span>100% source code &amp; domain ownership</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      {/* Design Philosophy & Guiding Principles */}
+      <section className="py-16 sm:py-24 border-b border-white/10 bg-[#080808]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
+          <div className="max-w-3xl space-y-3">
+            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">
+              Design Philosophy
+            </p>
+            <h2 className="text-2xl sm:text-4xl font-medium text-white tracking-tight leading-snug">
+              No templates. No page builders. No bloat. Just hand-built, lightning-fast websites that turn visitors into clients worth keeping.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {founderData.philosophy.principles.map((p, idx) => (
+              <div
+                key={p.headline}
+                className="p-6 sm:p-8 rounded-2xl bg-[#111111] border border-white/10 space-y-2.5"
+              >
+                <span className="text-xs font-mono text-[#777777]">0{idx + 1}</span>
+                <h3 className="text-lg font-medium text-white">{p.headline}</h3>
+                <p className="text-sm text-[#D0D0D0] leading-relaxed">{p.description}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Why Clients Choose SWD */}
+      <section className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+            Why clients choose ShivamWebDesigns
+          </h2>
 
-            <div className="lg:col-span-5">
-              <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-tight mb-3">
-                The story behind SWD
-              </h2>
-
-              <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
-                Most websites rely on cookie-cutter templates that look identical and feel sluggish. SWD builds bespoke digital flagships engineered from scratch for speed, distinction, and full ownership.
-              </p>
-            </div>
-
-            <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-
-              {/* Mission */}
-              <div className="p-6 rounded-2xl border border-white/[0.08] bg-[#19191b] space-y-4">
-                <div>
-                  <h3 className="text-lg font-medium text-[#ededed] mb-2">
-                    Our mission
-                  </h3>
-
-                  <p className="text-sm text-[#a1a1a6] leading-relaxed">
-                    Engineer <span className="text-[#34d399] font-medium">lightning-fast</span>, custom-designed websites that build immediate authority and drive real inquiries.
-                  </p>
-                </div>
-
-                <ul className="space-y-2 pt-3 border-t border-white/[0.06] text-xs font-mono text-[#a1a1a6]">
-                  <li className="flex items-center gap-2">
-                    <CheckSealSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
-                    <span>Bespoke code for every build</span>
-                  </li>
-
-                  <li className="flex items-center gap-2">
-                    <CheckSealSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
-                    <span>Sub-second mobile performance</span>
-                  </li>
-                </ul>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {reasons.map((r) => (
+              <div
+                key={r.title}
+                className="p-6 rounded-2xl bg-[#080808] border border-white/10 space-y-2.5"
+              >
+                <h3 className="text-base font-medium text-white">{r.title}</h3>
+                <p className="text-xs sm:text-sm text-[#777777] leading-relaxed">{r.desc}</p>
               </div>
+            ))}
+          </div>
 
-              {/* Vision */}
-              <div className="p-6 rounded-2xl border border-white/[0.08] bg-[#19191b] space-y-4">
-                <div>
-                  <h3 className="text-lg font-medium text-[#ededed] mb-2">
-                    Our vision
-                  </h3>
-
-                  <p className="text-sm text-[#a1a1a6] leading-relaxed">
-                    Set a clear independent standard for refined design craft, transparent pricing, and direct technical accountability.
-                  </p>
-                </div>
-
-                <ul className="space-y-2 pt-3 border-t border-white/[0.06] text-xs font-mono text-[#a1a1a6]">
-                  <li className="flex items-center gap-2">
-                    <CheckSealSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
-                    <span>Long-term technical partnerships</span>
-                  </li>
-
-                  <li className="flex items-center gap-2">
-                    <CheckSealSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0" />
-                    <span>100% source code ownership</span>
-                  </li>
-                </ul>
-              </div>
-
-            </div>
+          <div className="pt-4 flex flex-wrap items-center gap-3">
+            <Link
+              href="/founder"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-xs font-medium transition-colors"
+            >
+              <span>Meet the Founder</span>
+              <ArrowRightSymbol className="w-4 h-4" />
+            </Link>
+            <Link
+              href="/start-project"
+              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-white text-xs font-medium transition-colors"
+            >
+              <span>Start a Project</span>
+              <ArrowRightSymbol className="w-4 h-4" />
+            </Link>
           </div>
         </div>
       </section>
-
-      {/* Founder Profile */}
-      <section
-        id="founder"
-        className="py-12 sm:py-16 border-b border-white/[0.08] bg-[#141415] scroll-mt-20"
-      >
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-
-            {/* Founder Image */}
-            <div className="lg:col-span-4 max-w-sm mx-auto lg:max-w-none w-full">
-              <div className="relative aspect-[3/4] w-full rounded-2xl border border-white/[0.08] bg-[#19191b] overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
-                <Image
-                  src={founderData.image}
-                  alt={founderData.name}
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 1024px) 100vw, 33vw"
-                  priority
-                />
-              </div>
-            </div>
-
-            {/* Founder Details */}
-            <div className="lg:col-span-8 space-y-6">
-
-              <div>
-                <h2 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#ededed] mb-1">
-                  {founderData.name}
-                </h2>
-
-                <p className="text-xs sm:text-sm font-mono text-[#34d399]">
-                  {founderData.role} · {founderData.company}
-                </p>
-              </div>
-
-              <blockquote className="border-l-2 border-[#34d399]/70 pl-5 py-1">
-                <p className="text-base sm:text-lg text-[#ededed] font-normal leading-snug">
-                  &ldquo;{founderData.founderNote.quote}&rdquo;
-                </p>
-              </blockquote>
-
-              <p className="text-sm sm:text-base text-[#a1a1a6] leading-relaxed">
-                {founderData.intro} {founderData.story.paragraphs[0]}
-              </p>
-
-              {/* Three Main Options */}
-              <div className="pt-2 space-y-4">
-
-                <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#85858b]">
-                  Explore
-                </p>
-
-                <div className="flex flex-wrap items-center gap-2.5">
-
-                  <Link
-                    href="/founder"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-xs font-medium active:scale-[0.98]"
-                  >
-                    <span>Founder Profile</span>
-                    <ArrowRightSymbol className="w-4 h-4" />
-                  </Link>
-
-                  <Link
-                    href="/contact"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium active:scale-[0.98]"
-                  >
-                    <span>Contact &amp; Reviews</span>
-                  </Link>
-
-                  <Link
-                    href="/businesscard"
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium active:scale-[0.98]"
-                  >
-                    <CreditCard3DSymbol className="w-4 h-4 text-[#34d399]" />
-                    <span>3D Business Card</span>
-                  </Link>
-
-                </div>
-              </div>
-
-              {/* Others / Connect */}
-              <div className="pt-5 border-t border-white/[0.08] space-y-4">
-
-                <div>
-                  <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#ededed]">
-                    Others / Connect
-                  </p>
-
-                  <p className="text-xs text-[#85858b] mt-1">
-                    Find and connect with the founder.
-                  </p>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-
-                  {connections.map((item) => (
-                    <a
-                      key={item.label}
-                      href={item.href}
-                      {...(item.external
-                        ? {
-                          target: '_blank',
-                          rel: 'noopener noreferrer',
-                        }
-                        : {})}
-                      aria-label={item.label}
-                      className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-lg border border-white/[0.08] bg-[#19191b] px-3.5 text-xs text-[#a1a1a6] transition-colors hover:border-white/[0.16] hover:bg-[#232325] hover:text-[#ededed]"
-                    >
-                      {item.icon}
-                      <span>{item.label}</span>
-                      <span className="text-[#85858b]">↗</span>
-                    </a>
-                  ))}
-
-                </div>
-              </div>
-
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Live Client Reviews */}
-      <LiveReviewsSection />
-
-      {/* Direct Contact CTA */}
-      <InquiryCTA />
-
     </div>
   );
 }

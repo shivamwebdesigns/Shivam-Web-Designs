@@ -6,46 +6,40 @@ import { siteConfig } from '@/data/siteConfig';
 export const InquiryCTA: React.FC = () => {
   return (
     <section
-      id="contact"
-      className="py-16 sm:py-24 border-b border-white/[0.08] bg-[#0f0f10] scroll-mt-24"
+      id="final-move"
+      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#000000]/85 backdrop-blur-sm scroll-mt-24"
     >
-      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center">
-        <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] mb-4 leading-tight text-balance">
-          Ready to build a digital experience that moves your business forward
+      <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
+        <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
+          Scene 07 &middot; Final Move
+        </p>
+
+        <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-white leading-tight text-balance">
+          YOUR NEXT MOVE STARTS HERE.
         </h2>
 
-        <p className="text-base sm:text-lg text-[#a1a1a6] max-w-xl mx-auto mb-8 leading-relaxed">
+        <p className="text-base sm:text-lg text-[#D0D0D0] max-w-xl mx-auto leading-relaxed">
           Whether launching a new flagship or upgrading an existing website, reach out directly to start your build.
         </p>
 
-        {/* Primary & Secondary Contact Actions */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+        <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-2">
           <Link
             href="/start-project"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-[background-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-white text-black hover:bg-[#F5F5F5] transition-colors text-sm font-medium active:scale-[0.98]"
           >
-            <span>Start a project</span>
+            <span>Start a Project</span>
             <ArrowRightSymbol className="w-4 h-4" />
           </Link>
 
-          {siteConfig.social.whatsapp ? (
-            <a
-              href={siteConfig.social.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-[background-color,border-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
-            >
-              <ChatBubbleSymbol className="w-4 h-4 text-[#34d399]" />
-              <span>Chat on WhatsApp</span>
-            </a>
-          ) : (
-            <Link
-              href="/contact"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-[background-color,border-color,transform] duration-150 text-sm font-medium active:scale-[0.98]"
-            >
-              <span>Direct contact</span>
-            </Link>
-          )}
+          <a
+            href={siteConfig.social.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 h-12 px-7 rounded-xl bg-[#111111] border border-white/15 text-white hover:bg-[#1C1C1C] hover:border-white/30 transition-colors text-sm font-medium active:scale-[0.98]"
+          >
+            <ChatBubbleSymbol className="w-4 h-4 text-[#D0D0D0]" />
+            <span>Chat on WhatsApp</span>
+          </a>
         </div>
       </div>
     </section>

@@ -49,12 +49,12 @@ export interface SiteConfig {
 export const siteConfig: SiteConfig = {
   name: 'ShivamWebDesigns',
   shortName: 'SWD',
-  tagline: 'Web Design & Development Studio',
-  headline: 'Building Digital Experiences That Move Businesses Forward.',
+  tagline: 'Web Agency',
+  headline: 'MAKE YOUR NEXT DIGITAL MOVE.',
   supportingText:
-    'We design and develop thoughtful digital experiences that help individuals, brands and businesses establish a stronger online presence.',
+    'We design and develop thoughtful digital experiences that help businesses move forward.',
   description:
-    'We craft premium websites and immersive digital experiences that elevate brands and bring ideas to life.',
+    'Every move has a purpose. Every detail has a strategy. Every website has a goal. Hand-built monochrome digital flagships engineered for clarity, speed, and conversion.',
   seo: {
     title: 'ShivamWebDesigns | Custom Websites & Digital Flagships',
     description:
@@ -91,9 +91,10 @@ export const siteConfig: SiteConfig = {
   },
   navigation: [
     { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects' },
     { label: 'Packages', href: '/packages' },
-    { label: 'About', href: '/about' },
     { label: 'Founder', href: '/founder' },
     { label: 'Contact', href: '/contact' },
+    { label: 'About Us', href: '/about' },
   ],
 };

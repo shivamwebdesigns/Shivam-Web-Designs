@@ -6,6 +6,7 @@ import {
   SpeedWaveSymbol,
   FounderNodeSymbol,
   LayersStackSymbol,
+  CreditCard3DSymbol,
   ArrowRightSymbol,
 } from '@/components/ui/StudioSymbols';
 import { siteConfig } from '@/data/siteConfig';
@@ -13,112 +14,159 @@ import { siteConfig } from '@/data/siteConfig';
 export const metadata: Metadata = {
   title: 'Projects | ShivamWebDesigns',
   description:
-    'Production client builds and digital flagships engineered by ShivamWebDesigns. Case studies currently updating under NDA clearance.',
+    'Live studio flagships and upcoming client builds engineered by ShivamWebDesigns. Client case studies release as NDAs clear.',
   alternates: { canonical: '/projects' },
   openGraph: {
     title: 'Projects | ShivamWebDesigns',
     description:
-      'Production client builds and digital flagships engineered by ShivamWebDesigns. Case studies currently updating under NDA clearance.',
+      'Live studio flagships and upcoming client builds engineered by ShivamWebDesigns.',
     url: `${siteConfig.url}/projects`,
     siteName: siteConfig.name,
-    images: [
-      {
-        url: `${siteConfig.url}/assets/github-social-preview.png`,
-        width: 1280,
-        height: 640,
-        alt: 'ShivamWebDesigns Projects',
-      },
-    ],
   },
 };
 
 export default function ProjectsPage() {
+  const standards = [
+    {
+      icon: SpeedWaveSymbol,
+      title: 'Sub-Second Architecture',
+      desc: 'Hand-built semantic code and lean asset pipelines tuned for real mobile connections.',
+    },
+    {
+      icon: LayersStackSymbol,
+      title: 'Zero Template Bloat',
+      desc: 'Every layout is engineered from scratch without heavy page builders or cookie-cutter themes.',
+    },
+    {
+      icon: ShieldSealSymbol,
+      title: 'WCAG 2.2 AA & Security',
+      desc: 'Keyboard-accessible navigation, clean contrast, server-validated forms, and zero third-party ad trackers.',
+    },
+    {
+      icon: FounderNodeSymbol,
+      title: '100% Source Ownership',
+      desc: 'Complete codebase and domain ownership transferred directly to you upon launch.',
+    },
+  ];
+
   return (
-    <main className="flex flex-col min-h-screen bg-[#0f0f10]">
-      {/* Header Section */}
-      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/[0.08] bg-[#141415]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="max-w-3xl">
-            <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.025em] text-[#ededed] mb-4 leading-tight">
-              Client work &amp; active builds
-            </h1>
-            <p className="text-base sm:text-lg text-[#a1a1a6] leading-relaxed">
-              Our production client builds and flagship case studies are released as each NDA clears. Every build ships with Core Web Vitals verification, bespoke architecture, and full source ownership.
-            </p>
-          </div>
+    <div className="flex flex-col bg-[#000000]">
+      {/* Header */}
+      <section className="pt-28 pb-14 sm:pt-36 sm:pb-18 border-b border-white/10 bg-[#080808]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-4">
+          <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
+            Portfolio &amp; Studio Work
+          </p>
+          <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] text-white leading-tight">
+            Built with purpose and precision
+          </h1>
+          <p className="text-base sm:text-lg text-[#D0D0D0] max-w-2xl leading-relaxed">
+            We only showcase genuine, verifiable work. Explore our live interactive 3D flagship below while client case studies finalize NDA clearance.
+          </p>
         </div>
       </section>
 
-      {/* Main Content Area */}
-      <section className="py-16 sm:py-20 bg-[#0f0f10] flex-1">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
-          {/* Engineering Standards We Guarantee */}
-          <div className="space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#ededed]">
-              Standard across every build
-            </h2>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-              <div className="p-6 rounded-2xl bg-[#19191b] border border-white/[0.08] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <LayersStackSymbol className="w-5 h-5 text-[#34d399] mb-1" />
-                <span className="text-sm font-medium text-[#ededed] block">100% Bespoke Code</span>
-                <p className="text-xs text-[#a1a1a6] leading-relaxed">
-                  Handwritten semantic HTML5, Next.js 15, and Tailwind CSS. Never templates or site builder baggage.
-                </p>
+      {/* Real Live Work + Honest Coming Soon */}
+      <section className="py-16 sm:py-24 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-6">
+          {/* Live Product */}
+          <article className="lg:col-span-7 rounded-2xl bg-[#111111] border border-white/15 p-6 sm:p-10 flex flex-col justify-between space-y-8">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <span className="px-2.5 py-1 rounded-md bg-white text-black text-[11px] font-mono font-medium">
+                  Live Product
+                </span>
+                <span className="text-xs font-mono text-[#777777]">Spatial 3D &middot; 2026</span>
               </div>
 
-              <div className="p-6 rounded-2xl bg-[#19191b] border border-white/[0.08] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <SpeedWaveSymbol className="w-5 h-5 text-[#34d399] mb-1" />
-                <span className="text-sm font-medium text-[#ededed] block">&lt; 1.2s Core Web Vitals</span>
-                <p className="text-xs text-[#a1a1a6] leading-relaxed">
-                  Sub-second LCP and tuned performance scores built directly for organic search discovery.
-                </p>
-              </div>
+              <h2 className="text-2xl sm:text-4xl font-medium text-white tracking-tight">
+                3D Spatial Digital Business Card
+              </h2>
 
-              <div className="p-6 rounded-2xl bg-[#19191b] border border-white/[0.08] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <FounderNodeSymbol className="w-5 h-5 text-[#34d399] mb-1" />
-                <span className="text-sm font-medium text-[#ededed] block">Direct Founder Access</span>
-                <p className="text-xs text-[#a1a1a6] leading-relaxed">
-                  Shivam Purohit personally directs and builds your project without intermediary account managers.
-                </p>
-              </div>
-
-              <div className="p-6 rounded-2xl bg-[#19191b] border border-white/[0.08] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-                <ShieldSealSymbol className="w-5 h-5 text-[#34d399] mb-1" />
-                <span className="text-sm font-medium text-[#ededed] block">Transparent Milestones</span>
-                <p className="text-xs text-[#a1a1a6] leading-relaxed">
-                  Fixed pricing starting from ₹999 with clear deliverables, guaranteed timelines, and zero surprises.
-                </p>
-              </div>
+              <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+                An interactive dual-sided 3D digital identity card with smooth Euler tilt physics, front-and-back inspection, QR contact sharing, and instant vCard 3.0 download.
+              </p>
             </div>
-          </div>
 
-          {/* Intake Call to Action */}
-          <div className="p-8 sm:p-12 rounded-2xl border border-white/[0.08] bg-[#19191b] text-center space-y-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-            <h2 className="text-2xl sm:text-3xl font-medium tracking-tight text-[#ededed]">
-              Ready to commission your website
-            </h2>
-            <p className="text-sm text-[#a1a1a6] max-w-lg mx-auto leading-relaxed">
-              Explore our transparent packages starting from ₹999 or submit a custom project brief.
-            </p>
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+            <div className="pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#D0D0D0]">
+                <CreditCard3DSymbol className="w-4 h-4 text-white" />
+                <span>Route: /businesscard</span>
+              </div>
               <Link
-                href="/packages"
-                className="inline-flex items-center justify-center h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] text-sm font-medium hover:bg-white transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                href="/businesscard"
+                className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-xs font-medium transition-colors"
               >
-                <span>View packages &amp; pricing</span>
-              </Link>
-              <Link
-                href="/start-project"
-                className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl border border-white/[0.1] bg-[#232325] text-[#ededed] text-sm font-medium hover:bg-[#2a2a2d] transition-[background-color,transform] duration-150 active:scale-[0.98]"
-              >
-                <span>Start a project brief</span>
+                <span>Launch 3D Business Card</span>
                 <ArrowRightSymbol className="w-4 h-4" />
               </Link>
             </div>
+          </article>
+
+          {/* Honest Coming Soon State */}
+          <article className="lg:col-span-5 rounded-2xl bg-[#080808] border border-white/10 p-6 sm:p-10 flex flex-col justify-between space-y-8">
+            <div className="space-y-4">
+              <span className="inline-block px-2.5 py-1 rounded-md bg-[#1C1C1C] text-[#D0D0D0] text-[11px] font-mono">
+                Projects Coming Soon
+              </span>
+
+              <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+                Client Case Studies Under NDA Review
+              </h2>
+
+              <p className="text-sm text-[#777777] leading-relaxed">
+                Active commercial builds are undergoing final client sign-off and NDA clearance before public publication. We never publish fabricated case studies or placeholder metrics.
+              </p>
+            </div>
+
+            <div className="pt-6 border-t border-white/10 flex flex-wrap items-center gap-3">
+              <Link
+                href="/start-project"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-white text-xs font-medium transition-colors"
+              >
+                <span>Start Your Project</span>
+                <ArrowRightSymbol className="w-4 h-4" />
+              </Link>
+              <Link
+                href="/packages"
+                className="inline-flex items-center min-h-[44px] px-4 text-xs font-mono text-[#D0D0D0] hover:text-white transition-colors"
+              >
+                View Packages &rarr;
+              </Link>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* Standards */}
+      <section className="py-16 sm:py-24 bg-[#080808]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
+          <div className="max-w-2xl space-y-2">
+            <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+              Standards across every build
+            </h2>
+            <p className="text-sm sm:text-base text-[#D0D0D0]">
+              Every website delivered by ShivamWebDesigns adheres to these engineering baselines.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {standards.map((std) => {
+              const Icon = std.icon;
+              return (
+                <div
+                  key={std.title}
+                  className="p-6 rounded-2xl bg-[#111111] border border-white/10 space-y-3"
+                >
+                  <Icon className="w-5 h-5 text-white" />
+                  <h3 className="text-base font-medium text-white">{std.title}</h3>
+                  <p className="text-xs sm:text-sm text-[#777777] leading-relaxed">{std.desc}</p>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

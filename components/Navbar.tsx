@@ -6,11 +6,9 @@ import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/data/siteConfig';
 import { PACKAGES, ADDONS } from '@/data/packages';
-import {
-  MenuBarsSymbol,
-  CloseXSymbol,
-  OrdersBagSymbol,
-} from '@/components/ui/StudioSymbols';
+import { MenuBarsSymbol, CloseXSymbol, OrdersBagSymbol } from '@/components/ui/StudioSymbols';
+import { MoodToggle } from '@/components/MoodToggle';
+import { useScrollLock } from '@/hooks/useScrollLock';
 
 const fmt = (num: number) =>
   new Intl.NumberFormat('en-IN', {
@@ -26,15 +24,15 @@ export function Navbar() {
   const [cartTotal, setCartTotal] = useState(0);
   const pathname = usePathname();
 
+  useScrollLock(mobileMenuOpen);
+
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 16);
+    handleScroll();
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Sync cart count and total from local DB
   useEffect(() => {
     const updateCartCount = () => {
       try {
@@ -66,7 +64,7 @@ export function Navbar() {
 
         setCartCount(count);
         setCartTotal(total);
-      } catch (_) {
+      } catch {
         setCartCount(0);
         setCartTotal(0);
       }
@@ -81,59 +79,67 @@ export function Navbar() {
     };
   }, []);
 
-  const handleCartClick = () => {
-    window.dispatchEvent(new CustomEvent('swd-open-cart'));
-  };
-
-  // Close mobile menu on route change
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', handleKey);
+    return () => window.removeEventListener('keydown', handleKey);
+  }, [mobileMenuOpen]);
+
+  const openOrdersDrawer = () => {
+    window.dispatchEvent(new CustomEvent('swd-open-cart'));
+  };
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,padding] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-        scrolled
-          ? 'bg-[#0f0f10]/90 backdrop-blur-xl border-b border-white/[0.08] pb-3 sm:pb-3.5 shadow-[0_12px_40px_rgba(0,0,0,0.55)]'
-          : 'bg-transparent border-b border-transparent pb-3.5 sm:pb-4'
+      className={`fixed top-0 left-0 right-0 z-50 transition-[background-color,border-color,backdrop-filter] duration-200 safe-area-top ${
+        scrolled || mobileMenuOpen
+          ? 'bg-[#080808]/95 backdrop-blur-xl border-b border-white/10'
+          : 'bg-transparent border-b border-transparent'
       }`}
-      style={{
-        paddingTop: 'max(0.85rem, env(safe-area-inset-top, 0px))',
-      }}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between gap-4">
-          {/* Clean Single-Line Brand Identity */}
+        <div className="flex items-center justify-between h-16 sm:h-[68px] gap-3">
+          {/* Brand */}
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 group transition-transform duration-150 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30 rounded-lg p-0.5 min-w-0"
-            aria-label="ShivamWebDesigns — Home"
+            className="inline-flex items-center gap-2.5 group rounded-lg p-1 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+            aria-label="ShivamWebDesigns | Web Agency — Home"
           >
             <Image
               src={siteConfig.assets.logoPng}
               alt="ShivamWebDesigns Monogram"
-              width={60}
-              height={40}
-              className="h-8 sm:h-9 w-auto object-contain flex-shrink-0 transition-opacity duration-150 group-hover:opacity-90 brightness-0 invert opacity-80"
+              width={48}
+              height={32}
+              className="h-8 w-auto object-contain flex-shrink-0 brightness-0 invert opacity-90 group-hover:opacity-100 transition-opacity"
               priority
             />
-            <span className="font-medium text-sm text-[#ededed] tracking-tight group-hover:text-white transition-colors truncate">
-              ShivamWebDesigns
+            <span className="font-medium text-sm text-white tracking-tight truncate">
+              ShivamWebDesigns{' '}
+              <span className="hidden sm:inline text-[#777777] font-normal">| Web Agency</span>
             </span>
           </Link>
 
-          {/* Centered Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1" aria-label="Primary Navigation">
+          {/* Desktop Navigation */}
+          <nav className="hidden xl:flex items-center gap-1" aria-label="Primary Navigation">
             {siteConfig.navigation.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`h-10 px-3.5 inline-flex items-center text-sm font-medium transition-[background-color,color,border-color] duration-150 rounded-xl border ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`h-10 px-3 inline-flex items-center text-sm font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                     isActive
-                      ? 'text-[#ededed] bg-[#19191b] border-white/[0.1]'
-                      : 'text-[#a1a1a6] border-transparent hover:text-[#ededed] hover:bg-[#19191b]/60'
+                      ? 'text-white bg-[#1C1C1C]'
+                      : 'text-[#D0D0D0] hover:text-white hover:bg-[#111111]'
                   }`}
                 >
                   {item.label}
@@ -142,125 +148,154 @@ export function Navbar() {
             })}
           </nav>
 
-          {/* Right Action Cluster */}
-          <div className="hidden md:flex items-center">
-            <button
-              type="button"
-              onClick={handleCartClick}
-              className="relative inline-flex items-center justify-center min-h-[44px] px-3.5 py-2 text-xs font-medium text-[#a1a1a6] hover:text-[#ededed] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] hover:border-white/[0.16] rounded-xl transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.98] gap-2 group"
-              aria-label="Your Orders"
-              title="Open Your Orders"
-            >
-              <OrdersBagSymbol className="w-4 h-4 text-[#ededed] transition-transform duration-150 group-hover:scale-105" />
-              <span>Orders</span>
-              <span className={`w-5 h-5 rounded-full text-[11px] font-mono font-medium flex items-center justify-center tabular-nums ${
-                cartCount > 0 ? 'bg-[#34d399] text-[#0f0f10]' : 'bg-[#232325] text-[#85858b]'
-              }`}>
-                {cartCount}
-              </span>
-            </button>
-          </div>
-
-          {/* Mobile Action Cluster */}
-          <div className="flex md:hidden items-center gap-2 flex-shrink-0">
-            <button
-              type="button"
-              onClick={handleCartClick}
-              className="min-h-[42px] px-3 py-1.5 inline-flex items-center justify-center text-[#a1a1a6] hover:text-[#ededed] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] rounded-xl transition-[background-color,transform] duration-150 active:scale-[0.96] gap-1.5"
-              aria-label="Open Your Orders"
-            >
-              <OrdersBagSymbol className="w-4 h-4 text-[#ededed]" />
-              {cartCount > 0 && (
-                <span className="font-mono text-[10px] font-medium bg-[#34d399] text-[#0f0f10] px-1.5 py-0.5 rounded-full leading-none flex items-center justify-center min-w-[18px] tabular-nums">
-                  {cartCount}
-                </span>
-              )}
-            </button>
-
-            {/* Menu Button */}
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="min-h-[42px] min-w-[42px] px-2.5 py-1.5 inline-flex items-center justify-center text-[#a1a1a6] hover:text-[#ededed] bg-[#19191b] hover:bg-[#232325] border border-white/[0.08] rounded-xl transition-[background-color,transform] duration-150 active:scale-[0.95] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/30"
-              aria-expanded={mobileMenuOpen}
-              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            >
-              <div className={`transition-transform duration-200 ${mobileMenuOpen ? 'rotate-90' : 'rotate-0'}`}>
-                {mobileMenuOpen ? <CloseXSymbol className="h-5 w-5" /> : <MenuBarsSymbol className="h-5 w-5" />}
-              </div>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Mobile Navigation Drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-[#0f0f10]/98 backdrop-blur-2xl border-b border-white/[0.08] px-4 pt-3.5 pb-6 space-y-3">
-          {/* Dedicated Your Orders row */}
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              handleCartClick();
-            }}
-            className="w-full min-h-[52px] flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors active:scale-[0.99] group mb-1"
-            aria-label="Open Your Orders"
+          {/* Compact Desktop Nav for md..xl */}
+          <nav
+            className="hidden md:flex xl:hidden items-center gap-0.5"
+            aria-label="Primary Navigation"
           >
-            <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-lg bg-[#0f0f10] border border-white/[0.08] flex items-center justify-center">
-                <OrdersBagSymbol className="w-4 h-4 text-[#ededed]" />
-              </div>
-              <div className="text-left">
-                <span className="font-medium text-xs sm:text-sm tracking-tight text-[#ededed] block">
-                  Your Orders
-                </span>
-                <span className="text-[11px] font-mono text-[#85858b] block">
-                  {cartCount === 0 ? 'No items in order' : 'Tap to review & dispatch'}
-                </span>
-              </div>
-            </div>
-            <div className="flex items-center gap-2 text-right tabular-nums">
-              <span className={`text-[11px] font-mono font-medium px-2 py-0.5 rounded ${
-                cartCount > 0 ? 'bg-[#34d399] text-[#0f0f10]' : 'bg-[#232325] text-[#85858b]'
-              }`}>
-                {cartCount} {cartCount === 1 ? 'item' : 'items'}
-              </span>
-              {cartTotal > 0 && (
-                <span className="text-xs font-mono font-medium text-[#ededed]">
-                  {fmt(cartTotal)}
-                </span>
-              )}
-            </div>
-          </button>
-
-          <div className="flex flex-col space-y-1">
             {siteConfig.navigation.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`h-10 px-2.5 inline-flex items-center text-xs font-medium rounded-lg transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
                     isActive
-                      ? 'text-[#ededed] bg-[#19191b] border border-white/[0.08]'
-                      : 'text-[#a1a1a6] hover:text-[#ededed] hover:bg-[#19191b]/60'
+                      ? 'text-white bg-[#1C1C1C]'
+                      : 'text-[#D0D0D0] hover:text-white hover:bg-[#111111]'
                   }`}
                 >
                   {item.label}
                 </Link>
               );
             })}
+          </nav>
+
+          {/* Desktop Right Cluster: Your Orders + Mood Toggle */}
+          <div className="hidden md:flex items-center gap-2 flex-shrink-0">
+            <Link
+              href="/orders"
+              className={`min-h-[44px] px-3.5 py-2 inline-flex items-center gap-2 rounded-xl border text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+                pathname === '/orders'
+                  ? 'bg-white text-black border-white'
+                  : 'bg-[#111111] hover:bg-[#1C1C1C] text-[#D0D0D0] hover:text-white border-white/10 hover:border-white/25'
+              }`}
+              aria-label="Your Orders"
+            >
+              <OrdersBagSymbol className="w-4 h-4" />
+              <span>Your Orders</span>
+              <span
+                className={`w-5 h-5 rounded-full text-[11px] font-mono font-medium flex items-center justify-center tabular-nums ${
+                  pathname === '/orders'
+                    ? 'bg-black text-white'
+                    : cartCount > 0
+                    ? 'bg-white text-black'
+                    : 'bg-[#1C1C1C] text-[#777777]'
+                }`}
+              >
+                {cartCount}
+              </span>
+            </Link>
+
+            <MoodToggle variant="compact" />
           </div>
 
-          <div className="pt-3 border-t border-white/[0.08] flex items-center justify-between text-xs text-[#85858b] px-2 font-mono">
-            <a href={siteConfig.social.email} className="min-h-[40px] inline-flex items-center hover:text-[#ededed] transition-colors">
-              Email
-            </a>
-            <Link href="/contact?tab=review" className="min-h-[40px] inline-flex items-center text-[#34d399] hover:text-[#4cc38a] transition-colors">
-              Review Us →
+          {/* Mobile Action Cluster */}
+          <div className="flex md:hidden items-center gap-2 flex-shrink-0">
+            <button
+              type="button"
+              onClick={openOrdersDrawer}
+              className="min-h-[44px] px-3 py-2 inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/10 text-[#D0D0D0] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-label="Open Your Orders"
+            >
+              <OrdersBagSymbol className="w-4 h-4" />
+              {cartCount > 0 && (
+                <span className="font-mono text-[10px] font-medium bg-white text-black px-1.5 py-0.5 rounded-full leading-none tabular-nums">
+                  {cartCount}
+                </span>
+              )}
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((v) => !v)}
+              className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/10 text-[#D0D0D0] hover:text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-expanded={mobileMenuOpen}
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            >
+              {mobileMenuOpen ? (
+                <CloseXSymbol className="h-5 w-5" />
+              ) : (
+                <MenuBarsSymbol className="h-5 w-5" />
+              )}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Mobile Menu Drawer */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#080808]/98 backdrop-blur-2xl border-b border-white/10 px-4 pt-3 pb-6 space-y-4 max-h-[calc(100dvh-4rem)] overflow-y-auto">
+          {/* Navigation Links */}
+          <nav className="flex flex-col space-y-1" aria-label="Mobile Navigation">
+            {siteConfig.navigation.map((item) => {
+              const isActive =
+                item.href === '/' ? pathname === '/' : pathname?.startsWith(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`min-h-[44px] flex items-center px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                    isActive
+                      ? 'text-white bg-[#1C1C1C] border border-white/15'
+                      : 'text-[#D0D0D0] hover:text-white hover:bg-[#111111]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
+
+            <Link
+              href="/orders"
+              onClick={() => setMobileMenuOpen(false)}
+              className={`min-h-[44px] flex items-center justify-between px-4 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                pathname === '/orders'
+                  ? 'text-white bg-[#1C1C1C] border border-white/15'
+                  : 'text-[#D0D0D0] hover:text-white hover:bg-[#111111]'
+              }`}
+            >
+              <span>Your Orders</span>
+              <span className="text-xs font-mono text-[#777777] tabular-nums">
+                {cartCount} {cartCount === 1 ? 'item' : 'items'}
+                {cartTotal > 0 ? ` · ${fmt(cartTotal)}` : ''}
+              </span>
             </Link>
-            <Link href="/businesscard" className="min-h-[40px] inline-flex items-center hover:text-[#ededed] transition-colors">
-              3D Card →
+          </nav>
+
+          {/* Mood Toggle inside Mobile Menu */}
+          <div className="pt-3 border-t border-white/10 px-1">
+            <MoodToggle variant="expanded" />
+          </div>
+
+          <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono text-[#777777] px-2">
+            <Link
+              href="/businesscard"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[44px] inline-flex items-center hover:text-white transition-colors"
+            >
+              3D Business Card →
+            </Link>
+            <Link
+              href="/start-project"
+              onClick={() => setMobileMenuOpen(false)}
+              className="min-h-[44px] inline-flex items-center text-white font-medium"
+            >
+              Start a Project →
             </Link>
           </div>
         </div>

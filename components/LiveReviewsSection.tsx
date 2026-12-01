@@ -1,11 +1,11 @@
-
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
+import Link from 'next/link';
 import {
   StarSymbol,
   ShieldSealSymbol,
-  ReviewQuillSymbol,
+  ArrowRightSymbol,
   CheckSymbol,
   CloseXSymbol,
   SendPlaneSymbol,
@@ -14,202 +14,113 @@ import type { ClientReview } from '@/lib/review-store';
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
-export function LiveReviewsSection() {
+interface LiveReviewsSectionProps {
+  /** On homepage show up to 6 latest reviews; on /reviews show all */
+  limit?: number;
+}
+
+export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
   const [reviews, setReviews] = useState<ClientReview[]>([]);
   const [loading, setLoading] = useState(true);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
-  const [isPaused, setIsPaused] = useState(false);
 
-  // Review form state
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
   const [role, setRole] = useState('');
   const [rating, setRating] = useState(5);
   const [comment, setComment] = useState('');
-  const [packageName, setPackageName] = useState(
-    'Growth Website Package (₹1,999)',
-  );
+  const [packageName, setPackageName] = useState('Growth Website Package (₹1,999)');
   const [formError, setFormError] = useState('');
-
-  const scrollRef = useRef<HTMLDivElement>(null);
 
   const fetchReviews = useCallback(async () => {
     try {
-      const res = await fetch('/api/reviews', {
-        cache: 'no-store',
-      });
-
+      const res = await fetch('/api/reviews', { cache: 'no-store' });
       if (res.ok) {
         const data = await res.json();
-
         if (Array.isArray(data.reviews)) {
           setReviews(data.reviews);
         }
       }
-    } catch (err) {
-      console.warn('Failed to poll live reviews', err);
+    } catch {
+      // Keep existing state on transient error
     } finally {
       setLoading(false);
     }
   }, []);
 
-  // Remove duplicate API entries using their review IDs.
-  // Do not duplicate the array for the scrolling animation.
-  const seenReviewIds = new Set<string>();
-
-  const displayReviews = reviews.filter((review) => {
-    const reviewId = String(review.id);
-
-    if (seenReviewIds.has(reviewId)) {
-      return false;
-    }
-
-    seenReviewIds.add(reviewId);
-    return true;
-  });
-
   useEffect(() => {
     fetchReviews();
-
-    const interval = setInterval(fetchReviews, 4500);
-
-    const handleLocalSubmit = () => {
-      fetchReviews();
-    };
-
-    window.addEventListener(
-      'swd-review-submitted',
-      handleLocalSubmit,
-    );
-
-    return () => {
-      clearInterval(interval);
-      window.removeEventListener(
-        'swd-review-submitted',
-        handleLocalSubmit,
-      );
-    };
+    const handleLocalSubmit = () => fetchReviews();
+    window.addEventListener('swd-review-submitted', handleLocalSubmit);
+    return () => window.removeEventListener('swd-review-submitted', handleLocalSubmit);
   }, [fetchReviews]);
 
-  // Move through reviews once. Stop at the end instead of repeating.
   useEffect(() => {
-    const el = scrollRef.current;
-
-    if (!el || displayReviews.length <= 1) return;
-
-    const prefersReduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)',
-    ).matches;
-
-    if (prefersReduced || isPaused || isModalOpen) return;
-
-    let rafId = 0;
-    let lastTime = performance.now();
-
-    const speedPxPerSec = 24;
-
-    const step = (now: number) => {
-      const dt = Math.min((now - lastTime) / 1000, 0.05);
-      lastTime = now;
-
-      const maxScroll = el.scrollWidth - el.clientWidth;
-
-      if (maxScroll > 0 && el.scrollLeft < maxScroll - 1) {
-        el.scrollLeft = Math.min(
-          maxScroll,
-          el.scrollLeft + speedPxPerSec * dt,
-        );
-
-        rafId = requestAnimationFrame(step);
-      }
+    if (!isModalOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsModalOpen(false);
     };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [isModalOpen]);
 
-    rafId = requestAnimationFrame(step);
+  const uniqueReviews = Array.from(
+    new Map(reviews.map((r) => [String(r.id), r])).values()
+  );
+  const visibleReviews = limit > 0 ? uniqueReviews.slice(0, limit) : uniqueReviews;
 
-    return () => cancelAnimationFrame(rafId);
-  }, [displayReviews.length, isPaused, isModalOpen]);
-
-  const handleSubmitReview = async (
-    e: React.FormEvent,
-  ) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setFormError('');
 
     if (!name.trim()) {
       setFormError('Please enter your name.');
       return;
     }
-
-    if (
-      !email.trim() ||
-      !/^\S+@\S+\.\S+$/.test(email.trim())
-    ) {
-      setFormError(
-        'Please enter a valid Email ID to unlock your 10% cart discount.',
-      );
+    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
+      setFormError('Please enter a valid email address.');
       return;
     }
-
-    if (!comment.trim()) {
-      setFormError('Please enter your review feedback.');
+    if (comment.trim().length < 5) {
+      setFormError('Please share at least a short sentence in your review.');
       return;
     }
 
     setSubmitting(true);
-    setFormError('');
-
     try {
       const res = await fetch('/api/reviews', {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           name: name.trim(),
-          email: email.trim().toLowerCase(),
+          email: email.trim(),
           company: company.trim(),
           role: role.trim(),
           rating,
           comment: comment.trim(),
-          packageName: packageName.trim(),
+          packageName,
         }),
       });
-
-      const data = await res.json().catch(() => ({}));
-
+      const data = await res.json();
       if (!res.ok) {
-        throw new Error(
-          data.error || 'Failed to submit review',
-        );
+        setFormError(data.error || 'Could not submit review.');
+        return;
       }
 
       unlockLocalReviewDiscount({
+        email: email.trim().toLowerCase(),
         code: data.discount?.code || 'REVIEW10',
         percent: data.discount?.percent || 10,
-        email: email.trim().toLowerCase(),
-        name: name.trim(),
       });
 
       setSubmitSuccess(true);
+      window.dispatchEvent(new Event('swd-review-submitted'));
       await fetchReviews();
-
-      setTimeout(() => {
-        setIsModalOpen(false);
-        setSubmitSuccess(false);
-        setName('');
-        setEmail('');
-        setCompany('');
-        setRole('');
-        setComment('');
-      }, 2200);
-    } catch (err) {
-      setFormError(
-        err instanceof Error
-          ? err.message
-          : 'Failed to publish review. Please try again.',
-      );
+    } catch {
+      setFormError('Network error while submitting your review.');
     } finally {
       setSubmitting(false);
     }
@@ -218,347 +129,270 @@ export function LiveReviewsSection() {
   return (
     <section
       id="reviews"
-      className="relative overflow-hidden border-b border-white/[0.08] bg-[#141415] py-16 sm:py-24"
+      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#000000]/85 backdrop-blur-sm"
     >
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-8">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
+              Verified Feedback
+            </p>
+            <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+              Client &amp; studio reviews
+            </h2>
+            <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+              Genuine published reviews only. Every honest review unlocks 10% off (<span className="font-mono text-white">REVIEW10</span>) regardless of rating.
+            </p>
+          </div>
 
-        {/* Section heading */}
-        <div className="mx-auto mb-10 max-w-2xl space-y-4 text-center sm:mb-12">
-          <h2 className="text-3xl font-medium leading-tight tracking-[-0.025em] text-[#ededed] sm:text-4xl">
-            What founders &amp; leaders say
-          </h2>
-
-          <p className="text-sm leading-relaxed text-[#a1a1a6] sm:text-base">
-            Verified experiences from founders and brands who launched with ShivamWebDesigns.
-          </p>
-
-          <div className="flex justify-center pt-2">
+          <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
-              onClick={() => setIsModalOpen(true)}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[#ededed] px-6 text-xs font-medium text-[#0f0f10] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98]"
+              onClick={() => {
+                setSubmitSuccess(false);
+                setFormError('');
+                setIsModalOpen(true);
+              }}
+              className="min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-xs font-medium transition-colors"
             >
-              <ReviewQuillSymbol className="h-3.5 w-3.5 text-[#0f0f10]" />
-              <span>Write a review</span>
+              Write a Review
             </button>
+
+            {limit > 0 && (
+              <Link
+                href="/reviews"
+                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-xs font-medium text-white transition-colors"
+              >
+                <span>View All Reviews</span>
+                <ArrowRightSymbol className="w-4 h-4" />
+              </Link>
+            )}
           </div>
         </div>
 
-        {/* Live reviews — each review appears only once */}
-        <div
-          ref={scrollRef}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-          onTouchStart={() => setIsPaused(true)}
-          onTouchEnd={() => {
-            window.setTimeout(() => setIsPaused(false), 1800);
-          }}
-          className={`-mx-6 flex gap-5 overflow-x-auto px-6 pb-4 pt-2 scrollbar-none sm:mx-0 sm:px-0 ${displayReviews.length <= 1 ? 'justify-center' : ''
-            }`}
-        >
-          {loading && displayReviews.length === 0 ? (
-            <div className="flex w-full items-center justify-center py-12 text-xs text-[#85858b]">
-              Loading client reviews…
-            </div>
-          ) : displayReviews.length === 0 ? (
-            <div className="w-full py-12 text-center text-xs text-[#85858b]">
-              No reviews yet. Be the first to share your experience.
-            </div>
-          ) : (
-            displayReviews.map((rev) => {
-              const isAgencyFounder =
-                rev.company?.trim().toLowerCase() ===
-                'shivamwebdesigns';
-
-              const reviewerDescription = isAgencyFounder
-                ? 'Founder of ShivamWebDesigns'
-                : rev.role && rev.company
-                  ? `${rev.role}, ${rev.company}`
-                  : rev.company || rev.role || 'Trusted Client';
-
-              return (
-                <article
-                  key={rev.id}
-                  className="flex w-[82vw] max-w-[340px] flex-shrink-0 flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#19191b] p-6 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] transition-[transform,background-color,border-color,box-shadow] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-1.5 hover:border-white/[0.18] hover:bg-[#212124] hover:shadow-[0_18px_40px_rgba(0,0,0,0.45)] sm:w-[370px] sm:max-w-none sm:p-7"
-                >
-                  <div>
-                    {/* Star rating */}
-                    <div className="mb-4 flex flex-col items-center justify-center gap-1.5 border-b border-white/[0.06] pb-4">
-                      <div
-                        className="flex items-center justify-center gap-1.5"
-                        aria-label={`Rated ${rev.rating} out of 5 stars`}
-                      >
-                        {[...Array(5)].map((_, sIdx) => (
-                          <StarSymbol
-                            key={sIdx}
-                            filled={sIdx < rev.rating}
-                            className={`h-4 w-4 ${sIdx < rev.rating
-                              ? 'text-[#34d399]'
-                              : 'text-[#2e2e32]'
-                              }`}
-                          />
-                        ))}
-                      </div>
-
-                      {rev.verified && (
-                        <span className="inline-flex items-center gap-1 font-mono text-[11px] text-[#34d399]">
-                          <ShieldSealSymbol className="h-3.5 w-3.5" />
-                          <span>Verified</span>
-                        </span>
-                      )}
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div
+                key={i}
+                className="h-48 rounded-2xl bg-[#111111] border border-white/10 animate-pulse p-6"
+              />
+            ))}
+          </div>
+        ) : visibleReviews.length === 0 ? (
+          <div className="rounded-2xl bg-[#080808] border border-white/10 p-10 text-center space-y-3">
+            <p className="text-base font-medium text-white">No published reviews yet</p>
+            <p className="text-sm text-[#777777] max-w-md mx-auto">
+              Be the first to share your honest experience working with ShivamWebDesigns.
+            </p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {visibleReviews.map((review) => (
+              <article
+                key={review.id}
+                className="rounded-2xl bg-[#111111]/90 border border-white/10 hover:border-white/25 p-6 flex flex-col justify-between space-y-5 transition-colors"
+              >
+                <div className="space-y-4">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
+                      {Array.from({ length: 5 }).map((_, idx) => (
+                        <StarSymbol
+                          key={idx}
+                          filled={idx < (review.rating || 5)}
+                          className={`w-3.5 h-3.5 ${
+                            idx < (review.rating || 5) ? 'text-white' : 'text-[#1C1C1C]'
+                          }`}
+                        />
+                      ))}
                     </div>
-
-                    {/* Review text */}
-                    <blockquote className="mb-5 line-clamp-5 text-center text-sm leading-relaxed text-[#ededed] sm:text-left sm:text-[15px]">
-                      &ldquo;{rev.comment}&rdquo;
-                    </blockquote>
+                    {review.verified && (
+                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#D0D0D0]">
+                        <ShieldSealSymbol className="w-3.5 h-3.5 text-white" />
+                        <span>Verified</span>
+                      </span>
+                    )}
                   </div>
 
-                  {/* Reviewer identity */}
-                  <div className="border-t border-white/[0.06] pt-4 text-center sm:text-left">
-                    <h3 className="truncate text-sm font-medium leading-tight tracking-tight text-[#ededed]">
-                      {rev.name}
-                    </h3>
+                  <p className="text-sm text-[#F5F5F5] leading-relaxed">
+                    &ldquo;{review.comment}&rdquo;
+                  </p>
+                </div>
 
-                    <p className="mt-0.5 truncate text-xs text-[#85858b]">
-                      {reviewerDescription}
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="text-sm font-medium text-white truncate">{review.name}</p>
+                    <p className="text-xs text-[#777777] truncate">
+                      {[review.role, review.company].filter(Boolean).join(' · ') || 'Client'}
                     </p>
                   </div>
-                </article>
-              );
-            })
-          )}
-        </div>
+                  {review.packageName && (
+                    <span className="text-[10px] font-mono text-[#777777] truncate max-w-[120px]">
+                      {review.packageName.split(' ')[0]}
+                    </span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </div>
 
-      {/* Write a Review Modal */}
+      {/* Review Submission Modal */}
       {isModalOpen && (
         <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md"
           role="dialog"
           aria-modal="true"
-          aria-label="Share your review"
-          className="fixed inset-0 z-[99999] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          aria-labelledby="review-modal-title"
         >
-          <div className="relative max-h-[90dvh] w-full max-w-lg space-y-5 overflow-y-auto overscroll-contain rounded-2xl border border-white/[0.08] bg-[#141415] p-4 shadow-2xl shadow-black sm:p-8">
-
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(false)}
-              className="group absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-lg text-[#85858b] transition-colors hover:text-red-400 [perspective:800px]"
-              aria-label="Close review modal"
-            >
-              <span className="transition-transform duration-500 ease-[cubic-bezier(0.34,1.56,0.64,1)] group-hover:[transform:rotateY(360deg)]">
-                <CloseXSymbol className="h-5 w-5" />
-              </span>
-            </button>
-
-            <div className="space-y-1.5 pt-1 text-center">
-              <h3 className="text-xl font-medium tracking-tight text-[#ededed] sm:text-2xl">
-                Share your experience
-              </h3>
-
-              <p className="text-xs text-[#a1a1a6] sm:text-sm">
-                Your review publishes live on the studio showcase.
-              </p>
+          <div className="w-full max-w-lg rounded-2xl bg-[#080808] border border-white/15 p-6 sm:p-8 shadow-2xl max-h-[90dvh] overflow-y-auto">
+            <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
+              <div>
+                <h3 id="review-modal-title" className="text-xl font-medium text-white">
+                  Submit a Review
+                </h3>
+                <p className="text-xs text-[#777777] mt-0.5">
+                  Any honest rating unlocks 10% off (REVIEW10) in Your Orders.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setIsModalOpen(false)}
+                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[#111111] border border-white/10 text-[#D0D0D0] hover:text-white"
+                aria-label="Close review modal"
+              >
+                <CloseXSymbol className="w-4 h-4" />
+              </button>
             </div>
 
             {submitSuccess ? (
-              <div className="space-y-3 py-8 text-center">
-                <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#34d399]/40 bg-[#142921] text-[#34d399]">
-                  <CheckSymbol className="h-6 w-6" />
+              <div className="py-8 text-center space-y-4">
+                <div className="w-12 h-12 rounded-full bg-white text-black mx-auto flex items-center justify-center">
+                  <CheckSymbol className="w-6 h-6" />
                 </div>
-
-                <h4 className="text-lg font-medium text-[#ededed]">
-                  Review published · 10% discount unlocked
-                </h4>
-
-                <p className="text-xs text-[#a1a1a6] sm:text-sm">
-                  Code{' '}
-                  <span className="font-mono text-[#34d399]">
-                    REVIEW10
-                  </span>{' '}
-                  is active for your email.
+                <h4 className="text-xl font-medium text-white">Thank you for your feedback</h4>
+                <p className="text-sm text-[#D0D0D0]">
+                  Your review is published and <span className="font-mono text-white">REVIEW10</span> (10% off) is unlocked for <span className="font-mono">{email}</span>.
                 </p>
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(false)}
+                  className="min-h-[44px] px-6 rounded-xl bg-white text-black text-xs font-medium"
+                >
+                  Done
+                </button>
               </div>
             ) : (
-              <form
-                onSubmit={handleSubmitReview}
-                className="space-y-4"
-              >
+              <form onSubmit={handleSubmit} className="space-y-4 pt-5">
                 {formError && (
-                  <div className="rounded-xl border border-red-500/40 bg-red-950/40 p-3 text-xs text-red-300">
+                  <div className="p-3 rounded-xl bg-red-950/50 border border-red-500/40 text-xs text-red-200">
                     {formError}
                   </div>
                 )}
 
-                {/* Rating */}
-                <div className="flex flex-col items-center justify-center gap-2 border-b border-white/[0.08] pb-4 text-center">
-                  <span className="text-xs font-medium text-[#ededed]">
-                    Rate your experience
-                  </span>
-
-                  <StarRadioRating
-                    value={rating}
-                    onChange={setRating}
-                    name="modal-rate"
-                  />
-
-                  <span className="text-xs text-[#34d399]">
-                    Includes 10% off your next build with email
-                  </span>
-                </div>
-
-                {/* Name and email */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label
-                      htmlFor="modal-rev-name"
-                      className="mb-1 block text-xs text-[#a1a1a6]"
-                    >
-                      Your name *
+                    <label htmlFor="rev-name" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
+                      Name *
                     </label>
-
                     <input
-                      id="modal-rev-name"
+                      id="rev-name"
                       type="text"
                       required
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      placeholder="e.g. Liam Sterling"
-                      className="h-11 w-full rounded-xl border border-white/[0.08] bg-[#19191b] px-3.5 text-[16px] text-[#ededed] placeholder:text-[#66666d] focus:border-[#34d399] focus:outline-none sm:text-sm"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                     />
                   </div>
-
                   <div>
-                    <label
-                      htmlFor="modal-rev-email"
-                      className="mb-1 block text-xs text-[#a1a1a6]"
-                    >
-                      Email ID (10% off) *
+                    <label htmlFor="rev-email" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
+                      Email *
                     </label>
-
                     <input
-                      id="modal-rev-email"
+                      id="rev-email"
                       type="email"
                       required
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@company.com"
-                      className="h-11 w-full rounded-xl border border-white/[0.08] bg-[#19191b] px-3.5 text-[16px] text-[#ededed] placeholder:text-[#66666d] focus:border-[#34d399] focus:outline-none sm:text-sm"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                     />
                   </div>
                 </div>
 
-                {/* Company and role */}
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label
-                      htmlFor="modal-rev-company"
-                      className="mb-1 block text-xs text-[#a1a1a6]"
-                    >
-                      Company / brand
+                    <label htmlFor="rev-company" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
+                      Company (optional)
                     </label>
-
                     <input
-                      id="modal-rev-company"
+                      id="rev-company"
                       type="text"
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
-                      placeholder="e.g. Apex Dynamics"
-                      className="h-11 w-full rounded-xl border border-white/[0.08] bg-[#19191b] px-3.5 text-[16px] text-[#ededed] placeholder:text-[#66666d] focus:border-[#34d399] focus:outline-none sm:text-sm"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                     />
                   </div>
-
                   <div>
-                    <label
-                      htmlFor="modal-rev-role"
-                      className="mb-1 block text-xs text-[#a1a1a6]"
-                    >
-                      Role / title
+                    <label htmlFor="rev-role" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
+                      Role (optional)
                     </label>
-
                     <input
-                      id="modal-rev-role"
+                      id="rev-role"
                       type="text"
                       value={role}
                       onChange={(e) => setRole(e.target.value)}
-                      placeholder="e.g. Founder"
-                      className="h-11 w-full rounded-xl border border-white/[0.08] bg-[#19191b] px-3.5 text-[16px] text-[#ededed] placeholder:text-[#66666d] focus:border-[#34d399] focus:outline-none sm:text-sm"
+                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                     />
                   </div>
                 </div>
 
-                {/* Package */}
                 <div>
-                  <label
-                    htmlFor="modal-rev-pkg"
-                    className="mb-1 block text-xs text-[#a1a1a6]"
-                  >
-                    Package / project
+                  <label className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
+                    Rating
                   </label>
+                  <StarRadioRating value={rating} onChange={setRating} />
+                </div>
 
+                <div>
+                  <label htmlFor="rev-pkg" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
+                    Package / Service
+                  </label>
                   <select
-                    id="modal-rev-pkg"
+                    id="rev-pkg"
                     value={packageName}
                     onChange={(e) => setPackageName(e.target.value)}
-                    className="h-11 w-full rounded-xl border border-white/[0.08] bg-[#19191b] px-3.5 text-[16px] text-[#ededed] focus:border-[#34d399] focus:outline-none sm:text-sm"
+                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                   >
-                    <option value="Starter Flagship (₹999)">
-                      Starter Flagship (₹999)
-                    </option>
-
-                    <option value="Growth Website Package (₹1,999)">
-                      Growth Website Package (₹1,999)
-                    </option>
-
-                    <option value="Pro Website Bundle (₹2,999)">
-                      Pro Website Bundle (₹2,999)
-                    </option>
-
-                    <option value="Spatial 3D Business Card">
-                      Spatial 3D Business Card
-                    </option>
-
-                    <option value="Custom Enterprise Flagship">
-                      Custom Enterprise Flagship
-                    </option>
+                    <option value="Starter Website Package (₹999)">Starter Website Package (₹999)</option>
+                    <option value="Growth Website Package (₹1,999)">Growth Website Package (₹1,999)</option>
+                    <option value="Pro Website Package (₹2,999)">Pro Website Package (₹2,999)</option>
+                    <option value="Custom / Consultation">Custom / Consultation</option>
                   </select>
                 </div>
 
-                {/* Review */}
                 <div>
-                  <label
-                    htmlFor="modal-rev-comment"
-                    className="mb-1 block text-xs text-[#a1a1a6]"
-                  >
-                    Your review *
+                  <label htmlFor="rev-comment" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
+                    Your Review *
                   </label>
-
                   <textarea
-                    id="modal-rev-comment"
+                    id="rev-comment"
                     required
                     rows={3}
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
-                    placeholder="Share how your website performs, response from clients, or speed of delivery..."
-                    className="w-full resize-none rounded-xl border border-white/[0.08] bg-[#19191b] px-3.5 py-2.5 text-[16px] text-[#ededed] placeholder:text-[#66666d] focus:border-[#34d399] focus:outline-none sm:text-sm"
+                    placeholder="Share your honest experience..."
+                    className="w-full p-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                   />
                 </div>
 
-                {/* Submit */}
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#ededed] text-sm font-medium text-[#0f0f10] transition-[background-color,transform] duration-150 hover:bg-white active:scale-[0.98] disabled:opacity-50"
+                  className="w-full min-h-[46px] rounded-xl bg-white hover:bg-[#F5F5F5] disabled:opacity-50 text-black text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
                 >
-                  {submitting ? (
-                    <span>Publishing…</span>
-                  ) : (
-                    <>
-                      <SendPlaneSymbol className="h-4 w-4 text-[#0f0f10]" />
-                      <span>Publish review</span>
-                    </>
-                  )}
+                  <SendPlaneSymbol className="w-4 h-4" />
+                  <span>{submitting ? 'Publishing...' : 'Publish Review'}</span>
                 </button>
               </form>
             )}

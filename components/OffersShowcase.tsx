@@ -24,28 +24,28 @@ export function OffersShowcase() {
   };
 
   return (
-    <div className="border-t border-white/[0.08] pt-10 pb-2">
+    <div className="border-t border-white/10 pt-10 pb-2">
       {discount ? (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="space-y-1.5">
-            <p className="text-lg font-medium text-[#ededed] leading-snug">
-              Your 10% review discount is active
+            <p className="text-lg font-medium text-white leading-snug">
+              Your 10% review reward ({discount.code}) is active
             </p>
-            <p className="text-sm text-[#a1a1a6]">
-              Verified for <span className="text-[#ededed] font-mono">{discount.email}</span>. Auto-applied at checkout.
+            <p className="text-sm text-[#D0D0D0]">
+              Verified for <span className="text-white font-mono">{discount.email}</span>. Automatically applied in Your Orders.
             </p>
           </div>
           <div className="flex items-center gap-3 flex-shrink-0">
             <button
               type="button"
               onClick={openCart}
-              className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl bg-[#34d399] hover:bg-[#4cc38a] text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98]"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-sm font-medium transition-colors active:scale-[0.98]"
             >
               <OrdersBagSymbol className="w-4 h-4" />
-              <span>Open cart ({discount.code})</span>
+              <span>Open Orders ({discount.code})</span>
             </button>
-            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#34d399]">
-              <CheckSealSymbol className="w-4 h-4" />
+            <span className="inline-flex items-center gap-1.5 text-xs font-mono text-[#D0D0D0]">
+              <CheckSealSymbol className="w-4 h-4 text-white" />
               <span>Applied</span>
             </span>
           </div>
@@ -53,19 +53,19 @@ export function OffersShowcase() {
       ) : (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5">
           <div className="space-y-1.5">
-            <p className="text-lg font-medium text-[#ededed] leading-snug">
-              Leave a review — take <span className="text-[#34d399]">10% off</span> your build
+            <p className="text-lg font-medium text-white leading-snug">
+              Share honest feedback to receive 10% off (<span className="font-mono">REVIEW10</span>)
             </p>
-            <p className="text-sm text-[#a1a1a6]">
-              A verified review unlocks a 10% discount directly in your cart.
+            <p className="text-sm text-[#777777]">
+              Any genuine review (any rating) unlocks 10% off in Your Orders. Combine with WELCOME20 for up to 30% total.
             </p>
           </div>
           <Link
-            href="/review-us"
-            className="flex-shrink-0 inline-flex items-center justify-center gap-2 h-10 px-5 rounded-xl bg-[#ededed] hover:bg-white text-[#0f0f10] text-sm font-medium transition-[background-color,transform] duration-150 active:scale-[0.98] group"
+            href="/reviews#submit"
+            className="flex-shrink-0 inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-sm font-medium transition-colors active:scale-[0.98]"
           >
-            <span>Claim 10% offer</span>
-            <ArrowRightSymbol className="w-4 h-4 transition-transform duration-150 group-hover:translate-x-0.5" />
+            <span>Submit a Review</span>
+            <ArrowRightSymbol className="w-4 h-4" />
           </Link>
         </div>
       )}

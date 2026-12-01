@@ -12,7 +12,7 @@ import { founderData } from '@/data/founder';
 
 export const metadata: Metadata = {
   title: 'Founder — Shivam Purohit',
-  description: `${founderData.name}, ${founderData.role} of ${founderData.company}. Discover his background, design philosophy, capabilities, and direct channels.`,
+  description: `${founderData.name}, ${founderData.role} of ${founderData.company}. Explore his background, capabilities, and direct channels.`,
   openGraph: {
     title: `${founderData.name} — Founder & CEO of ${founderData.company}`,
     description: founderData.intro,
@@ -23,196 +23,178 @@ export const metadata: Metadata = {
 
 export default function FounderPage() {
   return (
-    <div className="flex flex-col bg-[#0f0f10]">
+    <div className="flex flex-col bg-[#000000]">
       {/* Founder Hero */}
-      <section className="pt-28 pb-16 sm:pt-36 sm:pb-20 border-b border-white/[0.08] bg-[#141415]">
+      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10 bg-[#080808]">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Portrait Column */}
             <div className="lg:col-span-5 max-w-sm mx-auto lg:max-w-none w-full">
-              <div className="relative rounded-2xl border border-white/[0.08] bg-[#19191b] p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
-                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#0f0f10]">
+              <div className="relative rounded-2xl border border-white/15 bg-[#111111] p-2.5">
+                <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-black">
                   <Image
                     src={founderData.image}
                     alt={founderData.name}
                     fill
-                    className="object-cover"
+                    className="object-cover grayscale contrast-110"
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     priority
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-[#0f0f10]/95 to-transparent pointer-events-none" />
-                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-[#0f0f10]/90 backdrop-blur-md border border-white/[0.08]">
-                    <div className="text-sm font-medium text-[#ededed]">
-                      {founderData.name}
-                    </div>
-                    <div className="text-xs font-mono text-[#34d399] mt-0.5">
-                      {founderData.role} · {founderData.company}
+                  <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/95 to-transparent pointer-events-none" />
+                  <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-black/85 backdrop-blur-md border border-white/15">
+                    <div className="text-sm font-medium text-white">{founderData.name}</div>
+                    <div className="text-xs font-mono text-[#D0D0D0] mt-0.5">
+                      {founderData.role} &middot; {founderData.company}
                     </div>
                   </div>
                 </div>
               </div>
             </div>
 
-            {/* Intro Column */}
             <div className="lg:col-span-7 flex flex-col justify-center space-y-6">
-              <div>
-                <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] mb-3 leading-tight">
-                  {founderData.name}
-                </h1>
-                <p className="text-sm font-mono text-[#34d399]">
-                  {founderData.role} of {founderData.company}
-                </p>
-              </div>
+              <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
+                Founder Profile
+              </p>
 
-              <p className="text-base sm:text-lg text-[#a1a1a6] leading-relaxed">
+              <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-white leading-tight">
+                {founderData.name}
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#D0D0D0] leading-relaxed">
                 {founderData.intro}
               </p>
 
-              <blockquote className="border-l-2 border-[#34d399]/70 pl-5 py-1">
-                <p className="text-base sm:text-lg text-[#ededed] font-normal leading-snug">
+              <blockquote className="border-l-2 border-white/40 pl-5 py-1">
+                <p className="text-base sm:text-lg text-white leading-relaxed">
                   &ldquo;{founderData.founderNote.quote}&rdquo;
                 </p>
               </blockquote>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Link
-                  href="/contact"
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#ededed] text-[#0f0f10] hover:bg-white transition-colors text-xs font-medium active:scale-[0.98]"
+                  href="/start-project"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-xs font-medium transition-colors"
                 >
-                  <span>Work with Shivam</span>
+                  <span>Start a Project</span>
                   <ArrowRightSymbol className="w-4 h-4" />
                 </Link>
 
                 <Link
                   href="/businesscard"
-                  className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium active:scale-[0.98]"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-white text-xs font-medium transition-colors"
                 >
-                  <CreditCard3DSymbol className="w-4 h-4 text-[#34d399]" />
-                  <span>3D Digital Card</span>
+                  <CreditCard3DSymbol className="w-4 h-4" />
+                  <span>3D Business Card</span>
                 </Link>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                <a
+                  href={founderData.social.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Shivam Purohit on LinkedIn"
+                  className="w-11 h-11 rounded-xl bg-[#111111] border border-white/10 text-[#D0D0D0] hover:text-white hover:border-white/30 inline-flex items-center justify-center transition-colors"
+                >
+                  <Linkedin className="w-4 h-4" />
+                </a>
+                <a
+                  href={founderData.social.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Shivam Purohit on GitHub"
+                  className="w-11 h-11 rounded-xl bg-[#111111] border border-white/10 text-[#D0D0D0] hover:text-white hover:border-white/30 inline-flex items-center justify-center transition-colors"
+                >
+                  <Github className="w-4 h-4" />
+                </a>
+                <a
+                  href={founderData.social.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Shivam Purohit on Instagram"
+                  className="w-11 h-11 rounded-xl bg-[#111111] border border-white/10 text-[#D0D0D0] hover:text-white hover:border-white/30 inline-flex items-center justify-center transition-colors"
+                >
+                  <Instagram className="w-4 h-4" />
+                </a>
+                <a
+                  href={`${founderData.social.whatsapp}?s=p`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="WhatsApp Shivam Purohit"
+                  className="w-11 h-11 rounded-xl bg-[#111111] border border-white/10 text-[#D0D0D0] hover:text-white hover:border-white/30 inline-flex items-center justify-center transition-colors"
+                >
+                  <ChatBubbleSymbol className="w-4 h-4" />
+                </a>
+                <a
+                  href={`mailto:${founderData.social.email}`}
+                  aria-label="Email Shivam Purohit"
+                  className="w-11 h-11 rounded-xl bg-[#111111] border border-white/10 text-[#D0D0D0] hover:text-white hover:border-white/30 inline-flex items-center justify-center transition-colors"
+                >
+                  <Mail className="w-4 h-4" />
+                </a>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Story */}
-      <section className="py-16 sm:py-20 border-b border-white/[0.08] bg-[#0f0f10]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <h2 className="text-2xl sm:text-3xl font-medium text-[#ededed] tracking-tight">
-                {founderData.story.title}
-              </h2>
-            </div>
-            <div className="lg:col-span-8 space-y-5 text-[#a1a1a6] text-base leading-relaxed">
-              {founderData.story.paragraphs.map((para, pIdx) => (
-                <p key={pIdx}>{para}</p>
-              ))}
-            </div>
+      {/* Biography & Story */}
+      <section className="py-16 sm:py-24 border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10">
+          <div className="lg:col-span-4">
+            <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+              {founderData.story.title}
+            </h2>
+          </div>
+          <div className="lg:col-span-8 space-y-5 text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+            {founderData.story.paragraphs.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Principles & Capabilities */}
-      <section className="py-16 sm:py-20 border-b border-white/[0.08] bg-[#141415]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
-          <div className="max-w-2xl">
-            <h2 className="text-3xl font-medium tracking-tight text-[#ededed] mb-3">
-              {founderData.philosophy.title}
-            </h2>
-            <p className="text-sm sm:text-base text-[#a1a1a6]">
-              Principles shaped through direct design critique and production engineering.
-            </p>
-          </div>
+      {/* Capabilities */}
+      <section className="py-16 sm:py-24 border-b border-white/10 bg-[#080808]">
+        <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
+          <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+            Skills &amp; Expertise
+          </h2>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {founderData.philosophy.principles.map((principle, idx) => (
+            {founderData.skills.map((group) => (
               <div
-                key={idx}
-                className="p-6 sm:p-8 rounded-2xl border border-white/[0.08] bg-[#19191b]"
+                key={group.category}
+                className="p-6 sm:p-8 rounded-2xl bg-[#111111] border border-white/10 space-y-4"
               >
-                <span className="text-xs font-mono text-[#34d399] block mb-3 tabular-nums">
-                  0{idx + 1}
-                </span>
-                <h3 className="text-lg font-medium text-[#ededed] mb-2 tracking-tight">
-                  {principle.headline}
-                </h3>
-                <p className="text-sm text-[#a1a1a6] leading-relaxed">
-                  {principle.description}
-                </p>
+                <h3 className="text-lg font-medium text-white">{group.category}</h3>
+                <ul className="space-y-2 text-sm text-[#D0D0D0]">
+                  {group.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5">
+                      <span className="text-[#777777] font-mono">&mdash;</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Connect Direct Channels */}
-      <section className="py-16 sm:py-20 border-b border-white/[0.08] bg-[#0f0f10]">
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 text-center">
-          <div className="max-w-xl mx-auto mb-8">
-            <h2 className="text-3xl font-medium tracking-tight text-[#ededed] mb-3">
-              Connect with Shivam
-            </h2>
-            <p className="text-sm text-[#a1a1a6]">
-              Reach out directly for consultations, project builds, or collaborations.
-            </p>
+      {/* Personal Note */}
+      <section className="py-16 sm:py-24">
+        <div className="max-w-4xl mx-auto px-6 sm:px-8 space-y-6">
+          <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+            {founderData.founderNote.title}
+          </h2>
+          <div className="space-y-4 text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+            {founderData.founderNote.body.map((p, idx) => (
+              <p key={idx}>{p}</p>
+            ))}
           </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <a
-              href={founderData.social.linkedin}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Shivam Purohit on LinkedIn"
-              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
-            >
-              <Linkedin className="w-4 h-4 text-[#a1a1a6]" />
-              <span>LinkedIn</span>
-            </a>
-
-            <a
-              href={founderData.social.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Shivam Purohit on GitHub"
-              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
-            >
-              <Github className="w-4 h-4 text-[#a1a1a6]" />
-              <span>GitHub</span>
-            </a>
-
-            <a
-              href={founderData.social.instagram}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Shivam Purohit on Instagram"
-              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
-            >
-              <Instagram className="w-4 h-4 text-[#a1a1a6]" />
-              <span>Instagram</span>
-            </a>
-
-            <a
-              href={founderData.social.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="WhatsApp Shivam Purohit"
-              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
-            >
-              <ChatBubbleSymbol className="w-4 h-4 text-[#34d399]" />
-              <span>WhatsApp</span>
-            </a>
-
-            <a
-              href={`mailto:${founderData.social.email}`}
-              aria-label="Email Shivam Purohit"
-              className="inline-flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-[#ededed] hover:bg-[#232325] transition-colors text-xs font-medium"
-            >
-              <Mail className="w-4 h-4 text-[#a1a1a6]" />
-              <span>Direct email</span>
-            </a>
-          </div>
+          <p className="text-xs font-mono text-[#777777] pt-2">
+            {founderData.founderNote.signoff}
+          </p>
         </div>
       </section>
     </div>

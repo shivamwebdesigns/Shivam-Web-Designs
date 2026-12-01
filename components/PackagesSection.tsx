@@ -1,13 +1,14 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import {
   CheckSymbol,
   PlusSymbol,
   MinusSymbol,
+  ArrowRightSymbol,
 } from '@/components/ui/StudioSymbols';
 import { PACKAGES, ADDONS, FAQS } from '@/data/packages';
-import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 import { OffersShowcase } from '@/components/OffersShowcase';
 
 interface PackagesSectionProps {
@@ -27,7 +28,6 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
   const [existingSite, setExistingSite] = useState('');
   const [openFaq, setOpenFaq] = useState<number | null>(null);
 
-  // Sync state from localStorage
   const syncFromStorage = () => {
     try {
       const saved = localStorage.getItem('swd-cart');
@@ -44,7 +44,9 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
         setSelectedPkg(null);
         setAddons({});
       }
-    } catch (_) {}
+    } catch {
+      // Ignore storage error
+    }
   };
 
   useEffect(() => {
@@ -74,12 +76,13 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
         })
       );
       window.dispatchEvent(new Event('swd-cart-change'));
-    } catch (_) {}
+    } catch {
+      // Ignore
+    }
   };
 
   const togglePackage = (pkgId: string) => {
     if (selectedPkg === pkgId) {
-      // Open cart modal if already selected
       window.dispatchEvent(new CustomEvent('swd-open-cart'));
     } else {
       persistCart(pkgId, addons);
@@ -88,313 +91,307 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
 
   const addAddon = (addonId: string) => {
     const current = addons[addonId] || 0;
-    const updated = { ...addons, [addonId]: current + 1 };
-    persistCart(selectedPkg, updated);
+    persistCart(selectedPkg, { ...addons, [addonId]: current + 1 });
   };
 
   const decrementAddon = (addonId: string) => {
     const current = addons[addonId] || 0;
     const next = Math.max(0, current - 1);
     const updated = { ...addons };
-    if (next === 0) {
-      delete updated[addonId];
-    } else {
-      updated[addonId] = next;
-    }
+    if (next === 0) delete updated[addonId];
+    else updated[addonId] = next;
     persistCart(selectedPkg, updated);
   };
 
   return (
     <section
       id="packages"
-      className={`relative bg-[#0f0f10] text-[#ededed] ${
-        isPage ? 'pt-28 pb-20 sm:pt-32 sm:pb-24' : 'py-20 sm:py-28 border-t border-white/[0.08]'
+      className={`relative bg-[#000000]/85 backdrop-blur-sm text-white ${
+        isPage ? 'pt-28 pb-20 sm:pt-36 sm:pb-24' : 'py-20 sm:py-28 border-t border-white/10'
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        {/* Clean Editorial Header */}
-        <div className="max-w-3xl mb-12">
-          {isPage ? (
-            <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#ededed] mb-4 leading-tight">
-              Website packages starting at ₹999
-            </h1>
-          ) : (
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#ededed] mb-4 leading-tight">
-              Website packages starting at ₹999
-            </h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-2xl space-y-3">
+            <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
+              {isPage ? 'Transparent Pricing' : 'Scene 05 · Packages'}
+            </p>
+            {isPage ? (
+              <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+                Website packages starting at ₹999
+              </h1>
+            ) : (
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+                Website packages starting at ₹999
+              </h2>
+            )}
+            <p className="text-base text-[#D0D0D0] leading-relaxed">
+              Fixed-price tiers engineered for founders, growing brands, and service businesses with zero hidden fees.
+            </p>
+          </div>
+
+          {!isPage && (
+            <Link
+              href="/packages"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-xs font-medium text-white transition-colors self-start md:self-auto"
+            >
+              <span>Compare Packages &amp; Add-ons</span>
+              <ArrowRightSymbol className="w-4 h-4" />
+            </Link>
           )}
-          <p className="text-base text-[#a1a1a6] leading-relaxed">
-            Fixed-price tiers engineered for founders, growing brands, and service businesses with zero hidden fees.
-          </p>
         </div>
 
-        {/* Main Layout: Full width cards, offer showcase, and optional add-ons */}
-        <div className="space-y-12">
-          {/* Package Cards 3D Deck */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {PACKAGES.map((pkg) => {
-              const isSelected = selectedPkg === pkg.id;
-              const isPro = pkg.id === 'pro';
-              const isGrowth = pkg.id === 'growth';
+        {/* Strategic Formation — Responsive 3-Column Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+          {PACKAGES.map((pkg) => {
+            const isSelected = selectedPkg === pkg.id;
+            const isRecommended = Boolean(pkg.recommended);
 
-              return (
-                <Spatial3DCard
-                  key={pkg.id}
-                  as="article"
-                  intensity={5}
-                  glowColor="white"
-                  className={`relative flex flex-col rounded-2xl p-6 sm:p-7 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] ${
-                    isSelected
-                      ? 'border border-[#34d399]/70 bg-[#232325]'
-                      : isPro
-                      ? 'border border-white/[0.14] hover:border-white/[0.24] bg-[#19191b]'
-                      : isGrowth
-                      ? 'border border-white/[0.1] hover:border-white/[0.18] bg-[#19191b]'
-                      : 'border border-white/[0.08] hover:border-white/[0.16] bg-[#19191b]'
-                  }`}
-                >
-                  {/* Quiet Label Badge */}
+            return (
+              <article
+                key={pkg.id}
+                className={`relative flex flex-col rounded-2xl p-6 sm:p-8 border transition-colors ${
+                  isSelected
+                    ? 'bg-[#1C1C1C] border-white/60'
+                    : isRecommended
+                    ? 'bg-[#111111] border-white/25 hover:border-white/40'
+                    : 'bg-[#080808] border-white/10 hover:border-white/25'
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <h3 className="text-2xl font-medium tracking-tight text-white">{pkg.name}</h3>
                   {pkg.badge && (
-                    <span className="inline-block w-fit mb-3 px-2.5 py-0.5 rounded-md text-xs font-mono text-[#0f0f10] bg-[#ededed] font-medium relative z-20">
+                    <span className="px-2.5 py-0.5 rounded-md text-[11px] font-mono bg-white text-black font-medium">
                       {pkg.badge}
                     </span>
                   )}
-
-                  {/* Card Title & Tagline */}
-                  <div className="pt-1 relative z-20">
-                    <h3 className="text-2xl font-medium tracking-tight text-[#ededed]">{pkg.name}</h3>
-                    <p className="text-xs text-[#a1a1a6] mt-1 min-h-[32px] leading-snug">
-                      {pkg.tagline}
-                    </p>
-                  </div>
-
-                  {/* Price Block */}
-                  <div className="mt-4 pt-4 border-t border-white/[0.06] relative z-20 tabular-nums">
-                    <span className="text-xs font-mono text-[#85858b]">
-                      Starting at
-                    </span>
-                    <div className="text-3xl sm:text-4xl font-medium font-mono tracking-tight text-[#ededed] mt-1">
-                      {fmt(pkg.price)}
-                    </div>
-                    <span className="text-xs text-[#85858b] block mt-1">
-                      Domain billed separately
-                    </span>
-                  </div>
-
-                  {/* Scope & Delivery Meta */}
-                  <div className="mt-4 py-3 border-y border-white/[0.06] text-xs font-mono space-y-1.5 relative z-20">
-                    <div className="flex justify-between text-[#85858b]">
-                      <span>Scope</span>
-                      <span className="text-[#ededed]">{pkg.scope}</span>
-                    </div>
-                    <div className="flex justify-between text-[#85858b]">
-                      <span>Delivery</span>
-                      <span className="text-[#34d399]">{pkg.delivery}</span>
-                    </div>
-                  </div>
-
-                  {/* Features List */}
-                  <ul className="space-y-2 text-xs text-[#a1a1a6] flex-1 my-5 relative z-20">
-                    {pkg.features.map((feature) => (
-                      <li key={feature} className="flex items-start gap-2">
-                        <CheckSymbol className="w-3.5 h-3.5 text-[#34d399] flex-shrink-0 mt-0.5" />
-                        <span className="leading-snug">{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  {/* Actions */}
-                  <div className="space-y-2 pt-2 relative z-20">
-                    <button
-                      type="button"
-                      onClick={() => togglePackage(pkg.id)}
-                      className={`w-full h-11 px-4 rounded-xl text-xs font-medium transition-[background-color,color,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] flex items-center justify-center gap-1.5 active:scale-[0.98] ${
-                        isSelected
-                          ? 'bg-[#34d399] text-[#0f0f10]'
-                          : 'bg-[#ededed] text-[#0f0f10] hover:bg-white'
-                      }`}
-                      aria-pressed={isSelected}
-                    >
-                      {isSelected ? (
-                        <>
-                          <CheckSymbol className="w-3.5 h-3.5" />
-                          <span>In cart (view)</span>
-                        </>
-                      ) : (
-                        <>
-                          <PlusSymbol className="w-3.5 h-3.5" />
-                          <span>Add to cart</span>
-                        </>
-                      )}
-                    </button>
-
-                    <a
-                      href={`https://wa.me/917861965480?text=${encodeURIComponent(
-                        `Hi Shivam, I’m interested in the ${pkg.name} Package (${fmt(
-                          pkg.price
-                        )}). Can we discuss?`
-                      )}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-full min-h-[40px] flex items-center justify-center text-xs font-mono text-[#85858b] hover:text-[#ededed] transition-colors duration-150"
-                    >
-                      Ask on WhatsApp →
-                    </a>
-                  </div>
-                </Spatial3DCard>
-              );
-            })}
-          </div>
-
-          {/* Animated 10% Review Reward Offer Banner */}
-          <OffersShowcase />
-
-          {isPage && (
-            <>
-              {/* Modular Add-ons */}
-              <div className="pt-6">
-                <div className="mb-6">
-                  <h3 className="text-2xl font-medium tracking-tight text-[#ededed]">Modular add-ons</h3>
-                  <p className="text-sm text-[#a1a1a6] mt-1">
-                    Select any add-on with a package, or order add-ons standalone for your existing website.
-                  </p>
                 </div>
 
-                {/* Add-on Items List */}
-                <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
-                  {ADDONS.map((item) => {
-                    const qty = addons[item.id] || 0;
-                    const isAdded = qty > 0;
-                    const isFreePro = selectedPkg === 'pro' && item.id === 'subdomain';
+                <p className="text-xs sm:text-sm text-[#D0D0D0] min-h-[36px] leading-snug">
+                  {pkg.tagline}
+                </p>
 
-                    return (
-                      <div
-                        key={item.id}
-                        className="py-4 px-2 sm:px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#19191b]/70 rounded-xl transition-colors"
-                      >
-                        <div className="space-y-1">
-                          <div className="flex flex-wrap items-center gap-2">
-                            <span className="font-medium text-sm text-[#ededed]">{item.name}</span>
-                            {item.badge && (
-                              <span
-                                className={`px-2 py-0.5 rounded-md text-xs font-mono ${
-                                  isFreePro
-                                    ? 'bg-[#142921] text-[#34d399] border border-[#34d399]/30'
-                                    : 'bg-[#19191b] text-[#a1a1a6] border border-white/[0.08]'
-                                }`}
-                              >
-                                {item.badge}
+                <div className="mt-5 pt-5 border-t border-white/10 tabular-nums">
+                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777]">
+                    Starting at
+                  </span>
+                  <div className="text-3xl sm:text-4xl font-medium font-mono tracking-tight text-white mt-1">
+                    {fmt(pkg.price)}
+                  </div>
+                  <span className="text-xs text-[#777777] block mt-1">
+                    Domain billed separately
+                  </span>
+                </div>
+
+                <div className="mt-5 py-3 border-y border-white/10 text-xs font-mono space-y-1.5">
+                  <div className="flex justify-between text-[#777777]">
+                    <span>Scope</span>
+                    <span className="text-white">{pkg.scope}</span>
+                  </div>
+                  <div className="flex justify-between text-[#777777]">
+                    <span>Delivery</span>
+                    <span className="text-[#D0D0D0]">{pkg.delivery}</span>
+                  </div>
+                </div>
+
+                <ul className="space-y-2.5 text-xs text-[#D0D0D0] flex-1 my-6">
+                  {pkg.features.map((feature) => (
+                    <li key={feature} className="flex items-start gap-2.5">
+                      <CheckSymbol className="w-3.5 h-3.5 text-white flex-shrink-0 mt-0.5" />
+                      <span className="leading-snug">{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="space-y-2.5 pt-2">
+                  <button
+                    type="button"
+                    onClick={() => togglePackage(pkg.id)}
+                    className={`w-full min-h-[44px] px-4 rounded-xl text-xs font-medium transition-colors flex items-center justify-center gap-1.5 active:scale-[0.98] ${
+                      isSelected
+                        ? 'bg-[#F5F5F5] text-black'
+                        : 'bg-white text-black hover:bg-[#F5F5F5]'
+                    }`}
+                    aria-pressed={isSelected}
+                  >
+                    {isSelected ? (
+                      <>
+                        <CheckSymbol className="w-3.5 h-3.5" />
+                        <span>Selected in Orders (View)</span>
+                      </>
+                    ) : (
+                      <>
+                        <PlusSymbol className="w-3.5 h-3.5" />
+                        <span>Select Package</span>
+                      </>
+                    )}
+                  </button>
+
+                  <a
+                    href={`https://wa.me/917861965480?s=p&text=${encodeURIComponent(
+                      `Hi Shivam, I'm interested in the ${pkg.name} Package (${fmt(pkg.price)}). Can we discuss?`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[44px] flex items-center justify-center text-xs font-mono text-[#777777] hover:text-white transition-colors"
+                  >
+                    Ask on WhatsApp &rarr;
+                  </a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <OffersShowcase />
+
+        {isPage && (
+          <div className="space-y-16 mt-14">
+            {/* Modular Add-ons */}
+            <div className="pt-4">
+              <div className="mb-6">
+                <h2 className="text-2xl font-medium tracking-tight text-white">Modular add-ons</h2>
+                <p className="text-sm text-[#D0D0D0] mt-1">
+                  Pair any add-on with a package, or order add-ons standalone for your existing website.
+                </p>
+              </div>
+
+              <div className="divide-y divide-white/10 border-y border-white/10">
+                {ADDONS.map((item) => {
+                  const qty = addons[item.id] || 0;
+                  const isAdded = qty > 0;
+                  const isFreePro = selectedPkg === 'pro' && item.id === 'subdomain';
+
+                  return (
+                    <div
+                      key={item.id}
+                      className="py-4 px-2 sm:px-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-[#111111]/70 transition-colors"
+                    >
+                      <div className="space-y-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-medium text-sm text-white">{item.name}</span>
+                          {item.badge && (
+                            <span className="px-2 py-0.5 rounded-md text-xs font-mono bg-[#111111] text-[#D0D0D0] border border-white/10">
+                              {item.badge}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-xs text-[#777777] max-w-lg leading-relaxed">
+                          {item.desc}
+                        </p>
+                      </div>
+
+                      <div className="flex items-center justify-between sm:justify-end gap-4 flex-shrink-0">
+                        <div className="text-right tabular-nums">
+                          <span className="font-mono text-sm font-medium text-white">
+                            {isFreePro ? (
+                              <span className="flex items-center gap-1.5">
+                                <span className="line-through text-[#777777] text-xs">
+                                  {fmt(item.price)}
+                                </span>
+                                <span className="text-white font-medium">Free</span>
                               </span>
+                            ) : (
+                              `${fmt(item.price)}${item.monthly ? ' / mo' : ''}`
                             )}
-                          </div>
-                          <p className="text-xs text-[#85858b] max-w-lg leading-relaxed">
-                            {item.desc}
-                          </p>
+                          </span>
                         </div>
 
-                        <div className="flex items-center justify-between sm:justify-end gap-4 flex-shrink-0">
-                          <div className="text-right tabular-nums">
-                            <span className="font-mono text-sm font-medium text-[#ededed]">
-                              {isFreePro ? (
-                                <span className="flex items-center gap-1.5">
-                                  <span className="line-through text-[#85858b] text-xs">
-                                    {fmt(item.price)}
-                                  </span>
-                                  <span className="text-[#34d399] font-medium">Free</span>
-                                </span>
-                              ) : (
-                                `${fmt(item.price)}${item.monthly ? ' / mo' : ''}`
-                              )}
+                        {isAdded ? (
+                          <div className="flex items-center gap-1.5 bg-[#111111] border border-white/15 rounded-xl px-1.5 py-1 min-h-[44px]">
+                            <button
+                              type="button"
+                              onClick={() => decrementAddon(item.id)}
+                              className="w-9 h-9 flex items-center justify-center text-[#D0D0D0] hover:text-white rounded-lg hover:bg-[#1C1C1C] transition-colors"
+                              aria-label={`Decrease ${item.name}`}
+                            >
+                              <MinusSymbol className="w-3.5 h-3.5" />
+                            </button>
+                            <span className="font-mono text-xs font-medium text-white min-w-[20px] text-center tabular-nums">
+                              {qty}
                             </span>
-                          </div>
-
-                          {/* Add / Quantity Button */}
-                          {isAdded ? (
-                            <div className="flex items-center gap-1.5 bg-[#19191b] border border-white/[0.12] rounded-xl px-1.5 py-1 min-h-[40px]">
-                              <button
-                                type="button"
-                                onClick={() => decrementAddon(item.id)}
-                                className="w-8 h-8 flex items-center justify-center text-[#a1a1a6] hover:text-[#ededed] rounded-lg hover:bg-[#232325] transition-colors"
-                                aria-label={`Decrease ${item.name}`}
-                              >
-                                <MinusSymbol className="w-3.5 h-3.5" />
-                              </button>
-                              <span className="font-mono text-xs font-medium text-[#ededed] min-w-[20px] text-center tabular-nums">
-                                {qty}
-                              </span>
-                              <button
-                                type="button"
-                                onClick={() => addAddon(item.id)}
-                                className="w-8 h-8 flex items-center justify-center text-[#a1a1a6] hover:text-[#ededed] rounded-lg hover:bg-[#232325] transition-colors"
-                                aria-label={`Increase ${item.name}`}
-                              >
-                                <PlusSymbol className="w-3.5 h-3.5" />
-                              </button>
-                            </div>
-                          ) : (
                             <button
                               type="button"
                               onClick={() => addAddon(item.id)}
-                              className="inline-flex items-center justify-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl text-xs font-medium bg-[#19191b] hover:bg-[#ededed] text-[#ededed] hover:text-[#0f0f10] border border-white/[0.1] hover:border-white transition-[background-color,color,transform] duration-150 active:scale-[0.98]"
+                              className="w-9 h-9 flex items-center justify-center text-[#D0D0D0] hover:text-white rounded-lg hover:bg-[#1C1C1C] transition-colors"
+                              aria-label={`Increase ${item.name}`}
                             >
                               <PlusSymbol className="w-3.5 h-3.5" />
-                              <span>Add</span>
                             </button>
-                          )}
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-
-              {/* Frequently Asked Questions */}
-              <div className="pt-6">
-                <h3 className="text-2xl font-medium tracking-tight text-[#ededed] mb-2">
-                  Frequently asked questions
-                </h3>
-                <p className="text-sm text-[#a1a1a6] mb-6">
-                  Everything you need to know about our packages, delivery, and deliverables.
-                </p>
-
-                <div className="space-y-3">
-                  {FAQS.map((faq, idx) => {
-                    const isOpen = openFaq === idx;
-                    return (
-                      <div
-                        key={faq.q}
-                        className="border border-white/[0.08] bg-[#19191b] rounded-xl overflow-hidden transition-colors hover:border-white/[0.16]"
-                      >
-                        <button
-                          type="button"
-                          onClick={() => setOpenFaq(isOpen ? null : idx)}
-                          className="w-full py-4 px-5 min-h-[52px] flex items-center justify-between text-left gap-4 cursor-pointer select-none group"
-                          aria-expanded={isOpen}
-                        >
-                          <span className="text-sm font-medium text-[#ededed] group-hover:text-white transition-colors">
-                            {faq.q}
-                          </span>
-                          <span
-                            className={`font-mono text-[#a1a1a6] text-base flex-shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                              isOpen ? 'rotate-180 text-[#34d399]' : ''
-                            }`}
-                          >
-                            {isOpen ? '−' : '+'}
-                          </span>
-                        </button>
-                        {isOpen && (
-                          <div className="px-5 pb-4 text-xs sm:text-sm text-[#a1a1a6] leading-relaxed border-t border-white/[0.06] pt-3">
-                            {faq.a}
                           </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => addAddon(item.id)}
+                            className="inline-flex items-center justify-center gap-1.5 min-h-[44px] px-4 py-2 rounded-xl text-xs font-medium bg-[#111111] hover:bg-white text-white hover:text-black border border-white/15 transition-colors active:scale-[0.98]"
+                          >
+                            <PlusSymbol className="w-3.5 h-3.5" />
+                            <span>Add</span>
+                          </button>
                         )}
                       </div>
-                    );
-                  })}
-                </div>
+                    </div>
+                  );
+                })}
               </div>
-            </>
-          )}
-        </div>
+            </div>
+
+            {/* Terms & Conditions */}
+            <div className="p-6 sm:p-8 rounded-2xl bg-[#080808] border border-white/10 space-y-3">
+              <h2 className="text-lg font-medium text-white">Package Terms &amp; Deliverables</h2>
+              <ul className="space-y-2 text-xs sm:text-sm text-[#D0D0D0] leading-relaxed list-disc pl-5">
+                <li>Starter is settled upon kickoff; Growth and Pro follow 50% upfront and 50% prior to production DNS launch.</li>
+                <li>Domain registration is billed separately at actual registrar cost in your name so you retain 100% ownership.</li>
+                <li>All packages include 3 free revision rounds and dedicated post-launch support (7, 15, or 30 days).</li>
+                <li>
+                  Full legal terms are available in{' '}
+                  <Link href="/license" className="underline text-white hover:text-[#D0D0D0]">
+                    Legal Documentation
+                  </Link>
+                  .
+                </li>
+              </ul>
+            </div>
+
+            {/* FAQs */}
+            <div>
+              <h2 className="text-2xl font-medium tracking-tight text-white mb-2">
+                Frequently asked questions
+              </h2>
+              <p className="text-sm text-[#777777] mb-6">
+                Everything you need to know about our packages, delivery, and deliverables.
+              </p>
+
+              <div className="divide-y divide-white/10 border-y border-white/10">
+                {FAQS.map((faq, idx) => {
+                  const isOpen = openFaq === idx;
+                  return (
+                    <div key={faq.q} className="bg-transparent">
+                      <button
+                        type="button"
+                        onClick={() => setOpenFaq(isOpen ? null : idx)}
+                        className="w-full py-4 px-2 min-h-[52px] flex items-center justify-between text-left gap-4 cursor-pointer select-none group"
+                        aria-expanded={isOpen}
+                      >
+                        <span className="text-sm font-medium text-white group-hover:text-[#D0D0D0] transition-colors">
+                          {faq.q}
+                        </span>
+                        <span className="font-mono text-[#D0D0D0] text-base flex-shrink-0">
+                          {isOpen ? '−' : '+'}
+                        </span>
+                      </button>
+                      {isOpen && (
+                        <div className="px-2 pb-4 text-xs sm:text-sm text-[#D0D0D0] leading-relaxed">
+                          {faq.a}
+                        </div>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

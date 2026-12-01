@@ -1,9 +1,12 @@
 import React from 'react';
 import type { Metadata } from 'next';
+import { ChessBackdrop } from '@/components/chess/ChessBackdrop';
 import { Hero } from '@/components/Hero';
+import { WorkingProcess } from '@/components/WorkingProcess';
+import { FeaturedProjects } from '@/components/FeaturedProjects';
 import { StudioManifesto } from '@/components/StudioManifesto';
 import { PackagesSection } from '@/components/PackagesSection';
-import { WorkingProcess } from '@/components/WorkingProcess';
+import { FounderPreview } from '@/components/FounderPreview';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { InquiryCTA } from '@/components/InquiryCTA';
 import { siteConfig } from '@/data/siteConfig';
@@ -21,7 +24,7 @@ export const metadata: Metadata = {
         url: siteConfig.assets.bannerDesktop,
         width: 1920,
         height: 640,
-        alt: `${siteConfig.name} — Digital Agency Banner`,
+        alt: `${siteConfig.name} — Web Agency`,
         type: 'image/png',
       },
     ],
@@ -39,13 +42,18 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col">
-      <Hero />
-      <WorkingProcess />
-      <StudioManifesto />
-      <PackagesSection />
-      <LiveReviewsSection />
-      <InquiryCTA />
+    <div className="relative flex flex-col">
+      <ChessBackdrop />
+      <div className="relative z-10 flex flex-col">
+        <Hero />
+        <WorkingProcess />
+        <FeaturedProjects />
+        <StudioManifesto />
+        <PackagesSection />
+        <FounderPreview />
+        <LiveReviewsSection limit={6} />
+        <InquiryCTA />
+      </div>
     </div>
   );
 }

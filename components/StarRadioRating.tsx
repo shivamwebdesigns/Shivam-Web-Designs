@@ -43,7 +43,7 @@ export function StarRadioRating({
             htmlFor={inputId}
             title={`${star} ${star === 1 ? 'Star' : 'Stars'}`}
             onMouseEnter={() => setHovered(star)}
-            className="relative inline-flex items-center justify-center min-w-[40px] min-h-[40px] sm:min-w-[42px] sm:min-h-[42px] rounded-xl cursor-pointer transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 active:scale-95 focus-within:ring-2 focus-within:ring-[#34d399]/70"
+            className="relative inline-flex items-center justify-center min-w-[40px] min-h-[40px] sm:min-w-[42px] sm:min-h-[42px] rounded-xl cursor-pointer transition-transform duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-110 active:scale-95 focus-within:ring-2 focus-within:ring-[#FFFFFF]/70"
           >
             <input
               id={inputId}
@@ -62,7 +62,7 @@ export function StarRadioRating({
               aria-hidden="true"
               className={`transition-[color,fill,transform] duration-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 isLit
-                  ? 'text-[#34d399] fill-[#34d399]'
+                  ? 'text-[#FFFFFF] fill-[#FFFFFF]'
                   : 'text-[#3a3a40] fill-transparent hover:text-[#6e6e77]'
               }`}
               stroke="currentColor"

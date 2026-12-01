@@ -1,85 +1,68 @@
-
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { siteConfig } from '@/data/siteConfig';
-import { ArrowUpRightSymbol, StarSymbol } from '@/components/ui/StudioSymbols';
+import { ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
 
-  const navigationLinks = [
+  const discoverLinks = [
     { label: 'Home', href: '/' },
+    { label: 'Projects', href: '/projects' },
     { label: 'Packages', href: '/packages' },
-    { label: 'About', href: '/about' },
     { label: 'Founder', href: '/founder' },
-    { label: 'Contact & Review', href: '/contact' },
+    { label: 'Contact', href: '/contact' },
+    { label: 'About Us', href: '/about' },
   ];
 
-  const socialLinks = [
+  const connectLinks = [
     { label: 'Direct Email', href: siteConfig.social.email, external: false },
     { label: 'LinkedIn', href: siteConfig.social.linkedin, external: true },
     { label: 'GitHub', href: siteConfig.social.github, external: true },
     { label: 'Instagram', href: siteConfig.social.instagram, external: true },
     { label: '3D Business Card', href: '/businesscard', external: false },
-    ...(siteConfig.social.whatsapp
-      ? [{ label: 'WhatsApp', href: siteConfig.social.whatsapp, external: true }]
-      : []),
+    { label: 'WhatsApp', href: siteConfig.social.whatsapp, external: true },
   ];
 
-  const mutedText = '#a1a1a6';
-  const brightText = '#ededed';
-
   return (
-    <footer
-      className="relative z-20 isolate w-full border-t border-white/[0.08] bg-[#0f0f10]"
-      style={{ color: mutedText }}
-    >
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-6 pt-12 pb-28 sm:px-8 sm:pt-16 md:pb-12">
-
-        {/* Main Footer Grid */}
-        <div className="grid grid-cols-2 gap-8 md:grid-cols-12 md:gap-10">
-
-          {/* Brand */}
-          <div className="col-span-2 space-y-4 md:col-span-6">
+    <footer className="relative z-10 bg-[#080808] border-t border-white/10 text-[#D0D0D0]">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-14 sm:pt-16 pb-28 md:pb-12">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-10">
+          {/* Brand Column */}
+          <div className="col-span-2 md:col-span-6 space-y-4">
             <Link
               href="/"
-              aria-label="ShivamWebDesigns — Home"
-              className="inline-flex items-center rounded-lg p-0.5"
+              className="inline-flex items-center gap-2.5 group rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              aria-label="ShivamWebDesigns | Web Agency — Home"
             >
               <Image
                 src={siteConfig.assets.logoPng}
-                alt="SWD Monogram"
-                width={56}
-                height={38}
-                className="h-10 w-auto object-contain brightness-0 invert opacity-80"
+                alt="ShivamWebDesigns Monogram"
+                width={52}
+                height={34}
+                className="h-9 w-auto object-contain brightness-0 invert opacity-85 group-hover:opacity-100 transition-opacity"
               />
+              <span className="text-sm font-medium text-white tracking-tight">
+                {siteConfig.name} <span className="text-[#777777] font-normal">| Web Agency</span>
+              </span>
             </Link>
-
-            <p
-              className="max-w-sm text-xs leading-relaxed sm:text-sm"
-              style={{ color: mutedText }}
-            >
-              {siteConfig.supportingText}
+            <p className="text-xs sm:text-sm text-[#777777] max-w-sm leading-relaxed">
+              Every move has a purpose. Every detail has a strategy. Hand-built monochrome digital flagships engineered for clarity and speed.
             </p>
           </div>
 
-          {/* Studio Navigation */}
+          {/* Discover Column */}
           <div className="col-span-1 md:col-span-3">
-            <p
-              className="mb-4 font-mono text-xs font-medium"
-              style={{ color: brightText }}
-            >
-              Studio
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-white mb-4 font-medium">
+              Discover
             </p>
-
-            <ul className="space-y-2.5">
-              {navigationLinks.map((item) => (
+            <ul className="space-y-2 text-xs sm:text-sm">
+              {discoverLinks.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="inline-flex py-0.5 text-xs transition-colors hover:text-white sm:text-sm"
-                    style={{ color: mutedText }}
+                    className="inline-flex items-center min-h-[32px] text-[#777777] hover:text-white transition-colors"
                   >
                     {item.label}
                   </Link>
@@ -88,99 +71,60 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Connect */}
+          {/* Connect Column */}
           <div className="col-span-1 md:col-span-3">
-            <p
-              className="mb-4 font-mono text-xs font-medium"
-              style={{ color: brightText }}
-            >
+            <p className="text-xs font-mono uppercase tracking-[0.14em] text-white mb-4 font-medium">
               Connect
             </p>
-
-            <ul className="space-y-2.5">
-              {socialLinks.map((item) => {
-                const isWhatsApp = item.label === 'WhatsApp';
-                const isBusinessCard = item.label === '3D Business Card';
-
-                const linkClass =
-                  'inline-flex items-center gap-1 py-0.5 text-xs transition-colors hover:text-white sm:text-sm';
-
-                const linkStyle = {
-                  color: isWhatsApp ? '#34d399' : mutedText,
-                };
-
-                return (
-                  <li key={item.label}>
-                    {isBusinessCard ? (
-                      <Link
-                        href={item.href}
-                        className={linkClass}
-                        style={linkStyle}
-                      >
-                        <span>{item.label}</span>
-                        <ArrowUpRightSymbol className="h-3 w-3 shrink-0 opacity-60" />
-                      </Link>
-                    ) : (
-                      <a
-                        href={item.href}
-                        {...(item.external
-                          ? {
-                              target: '_blank',
-                              rel: 'noopener noreferrer',
-                            }
-                          : {})}
-                        className={linkClass}
-                        style={linkStyle}
-                      >
-                        <span>{item.label}</span>
-                        <ArrowUpRightSymbol className="h-3 w-3 shrink-0 opacity-60" />
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
+            <ul className="space-y-2 text-xs sm:text-sm">
+              {connectLinks.map((item) => (
+                <li key={item.label}>
+                  {item.external ? (
+                    <a
+                      href={item.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 min-h-[32px] text-[#777777] hover:text-white transition-colors"
+                    >
+                      <span>{item.label}</span>
+                      <ArrowUpRightSymbol className="h-3 w-3 opacity-60" />
+                    </a>
+                  ) : (
+                    <Link
+                      href={item.href}
+                      className="inline-flex items-center min-h-[32px] text-[#777777] hover:text-white transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  )}
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Bottom Footer */}
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-6 text-xs sm:mt-12 sm:flex-row">
-
-          {/* Copyright */}
-          <p
-            className="text-center sm:text-left"
-            style={{ color: mutedText }}
-          >
+        {/* Bottom Row */}
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-xs text-[#777777] gap-4">
+          <p className="text-center sm:text-left">
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>
 
-          {/* Footer Actions */}
-          <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-end sm:gap-6">
-
-            {/* Review Link */}
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-5 sm:gap-7">
             <Link
-              href="/contact?tab=review"
-              className="inline-flex min-h-[38px] items-center gap-1.5 font-medium transition-colors hover:text-white"
-              style={{ color: '#34d399' }}
+              href="/reviews"
+              className="inline-flex items-center min-h-[36px] text-[#D0D0D0] hover:text-white transition-colors"
             >
-              <StarSymbol filled className="h-3.5 w-3.5" />
-              <span>Review Us?</span>
+              Review Us
             </Link>
-
-            {/* Legal */}
             <Link
               href="/license"
-              className="inline-flex min-h-[38px] items-center transition-colors hover:text-white"
-              style={{ color: mutedText }}
+              className="inline-flex items-center min-h-[36px] text-[#777777] hover:text-white transition-colors"
             >
               Legal Documentation
             </Link>
-
-            {/* Start Project */}
             <Link
               href="/start-project"
-              className="inline-flex min-h-[38px] items-center font-medium transition-colors hover:text-white"
-              style={{ color: brightText }}
+              className="inline-flex items-center min-h-[36px] text-white hover:text-[#D0D0D0] font-medium transition-colors"
             >
               Start a Project &rarr;
             </Link>
