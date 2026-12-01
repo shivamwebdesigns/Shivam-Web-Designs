@@ -50,25 +50,6 @@ export function FounderPreview() {
               {founderData.intro}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-xl bg-black/45 backdrop-blur-md border border-white/15 space-y-1.5">
-                <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777]">
-                  Mission
-                </p>
-                <p className="text-sm text-[#D0D0D0] leading-relaxed">
-                  Engineer sub-second, custom websites that establish immediate authority and convert visitors into clients.
-                </p>
-              </div>
-              <div className="p-4 rounded-xl bg-black/45 backdrop-blur-md border border-white/15 space-y-1.5">
-                <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777]">
-                  Vision
-                </p>
-                <p className="text-sm text-[#D0D0D0] leading-relaxed">
-                  Set an independent standard for refined craft, transparent pricing, and 100% source ownership.
-                </p>
-              </div>
-            </div>
-
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <Link
                 href="/founder"

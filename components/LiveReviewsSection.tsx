@@ -4,7 +4,6 @@ import React, { useState, useEffect, useCallback } from 'react';
 import Link from 'next/link';
 import {
   StarSymbol,
-  ShieldSealSymbol,
   ArrowRightSymbol,
   CheckSymbol,
   CloseXSymbol,
@@ -207,12 +206,6 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
                         />
                       ))}
                     </div>
-                    {review.verified && (
-                      <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#D0D0D0]">
-                        <ShieldSealSymbol className="w-3.5 h-3.5 text-white" />
-                        <span>Verified</span>
-                      </span>
-                    )}
                   </div>
 
                   <p className="text-sm text-[#F5F5F5] leading-relaxed">
