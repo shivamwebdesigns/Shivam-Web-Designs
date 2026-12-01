@@ -34,7 +34,7 @@ export function OrderSuccessToast() {
     <aside
       className={`fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-lg backdrop-blur-xl rounded-2xl p-4 sm:p-5 shadow-2xl transition-all duration-300 animate-in fade-in slide-in-from-top-4 ${
         isSuccess
-          ? 'bg-emerald-950/95 border border-emerald-500/70 text-white shadow-emerald-950/80'
+          ? 'bg-amber-950/95 border border-amber-400/70 text-white shadow-amber-950/80'
           : 'bg-rose-950/95 border border-rose-500/70 text-white shadow-rose-950/80'
       }`}
       role="alert"
@@ -45,12 +45,12 @@ export function OrderSuccessToast() {
         <div
           className={`w-10 h-10 rounded-full flex items-center justify-center flex-shrink-0 shadow-lg ${
             isSuccess
-              ? 'bg-emerald-900/90 border border-emerald-400/50 text-emerald-300'
+              ? 'bg-amber-900/90 border border-amber-400/50 text-amber-300'
               : 'bg-rose-900/90 border border-rose-400/50 text-rose-300'
           }`}
         >
           {isSuccess ? (
-            <CheckCircle2 className="w-5 h-5 text-emerald-300 animate-pulse" />
+            <CheckCircle2 className="w-5 h-5 text-amber-300 animate-pulse" />
           ) : (
             <AlertCircle className="w-5 h-5 text-rose-300" />
           )}
@@ -60,7 +60,7 @@ export function OrderSuccessToast() {
         <div className="flex-1 space-y-1 text-left">
           <p
             className={`text-xs font-mono font-bold uppercase tracking-wider ${
-              isSuccess ? 'text-emerald-300' : 'text-rose-300'
+              isSuccess ? 'text-amber-300' : 'text-rose-300'
             }`}
           >
             {isSuccess ? 'Order Placed Successfully' : 'Order Cancelled Successfully'}

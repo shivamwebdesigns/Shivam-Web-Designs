@@ -244,7 +244,7 @@ export function BlackHoleBackdrop() {
     <div
       aria-hidden="true"
       className={`pointer-events-none fixed inset-0 z-[1] overflow-hidden transition-opacity duration-500 ${
-        theme === 'light' ? 'opacity-20' : 'opacity-90'
+        theme === 'light' ? 'hidden' : 'opacity-90'
       }`}
     >
       <div ref={containerRef} className="w-full h-full" />

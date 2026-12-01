@@ -429,7 +429,7 @@ export function GlobalCart() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 flex-wrap mb-1">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400">
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-amber-400">
                         Base Package
                       </span>
                       {calc.pkgItem.badge && (
@@ -517,23 +517,23 @@ export function GlobalCart() {
               <div
                 className={`relative overflow-hidden rounded-2xl border p-3.5 transition-all duration-300 ${
                   calc.discountPercent > 0
-                    ? 'bg-emerald-950/35 border-emerald-500/45 shadow-lg shadow-emerald-950/20'
-                    : 'bg-neutral-900/50 border-neutral-800/80 hover:border-emerald-500/40'
+                    ? 'bg-amber-950/35 border-amber-400/45 shadow-lg shadow-amber-950/20'
+                    : 'bg-neutral-900/50 border-neutral-800/80 hover:border-amber-400/40'
                 }`}
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-emerald-400/60 to-transparent"
+                  className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-amber-400/60 to-transparent"
                 />
                 {calc.discountPercent > 0 ? (
                   <div className="flex items-center justify-between gap-3">
                     <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-[#19191b] border border-white/[0.08] flex items-center justify-center flex-shrink-0 text-[#34d399]">
+                      <div className="w-8 h-8 rounded-xl bg-[#19191b] border border-white/[0.08] flex items-center justify-center flex-shrink-0 text-[#D4AF37]">
                         <Tag className="w-4 h-4" />
                       </div>
                       <div className="min-w-0">
-                        <span className="text-[11px] font-mono font-medium text-[#34d399] tracking-wide flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#34d399]" />
+                        <span className="text-[11px] font-mono font-medium text-[#D4AF37] tracking-wide flex items-center gap-1.5">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
                           {calc.discountPercent}% Review Offer Active ({reviewDiscount?.code || 'REVIEW10'})
                         </span>
                         <span className="text-[10px] font-mono text-[#85858b] block truncate mt-0.5">
@@ -541,15 +541,15 @@ export function GlobalCart() {
                         </span>
                       </div>
                     </div>
-                    <span className="text-xs font-mono font-semibold text-[#34d399] flex-shrink-0 tabular-nums">
+                    <span className="text-xs font-mono font-semibold text-[#D4AF37] flex-shrink-0 tabular-nums">
                       -{fmt(calc.discountAmount)}
                     </span>
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <span className="text-xs font-medium text-[#ededed] block">
-                        Get <span className="text-[#34d399]">10% OFF</span> instantly
+                      <span className="text-xs font-medium text-[#FFFFFF] block">
+                        Get <span className="text-[#D4AF37]">10% OFF</span> instantly
                       </span>
                       <span className="text-[10px] font-mono text-[#85858b] block truncate mt-0.5">
                         Submit a quick review with your Email ID
@@ -558,7 +558,7 @@ export function GlobalCart() {
                     <Link
                       href="/review-us"
                       onClick={() => setCartOpen(false)}
-                      className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#34d399] hover:bg-[#4cc38a] text-[#0f0f10] font-mono text-[11px] font-medium inline-flex items-center justify-center flex-shrink-0 transition-[background-color,transform] duration-150 active:scale-[0.98]"
+                      className="min-h-[36px] px-3 py-1.5 rounded-lg bg-[#D4AF37] hover:bg-[#E5C158] text-[#000000] font-mono text-[11px] font-medium inline-flex items-center justify-center flex-shrink-0 transition-[background-color,transform] duration-150 active:scale-[0.98]"
                     >
                       Review Us →
                     </Link>
@@ -707,7 +707,7 @@ export function GlobalCart() {
                 >
                   <div
                     className={`w-4 h-4 rounded border flex items-center justify-center transition-all ${rememberDetails
-                        ? 'bg-emerald-500 border-emerald-400 text-black shadow-sm shadow-emerald-500/20'
+                        ? 'bg-amber-400 border-amber-400 text-black shadow-sm shadow-amber-400/20'
                         : 'bg-neutral-900 border-neutral-700 text-transparent group-hover:border-neutral-500'
                       }`}
                   >
@@ -736,7 +736,7 @@ export function GlobalCart() {
                     Estimated Total
                   </span>
                   {calc.discountAmount > 0 && (
-                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/35 text-emerald-400 font-bold">
+                    <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-amber-400/15 border border-amber-400/35 text-amber-400 font-bold">
                       -{calc.discountPercent}% OFF (-{fmt(calc.discountAmount)})
                     </span>
                   )}
