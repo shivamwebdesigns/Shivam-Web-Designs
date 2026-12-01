@@ -537,14 +537,16 @@ export function ContactReviewHub({
       {!hideReviewTab && (
         <section id="reviews" className="pt-14 sm:pt-20 border-b border-[#777777]/25 scroll-mt-20">
           <div className="w-full px-5 sm:px-10 lg:px-14 pb-14 sm:pb-20">
-            <div className="mb-8 sm:mb-10 space-y-1.5">
-              <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
-                02 · Reviews
-              </span>
-              <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
-                Write a Review &amp; Client Messages
-              </h2>
-            </div>
+            {!hideContactSection && (
+              <div className="mb-8 sm:mb-10 space-y-1.5">
+                <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+                  02 · Reviews
+                </span>
+                <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
+                  Write a Review &amp; Client Messages
+                </h2>
+              </div>
+            )}
 
             <div id="write-review" className="rounded-2xl bg-[#080808] border border-[#777777]/30 p-5 sm:p-10 scroll-mt-24">
                     <div className="mb-6 flex flex-col items-center justify-center space-y-1.5 text-center">
