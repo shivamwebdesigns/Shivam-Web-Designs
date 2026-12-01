@@ -47,7 +47,7 @@
   body {
     background-color: #000000;
     color: #FFFFFF;
-    font-family: 'Times New Roman', Times, Georgia, serif;
+    font-family: var(--font-sans), system-ui, sans-serif;
     font-size: clamp(1rem, 1.05vw, 1.0625rem);
     line-height: 1.6;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
@@ -65,23 +65,31 @@
     line-height: 1.62;
   }
 
-  /* Fluid heading scales with tight disciplined line-height (1.1 to 1.25) */
+  /* Fluid heading scales with editorial display serif */
   h1 {
-    font-size: clamp(2.25rem, 5vw + 1rem, 4.5rem);
-    line-height: 1.12;
-    letter-spacing: -0.03em;
-  }
-
-  h2 {
-    font-size: clamp(1.75rem, 3.5vw + 0.5rem, 3rem);
-    line-height: 1.18;
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(2.5rem, 5.4vw + 1rem, 4.9rem);
+    line-height: 1.06;
     letter-spacing: -0.025em;
   }
 
-  h3 {
-    font-size: clamp(1.25rem, 2vw + 0.25rem, 1.75rem);
-    line-height: 1.22;
+  h2 {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(1.9rem, 3.8vw + 0.5rem, 3.35rem);
+    line-height: 1.12;
     letter-spacing: -0.02em;
+  }
+
+  h3 {
+    font-family: var(--font-display), Georgia, serif;
+    font-size: clamp(1.35rem, 2.2vw + 0.25rem, 1.9rem);
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+  }
+
+  blockquote {
+    font-family: var(--font-display), Georgia, serif;
+    font-style: italic;
   }
 
   /* Editorial header spacing */

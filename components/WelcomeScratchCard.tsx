@@ -64,7 +64,7 @@ export function WelcomeScratchCard() {
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillStyle = '#ffffff';
-    ctx.font = '600 16px "Times New Roman", Times, serif';
+    ctx.font = '500 15px "Plus Jakarta Sans", system-ui, sans-serif';
     ctx.fillText('Scratch here to reveal your 20% welcome offer', rect.width / 2, rect.height / 2);
   }, [revealed]);
 
