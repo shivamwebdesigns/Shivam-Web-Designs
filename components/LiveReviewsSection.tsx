@@ -137,7 +137,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
               Client &amp; studio reviews
             </h2>
             <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
-              Genuine published reviews only. Every honest review unlocks a single-use 10% reward regardless of rating.
+              Share your experience. Every honest review unlocks a single-use 10% reward regardless of rating.
             </p>
           </div>
 
@@ -149,9 +149,9 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
                 setFormError('');
                 setIsModalOpen(true);
               }}
-              className="min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-xs font-medium transition-colors"
+              className="min-h-[44px] px-5 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-medium transition-colors"
             >
-              Write a Review
+              Share your experience
             </button>
 
             {limit > 0 && (
@@ -187,16 +187,16 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
             {visibleReviews.map((review) => (
               <article
                 key={review.id}
-                className="rounded-2xl border border-white/[0.1] hover:border-white/25 p-6 flex flex-col justify-between space-y-5 transition-colors"
+                className="rounded-2xl border border-white/[0.1] hover:border-white/25 p-6 flex flex-col justify-between space-y-5 transition-colors text-center"
               >
                 <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
+                  <div className="flex items-center justify-center">
+                    <div className="flex items-center justify-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
                       {Array.from({ length: 5 }).map((_, idx) => (
                         <StarSymbol
                           key={idx}
                           filled={idx < (review.rating || 5)}
-                          className={`w-3.5 h-3.5 ${
+                          className={`w-4 h-4 ${
                             idx < (review.rating || 5) ? 'text-[#FACC15]' : 'text-[#262626]'
                           }`}
                         />
@@ -209,18 +209,11 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-3">
-                  <div className="min-w-0">
-                    <p className="text-sm font-medium text-white truncate">{review.name}</p>
-                    <p className="text-xs text-[#777777] truncate">
-                      {[review.role, review.company].filter(Boolean).join(' · ') || 'Client'}
-                    </p>
-                  </div>
-                  {review.packageName && (
-                    <span className="text-[10px] font-mono text-[#777777] truncate max-w-[120px]">
-                      {review.packageName.split(' ')[0]}
-                    </span>
-                  )}
+                <div className="pt-4 border-t border-white/10 flex flex-col items-center gap-1">
+                  <p className="text-sm font-medium text-white truncate max-w-full">{review.name}</p>
+                  <p className="text-xs text-[#777777] truncate max-w-full">
+                    {[review.role, review.company].filter(Boolean).join(' · ') || 'Client'}
+                  </p>
                 </div>
               </article>
             ))}
@@ -240,7 +233,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
             <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
               <div>
                 <h3 id="review-modal-title" className="text-xl font-medium text-white">
-                  Submit a Review
+                  Share your experience
                 </h3>
                 <p className="text-xs text-[#777777] mt-0.5">
                   Any honest rating unlocks a single-use 10% promo code.
@@ -337,9 +330,9 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
                   </div>
                 </div>
 
-                <div>
-                  <label className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
-                    Rating
+                <div className="flex flex-col items-center justify-center text-center py-2">
+                  <label className="block text-xs font-mono text-[#D0D0D0] mb-2">
+                    Your Rating
                   </label>
                   <StarRadioRating value={rating} onChange={setRating} />
                 </div>
