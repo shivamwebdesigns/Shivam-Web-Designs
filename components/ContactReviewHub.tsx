@@ -6,14 +6,11 @@ import Link from 'next/link';
 import {
   CheckSealSymbol,
   CloseXSymbol,
-  ChatBubbleSymbol,
-  GlobeGridSymbol,
   SendPlaneSymbol,
   StarSymbol,
   ResetArcSymbol,
   ArrowRightSymbol,
 } from '@/components/ui/StudioSymbols';
-import { siteConfig } from '@/data/siteConfig';
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
@@ -207,79 +204,10 @@ export function ContactReviewHub({
         </div>
       </section>
 
-      {/* Minimal 2-Column Interactive Grid */}
+      {/* Centered Unified Inquiry & Review Form */}
       <section className="py-12 sm:py-20 border-b border-white/[0.08]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
-            {/* Direct Contact Channels Column */}
-            <div className="lg:col-span-5 space-y-5">
-              <div>
-                <h2 className="text-xl sm:text-2xl font-medium text-[#FFFFFF] tracking-tight mb-1.5">
-                  Direct channels
-                </h2>
-                <p className="text-sm text-[#D0D0D0]">
-                  Reach Shivam Purohit directly by email or WhatsApp.
-                </p>
-              </div>
-
-              <div className="space-y-3.5">
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="flex items-start gap-4 p-5 rounded-2xl border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#111111] transition-colors group"
-                >
-                  <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#FFFFFF] flex-shrink-0">
-                    <SendPlaneSymbol className="w-4 h-4 text-[#FFFFFF]" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-xs font-mono text-[#777777] mb-0.5">
-                      Direct email
-                    </div>
-                    <div className="text-sm font-medium text-[#FFFFFF] group-hover:text-white truncate">
-                      {siteConfig.contact.email}
-                    </div>
-                  </div>
-                </a>
-
-                {siteConfig.social.whatsapp && (
-                  <a
-                    href={siteConfig.social.whatsapp}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-start gap-4 p-5 rounded-2xl border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#111111] transition-colors group"
-                  >
-                    <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#FFFFFF] flex-shrink-0">
-                      <ChatBubbleSymbol className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <div className="text-xs font-mono text-[#777777] mb-0.5">
-                        WhatsApp chat
-                      </div>
-                      <div className="text-sm font-medium text-[#FFFFFF] group-hover:text-white">
-                        Message founder directly
-                      </div>
-                    </div>
-                  </a>
-                )}
-
-                <div className="flex items-start gap-4 p-5 rounded-2xl border border-white/[0.08]">
-                  <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#D0D0D0] flex-shrink-0">
-                    <GlobeGridSymbol className="w-4 h-4" />
-                  </div>
-                  <div>
-                    <div className="text-xs font-mono text-[#777777] mb-0.5">
-                      Location
-                    </div>
-                    <div className="text-sm font-medium text-[#FFFFFF]">
-                      {siteConfig.contact.location}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Minimal Unified Inquiry & Review Form Panel */}
-            <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-white/[0.08] p-4 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+        <div className="max-w-3xl mx-auto px-4 sm:px-8">
+          <div className="rounded-2xl bg-[#0B0B0D]/80 backdrop-blur-xl border border-white/[0.1] p-5 sm:p-10 shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
                 {/* Clean Switcher when both Contact & Review are enabled */}
                 {!hideReviewTab && (
                   <div
@@ -661,8 +589,6 @@ export function ContactReviewHub({
                     )}
                   </>
                 )}
-              </div>
-            </div>
           </div>
         </div>
       </section>
