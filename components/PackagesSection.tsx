@@ -107,23 +107,26 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
   return (
     <section
       id="packages"
-      className={`relative text-white ${
-        isPage ? 'pt-28 pb-16 sm:pt-32 sm:pb-20' : 'py-16 sm:py-20 border-t border-white/[0.08]'
+      className={`relative text-[#FFFFFF] ${
+        isPage ? 'pt-28 pb-16 sm:pt-32 sm:pb-20' : 'py-14 sm:py-20 lg:py-24 border-t border-[#777777]/25'
       }`}
     >
       <div className="w-full px-5 sm:px-10 lg:px-14">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div className="max-w-2xl space-y-3">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+          <div className="max-w-2xl space-y-2.5">
+            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
+              Packages &amp; Pricing
+            </span>
             {isPage ? (
-              <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+              <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
                 Website packages starting at ₹999
               </h1>
             ) : (
-              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-white leading-tight">
+              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
                 Website packages starting at ₹999
               </h2>
             )}
-            <p className="text-base text-[#D0D0D0] leading-relaxed">
+            <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
               Fixed-price tiers engineered for founders, growing brands, and service businesses with zero hidden fees.
             </p>
           </div>
@@ -131,7 +134,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
           {!isPage && (
             <Link
               href="/packages"
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-xs font-medium text-white transition-colors self-start md:self-auto"
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] hover:border-[#FFFFFF] border border-[#777777]/40 text-xs font-medium text-[#FFFFFF] transition-colors self-start md:self-auto"
             >
               <span>Compare Packages &amp; Add-ons</span>
               <ArrowRightSymbol className="w-4 h-4" />

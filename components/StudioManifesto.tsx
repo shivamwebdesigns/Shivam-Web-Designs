@@ -66,10 +66,10 @@ export function StudioManifesto() {
     <section
       ref={sectionRef}
       id="philosophy"
-      className="py-16 sm:py-20 w-full border-t border-white/10"
+      className="py-14 sm:py-20 lg:py-24 w-full border-t border-[#777777]/25"
     >
       <div className="w-full px-5 sm:px-10 lg:px-14 text-center">
-        <p className="scroll-scrub-text text-2xl sm:text-4xl lg:text-5xl font-medium tracking-tight leading-[1.24] text-balance">
+        <p className="scroll-scrub-text text-xl sm:text-3xl lg:text-5xl max-w-5xl mx-auto font-medium tracking-tight leading-[1.28] text-balance">
           {words.map((word, i) => {
             const wordStart = i / words.length;
             const wordEnd = (i + 1) / words.length;

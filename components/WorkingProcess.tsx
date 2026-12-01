@@ -46,19 +46,22 @@ export const WorkingProcess: React.FC = () => {
   return (
     <section
       id="strategy"
-      className="relative py-16 sm:py-22 border-t border-white/[0.08] scroll-mt-20"
+      className="relative py-14 sm:py-20 lg:py-24 border-t border-[#777777]/25 scroll-mt-20"
     >
       <div className="w-full px-5 sm:px-10 lg:px-14">
-        <div className="mb-10 space-y-2">
-          <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-white leading-tight">
+        <div className="mb-8 sm:mb-12 space-y-2.5 max-w-2xl">
+          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
+            Process
+          </span>
+          <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
             How your flagship comes to life
           </h2>
-          <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+          <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
             Tap any phase to see what happens behind the scenes.
           </p>
         </div>
 
-        <div className="divide-y divide-white/[0.08] border-y border-white/[0.08]">
+        <div className="divide-y divide-[#777777]/25 border-y border-[#777777]/25">
           {STRATEGY_STAGES.map((stage, idx) => {
             const isOpen = openIndex === idx;
             return (

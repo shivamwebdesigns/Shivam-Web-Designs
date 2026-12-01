@@ -8,13 +8,13 @@ export function FounderPreview() {
   return (
     <section
       id="founder-about"
-      className="relative py-16 sm:py-20 border-t border-white/[0.08]"
+      className="relative py-14 sm:py-20 lg:py-24 border-t border-[#777777]/25"
     >
       <div className="w-full px-5 sm:px-10 lg:px-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
           {/* Portrait */}
           <div className="lg:col-span-4 max-w-xs sm:max-w-sm mx-auto lg:max-w-none w-full">
-            <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-white/15 bg-[#111111]">
+            <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-[#777777]/35 bg-[#080808]">
               <Image
                 src={founderData.image}
                 alt={founderData.name}
@@ -22,41 +22,44 @@ export function FounderPreview() {
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 33vw"
               />
-              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/90 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#080808]/95 to-transparent" />
               <div className="absolute bottom-4 left-4 right-4">
-                <p className="text-sm font-medium text-white">{founderData.name}</p>
-                <p className="text-xs font-mono text-[#D0D0D0]">{founderData.role}</p>
+                <p className="text-sm font-medium text-[#FFFFFF]">{founderData.name}</p>
+                <p className="text-xs font-mono text-[#777777]">{founderData.role}</p>
               </div>
             </div>
           </div>
 
           {/* Founder & About Preview */}
-          <div className="lg:col-span-8 space-y-6">
-            <h2 className="text-3xl sm:text-4xl font-medium tracking-tight text-white leading-tight">
+          <div className="lg:col-span-8 space-y-5 sm:space-y-6">
+            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
+              Founder &amp; Studio
+            </span>
+            <h2 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#FFFFFF] leading-tight">
               Direct collaboration with the person designing and engineering your website.
             </h2>
 
-            <blockquote className="border-l-2 border-white/40 pl-5 py-1">
-              <p className="text-base sm:text-lg text-[#F5F5F5] leading-relaxed">
+            <blockquote className="border-l-2 border-[#777777]/60 pl-5 py-1">
+              <p className="text-base sm:text-lg text-[#FFFFFF]/90 leading-relaxed">
                 &ldquo;{founderData.founderNote.quote}&rdquo;
               </p>
             </blockquote>
 
-            <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed max-w-2xl">
+            <p className="text-sm sm:text-base text-[#777777] leading-relaxed max-w-2xl">
               {founderData.intro}
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
               <Link
                 href="/founder"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-xs font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
               >
                 <span>Founder Profile</span>
                 <ArrowRightSymbol className="w-4 h-4" />
               </Link>
               <Link
                 href="/about"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#111111] hover:bg-[#1C1C1C] border border-white/15 text-white text-xs font-medium transition-colors"
+                className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] hover:border-[#FFFFFF] border border-[#777777]/40 text-[#FFFFFF] text-xs font-medium transition-colors"
               >
                 <span>About Us</span>
                 <ArrowRightSymbol className="w-4 h-4" />
