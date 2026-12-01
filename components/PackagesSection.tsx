@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/StudioSymbols';
 import { PACKAGES, ADDONS, FAQS } from '@/data/packages';
 import { OffersShowcase } from '@/components/OffersShowcase';
+import { WelcomeScratchCard } from '@/components/WelcomeScratchCard';
 
 interface PackagesSectionProps {
   isPage?: boolean;
@@ -240,6 +241,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
           })}
         </div>
 
+        <WelcomeScratchCard />
         <OffersShowcase />
 
         {isPage && (

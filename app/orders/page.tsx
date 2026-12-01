@@ -149,31 +149,41 @@ export default function OrdersPage() {
     setCouponError('');
     const code = couponInput.trim().toUpperCase();
     if (!code) {
-      setCouponError('Enter a coupon code such as WELCOME20 or REVIEW10.');
+      setCouponError('Please enter a promo code.');
       return;
     }
-    if (appliedCoupons.some((c) => c.code === code)) {
-      setCouponError(`${code} is already applied.`);
+    if (appliedCoupons.length >= 1) {
+      setCouponError('Only one promo code can be applied at a time. Remove the current code first.');
       return;
     }
 
-    const nextCodes = [...appliedCoupons.map((c) => c.code), code];
+    try {
+      const usedRaw = localStorage.getItem('swd-used-coupons');
+      const usedList: string[] = usedRaw ? JSON.parse(usedRaw) : [];
+      if (usedList.includes(code)) {
+        setCouponError('This promo code has already been used.');
+        return;
+      }
+    } catch {
+      // Ignore
+    }
+
     setValidatingCoupon(true);
     try {
       const res = await fetch('/api/coupons/validate', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codes: nextCodes, email: clientEmail.trim() }),
+        body: JSON.stringify({ codes: [code], email: clientEmail.trim() }),
       });
       const data = await res.json();
       if (!res.ok) {
-        setCouponError(data.error || 'Could not validate coupon.');
+        setCouponError(data.error || 'Could not validate promo code.');
         return;
       }
       setAppliedCoupons(data.discounts || []);
       setCouponInput('');
     } catch {
-      setCouponError('Network error validating coupon.');
+      setCouponError('Network error validating promo code.');
     } finally {
       setValidatingCoupon(false);
     }
@@ -198,24 +208,35 @@ export default function OrdersPage() {
 
     setSubmitting(true);
     try {
-      // Re-validate coupons server-side if any applied
+      // Re-validate and redeem single-use promo code server-side if applied
       let verifiedDiscounts = appliedCoupons;
       if (appliedCoupons.length > 0) {
         const couponRes = await fetch('/api/coupons/validate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            codes: appliedCoupons.map((c) => c.code),
+            codes: [appliedCoupons[0].code],
             email: clientEmail.trim(),
+            redeem: true,
           }),
         });
         const couponData = await couponRes.json();
         if (!couponRes.ok) {
-          setSubmitError(couponData.error || 'Coupon validation failed.');
+          setSubmitError(couponData.error || 'Promo code validation failed.');
           setSubmitting(false);
           return;
         }
         verifiedDiscounts = couponData.discounts || [];
+        try {
+          const usedRaw = localStorage.getItem('swd-used-coupons');
+          const usedList: string[] = usedRaw ? JSON.parse(usedRaw) : [];
+          if (!usedList.includes(appliedCoupons[0].code)) {
+            usedList.push(appliedCoupons[0].code);
+            localStorage.setItem('swd-used-coupons', JSON.stringify(usedList));
+          }
+        } catch {
+          // Ignore
+        }
       }
 
       const discountLines = verifiedDiscounts.map(
@@ -282,7 +303,7 @@ export default function OrdersPage() {
             Your Orders
           </h1>
           <p className="text-sm sm:text-base text-[#D0D0D0] max-w-2xl">
-            Review your selected package and add-ons, validate promotional codes (WELCOME20 + REVIEW10 stack up to 30%), and dispatch your order directly.
+            Review your selected package and add-ons, apply one single-use promo code per order, and dispatch your request directly.
           </p>
         </div>
       </section>
@@ -421,7 +442,7 @@ export default function OrdersPage() {
               {/* Coupon Form */}
               <form onSubmit={handleApplyCoupon} className="pt-4 border-t border-white/10 space-y-3">
                 <label htmlFor="coupon-input" className="block text-xs font-mono text-[#D0D0D0]">
-                  Apply Coupon (WELCOME20, REVIEW10)
+                  Apply Promo Code (1 per order, single-use)
                 </label>
                 <div className="flex gap-2">
                   <input
@@ -429,7 +450,7 @@ export default function OrdersPage() {
                     type="text"
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
-                    placeholder="Enter code (e.g. WELCOME20)"
+                    placeholder="Enter promo code"
                     className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white uppercase font-mono focus:outline-none focus:border-white/50"
                   />
                   <button

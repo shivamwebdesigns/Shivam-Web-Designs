@@ -137,7 +137,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
               Client &amp; studio reviews
             </h2>
             <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
-              Genuine published reviews only. Every honest review unlocks 10% off (<span className="font-mono text-white">REVIEW10</span>) regardless of rating.
+              Genuine published reviews only. Every honest review unlocks a single-use 10% reward regardless of rating.
             </p>
           </div>
 
@@ -243,7 +243,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
                   Submit a Review
                 </h3>
                 <p className="text-xs text-[#777777] mt-0.5">
-                  Any honest rating unlocks 10% off (REVIEW10) in Your Orders.
+                  Any honest rating unlocks a single-use 10% promo code.
                 </p>
               </div>
               <button
