@@ -121,8 +121,7 @@ export function Navbar() {
               priority
             />
             <span className="font-medium text-sm text-white tracking-tight truncate">
-              ShivamWebDesigns{' '}
-              <span className="hidden sm:inline text-[#777777] font-normal">| Web Agency</span>
+              ShivamWebDesigns
             </span>
           </Link>
 

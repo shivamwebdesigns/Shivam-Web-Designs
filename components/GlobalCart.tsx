@@ -344,12 +344,12 @@ export function GlobalCart() {
         aria-hidden="true"
       />
 
-      {/* ── Cart Drawer — slides in from RIGHT edge ── */}
+      {/* ── Cart Drawer — slides in from LEFT edge ── */}
       <div
         data-lenis-prevent
-        className={`fixed inset-y-0 right-0 w-full sm:w-[460px] z-[9999] bg-neutral-950 border-l border-neutral-800/80 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${cartOpen ? 'translate-x-0' : 'translate-x-full'
+        className={`fixed inset-y-0 left-0 w-full sm:w-[460px] z-[9999] bg-neutral-950 border-r border-neutral-800/80 flex flex-col transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${cartOpen ? 'translate-x-0' : '-translate-x-full'
           }`}
-        style={{ height: '100dvh', maxHeight: '100dvh', boxShadow: '-24px 0 80px rgba(0,0,0,0.9)' }}
+        style={{ height: '100dvh', maxHeight: '100dvh', boxShadow: '24px 0 80px rgba(0,0,0,0.9)' }}
         role="dialog"
         aria-modal="true"
         aria-label="Your Orders"
