@@ -40,11 +40,11 @@ Audited directly via Google Lighthouse across mobile and desktop environments:
 
 ## 2. Brand & Design Philosophy
 
-ShivamWebDesigns operates on a strict **60-30-10 Dark Luxury Minimalist Design System** grounded in classical Swiss typography:
+ShivamWebDesigns operates on a strict **60-30-10 Monochromatic Design System** grounded in classical Swiss typography:
 
-- **60% Dominant Canvas (Black):** Deep pure black (`#000000`), subtle neutral-950/black glass (`#050505`), and low-noise dark surfaces that anchor the layout and eliminate visual fatigue.
-- **30% Secondary Structure (White & Monochrome):** Stark white typography (`#ffffff`), calibrated structural borders (`#262626`, `#171717`), and high-contrast editorial hierarchy (`#e5e5e5`, `#a3a3a3`).
-- **10% Kinetic Accent (Emerald Green `#34d399`):** Exactly calibrated to the studio manifesto's **"lightning-fast"** accent text (`text-emerald-400 drop-shadow-[0_0_12px_rgba(52,211,153,0.3)]`), used selectively for verified 5-star ratings, telemetry pulses, live sync beacons, and primary interactive feedback.
+- **60% Dominant Canvas (Black `#080808`):** Primary page backgrounds, hero sections, navigation, footer, modals, and major dark surfaces behind the shooting-star `Ambient3DStage`.
+- **30% Secondary Structure (White `#FFFFFF`):** High-contrast primary typography, headings, primary CTAs, selected cards, and active indicators.
+- **10% Accent (Grey `#777777`):** Subtle borders, dividers, secondary copy, muted labels, and hover/focus highlights (with `#FACC15` yellow reserved strictly for review stars).
 - **Zero Slop:** No gratuitous purple gradients, no fake counters or inflated vanity metrics, no generic AI-generated templates.
 - **Micro-Interactions:** Subtle, high-framerate animations and physics-driven 3D transforms that enhance readability rather than distract.
 - **Engineered Performance:** Sub-second Core Web Vitals, fully responsive across mobile, tablet, and desktop viewports.
@@ -55,8 +55,9 @@ ShivamWebDesigns operates on a strict **60-30-10 Dark Luxury Minimalist Design S
 
 | Route | File Location | Purpose & Features |
 | :--- | :--- | :--- |
-| **`/`** | `app/page.tsx` | **Agency Flagship Home:** Animated hero, hallmark metrics, services overview, transparent packages configurator, featured projects, 3D architecture stack, and inquiry intake. |
-| **`/packages`** | `app/packages/page.tsx` &amp; `public/packages.html` | **Packages &amp; Pricing:** Native Next.js App Router &amp; static mirror with fixed-price tiers (Starter ₹998, Growth ₹1,998, Pro ₹2,998), compact introductory header spacing, unbundled modular add-ons, automatic **10% Review Discount (`REVIEW10`)**, explicit arithmetic cart breakdown, and dual dispatch to WhatsApp and studio admin panel. |
+| **`/`** | `app/page.tsx` | **Agency Flagship Home:** Edge-to-edge monochrome hero, 4-step interactive `WorkingProcess` accordion, `FeaturedProjects`, scroll-scrubbed `StudioManifesto`, transparent `PackagesSection`, full-colour `FounderPreview`, 3-card `LiveReviewsSection`, and `InquiryCTA`. |
+| **`/contact`** | `app/contact/page.tsx` | **Contact & Reviews Hub:** Two structured sections — `01 · Enquiry` (direct Email, WhatsApp/Phone, Location, LinkedIn/Instagram/GitHub/3D Card links + enquiry form) and `02 · Reviews` (`Write a review` with `Publish your review` + live client review messages). |
+| **`/packages`** | `app/packages/page.tsx` &amp; `public/packages.html` | **Packages &amp; Pricing:** Native Next.js App Router &amp; static mirror with fixed-price tiers (Starter ₹999, Growth ₹1,999, Pro ₹2,999), compact introductory header spacing, unbundled modular add-ons, automatic **10% Review Discount (`REVIEW10`)**, explicit arithmetic cart breakdown, and dual dispatch to WhatsApp and studio admin panel. |
 | **`/pricing`** | `app/packages/page.tsx` | Native rewrite alias to `/packages`. |
 | **`/about`** | `app/about/page.tsx` | **About the Studio:** Origin narrative, mission/vision bento grid, operating principles, founder leadership, and live verified client reviews. |
 | **`/review-us`** | `app/review-us/page.tsx` | **3D Client Review Studio:** Dedicated interactive 3D endorsement studio featuring `<StarRadioRating />`, real-time 3D preview card tilt, animated submission states, and synced live feed. Linked directly in the global footer as **Review Us?**. |

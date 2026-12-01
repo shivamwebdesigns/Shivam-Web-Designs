@@ -294,7 +294,7 @@ export function ReviewUsClient() {
                     ) : (
                       <>
                         <SendPlaneSymbol className="w-4 h-4 text-[#0f0f10]" />
-                        <span>Publish review live</span>
+                        <span>Publish your review</span>
                       </>
                     )}
                   </button>

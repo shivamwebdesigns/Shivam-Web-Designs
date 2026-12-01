@@ -712,7 +712,7 @@ export function ContactReviewHub({
                           ) : (
                             <>
                               <SendPlaneSymbol className="w-4 h-4 text-[#000000]" />
-                              <span>Publish review live</span>
+                              <span>Publish your review</span>
                             </>
                           )}
                         </button>
