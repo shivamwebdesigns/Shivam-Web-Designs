@@ -13,6 +13,7 @@ import {
 import { StarRadioRating } from '@/components/StarRadioRating';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { unlockLocalReviewDiscount } from '@/lib/review-discount';
+import { siteConfig } from '@/data/siteConfig';
 
 const RATING_LABELS: Record<number, { label: string; tone: string }> = {
   5: { label: 'Exceptional flagship', tone: 'text-[#FFFFFF]' },
@@ -190,30 +191,152 @@ export function ContactReviewHub({
   return (
     <div className="flex flex-col">
       {/* Header */}
-      <section className="pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-white/[0.08]">
+      <section className="pt-28 pb-10 sm:pt-32 sm:pb-12 border-b border-[#777777]/25">
         <div className="w-full px-5 sm:px-10 lg:px-14">
-          <div className="max-w-2xl space-y-3">
-            <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
-              {heading}
-            </h1>
-            <p className="text-base sm:text-lg text-[#D0D0D0] leading-relaxed">
-              {description}
-            </p>
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl space-y-3">
+              <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
+                {heading}
+              </h1>
+              <p className="text-base sm:text-lg text-[#777777] leading-relaxed">
+                {description}
+              </p>
+            </div>
+
+            {!hideReviewTab && (
+              <div className="flex flex-wrap items-center gap-2.5">
+                <a
+                  href="#send-enquiry"
+                  className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-xl bg-[#FFFFFF] text-[#080808] hover:bg-[#FFFFFF]/90 text-xs font-medium transition-colors"
+                >
+                  <span className="font-mono text-[#777777]">01</span>
+                  <span>Enquiry &amp; Contact</span>
+                </a>
+                <a
+                  href="#reviews"
+                  className="inline-flex items-center gap-2 min-h-[40px] px-4 rounded-xl bg-[#080808] border border-[#777777]/40 text-[#FFFFFF] hover:border-[#FFFFFF] text-xs font-medium transition-colors"
+                >
+                  <span className="font-mono text-[#777777]">02</span>
+                  <span>Reviews &amp; Messages</span>
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* Part 1: Send Enquiry */}
-      <section id="send-enquiry" className="py-12 sm:py-16 border-b border-white/[0.08]">
+      {/* Section 1: Enquiry with Direct Contact Links */}
+      <section id="send-enquiry" className="py-12 sm:py-16 border-b border-[#777777]/25 scroll-mt-20">
         <div className="w-full px-5 sm:px-10 lg:px-14">
-          <div className="rounded-2xl border border-white/[0.1] p-5 sm:p-10">
-                    <div className="mb-7 space-y-1">
-                      <span className="text-xs font-mono text-[#FFFFFF] block">
-                        Send enquiry
+          <div className="mb-7 space-y-1.5">
+            <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+              01 · Enquiry
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
+              Direct Contact &amp; Enquiry
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
+            {/* Contact Links Column */}
+            <aside className="lg:col-span-5 rounded-2xl bg-[#080808] border border-[#777777]/30 p-6 sm:p-8 space-y-6">
+              <div className="space-y-1.5">
+                <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+                  Contact Links
+                </span>
+                <h3 className="text-lg font-medium text-[#FFFFFF]">
+                  Reach ShivamWebDesigns directly
+                </h3>
+                <p className="text-xs sm:text-sm text-[#777777] leading-relaxed">
+                  Prefer a direct message? Use any contact link below or submit the enquiry form.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <a
+                  href={siteConfig.social.email}
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#080808] border border-[#777777]/30 hover:border-[#FFFFFF] transition-colors group"
+                >
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-mono text-[#777777] block">Email</span>
+                    <span className="text-sm text-[#FFFFFF] font-medium truncate block">
+                      {siteConfig.contact.email}
+                    </span>
+                  </div>
+                  <ArrowRightSymbol className="w-4 h-4 text-[#777777] group-hover:text-[#FFFFFF] flex-shrink-0 transition-colors" />
+                </a>
+
+                <a
+                  href={siteConfig.contact.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[#080808] border border-[#777777]/30 hover:border-[#FFFFFF] transition-colors group"
+                >
+                  <div className="min-w-0">
+                    <span className="text-[11px] font-mono text-[#777777] block">WhatsApp &amp; Phone</span>
+                    <span className="text-sm text-[#FFFFFF] font-medium block">
+                      {siteConfig.contact.phone}
+                    </span>
+                  </div>
+                  <ArrowRightSymbol className="w-4 h-4 text-[#777777] group-hover:text-[#FFFFFF] flex-shrink-0 transition-colors" />
+                </a>
+
+                <div className="p-3.5 rounded-xl bg-[#080808] border border-[#777777]/25">
+                  <span className="text-[11px] font-mono text-[#777777] block">Location</span>
+                  <span className="text-sm text-[#FFFFFF] block">
+                    {siteConfig.contact.location}
+                  </span>
+                </div>
+              </div>
+
+              <div className="pt-4 border-t border-[#777777]/25 space-y-2.5">
+                <span className="text-[11px] font-mono text-[#777777] uppercase tracking-wider block">
+                  Profiles &amp; Links
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  <a
+                    href={siteConfig.social.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#777777]/35 text-xs text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors"
+                  >
+                    LinkedIn
+                  </a>
+                  <a
+                    href={siteConfig.social.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#777777]/35 text-xs text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors"
+                  >
+                    Instagram
+                  </a>
+                  <a
+                    href={siteConfig.social.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#777777]/35 text-xs text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors"
+                  >
+                    GitHub
+                  </a>
+                  <Link
+                    href="/businesscard"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#777777]/35 text-xs text-[#FFFFFF] hover:border-[#FFFFFF] transition-colors"
+                  >
+                    3D Business Card
+                  </Link>
+                </div>
+              </div>
+            </aside>
+
+            {/* Enquiry Form Column */}
+            <div className="lg:col-span-7 rounded-2xl bg-[#080808] border border-[#777777]/30 p-6 sm:p-8">
+                    <div className="mb-6 space-y-1">
+                      <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+                        Send Enquiry
                       </span>
-                      <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
-                        General Contact &amp; Inquiries
-                      </h2>
+                      <h3 className="text-xl font-medium text-[#FFFFFF] tracking-tight">
+                        Project or General Inquiry
+                      </h3>
                     </div>
 
                     {contactStatus === 'success' ? (
@@ -365,24 +488,34 @@ export function ContactReviewHub({
                         </button>
                       </form>
                     )}
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Part 2: Separate Write a Review Section */}
+      {/* Section 2: Reviews (Review Form + Review Messages) */}
       {!hideReviewTab && (
-        <section id="write-review" className="py-12 sm:py-16 border-b border-white/[0.08]">
+        <section id="reviews" className="pt-12 sm:pt-16 border-b border-[#777777]/25 scroll-mt-20">
           <div className="w-full px-5 sm:px-10 lg:px-14">
-            <div className="rounded-2xl border border-white/[0.1] p-5 sm:p-10">
+            <div className="mb-7 space-y-1.5">
+              <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
+                02 · Reviews
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
+                Write a Review &amp; Client Messages
+              </h2>
+            </div>
+
+            <div id="write-review" className="rounded-2xl bg-[#080808] border border-[#777777]/30 p-5 sm:p-10 scroll-mt-24">
                     <div className="mb-6 space-y-1 text-center">
-                      <span className="text-xs font-mono text-[#FFFFFF] block">
+                      <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
                         Write a review
                       </span>
-                      <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
+                      <h3 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
                         Share your experience
-                      </h2>
-                      <p className="text-xs sm:text-sm text-[#D0D0D0]">
-                        Publishes live and unlocks a{' '}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#777777]">
+                        Publishes live below and unlocks a{' '}
                         <span className="text-[#FFFFFF] font-medium">10% discount</span> in your cart.
                       </p>
                     </div>
@@ -553,10 +686,10 @@ export function ContactReviewHub({
                     )}
             </div>
           </div>
+
+          {showReviewsWall && <LiveReviewsSection />}
         </section>
       )}
-
-      {showReviewsWall && <LiveReviewsSection />}
     </div>
   );
 }
