@@ -1,14 +1,12 @@
 'use client';
 
 import React, { useState } from 'react';
-import { ArrowRightSymbol } from '@/components/ui/StudioSymbols';
 
 interface StrategyStage {
   step: string;
   title: string;
   subtitle: string;
   description: string;
-  deliverables: string[];
 }
 
 const STRATEGY_STAGES: StrategyStage[] = [
@@ -18,7 +16,6 @@ const STRATEGY_STAGES: StrategyStage[] = [
     subtitle: 'Positioning & scope architecture',
     description:
       'Before writing a single line of code, we map your business objectives, audience expectations, content hierarchy, and conversion goals so every decision has a clear purpose.',
-    deliverables: ['Scope & architecture plan', 'Content hierarchy', 'Technical & SEO baseline'],
   },
   {
     step: '02',
@@ -26,7 +23,6 @@ const STRATEGY_STAGES: StrategyStage[] = [
     subtitle: 'Visual restraint & interaction',
     description:
       'We compose clean, disciplined interfaces with deliberate typography, balanced spacing, and purposeful motion that communicate credibility within seconds.',
-    deliverables: ['Responsive layout system', 'Interactive prototypes', 'Accessible contrast & type'],
   },
   {
     step: '03',
@@ -34,7 +30,6 @@ const STRATEGY_STAGES: StrategyStage[] = [
     subtitle: 'Precision frontend engineering',
     description:
       'Every component is hand-built in lean, semantic code tuned for sub-second load speeds, mobile touch ergonomics, and smooth 60fps responsiveness.',
-    deliverables: ['Sub-second frontend build', 'Mobile & tablet tuning', 'Clean semantic markup'],
   },
   {
     step: '04',
@@ -42,21 +37,12 @@ const STRATEGY_STAGES: StrategyStage[] = [
     subtitle: 'Deployment & full handover',
     description:
       'We deploy with your custom domain, SSL, XML sitemap, and search console indexing, then transfer 100% of the source code and credentials directly to you.',
-    deliverables: ['Domain, SSL & indexing', 'Post-launch support', '100% source ownership'],
   },
 ];
 
 export const WorkingProcess: React.FC = () => {
   const [activeIndex, setActiveIndex] = useState(0);
   const active = STRATEGY_STAGES[activeIndex];
-
-  const handlePrev = () => {
-    setActiveIndex((prev) => (prev === 0 ? STRATEGY_STAGES.length - 1 : prev - 1));
-  };
-
-  const handleNext = () => {
-    setActiveIndex((prev) => (prev === STRATEGY_STAGES.length - 1 ? 0 : prev + 1));
-  };
 
   return (
     <section
@@ -110,62 +96,14 @@ export const WorkingProcess: React.FC = () => {
           </div>
 
           {/* Active Stage Detail */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#0B0B0D]/85 backdrop-blur-xl border border-white/[0.1] hover:border-[#D4AF37]/30 p-6 sm:p-10 flex flex-col justify-between space-y-6 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">
-                  Stage {active.step}: {active.subtitle}
-                </span>
-                <span className="text-xs font-mono text-[#D4AF37]">
-                  Step {active.step} / 04
-                </span>
-              </div>
+          <div className="lg:col-span-7 rounded-2xl bg-[#0B0B0D]/85 backdrop-blur-xl border border-white/[0.1] hover:border-[#D4AF37]/30 p-6 sm:p-10 flex flex-col justify-center space-y-4 shadow-[0_24px_60px_rgba(0,0,0,0.45)] transition-colors">
+            <h3 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+              {active.title}
+            </h3>
 
-              <h3 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
-                {active.title}
-              </h3>
-
-              <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
-                {active.description}
-              </p>
-            </div>
-
-            <div className="space-y-5 pt-4 border-t border-white/10">
-              <div>
-                <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777] mb-3">
-                  Key Outcomes
-                </p>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                  {active.deliverables.map((item) => (
-                    <div
-                      key={item}
-                      className="px-3 py-2.5 rounded-lg bg-[#080808] border border-white/10 text-xs text-[#D0D0D0]"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Working Step Controls */}
-              <div className="flex items-center justify-between pt-2">
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  className="min-h-[40px] px-4 rounded-xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 text-xs font-medium text-white transition-colors"
-                >
-                  &larr; Previous
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  className="min-h-[40px] px-4 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-medium inline-flex items-center gap-1.5 transition-colors"
-                >
-                  <span>Next Step</span>
-                  <ArrowRightSymbol className="w-3.5 h-3.5" />
-                </button>
-              </div>
-            </div>
+            <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+              {active.description}
+            </p>
           </div>
         </div>
       </div>
