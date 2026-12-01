@@ -26,7 +26,7 @@ export function Footer() {
   ];
 
   return (
-    <footer className="relative z-10 bg-[#080808] border-t border-white/10 text-[#D0D0D0]">
+    <footer className="relative z-10 bg-transparent backdrop-blur-sm border-t border-white/15 text-[#D0D0D0]">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-14 sm:pt-16 pb-28 md:pb-12">
         <div className="grid grid-cols-2 md:grid-cols-12 gap-8 md:gap-10">
           {/* Brand Column */}

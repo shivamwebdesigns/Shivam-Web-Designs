@@ -55,14 +55,14 @@ function getSharedStage() {
     sharedScene.add(rim);
 
     sharedPrimaryMat = new THREE.MeshStandardMaterial({
-      color: 0xf4f4f4,
+      color: 0xf2ead9,
       roughness: 0.22,
-      metalness: 0.22,
+      metalness: 0.16,
     });
     sharedAccentMat = new THREE.MeshStandardMaterial({
-      color: 0xd0d0d0,
-      roughness: 0.25,
-      metalness: 0.78,
+      color: 0xd4af37,
+      roughness: 0.26,
+      metalness: 0.82,
     });
   }
   return {

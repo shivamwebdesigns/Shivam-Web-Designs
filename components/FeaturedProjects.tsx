@@ -34,7 +34,7 @@ export function FeaturedProjects() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Live Existing Studio Product: 3D Business Card */}
-          <article className="lg:col-span-7 rounded-2xl bg-[#111111]/90 border border-white/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <article className="lg:col-span-7 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#D0D0D0]">
@@ -68,7 +68,7 @@ export function FeaturedProjects() {
           </article>
 
           {/* Intentional Coming Soon Frame */}
-          <article className="lg:col-span-5 rounded-2xl bg-[#080808]/90 border border-white/10 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+          <article className="lg:col-span-5 rounded-2xl bg-black/40 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777]">

@@ -234,27 +234,27 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
     scene.add(frontFill);
 
     const blackMarbleMat = new THREE.MeshStandardMaterial({
-      color: 0x111111,
-      roughness: 0.16,
-      metalness: 0.42,
+      color: 0x241b16,
+      roughness: 0.24,
+      metalness: 0.28,
     });
 
     const matteBlackMat = new THREE.MeshStandardMaterial({
-      color: 0x1a1a1a,
-      roughness: 0.55,
-      metalness: 0.15,
+      color: 0x3b2a20,
+      roughness: 0.45,
+      metalness: 0.14,
     });
 
     const frostedWhiteMat = new THREE.MeshStandardMaterial({
-      color: 0xf4f4f4,
+      color: 0xf2ead9,
       roughness: 0.22,
-      metalness: 0.2,
+      metalness: 0.14,
     });
 
     const brushedSilverMat = new THREE.MeshStandardMaterial({
-      color: 0xd0d0d0,
-      roughness: 0.24,
-      metalness: 0.78,
+      color: 0xd4af37,
+      roughness: 0.28,
+      metalness: 0.82,
     });
 
     // Chessboard Group
@@ -271,10 +271,20 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
       }
     }
 
-    const frameGeo = new THREE.BoxGeometry(8 * squareSize + 0.38, 0.18, 8 * squareSize + 0.38);
+    const frameGeo = new THREE.BoxGeometry(8 * squareSize + 0.42, 0.18, 8 * squareSize + 0.42);
     const frameMesh = new THREE.Mesh(frameGeo, blackMarbleMat);
     frameMesh.position.y = -0.14;
     boardGroup.add(frameMesh);
+
+    const trimGeo = new THREE.EdgesGeometry(
+      new THREE.BoxGeometry(8 * squareSize + 0.44, 0.19, 8 * squareSize + 0.44)
+    );
+    const trimLine = new THREE.LineSegments(
+      trimGeo,
+      new THREE.LineBasicMaterial({ color: 0xc5a059 })
+    );
+    trimLine.position.y = -0.14;
+    boardGroup.add(trimLine);
 
     scene.add(boardGroup);
 

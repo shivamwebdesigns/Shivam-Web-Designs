@@ -99,7 +99,7 @@ export const WorkingProcess: React.FC = () => {
           </div>
 
           {/* Active Stage Detail */}
-          <div className="lg:col-span-7 rounded-2xl bg-[#111111]/90 border border-white/10 p-6 sm:p-10 flex flex-col justify-between space-y-6">
+          <div className="lg:col-span-7 rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 p-6 sm:p-10 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">

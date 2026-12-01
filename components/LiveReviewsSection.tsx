@@ -192,7 +192,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
             {visibleReviews.map((review) => (
               <article
                 key={review.id}
-                className="rounded-2xl bg-[#111111]/90 border border-white/10 hover:border-white/25 p-6 flex flex-col justify-between space-y-5 transition-colors"
+                className="rounded-2xl bg-black/45 backdrop-blur-md border border-white/15 hover:border-white/30 p-6 flex flex-col justify-between space-y-5 transition-colors"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between gap-2">

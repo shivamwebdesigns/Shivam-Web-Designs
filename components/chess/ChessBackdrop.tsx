@@ -40,14 +40,14 @@ export function ChessBackdrop() {
   return (
     <div
       aria-hidden="true"
-      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden opacity-75 sm:opacity-80"
+      className="pointer-events-none fixed inset-0 z-[1] overflow-hidden opacity-95"
     >
       <ChessScene3D scrollProgressRef={scrollProgressRef} />
       <div
         className="absolute inset-0"
         style={{
           background:
-            'radial-gradient(circle at 50% 45%, rgba(0,0,0,0.10) 0%, rgba(0,0,0,0.52) 70%, rgba(0,0,0,0.82) 100%)',
+            'radial-gradient(circle at 50% 45%, rgba(0,0,0,0.0) 0%, rgba(0,0,0,0.22) 75%, rgba(0,0,0,0.48) 100%)',
         }}
       />
     </div>

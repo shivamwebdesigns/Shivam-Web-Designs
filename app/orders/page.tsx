@@ -291,7 +291,7 @@ export default function OrdersPage() {
         <div className="max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Active Selection & Checkout */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-2xl bg-[#111111] border border-white/10 p-6 sm:p-8 space-y-6">
+            <div className="rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-6 sm:p-8 space-y-6">
               <div className="flex items-center justify-between border-b border-white/10 pb-4">
                 <div className="flex items-center gap-2.5">
                   <OrdersBagSymbol className="w-5 h-5 text-white" />
@@ -301,8 +301,36 @@ export default function OrdersPage() {
                   href="/packages"
                   className="text-xs font-mono text-[#D0D0D0] hover:text-white transition-colors"
                 >
-                  Browse Packages &rarr;
+                  Full Packages &rarr;
                 </Link>
+              </div>
+
+              {/* Quick Package Selector */}
+              <div className="space-y-2">
+                <span className="block text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777]">
+                  Select or Switch Package
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  {PACKAGES.map((pkg) => {
+                    const active = selectedPkg === pkg.id;
+                    return (
+                      <button
+                        key={pkg.id}
+                        type="button"
+                        onClick={() => persistCart(active ? null : pkg.id, addons)}
+                        aria-pressed={active}
+                        className={`min-h-[44px] px-3 py-2 rounded-xl border text-left transition-colors flex items-center justify-between gap-2 ${
+                          active
+                            ? 'bg-white text-black border-white'
+                            : 'bg-black/40 text-[#D0D0D0] border-white/15 hover:border-white/35 hover:text-white'
+                        }`}
+                      >
+                        <span className="text-xs font-medium">{pkg.name}</span>
+                        <span className="text-xs font-mono tabular-nums">{fmt(pkg.price)}</span>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               {calc.itemCount === 0 ? (
@@ -498,6 +526,22 @@ export default function OrdersPage() {
                   >
                     {submitting ? 'Dispatching Order...' : 'Submit Order Request'}
                   </button>
+                  <a
+                    href={`https://wa.me/917861965480?s=p&text=${encodeURIComponent(
+                      `Hi Shivam, I would like to place an order:\n${
+                        calc.pkgItem ? `Package: ${calc.pkgItem.name} (${fmt(calc.pkgItem.price)})` : 'Add-ons Only'
+                      }\nFinal Total: ${fmt(calc.finalOneTime)}${
+                        appliedCoupons.length > 0
+                          ? ` (${appliedCoupons.map((c) => c.code).join(' + ')})`
+                          : ''
+                      }`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full min-h-[44px] rounded-xl bg-black/50 hover:bg-[#1C1C1C] border border-white/20 text-white text-sm font-medium inline-flex items-center justify-center transition-colors"
+                  >
+                    Send Order on WhatsApp &rarr;
+                  </a>
                   <p className="text-[11px] text-[#777777] text-center">
                     By submitting, you consent to our{' '}
                     <Link href="/privacy" className="underline text-[#D0D0D0] hover:text-white">
@@ -515,7 +559,7 @@ export default function OrdersPage() {
           </div>
 
           {/* Persisted Customer Order History (Real Only — Never Sample Data) */}
-          <div className="lg:col-span-5 rounded-2xl border border-white/10 p-6 sm:p-8 space-y-5">
+          <div className="lg:col-span-5 rounded-2xl bg-black/55 backdrop-blur-md border border-white/15 p-6 sm:p-8 space-y-5">
             <h2 className="text-lg font-medium text-white border-b border-white/10 pb-4">
               Submitted Orders
             </h2>

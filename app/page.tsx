@@ -1,6 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { ChessBackdrop } from '@/components/chess/ChessBackdrop';
 import { Hero } from '@/components/Hero';
 import { WorkingProcess } from '@/components/WorkingProcess';
 import { FeaturedProjects } from '@/components/FeaturedProjects';
@@ -43,7 +42,6 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <div className="relative flex flex-col">
-      <ChessBackdrop />
       <div className="relative z-10 flex flex-col">
         <Hero />
         <WorkingProcess />

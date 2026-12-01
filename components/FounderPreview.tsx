@@ -51,7 +51,7 @@ export function FounderPreview() {
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-              <div className="p-4 rounded-xl bg-[#111111] border border-white/10 space-y-1.5">
+              <div className="p-4 rounded-xl bg-black/45 backdrop-blur-md border border-white/15 space-y-1.5">
                 <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777]">
                   Mission
                 </p>
@@ -59,7 +59,7 @@ export function FounderPreview() {
                   Engineer sub-second, custom websites that establish immediate authority and convert visitors into clients.
                 </p>
               </div>
-              <div className="p-4 rounded-xl bg-[#111111] border border-white/10 space-y-1.5">
+              <div className="p-4 rounded-xl bg-black/45 backdrop-blur-md border border-white/15 space-y-1.5">
                 <p className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777]">
                   Vision
                 </p>
