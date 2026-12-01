@@ -41,7 +41,7 @@ export const WorkingProcess: React.FC = () => {
   return (
     <section
       id="strategy"
-      className="relative py-14 sm:py-16 border-t border-white/[0.08] scroll-mt-20"
+      className="relative py-16 sm:py-22 border-t border-white/[0.08] scroll-mt-20"
     >
       <div className="max-w-4xl mx-auto px-6 sm:px-10">
         <div className="mb-8 space-y-2">

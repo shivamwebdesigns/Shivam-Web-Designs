@@ -108,7 +108,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
     <section
       id="packages"
       className={`relative text-white ${
-        isPage ? 'pt-24 pb-14 sm:pt-28 sm:pb-16' : 'py-14 sm:py-16 border-t border-white/[0.08]'
+        isPage ? 'pt-28 pb-16 sm:pt-32 sm:pb-20' : 'py-16 sm:py-20 border-t border-white/[0.08]'
       }`}
     >
       <div className="max-w-6xl mx-auto px-6 sm:px-10">

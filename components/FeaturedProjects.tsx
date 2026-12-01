@@ -6,7 +6,7 @@ export function FeaturedProjects() {
   return (
     <section
       id="projects-preview"
-      className="relative py-14 sm:py-16 border-t border-white/[0.08]"
+      className="relative py-16 sm:py-20 border-t border-white/[0.08]"
     >
       <div className="max-w-6xl mx-auto px-6 sm:px-10 flex flex-col md:flex-row md:items-end justify-between gap-8">
         <div className="max-w-2xl space-y-3">
