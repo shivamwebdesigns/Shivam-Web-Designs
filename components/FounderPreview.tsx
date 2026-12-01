@@ -8,7 +8,7 @@ export function FounderPreview() {
   return (
     <section
       id="founder-about"
-      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#080808]/85 backdrop-blur-sm"
+      className="relative py-20 sm:py-28 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
@@ -19,7 +19,7 @@ export function FounderPreview() {
                 src={founderData.image}
                 alt={founderData.name}
                 fill
-                className="object-cover grayscale contrast-110"
+                className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 33vw"
               />
               <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-black/90 to-transparent" />

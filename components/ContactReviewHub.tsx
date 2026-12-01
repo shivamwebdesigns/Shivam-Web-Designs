@@ -192,9 +192,9 @@ export function ContactReviewHub({
   };
 
   return (
-    <div className="flex flex-col bg-[#000000]">
+    <div className="flex flex-col">
       {/* Header */}
-      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/[0.08] bg-[#080808]">
+      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="max-w-2xl space-y-3">
             <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
@@ -208,7 +208,7 @@ export function ContactReviewHub({
       </section>
 
       {/* Minimal 2-Column Interactive Grid */}
-      <section className="py-12 sm:py-20 border-b border-white/[0.08] bg-[#000000]">
+      <section className="py-12 sm:py-20 border-b border-white/[0.08]">
         <div className="max-w-7xl mx-auto px-4 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
             {/* Direct Contact Channels Column */}
@@ -225,7 +225,7 @@ export function ContactReviewHub({
               <div className="space-y-3.5">
                 <a
                   href={`mailto:${siteConfig.contact.email}`}
-                  className="flex items-start gap-4 p-5 rounded-2xl bg-[#080808] border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#111111] transition-colors group"
+                  className="flex items-start gap-4 p-5 rounded-2xl border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#111111] transition-colors group"
                 >
                   <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#FFFFFF] flex-shrink-0">
                     <SendPlaneSymbol className="w-4 h-4 text-[#FFFFFF]" />
@@ -245,7 +245,7 @@ export function ContactReviewHub({
                     href={siteConfig.social.whatsapp}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start gap-4 p-5 rounded-2xl bg-[#080808] border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#111111] transition-colors group"
+                    className="flex items-start gap-4 p-5 rounded-2xl border border-white/[0.08] hover:border-white/[0.16] hover:bg-[#111111] transition-colors group"
                   >
                     <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#FFFFFF] flex-shrink-0">
                       <ChatBubbleSymbol className="w-4 h-4" />
@@ -261,7 +261,7 @@ export function ContactReviewHub({
                   </a>
                 )}
 
-                <div className="flex items-start gap-4 p-5 rounded-2xl bg-[#080808] border border-white/[0.08]">
+                <div className="flex items-start gap-4 p-5 rounded-2xl border border-white/[0.08]">
                   <div className="w-10 h-10 rounded-xl bg-[#111111] border border-white/[0.08] flex items-center justify-center text-[#D0D0D0] flex-shrink-0">
                     <GlobeGridSymbol className="w-4 h-4" />
                   </div>
@@ -279,13 +279,13 @@ export function ContactReviewHub({
 
             {/* Minimal Unified Inquiry & Review Form Panel */}
             <div className="lg:col-span-7">
-              <div className="rounded-2xl border border-white/[0.08] bg-[#080808] p-4 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <div className="rounded-2xl border border-white/[0.08] p-4 sm:p-10 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                 {/* Clean Switcher when both Contact & Review are enabled */}
                 {!hideReviewTab && (
                   <div
                     role="tablist"
                     aria-label="Contact or review mode"
-                    className="grid grid-cols-2 gap-1.5 p-1 rounded-xl bg-[#000000] border border-white/[0.08] mb-8"
+                    className="grid grid-cols-2 gap-1.5 p-1 rounded-xl border border-white/[0.08] mb-8"
                   >
                     <button
                       type="button"
@@ -331,7 +331,7 @@ export function ContactReviewHub({
                     </div>
 
                     {contactStatus === 'success' ? (
-                      <div className="p-8 rounded-2xl bg-[#000000] border border-white/[0.08] text-center space-y-4">
+                      <div className="p-8 rounded-2xl border border-white/[0.08] text-center space-y-4">
                         <div className="w-12 h-12 rounded-full bg-[#142921] border border-[#FFFFFF]/40 text-[#FFFFFF] flex items-center justify-center mx-auto">
                           <CheckSealSymbol className="w-6 h-6" />
                         </div>

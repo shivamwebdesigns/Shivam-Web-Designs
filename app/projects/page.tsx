@@ -50,9 +50,9 @@ export default function ProjectsPage() {
   ];
 
   return (
-    <div className="flex flex-col bg-[#000000]">
+    <div className="flex flex-col">
       {/* Header */}
-      <section className="pt-28 pb-14 sm:pt-36 sm:pb-18 border-b border-white/10 bg-[#080808]">
+      <section className="pt-28 pb-14 sm:pt-36 sm:pb-18 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-4">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
             Portfolio &amp; Studio Work
@@ -104,7 +104,7 @@ export default function ProjectsPage() {
           </article>
 
           {/* Honest Coming Soon State */}
-          <article className="lg:col-span-5 rounded-2xl bg-[#080808] border border-white/10 p-6 sm:p-10 flex flex-col justify-between space-y-8">
+          <article className="lg:col-span-5 rounded-2xl border border-white/10 p-6 sm:p-10 flex flex-col justify-between space-y-8">
             <div className="space-y-4">
               <span className="inline-block px-2.5 py-1 rounded-md bg-[#1C1C1C] text-[#D0D0D0] text-[11px] font-mono">
                 Projects Coming Soon
@@ -139,7 +139,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* Standards */}
-      <section className="py-16 sm:py-24 bg-[#080808]">
+      <section className="py-16 sm:py-24">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
           <div className="max-w-2xl space-y-2">
             <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">

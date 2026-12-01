@@ -66,7 +66,7 @@ export function StudioManifesto() {
     <section
       ref={sectionRef}
       id="philosophy"
-      className="py-20 sm:py-28 w-full border-t border-white/10 bg-[#080808]/75 backdrop-blur-sm"
+      className="py-20 sm:py-28 w-full border-t border-white/10"
     >
       <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
         <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">

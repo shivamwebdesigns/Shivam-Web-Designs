@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ReviewsPage() {
   return (
-    <div className="flex flex-col bg-[#000000] pt-16 sm:pt-20">
+    <div className="flex flex-col pt-16 sm:pt-20">
       <LiveReviewsSection limit={0} />
     </div>
   );

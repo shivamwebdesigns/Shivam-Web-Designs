@@ -11,10 +11,6 @@ export function Hero() {
       className="relative pt-32 pb-20 sm:pt-44 sm:pb-28 lg:pt-48 lg:pb-32 overflow-hidden"
     >
       <div className="max-w-5xl mx-auto px-6 sm:px-8 relative z-10 text-center space-y-8">
-        <p className="text-xs font-mono uppercase tracking-[0.22em] text-[#777777]">
-          Opening Move &middot; {siteConfig.name}
-        </p>
-
         <h1 className="text-4xl sm:text-6xl lg:text-[72px] font-medium tracking-[-0.035em] text-white leading-[1.04] text-balance animate-slide-up">
           {siteConfig.headline}
         </h1>

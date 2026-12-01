@@ -106,7 +106,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
   return (
     <section
       id="packages"
-      className={`relative bg-[#000000]/85 backdrop-blur-sm text-white ${
+      className={`relative text-white ${
         isPage ? 'pt-28 pb-20 sm:pt-36 sm:pb-24' : 'py-20 sm:py-28 border-t border-white/10'
       }`}
     >

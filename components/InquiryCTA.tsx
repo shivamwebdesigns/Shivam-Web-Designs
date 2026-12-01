@@ -7,7 +7,7 @@ export const InquiryCTA: React.FC = () => {
   return (
     <section
       id="final-move"
-      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#000000]/85 backdrop-blur-sm scroll-mt-24"
+      className="relative py-20 sm:py-28 border-t border-white/10 scroll-mt-24"
     >
       <div className="max-w-4xl mx-auto px-6 sm:px-8 text-center space-y-6">
         <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">

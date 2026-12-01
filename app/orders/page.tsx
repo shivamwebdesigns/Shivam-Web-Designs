@@ -275,8 +275,8 @@ export default function OrdersPage() {
   };
 
   return (
-    <div className="flex flex-col bg-[#000000] min-h-screen">
-      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/10 bg-[#080808]">
+    <div className="flex flex-col min-h-screen">
+      <section className="pt-28 pb-12 sm:pt-36 sm:pb-16 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-3">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
             Order &amp; Checkout
@@ -324,7 +324,7 @@ export default function OrdersPage() {
               ) : (
                 <div className="space-y-4">
                   {calc.pkgItem && (
-                    <div className="p-4 rounded-xl bg-[#080808] border border-white/10 flex items-center justify-between gap-4">
+                    <div className="p-4 rounded-xl border border-white/10 flex items-center justify-between gap-4">
                       <div>
                         <p className="text-sm font-medium text-white">
                           {calc.pkgItem.name} Package
@@ -350,7 +350,7 @@ export default function OrdersPage() {
                   {calc.activeAddons.map(({ item, qty }) => (
                     <div
                       key={item.id}
-                      className="p-4 rounded-xl bg-[#080808] border border-white/10 flex items-center justify-between gap-4"
+                      className="p-4 rounded-xl border border-white/10 flex items-center justify-between gap-4"
                     >
                       <div>
                         <p className="text-sm font-medium text-white">{item.name}</p>
@@ -405,7 +405,7 @@ export default function OrdersPage() {
                     value={couponInput}
                     onChange={(e) => setCouponInput(e.target.value)}
                     placeholder="Enter code (e.g. WELCOME20)"
-                    className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-[#080808] border border-white/15 text-base sm:text-sm text-white uppercase font-mono focus:outline-none focus:border-white/50"
+                    className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white uppercase font-mono focus:outline-none focus:border-white/50"
                   />
                   <button
                     type="submit"
@@ -475,7 +475,7 @@ export default function OrdersPage() {
                       placeholder="Full Name *"
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
-                      className="min-h-[44px] px-3.5 rounded-xl bg-[#080808] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
+                      className="min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                     />
                     <input
                       type="email"
@@ -483,7 +483,7 @@ export default function OrdersPage() {
                       placeholder="Email Address *"
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
-                      className="min-h-[44px] px-3.5 rounded-xl bg-[#080808] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
+                      className="min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                     />
                     <input
                       type="tel"
@@ -491,7 +491,7 @@ export default function OrdersPage() {
                       placeholder="Phone / WhatsApp *"
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
-                      className="min-h-[44px] px-3.5 rounded-xl bg-[#080808] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
+                      className="min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
                     />
                   </div>
                   <button
@@ -518,7 +518,7 @@ export default function OrdersPage() {
           </div>
 
           {/* Persisted Customer Order History (Real Only — Never Sample Data) */}
-          <div className="lg:col-span-5 rounded-2xl bg-[#080808] border border-white/10 p-6 sm:p-8 space-y-5">
+          <div className="lg:col-span-5 rounded-2xl border border-white/10 p-6 sm:p-8 space-y-5">
             <h2 className="text-lg font-medium text-white border-b border-white/10 pb-4">
               Submitted Orders
             </h2>

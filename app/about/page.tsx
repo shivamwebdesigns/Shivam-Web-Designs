@@ -32,9 +32,9 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="flex flex-col bg-[#000000]">
+    <div className="flex flex-col">
       {/* Agency Journey Header */}
-      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10 bg-[#080808]">
+      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-5">
           <p className="text-xs font-mono uppercase tracking-[0.2em] text-[#777777]">
             About ShivamWebDesigns
@@ -94,7 +94,7 @@ export default function AboutPage() {
       </section>
 
       {/* Design Philosophy & Guiding Principles */}
-      <section className="py-16 sm:py-24 border-b border-white/10 bg-[#080808]">
+      <section className="py-16 sm:py-24 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-12">
           <div className="max-w-3xl space-y-3">
             <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">
@@ -131,7 +131,7 @@ export default function AboutPage() {
             {reasons.map((r) => (
               <div
                 key={r.title}
-                className="p-6 rounded-2xl bg-[#080808] border border-white/10 space-y-2.5"
+                className="p-6 rounded-2xl border border-white/10 space-y-2.5"
               >
                 <h3 className="text-base font-medium text-white">{r.title}</h3>
                 <p className="text-xs sm:text-sm text-[#777777] leading-relaxed">{r.desc}</p>

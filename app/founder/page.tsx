@@ -23,9 +23,9 @@ export const metadata: Metadata = {
 
 export default function FounderPage() {
   return (
-    <div className="flex flex-col bg-[#000000]">
+    <div className="flex flex-col">
       {/* Founder Hero */}
-      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10 bg-[#080808]">
+      <section className="pt-28 pb-16 sm:pt-36 sm:pb-24 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
             <div className="lg:col-span-5 max-w-sm mx-auto lg:max-w-none w-full">
@@ -35,7 +35,7 @@ export default function FounderPage() {
                     src={founderData.image}
                     alt={founderData.name}
                     fill
-                    className="object-cover grayscale contrast-110"
+                    className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 40vw"
                     priority
                   />
@@ -154,7 +154,7 @@ export default function FounderPage() {
       </section>
 
       {/* Capabilities */}
-      <section className="py-16 sm:py-24 border-b border-white/10 bg-[#080808]">
+      <section className="py-16 sm:py-24 border-b border-white/10">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 space-y-10">
           <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
             Skills &amp; Expertise

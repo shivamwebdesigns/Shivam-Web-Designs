@@ -129,7 +129,7 @@ export function LiveReviewsSection({ limit = 6 }: LiveReviewsSectionProps) {
   return (
     <section
       id="reviews"
-      className="relative py-20 sm:py-28 border-t border-white/10 bg-[#000000]/85 backdrop-blur-sm"
+      className="relative py-20 sm:py-28 border-t border-white/10"
     >
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
