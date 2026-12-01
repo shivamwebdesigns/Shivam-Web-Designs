@@ -16,16 +16,13 @@ export function ChessBackdrop() {
 
   useEffect(() => {
     const updateScroll = () => {
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      if (docHeight <= 0) {
-        scrollProgressRef.current = 0;
-        return;
-      }
-      scrollProgressRef.current = Math.min(
-        Math.max(window.scrollY / docHeight, 0),
-        1
-      );
+      const footer = document.querySelector('footer');
+      const footerStart = footer
+        ? footer.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.85
+        : document.documentElement.scrollHeight - window.innerHeight;
+
+      const maxScroll = Math.max(footerStart, 1);
+      scrollProgressRef.current = Math.min(Math.max(window.scrollY / maxScroll, 0), 1);
     };
 
     updateScroll();

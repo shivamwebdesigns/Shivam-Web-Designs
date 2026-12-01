@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment
 export type ChessPieceType = 'king' | 'queen' | 'rook' | 'bishop' | 'knight' | 'pawn';
 
 function createMarbleTexture(baseHex: string, veinHex: string): THREE.CanvasTexture {
-  const size = 256;
+  const size = 512;
   const canvas = document.createElement('canvas');
   canvas.width = size;
   canvas.height = size;
@@ -17,16 +17,16 @@ function createMarbleTexture(baseHex: string, veinHex: string): THREE.CanvasText
     ctx.fillRect(0, 0, size, size);
 
     ctx.strokeStyle = veinHex;
-    for (let i = 0; i < 18; i++) {
-      ctx.lineWidth = 0.6 + (i % 3) * 0.7;
-      ctx.globalAlpha = 0.08 + (i % 4) * 0.04;
+    for (let i = 0; i < 28; i++) {
+      ctx.lineWidth = 0.7 + (i % 4) * 0.75;
+      ctx.globalAlpha = 0.06 + (i % 5) * 0.035;
       ctx.beginPath();
-      let x = (i * 37) % size;
+      let x = (i * 53) % size;
       let y = 0;
       ctx.moveTo(x, y);
-      for (let step = 1; step <= 8; step++) {
-        x += Math.sin(i + step * 0.9) * 18;
-        y = (step / 8) * size;
+      for (let step = 1; step <= 12; step++) {
+        x += Math.sin(i * 1.3 + step * 0.85) * 24;
+        y = (step / 12) * size;
         ctx.lineTo(x, y);
       }
       ctx.stroke();
@@ -37,6 +37,27 @@ function createMarbleTexture(baseHex: string, veinHex: string): THREE.CanvasText
   tex.wrapS = THREE.RepeatWrapping;
   tex.wrapT = THREE.RepeatWrapping;
   tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function createTurnedGrainBump(): THREE.CanvasTexture {
+  const size = 256;
+  const canvas = document.createElement('canvas');
+  canvas.width = size;
+  canvas.height = size;
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.fillStyle = '#808080';
+    ctx.fillRect(0, 0, size, size);
+    for (let y = 0; y < size; y += 2) {
+      const shade = 122 + Math.floor(Math.sin(y * 0.35) * 10);
+      ctx.fillStyle = `rgb(${shade},${shade},${shade})`;
+      ctx.fillRect(0, y, size, 1);
+    }
+  }
+  const tex = new THREE.CanvasTexture(canvas);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
   return tex;
 }
 
@@ -90,38 +111,58 @@ export function buildStauntonPiece(
     hBar.position.y = 1.85;
     group.add(hBar);
   } else if (type === 'queen') {
+    // Regal Redesigned Staunton Queen with flared 10-point coronet & domed finial
     const pts = [
       new THREE.Vector2(0.0, 0.0),
-      new THREE.Vector2(0.4, 0.0),
-      new THREE.Vector2(0.41, 0.05),
-      new THREE.Vector2(0.39, 0.11),
+      new THREE.Vector2(0.41, 0.0),
+      new THREE.Vector2(0.42, 0.05),
+      new THREE.Vector2(0.4, 0.11),
       new THREE.Vector2(0.32, 0.16),
-      new THREE.Vector2(0.34, 0.22),
-      new THREE.Vector2(0.25, 0.28),
-      new THREE.Vector2(0.2, 0.44),
-      new THREE.Vector2(0.15, 0.82),
-      new THREE.Vector2(0.13, 1.06),
-      new THREE.Vector2(0.26, 1.12),
+      new THREE.Vector2(0.35, 0.22),
+      new THREE.Vector2(0.25, 0.29),
+      new THREE.Vector2(0.19, 0.48),
+      new THREE.Vector2(0.14, 0.86),
+      new THREE.Vector2(0.125, 1.06),
+      new THREE.Vector2(0.27, 1.12),
       new THREE.Vector2(0.18, 1.18),
-      new THREE.Vector2(0.22, 1.22),
-      new THREE.Vector2(0.16, 1.27),
-      new THREE.Vector2(0.27, 1.48),
-      new THREE.Vector2(0.16, 1.52),
-      new THREE.Vector2(0.0, 1.54),
+      new THREE.Vector2(0.23, 1.23),
+      new THREE.Vector2(0.17, 1.28),
+      new THREE.Vector2(0.29, 1.46),
+      new THREE.Vector2(0.23, 1.49),
+      new THREE.Vector2(0.18, 1.54),
+      new THREE.Vector2(0.09, 1.58),
+      new THREE.Vector2(0.0, 1.59),
     ];
     const geo = new THREE.LatheGeometry(pts, segs);
     geo.computeVertexNormals();
     group.add(new THREE.Mesh(geo, material));
 
-    const orbGeo = new THREE.SphereGeometry(0.042, 16, 16);
-    for (let i = 0; i < 8; i++) {
-      const angle = (i / 8) * Math.PI * 2;
-      const point = new THREE.Mesh(orbGeo, accentMaterial);
-      point.position.set(Math.cos(angle) * 0.23, 1.53, Math.sin(angle) * 0.23);
-      group.add(point);
+    const crownPoints = 10;
+    const spikeGeo = new THREE.ConeGeometry(0.048, 0.14, 12);
+    const pearlGeo = new THREE.SphereGeometry(0.036, 14, 14);
+    for (let i = 0; i < crownPoints; i++) {
+      const angle = (i / crownPoints) * Math.PI * 2;
+      const rx = Math.cos(angle) * 0.255;
+      const rz = Math.sin(angle) * 0.255;
+
+      const spike = new THREE.Mesh(spikeGeo, material);
+      spike.position.set(rx, 1.51, rz);
+      spike.rotation.z = -Math.cos(angle) * 0.22;
+      spike.rotation.x = Math.sin(angle) * 0.22;
+      group.add(spike);
+
+      const pearl = new THREE.Mesh(pearlGeo, accentMaterial);
+      pearl.position.set(Math.cos(angle) * 0.27, 1.59, Math.sin(angle) * 0.27);
+      group.add(pearl);
     }
-    const topOrb = new THREE.Mesh(new THREE.SphereGeometry(0.08, 20, 20), accentMaterial);
-    topOrb.position.y = 1.61;
+
+    const innerRing = new THREE.Mesh(new THREE.TorusGeometry(0.21, 0.022, 12, 32), accentMaterial);
+    innerRing.rotation.x = Math.PI * 0.5;
+    innerRing.position.y = 1.47;
+    group.add(innerRing);
+
+    const topOrb = new THREE.Mesh(new THREE.SphereGeometry(0.082, 20, 20), accentMaterial);
+    topOrb.position.y = 1.66;
     group.add(topOrb);
   } else if (type === 'rook') {
     const pts = [
@@ -338,23 +379,28 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
     rimLight.position.set(-7, 6, -6);
     scene.add(rimLight);
 
-    // Real-life Monochrome Marble Textures
+    // Real-life Monochrome Marble & Turned Grain Textures
     const whiteMarbleTex = createMarbleTexture('#efefef', '#b0b0b0');
     const blackMarbleTex = createMarbleTexture('#121212', '#3a3a3a');
+    const pieceGrainBump = createTurnedGrainBump();
 
     const whiteSquareMat = new THREE.MeshPhysicalMaterial({
       map: whiteMarbleTex,
+      bumpMap: whiteMarbleTex,
+      bumpScale: 0.012,
       roughness: 0.14,
       metalness: 0.05,
-      clearcoat: 0.8,
+      clearcoat: 0.85,
       clearcoatRoughness: 0.12,
     });
 
     const blackSquareMat = new THREE.MeshPhysicalMaterial({
       map: blackMarbleTex,
+      bumpMap: blackMarbleTex,
+      bumpScale: 0.012,
       roughness: 0.16,
       metalness: 0.08,
-      clearcoat: 0.85,
+      clearcoat: 0.88,
       clearcoatRoughness: 0.14,
     });
 
@@ -367,6 +413,8 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
 
     const whitePieceMat = new THREE.MeshPhysicalMaterial({
       color: 0xf7f7f7,
+      bumpMap: pieceGrainBump,
+      bumpScale: 0.008,
       roughness: 0.14,
       metalness: 0.06,
       clearcoat: 0.9,
@@ -382,6 +430,8 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
 
     const blackPieceMat = new THREE.MeshPhysicalMaterial({
       color: 0x161616,
+      bumpMap: pieceGrainBump,
+      bumpScale: 0.008,
       roughness: 0.14,
       metalness: 0.22,
       clearcoat: 0.95,
@@ -564,8 +614,10 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
       camera.position.y = camY - pointer.y * 0.5;
       camera.lookAt(lookX, 0.5, lookZ);
 
-      if (!prefersReducedMotion) {
-        boardGroup.rotation.y = Math.sin(clockTime * 0.18) * 0.025;
+      if (!prefersReducedMotion && smoothScroll < 0.985) {
+        boardGroup.rotation.y = Math.sin(clockTime * 0.18) * 0.025 * (1 - smoothScroll);
+      } else if (smoothScroll >= 0.985) {
+        boardGroup.rotation.y *= 0.92;
       }
 
       renderer.render(scene, camera);
@@ -581,6 +633,7 @@ export function ChessScene3D({ scrollProgressRef, className = '' }: ChessScene3D
       pmrem.dispose();
       whiteMarbleTex.dispose();
       blackMarbleTex.dispose();
+      pieceGrainBump.dispose();
       renderer.dispose();
       tileGeo.dispose();
       frameGeo.dispose();
