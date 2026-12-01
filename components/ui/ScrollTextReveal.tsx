@@ -87,19 +87,21 @@ export function ScrollTextReveal({
         const filter = isRevealed ? 'blur(0px)' : 'blur(0.8px)';
 
         return (
-          <span
-            key={`${word}-${i}`}
-            className={`inline-block mr-[0.28em] transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] transform-gpu will-change-[transform,opacity,filter] ${
-              isRevealed ? 'text-white font-normal' : 'text-neutral-500 font-light'
-            } ${wordClassName}`}
-            style={{
-              opacity,
-              transform,
-              filter,
-            }}
-          >
-            {word}
-          </span>
+          <React.Fragment key={`${word}-${i}`}>
+            <span
+              className={`inline-block transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] transform-gpu will-change-[transform,opacity,filter] ${
+                isRevealed ? 'text-[#FFFFFF] font-normal' : 'text-[#777777] font-light'
+              } ${wordClassName}`}
+              style={{
+                opacity,
+                transform,
+                filter,
+              }}
+            >
+              {word}
+            </span>
+            {i < words.length - 1 ? ' ' : null}
+          </React.Fragment>
         );
       })}
     </Component>
