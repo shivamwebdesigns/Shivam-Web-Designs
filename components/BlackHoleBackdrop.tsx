@@ -72,10 +72,10 @@ const FRAGMENT_SHADER = `
   void main() {
     vec2 uv = (gl_FragCoord.xy - 0.5 * uResolution.xy) / min(uResolution.x, uResolution.y);
 
-    // 3D Camera setup with subtle continuous orbit, pointer tilt, and scroll elevation
-    float camElev = 0.21 + uPointer.y * 0.08 + uScroll * 0.12;
-    float camYaw = uPointer.x * 0.14 + sin(uTime * 0.08) * 0.06;
-    float camDist = 6.2;
+    // 3D Camera setup with scroll-driven 3D zoom, elevation, orbit & pointer tilt
+    float camElev = 0.18 + uPointer.y * 0.09 + uScroll * 0.24;
+    float camYaw = uPointer.x * 0.16 + sin(uTime * 0.08) * 0.06 + uScroll * 0.65;
+    float camDist = mix(6.5, 4.6, sin(uScroll * 3.14159));
 
     vec3 ro = vec3(
       camDist * sin(camYaw) * cos(camElev),

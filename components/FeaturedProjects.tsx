@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import { ArrowRightSymbol, CreditCard3DSymbol } from '@/components/ui/StudioSymbols';
+import { ArrowRightSymbol } from '@/components/ui/StudioSymbols';
 
 export function FeaturedProjects() {
   return (
@@ -15,7 +15,7 @@ export function FeaturedProjects() {
               Built for permanence and speed
             </h2>
             <p className="text-base text-[#D0D0D0] leading-relaxed">
-              We publish only verified, live work. Client case studies are released as NDAs clear.
+              We publish only verified, live client builds. Case studies are released as NDAs clear.
             </p>
           </div>
 
@@ -28,71 +28,29 @@ export function FeaturedProjects() {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Live Existing Studio Product: 3D Business Card */}
-          <article className="lg:col-span-7 rounded-2xl bg-[#0B0B0D]/85 backdrop-blur-xl border border-white/[0.12] hover:border-white/[0.24] p-6 sm:p-9 flex flex-col justify-between space-y-6 transition-colors shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#D0D0D0]">
-                  Live Studio Product
-                </span>
-                <span className="text-xs font-mono text-[#777777]">Spatial 3D</span>
-              </div>
+        <article className="rounded-2xl bg-[#0B0B0D]/80 backdrop-blur-xl border border-white/[0.12] hover:border-[#D4AF37]/35 p-8 sm:p-12 flex flex-col md:flex-row md:items-center justify-between gap-8 transition-all shadow-[0_24px_60px_rgba(0,0,0,0.45)]">
+          <div className="space-y-4 max-w-2xl">
+            <span className="inline-block px-2.5 py-1 rounded-md bg-[#D4AF37]/15 border border-[#D4AF37]/40 text-[#D4AF37] text-[11px] font-mono">
+              Coming Soon
+            </span>
 
-              <h3 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
-                Interactive 3D Digital Business Card
-              </h3>
+            <h3 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+              Client Case Studies Coming Soon
+            </h3>
 
-              <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
-                Our live, tactile 3D identity card featuring real-time tilt physics, front-and-back inspection, QR sharing, and instant vCard download across desktop and mobile.
-              </p>
-            </div>
+            <p className="text-sm sm:text-base text-[#D0D0D0] leading-relaxed">
+              We never fabricate portfolio entries or mock case studies. Verified client launches will appear here as each build completes NDA clearance.
+            </p>
+          </div>
 
-            <div className="pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-2 text-xs font-mono text-[#777777]">
-                <CreditCard3DSymbol className="w-4 h-4 text-white" />
-                <span>Live at /businesscard</span>
-              </div>
-              <Link
-                href="/businesscard"
-                className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] text-black text-xs font-medium transition-colors"
-              >
-                <span>Open 3D Business Card</span>
-                <ArrowRightSymbol className="w-4 h-4" />
-              </Link>
-            </div>
-          </article>
-
-          {/* Intentional Coming Soon Frame */}
-          <article className="lg:col-span-5 rounded-2xl bg-[#0B0B0D]/75 backdrop-blur-xl border border-white/[0.1] hover:border-white/[0.2] p-6 sm:p-9 flex flex-col justify-between space-y-6 transition-colors">
-            <div className="space-y-4">
-              <div className="flex items-center justify-between">
-                <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777]">
-                  Client Portfolio
-                </span>
-                <span className="text-xs font-mono text-[#777777]">Coming Soon</span>
-              </div>
-
-              <h3 className="text-2xl font-medium text-white tracking-tight">
-                Client Case Studies Coming Soon
-              </h3>
-
-              <p className="text-sm text-[#777777] leading-relaxed">
-                We never fabricate portfolio entries or mock case studies. Verified client launches will appear here as each build completes NDA clearance.
-              </p>
-            </div>
-
-            <div className="pt-4 border-t border-white/10 flex items-center justify-between">
-              <Link
-                href="/start-project"
-                className="inline-flex items-center gap-2 min-h-[44px] text-xs font-medium text-white hover:text-[#D0D0D0] transition-colors"
-              >
-                <span>Start your build</span>
-                <ArrowRightSymbol className="w-4 h-4" />
-              </Link>
-            </div>
-          </article>
-        </div>
+          <Link
+            href="/start-project"
+            className="flex-shrink-0 inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#D4AF37] hover:bg-[#E5C158] text-black text-xs font-medium transition-colors"
+          >
+            <span>Start Your Build</span>
+            <ArrowRightSymbol className="w-4 h-4" />
+          </Link>
+        </article>
       </div>
     </section>
   );
