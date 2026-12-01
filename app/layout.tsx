@@ -8,6 +8,7 @@ import { ScrollAnimationProvider } from '@/components/ScrollAnimationProvider';
 import { ClientOverlays } from '@/components/ClientOverlays';
 import { Ambient3DStage } from '@/components/ui/Ambient3DStage';
 import { MoodProvider } from '@/components/MoodProvider';
+import { BlackHoleBackdrop } from '@/components/BlackHoleBackdrop';
 import { siteConfig } from '@/data/siteConfig';
 import { founderData } from '@/data/founder';
 import { FAQS } from '@/data/packages';
@@ -296,6 +297,7 @@ export default function RootLayout({
       <body className="min-h-screen bg-[#000000] text-[#FFFFFF] font-sans antialiased selection:bg-[#FFFFFF] selection:text-[#000000] flex flex-col">
         <MoodProvider>
           <Ambient3DStage />
+          <BlackHoleBackdrop />
           <ScrollAnimationProvider />
           <Navbar />
           <main className="flex-1 relative z-10 min-w-0">
