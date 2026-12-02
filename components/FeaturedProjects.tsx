@@ -81,17 +81,17 @@ export function FeaturedProjects() {
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex flex-1 items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+                    className="inline-flex flex-1 items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors active:scale-[0.98]"
                   >
                     <span>Visit Live Site</span>
-                    <ArrowUpRightSymbol className="w-3.5 h-3.5" />
+                    <ArrowUpRightSymbol className="w-4 h-4 flex-shrink-0" />
                   </a>
                   <Link
                     href={`/projects/${project.id}`}
-                    className="inline-flex flex-1 items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
+                    className="inline-flex flex-1 items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors active:scale-[0.98]"
                   >
                     <span>View All Details</span>
-                    <ArrowRightSymbol className="w-3.5 h-3.5 text-[#777777]" />
+                    <ArrowRightSymbol className="w-4 h-4 flex-shrink-0 text-[#FFFFFF]" />
                   </Link>
                 </div>
               </div>
@@ -100,20 +100,20 @@ export function FeaturedProjects() {
         </div>
 
         {/* Actions After Projects */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center sm:justify-start gap-3 pt-1">
           <Link
             href="/projects"
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors active:scale-[0.98]"
           >
             <span>All Projects</span>
-            <ArrowRightSymbol className="w-4 h-4" />
+            <ArrowRightSymbol className="w-4 h-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
           </Link>
           <Link
             href="/start-project"
-            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+            className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors active:scale-[0.98]"
           >
             <span>Start Your Build</span>
-            <ArrowRightSymbol className="w-4 h-4" />
+            <ArrowRightSymbol className="w-4 h-4 flex-shrink-0 transition-transform group-hover:translate-x-0.5" />
           </Link>
         </div>
       </div>
