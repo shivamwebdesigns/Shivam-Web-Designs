@@ -1,0 +1,47 @@
+{
+  "totalDuration": 28.8,
+  "captions": [
+    {
+      "id": "l1",
+      "scene": 1,
+      "start": 0.35,
+      "end": 1.894,
+      "text": "Make your next digital move."
+    },
+    {
+      "id": "l2",
+      "scene": 1,
+      "start": 2.174,
+      "end": 6.169,
+      "text": "Most websites look like templates. Yours should feel unmistakable."
+    },
+    {
+      "id": "l3",
+      "scene": 2,
+      "start": 6.449,
+      "end": 12.726,
+      "text": "At ShivamWebDesigns, we craft bespoke, sub-second digital flagships in four steps."
+    },
+    {
+      "id": "l4",
+      "scene": 2,
+      "start": 13.006,
+      "end": 17.664,
+      "text": "From mapping your edge to handover, every detail is built for speed and trust."
+    },
+    {
+      "id": "l5",
+      "scene": 3,
+      "start": 17.944,
+      "end": 24.103,
+      "text": "Packages start at ₹999 — plus 10% off when you share a review."
+    },
+    {
+      "id": "l6",
+      "scene": 4,
+      "start": 24.383,
+      "end": 27.883,
+      "text": "Your next move starts at shivamwebdesigns.devs.li"
+    }
+  ]
+}

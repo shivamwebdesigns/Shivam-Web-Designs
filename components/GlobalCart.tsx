@@ -622,11 +622,10 @@ export function GlobalCart() {
             {/* ── Single-Use Promo Code Card (1 code per order) ── */}
             {calc.itemCount > 0 && (
               <div
-                className={`relative overflow-hidden rounded-2xl border p-3.5 sm:p-4 transition-all duration-300 ${
-                  appliedCoupon
+                className={`relative overflow-hidden rounded-2xl border p-3.5 sm:p-4 transition-all duration-300 ${appliedCoupon
                     ? 'bg-[#FFFFFF]/[0.04] border-[#777777]/50 shadow-lg shadow-black/50'
                     : 'bg-[#080808] border-[#777777]/30 hover:border-[#777777]/60'
-                }`}
+                  }`}
               >
                 <div
                   aria-hidden="true"
@@ -752,7 +751,7 @@ export function GlobalCart() {
                           nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }
                       }}
-                      placeholder="e.g. John Doe"
+                      placeholder="Enter your full name"
                       className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
@@ -769,7 +768,13 @@ export function GlobalCart() {
                       value={clientPhone}
                       autoComplete="tel"
                       inputMode="tel"
-                      onChange={(e) => handleProfile('phone', e.target.value)}
+                      onChange={(e) => {
+                        // Allow digits, a leading +, spaces, hyphens, and parentheses.
+                        const value = e.target.value
+                          .replace(/[^\d+()\s-]/g, '')
+                          .replace(/(?!^)\+/g, '');
+                        handleProfile('phone', value);
+                      }}
                       onFocus={(e) => {
                         setTimeout(() => {
                           e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -783,7 +788,7 @@ export function GlobalCart() {
                           nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }
                       }}
-                      placeholder="e.g. +91 98765 43210"
+                      placeholder="Enter your phone / WhatsApp number"
                       className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
@@ -814,7 +819,7 @@ export function GlobalCart() {
                           nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }
                       }}
-                      placeholder="e.g. john@business.com"
+                      placeholder="Enter your email address"
                       className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
@@ -837,7 +842,7 @@ export function GlobalCart() {
                           e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }, 80);
                       }}
-                      placeholder="e.g. https://mybrand.com"
+                      placeholder="Enter your website URL (optional)"
                       className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>

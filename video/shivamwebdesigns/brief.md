@@ -1,0 +1,5 @@
+- **Goal:** Drive founders and growing brands to visit `shivamwebdesigns.devs.li` and start a bespoke web build.
+- **Audience:** Startup founders, creators, and service businesses seeking fast, credible websites.
+- **Platform + Format:** Instagram Reels / YouTube Shorts — 9:16 (1080×1920), 30 fps.
+- **Length:** 15 seconds (450 frames).
+- **Tone + Brand:** Strict 60–30–10 monochrome (`#080808` / `#FFFFFF` / `#777777`) with `#FACC15` review stars, crisp Swiss typography, zero fluff.
