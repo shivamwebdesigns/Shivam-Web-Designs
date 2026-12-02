@@ -101,7 +101,6 @@ export const ADDONS: AddonItem[] = [
     desc: 'A clean, modern brand logo and vector identity for your business',
     price: 199,
     category: 'branding',
-    badge: 'From ₹199',
   },
   {
     id: 'copy',
@@ -131,7 +130,6 @@ export const ADDONS: AddonItem[] = [
     price: 599,
     category: 'maintenance',
     monthly: true,
-    badge: 'Ongoing',
   },
 ];
 
