@@ -99,9 +99,6 @@ export default function ProjectsPage() {
                 {/* Body: Title, Description, Tags & Links */}
                 <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
                   <div className="space-y-4">
-                    <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777] block">
-                      {project.eyebrow}
-                    </span>
                     <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
                       {project.title}
                     </h2>
@@ -120,15 +117,22 @@ export default function ProjectsPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+                    >
+                      <span>Full</span>
+                      <ArrowRightSymbol className="w-4 h-4" />
+                    </Link>
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
                     >
                       <span>Visit Live Site</span>
-                      <ArrowUpRightSymbol className="w-4 h-4" />
+                      <ArrowUpRightSymbol className="w-4 h-4 text-[#777777]" />
                     </a>
                     <a
                       href={project.repoUrl}
