@@ -47,6 +47,24 @@ export function ArrowRightSymbol({ className = 'w-4 h-4' }: SymbolProps) {
   );
 }
 
+export function ArrowLeftSymbol({ className = 'w-4 h-4' }: SymbolProps) {
+  return (
+    <svg
+      viewBox="0 0 20 20"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M16 10H4" />
+      <path d="M9 5L4 10L9 15" />
+    </svg>
+  );
+}
+
 export function ArrowUpRightSymbol({ className = 'w-4 h-4' }: SymbolProps) {
   return (
     <svg

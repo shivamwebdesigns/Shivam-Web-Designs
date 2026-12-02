@@ -6,10 +6,10 @@ import { notFound } from 'next/navigation';
 import { PROJECTS } from '@/data/projects';
 import { siteConfig } from '@/data/siteConfig';
 import {
+  ArrowLeftSymbol,
   ArrowRightSymbol,
   ArrowUpRightSymbol,
   CheckSymbol,
-  ChevronLeftSymbol,
 } from '@/components/ui/StudioSymbols';
 
 export function generateStaticParams() {
@@ -58,10 +58,10 @@ export default async function ProjectDetailPage({
         <div>
           <Link
             href="/projects"
-            className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-mono uppercase tracking-wider text-[#777777] hover:text-[#FFFFFF] bg-[#080808] border border-[#777777]/35 hover:border-[#FFFFFF] rounded-full transition-colors"
+            className="group inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-mono uppercase tracking-wider text-[#777777] hover:text-[#FFFFFF] bg-[#080808] border border-[#777777]/35 hover:border-[#FFFFFF] rounded-full transition-all duration-300 ease-out active:scale-95"
           >
-            <ChevronLeftSymbol className="w-3.5 h-3.5" />
-            <span>Other Projects</span>
+            <ArrowLeftSymbol className="w-3.5 h-3.5 transition-transform duration-300 ease-out group-hover:-translate-x-1" />
+            <span>More projects</span>
           </Link>
         </div>
 
