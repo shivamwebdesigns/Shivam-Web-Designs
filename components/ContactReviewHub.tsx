@@ -692,7 +692,6 @@ export function ContactReviewHub({
                             <option value="Starter Flagship (₹999)">Starter Flagship (₹999)</option>
                             <option value="Growth Website Package (₹1,999)">Growth Website Package (₹1,999)</option>
                             <option value="Pro Website Bundle (₹2,999)">Pro Website Bundle (₹2,999)</option>
-                            <option value="Spatial 3D Business Card">Spatial 3D Business Card</option>
                             <option value="Custom Website Build">Custom Website Build</option>
                           </select>
                         </div>
