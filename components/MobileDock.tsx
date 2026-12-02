@@ -25,8 +25,8 @@ const navItems: DockItem[] = [
   { label: 'Home', href: '/', icon: StudioFrameSymbol },
   { label: 'Projects', href: '/projects', icon: LayersStackSymbol },
   { label: 'Packages', href: '/packages', icon: PackageCubeSymbol, match: ['/pricing'] },
-  { label: '3D Card', href: '/businesscard', icon: CreditCard3DSymbol, isStatic: true },
   { label: 'Contact', href: '/contact', icon: ChatBubbleSymbol },
+  { label: '3D Card', href: '/businesscard', icon: CreditCard3DSymbol, isStatic: true },
 ];
 
 const itemBase =
