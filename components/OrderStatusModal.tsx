@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import {
   CheckSealSymbol,
@@ -9,11 +9,8 @@ import {
   StudioFrameSymbol,
   ResetArcSymbol,
   ArrowUpRightSymbol,
-  SendPlaneSymbol,
 } from '@/components/ui/StudioSymbols';
 import { siteConfig } from '@/data/siteConfig';
-import { StarRadioRating } from '@/components/StarRadioRating';
-import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 /**
  * Locks background page scroll while `locked` is true.
@@ -100,69 +97,9 @@ export function OrderStatusModal({
 }: OrderStatusModalProps) {
   const router = useRouter();
 
-  // Post-order review form state (Name & Email fillable + synced)
-  const [reviewName, setReviewName] = useState(clientName);
-  const [reviewEmail, setReviewEmail] = useState(clientEmail);
-  const [reviewRating, setReviewRating] = useState(5);
-  const [reviewComment, setReviewComment] = useState('');
-  const [reviewSubmitted, setReviewSubmitted] = useState(false);
-  const [submittingReview, setSubmittingReview] = useState(false);
-  const [reviewError, setReviewError] = useState('');
-
-  useEffect(() => {
-    if (clientName && !reviewName) setReviewName(clientName);
-    if (clientEmail && !reviewEmail) setReviewEmail(clientEmail);
-  }, [clientName, clientEmail, reviewName, reviewEmail]);
-
-  const handleSubmitReview = async () => {
-    const finalName = reviewName.trim();
-    const finalEmail = reviewEmail.trim().toLowerCase();
-
-    if (!finalName) {
-      setReviewError('Please enter your name.');
-      return;
-    }
-    if (!finalEmail || !/^\S+@\S+\.\S+$/.test(finalEmail)) {
-      setReviewError('Please enter a valid Email ID to unlock 10% off.');
-      return;
-    }
-    if (!reviewComment.trim()) {
-      setReviewError('Please enter your review.');
-      return;
-    }
-
-    setReviewError('');
-    setSubmittingReview(true);
-    try {
-      const res = await fetch('/api/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: finalName,
-          email: finalEmail,
-          rating: reviewRating,
-          comment: reviewComment.trim(),
-          packageName,
-        }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (res.ok) {
-        unlockLocalReviewDiscount({
-          code: data.discount?.code || 'REVIEW10',
-          percent: data.discount?.percent || 10,
-          email: finalEmail,
-          name: finalName,
-        });
-        setReviewSubmitted(true);
-      } else {
-        setReviewError(data.error || 'Could not publish review.');
-      }
-    } catch {
-      setReviewError('Network error submitting review.');
-    } finally {
-      setSubmittingReview(false);
-    }
-  };
+  // Unused props kept for interface compatibility
+  void clientEmail;
+  void packageName;
 
   // Lock background scroll while the modal is open
   useScrollLock(isOpen);
@@ -283,80 +220,19 @@ export function OrderStatusModal({
               <ArrowUpRightSymbol className="w-3.5 h-3.5 opacity-80" />
             </a>
 
-            {/* Post-Order Client Review Card */}
-            <div className="p-4 sm:p-5 rounded-xl bg-[#19191b] border border-white/[0.08] text-center space-y-3">
-              <div className="space-y-1">
-                <span className="text-xs font-mono text-[#FFFFFF] font-medium block">
-                  Rate &amp; unlock 10% off next order
-                </span>
-                <p className="text-xs text-[#a1a1a6]">
-                  Leave a quick review with your Email ID to unlock <strong className="text-[#FFFFFF]">10% OFF</strong> in your cart.
-                </p>
-              </div>
-
-              {reviewSubmitted ? (
-                <div className="p-3 rounded-xl bg-[#080808] border border-[#777777]/35 text-[#FFFFFF] text-xs font-mono flex items-center justify-center gap-2">
-                  <CheckSealSymbol className="w-4 h-4 flex-shrink-0" />
-                  <span>Review live · 10% discount unlocked for {reviewEmail}</span>
-                </div>
-              ) : (
-                <div className="space-y-3 pt-1">
-                  {reviewError && (
-                    <p className="text-xs font-mono text-rose-400">{reviewError}</p>
-                  )}
-
-                  {/* Centered Star Rating Selection */}
-                  <div className="flex flex-col items-center justify-center gap-1.5 pb-1">
-                    <StarRadioRating value={reviewRating} onChange={setReviewRating} name="order-rate" size={26} />
-                    <span className="text-xs font-mono text-[#a1a1a6] tabular-nums">
-                      {reviewRating}.0 of 5.0 stars
-                    </span>
-                  </div>
-
-                  {/* Name & Email Inputs */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-left">
-                    <input
-                      type="text"
-                      value={reviewName}
-                      onChange={(e) => setReviewName(e.target.value)}
-                      placeholder="Your name *"
-                      className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] font-mono"
-                    />
-                    <input
-                      type="email"
-                      value={reviewEmail}
-                      onChange={(e) => setReviewEmail(e.target.value)}
-                      placeholder="Email ID (10% off) *"
-                      className="w-full h-11 px-3 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] font-mono"
-                    />
-                  </div>
-
-                  {/* Comment input */}
-                  <textarea
-                    rows={2}
-                    value={reviewComment}
-                    onChange={(e) => setReviewComment(e.target.value)}
-                    placeholder="Share a quick note about your order or expectations..."
-                    className="w-full px-3 py-2.5 rounded-xl bg-[#080808] border border-white/[0.08] text-[16px] sm:text-xs text-[#FFFFFF] placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF] resize-none font-mono"
-                  />
-
-                  <button
-                    type="button"
-                    disabled={submittingReview || !reviewComment.trim()}
-                    onClick={handleSubmitReview}
-                    className="w-full h-11 px-4 rounded-xl bg-[#FFFFFF] hover:bg-white disabled:opacity-40 text-[#000000] text-xs font-medium flex items-center justify-center gap-2 transition-[background-color,transform] duration-150 active:scale-[0.98]"
-                  >
-                    {submittingReview ? (
-                      <span>Publishing…</span>
-                    ) : (
-                      <>
-                        <SendPlaneSymbol className="w-3.5 h-3.5 text-[#000000]" />
-                        <span>Publish review &amp; unlock 10% off</span>
-                      </>
-                    )}
-                  </button>
-                </div>
-              )}
+            {/* Post-Order Share Review Button Only */}
+            <div>
+              <button
+                type="button"
+                onClick={() => {
+                  onClose();
+                  router.push('/reviews#write-review');
+                }}
+                className="w-full h-11 px-4 rounded-xl bg-[#19191b] hover:bg-[#232325] border border-white/[0.12] hover:border-white/30 text-[#FFFFFF] text-xs font-medium flex items-center justify-center gap-2 transition-colors active:scale-[0.98]"
+              >
+                <span>Share your review</span>
+                <ArrowUpRightSymbol className="w-3.5 h-3.5 opacity-80" />
+              </button>
             </div>
 
             {/* Social Media Links */}

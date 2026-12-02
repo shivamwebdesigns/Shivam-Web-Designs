@@ -439,74 +439,7 @@ export default function OrdersPage() {
                 </div>
               )}
 
-              {/* Coupon Form */}
-              <form onSubmit={handleApplyCoupon} className="pt-4 border-t border-white/10 space-y-3">
-                <label htmlFor="coupon-input" className="block text-xs font-mono text-[#D0D0D0]">
-                  Apply Promo Code (1 per order, single-use)
-                </label>
-                <div className="flex gap-2">
-                  <input
-                    id="coupon-input"
-                    type="text"
-                    value={couponInput}
-                    onChange={(e) => setCouponInput(e.target.value)}
-                    placeholder="Enter promo code"
-                    className="flex-1 min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white uppercase font-mono focus:outline-none focus:border-white/50"
-                  />
-                  <button
-                    type="submit"
-                    disabled={validatingCoupon}
-                    className="min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] disabled:opacity-50 text-black text-xs font-medium transition-colors"
-                  >
-                    {validatingCoupon ? 'Checking...' : 'Apply'}
-                  </button>
-                </div>
-                {couponError && <p className="text-xs text-red-400">{couponError}</p>}
-              </form>
-
-              {/* Price Breakdown */}
-              <div className="pt-4 border-t border-white/10 space-y-2 text-sm tabular-nums">
-                <div className="flex justify-between text-[#D0D0D0]">
-                  <span>Original Price</span>
-                  <span className="font-mono">{fmt(calc.originalOneTime)}</span>
-                </div>
-
-                {appliedCoupons.map((c) => {
-                  const amount = Math.round(calc.originalOneTime * (c.percent / 100));
-                  return (
-                    <div key={c.code} className="flex items-center justify-between text-[#D0D0D0]">
-                      <span className="inline-flex items-center gap-2 text-xs font-mono">
-                        <CheckSealSymbol className="w-3.5 h-3.5 text-white" />
-                        <span>
-                          {c.code} (-{c.percent}%)
-                        </span>
-                        <button
-                          type="button"
-                          onClick={() => removeCoupon(c.code)}
-                          className="text-[#777777] hover:text-white underline"
-                        >
-                          Remove
-                        </button>
-                      </span>
-                      <span className="font-mono text-white">-{fmt(amount)}</span>
-                    </div>
-                  );
-                })}
-
-                {calc.totalPercent > 0 && (
-                  <div className="flex justify-between text-xs font-mono text-[#777777]">
-                    <span>Total Discount ({calc.totalPercent}%)</span>
-                    <span>-{fmt(calc.totalDiscountAmount)}</span>
-                  </div>
-                )}
-
-                <div className="flex justify-between pt-3 border-t border-white/10 text-base font-medium text-white">
-                  <span>Final Price</span>
-                  <span className="font-mono text-xl">{fmt(calc.finalOneTime)}</span>
-                </div>
-              </div>
-
-              {/* Client Details + Dispatch */}
+              {/* Client Details + Promo Code + Dispatch */}
               {calc.itemCount > 0 && (
                 <form onSubmit={handleSubmitOrder} className="pt-4 border-t border-white/10 space-y-3">
                   {submitError && (
@@ -518,27 +451,101 @@ export default function OrdersPage() {
                     <input
                       type="text"
                       required
-                      placeholder="Full Name *"
+                      placeholder="Your full name *"
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
-                      className="min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
+                      className="min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-white/50"
                     />
                     <input
                       type="email"
                       required
-                      placeholder="Email Address *"
+                      placeholder="you@domain.com *"
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
-                      className="min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
+                      className="min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-white/50"
                     />
                     <input
                       type="tel"
                       required
-                      placeholder="Phone / WhatsApp *"
+                      placeholder="+91 98765 43210 *"
                       value={clientPhone}
                       onChange={(e) => setClientPhone(e.target.value)}
-                      className="min-h-[44px] px-3.5 rounded-xl border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
+                      className="min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-white/50"
                     />
+                  </div>
+
+                  {/* Promo Code (After Your Details) */}
+                  <div className="pt-4 border-t border-white/10 space-y-2.5">
+                    <label htmlFor="coupon-input" className="block text-xs font-mono text-[#D0D0D0]">
+                      Apply Promo Code (1 per order, single-use)
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        id="coupon-input"
+                        type="text"
+                        value={couponInput}
+                        onChange={(e) => setCouponInput(e.target.value)}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleApplyCoupon(e as unknown as React.FormEvent);
+                          }
+                        }}
+                        placeholder="e.g. WELCOME20"
+                        className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white uppercase font-mono placeholder:text-[#777777] placeholder:normal-case focus:outline-none focus:border-white/50"
+                      />
+                      <button
+                        type="button"
+                        disabled={validatingCoupon}
+                        onClick={(e) => handleApplyCoupon(e as unknown as React.FormEvent)}
+                        className="min-h-[44px] px-5 rounded-xl bg-white hover:bg-[#F5F5F5] disabled:opacity-50 text-black text-xs font-medium transition-colors"
+                      >
+                        {validatingCoupon ? 'Checking...' : 'Apply'}
+                      </button>
+                    </div>
+                    {couponError && <p className="text-xs text-red-400">{couponError}</p>}
+                  </div>
+
+                  {/* Price Breakdown */}
+                  <div className="pt-4 border-t border-white/10 space-y-2 text-sm tabular-nums">
+                    <div className="flex justify-between text-[#D0D0D0]">
+                      <span>Original Price</span>
+                      <span className="font-mono">{fmt(calc.originalOneTime)}</span>
+                    </div>
+
+                    {appliedCoupons.map((c) => {
+                      const amount = Math.round(calc.originalOneTime * (c.percent / 100));
+                      return (
+                        <div key={c.code} className="flex items-center justify-between text-[#D0D0D0]">
+                          <span className="inline-flex items-center gap-2 text-xs font-mono">
+                            <CheckSealSymbol className="w-3.5 h-3.5 text-white" />
+                            <span>
+                              {c.code} (-{c.percent}%)
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => removeCoupon(c.code)}
+                              className="text-[#777777] hover:text-white underline"
+                            >
+                              Remove
+                            </button>
+                          </span>
+                          <span className="font-mono text-white">-{fmt(amount)}</span>
+                        </div>
+                      );
+                    })}
+
+                    {calc.totalPercent > 0 && (
+                      <div className="flex justify-between text-xs font-mono text-[#777777]">
+                        <span>Total Discount ({calc.totalPercent}%)</span>
+                        <span>-{fmt(calc.totalDiscountAmount)}</span>
+                      </div>
+                    )}
+
+                    <div className="flex justify-between pt-3 border-t border-white/10 text-base font-medium text-white">
+                      <span>Final Price</span>
+                      <span className="font-mono text-xl">{fmt(calc.finalOneTime)}</span>
+                    </div>
                   </div>
                   <button
                     type="submit"

@@ -619,7 +619,166 @@ export function GlobalCart() {
               </div>
             )}
 
-            {/* ── Single-Use Promo Code Card (1 code per order) ── */}
+            {/* ── Client Profile ── */}
+            {calc.itemCount > 0 && (
+              <div className="bg-neutral-900/40 border border-neutral-800/60 rounded-2xl p-3.5 sm:p-4 space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-neutral-400">
+                    Your Details
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                  {/* Full Name */}
+                  <div>
+                    <label htmlFor="cart-name" className="text-[11px] font-mono text-neutral-400 block mb-1">
+                      Full Name <span className="text-red-400">*</span>
+                    </label>
+                    <input
+                      id="cart-name"
+                      name="name"
+                      type="text"
+                      value={clientName}
+                      autoComplete="name"
+                      inputMode="text"
+                      onChange={(e) => handleProfile('name', e.target.value)}
+                      onFocus={(e) => {
+                        setTimeout(() => {
+                          e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 80);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          const nextEl = document.getElementById('cart-phone');
+                          nextEl?.focus();
+                          nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                      }}
+                      placeholder="Your full name"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                    />
+                  </div>
+
+                  {/* Phone / WhatsApp */}
+                  <div>
+                    <label htmlFor="cart-phone" className="text-[11px] font-mono text-neutral-400 block mb-1">
+                      Phone / WhatsApp <span className="text-red-400">*</span>
+                    </label>
+                    <input
+                      id="cart-phone"
+                      name="tel"
+                      type="tel"
+                      value={clientPhone}
+                      autoComplete="tel"
+                      inputMode="tel"
+                      onChange={(e) => {
+                        // Allow digits, a leading +, spaces, hyphens, and parentheses.
+                        const value = e.target.value
+                          .replace(/[^\d+()\s-]/g, '')
+                          .replace(/(?!^)\+/g, '');
+                        handleProfile('phone', value);
+                      }}
+                      onFocus={(e) => {
+                        setTimeout(() => {
+                          e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 80);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          const nextEl = document.getElementById('cart-email');
+                          nextEl?.focus();
+                          nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                      }}
+                      placeholder="+91 98765 43210"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                    />
+                  </div>
+
+                  {/* Email Address */}
+                  <div className="sm:col-span-2">
+                    <label htmlFor="cart-email" className="text-[11px] font-mono text-neutral-400 block mb-1">
+                      Email Address <span className="text-red-400">*</span>
+                    </label>
+                    <input
+                      id="cart-email"
+                      name="email"
+                      type="email"
+                      value={clientEmail}
+                      autoComplete="email"
+                      inputMode="email"
+                      onChange={(e) => handleProfile('email', e.target.value)}
+                      onFocus={(e) => {
+                        setTimeout(() => {
+                          e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 80);
+                      }}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter') {
+                          e.preventDefault();
+                          const nextEl = document.getElementById('cart-site');
+                          nextEl?.focus();
+                          nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }
+                      }}
+                      placeholder="you@domain.com"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                    />
+                  </div>
+
+                  {/* Existing Website */}
+                  <div className="sm:col-span-2">
+                    <label htmlFor="cart-site" className="text-[11px] font-mono text-neutral-400 block mb-1">
+                      Existing Website <span className="text-neutral-600">(Optional)</span>
+                    </label>
+                    <input
+                      id="cart-site"
+                      name="url"
+                      type="url"
+                      value={existingSite}
+                      autoComplete="url"
+                      inputMode="url"
+                      onChange={(e) => handleProfile('site', e.target.value)}
+                      onFocus={(e) => {
+                        setTimeout(() => {
+                          e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                        }, 80);
+                      }}
+                      placeholder="https://yourwebsite.com"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                    />
+                  </div>
+                </div>
+
+                {contactError && (
+                  <p className="text-xs text-rose-400 font-mono leading-relaxed">{contactError}</p>
+                )}
+
+                {/* Remember details tick button */}
+                <button
+                  type="button"
+                  onClick={() => handleToggleRemember(!rememberDetails)}
+                  className="flex items-center gap-2.5 min-h-[44px] text-left cursor-pointer group select-none"
+                  aria-pressed={rememberDetails}
+                >
+                  <div
+                    className={`w-5 h-5 flex-shrink-0 rounded border flex items-center justify-center transition-all ${rememberDetails
+                      ? 'bg-[#FFFFFF] border-[#FFFFFF] text-[#080808] shadow-sm shadow-white/10'
+                      : 'bg-neutral-900 border-neutral-700 text-transparent group-hover:border-neutral-500'
+                      }`}
+                  >
+                    <Check className="w-3 h-3 stroke-[3]" />
+                  </div>
+                  <span className="text-[11px] font-mono text-neutral-400 group-hover:text-neutral-200 transition-colors">
+                    Remember my details for next visit
+                  </span>
+                </button>
+              </div>
+            )}
+
+            {/* ── Single-Use Promo Code Card (After Your Details) ── */}
             {calc.itemCount > 0 && (
               <div
                 className={`relative overflow-hidden rounded-2xl border p-3.5 sm:p-4 transition-all duration-300 ${appliedCoupon
@@ -681,10 +840,10 @@ export function GlobalCart() {
                             handleApplyCoupon();
                           }
                         }}
-                        placeholder="Enter promo code"
+                        placeholder="e.g. WELCOME20"
                         autoCapitalize="characters"
                         autoComplete="off"
-                        className="flex-1 min-w-0 min-h-[44px] px-3 rounded-lg bg-[#080808] border border-[#777777]/35 text-[16px] sm:text-sm font-mono uppercase tracking-wider text-[#FFFFFF] placeholder:text-[#777777]/70 placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-[#FFFFFF] transition-colors"
+                        className="flex-1 min-w-0 min-h-[44px] px-3 rounded-lg bg-[#080808] border border-[#777777]/35 text-[16px] sm:text-sm font-mono uppercase tracking-wider text-[#FFFFFF] placeholder:text-[#777777] placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-[#FFFFFF] transition-colors"
                       />
                       <button
                         type="button"
@@ -712,165 +871,6 @@ export function GlobalCart() {
                     </div>
                   </div>
                 )}
-              </div>
-            )}
-
-            {/* ── Client Profile ── */}
-            {calc.itemCount > 0 && (
-              <div className="bg-neutral-900/40 border border-neutral-800/60 rounded-2xl p-3.5 sm:p-4 space-y-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-neutral-400">
-                    Your Details
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {/* Full Name */}
-                  <div>
-                    <label htmlFor="cart-name" className="text-[11px] font-mono text-neutral-400 block mb-1">
-                      Full Name <span className="text-red-400">*</span>
-                    </label>
-                    <input
-                      id="cart-name"
-                      name="name"
-                      type="text"
-                      value={clientName}
-                      autoComplete="name"
-                      inputMode="text"
-                      onChange={(e) => handleProfile('name', e.target.value)}
-                      onFocus={(e) => {
-                        setTimeout(() => {
-                          e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        }, 80);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          const nextEl = document.getElementById('cart-phone');
-                          nextEl?.focus();
-                          nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        }
-                      }}
-                      placeholder="Enter your full name"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
-                    />
-                  </div>
-
-                  {/* Phone / WhatsApp */}
-                  <div>
-                    <label htmlFor="cart-phone" className="text-[11px] font-mono text-neutral-400 block mb-1">
-                      Phone / WhatsApp <span className="text-red-400">*</span>
-                    </label>
-                    <input
-                      id="cart-phone"
-                      name="tel"
-                      type="tel"
-                      value={clientPhone}
-                      autoComplete="tel"
-                      inputMode="tel"
-                      onChange={(e) => {
-                        // Allow digits, a leading +, spaces, hyphens, and parentheses.
-                        const value = e.target.value
-                          .replace(/[^\d+()\s-]/g, '')
-                          .replace(/(?!^)\+/g, '');
-                        handleProfile('phone', value);
-                      }}
-                      onFocus={(e) => {
-                        setTimeout(() => {
-                          e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        }, 80);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          const nextEl = document.getElementById('cart-email');
-                          nextEl?.focus();
-                          nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        }
-                      }}
-                      placeholder="Enter your phone / WhatsApp number"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
-                    />
-                  </div>
-
-                  {/* Email Address */}
-                  <div className="sm:col-span-2">
-                    <label htmlFor="cart-email" className="text-[11px] font-mono text-neutral-400 block mb-1">
-                      Email Address <span className="text-red-400">*</span>
-                    </label>
-                    <input
-                      id="cart-email"
-                      name="email"
-                      type="email"
-                      value={clientEmail}
-                      autoComplete="email"
-                      inputMode="email"
-                      onChange={(e) => handleProfile('email', e.target.value)}
-                      onFocus={(e) => {
-                        setTimeout(() => {
-                          e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        }, 80);
-                      }}
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter') {
-                          e.preventDefault();
-                          const nextEl = document.getElementById('cart-site');
-                          nextEl?.focus();
-                          nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        }
-                      }}
-                      placeholder="Enter your email address"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
-                    />
-                  </div>
-
-                  {/* Existing Website */}
-                  <div className="sm:col-span-2">
-                    <label htmlFor="cart-site" className="text-[11px] font-mono text-neutral-400 block mb-1">
-                      Existing Website <span className="text-neutral-600">(Optional)</span>
-                    </label>
-                    <input
-                      id="cart-site"
-                      name="url"
-                      type="url"
-                      value={existingSite}
-                      autoComplete="url"
-                      inputMode="url"
-                      onChange={(e) => handleProfile('site', e.target.value)}
-                      onFocus={(e) => {
-                        setTimeout(() => {
-                          e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-                        }, 80);
-                      }}
-                      placeholder="Enter your website URL (optional)"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
-                    />
-                  </div>
-                </div>
-
-                {contactError && (
-                  <p className="text-xs text-rose-400 font-mono leading-relaxed">{contactError}</p>
-                )}
-
-                {/* Remember details tick button */}
-                <button
-                  type="button"
-                  onClick={() => handleToggleRemember(!rememberDetails)}
-                  className="flex items-center gap-2.5 min-h-[44px] text-left cursor-pointer group select-none"
-                  aria-pressed={rememberDetails}
-                >
-                  <div
-                    className={`w-5 h-5 flex-shrink-0 rounded border flex items-center justify-center transition-all ${rememberDetails
-                      ? 'bg-[#FFFFFF] border-[#FFFFFF] text-[#080808] shadow-sm shadow-white/10'
-                      : 'bg-neutral-900 border-neutral-700 text-transparent group-hover:border-neutral-500'
-                      }`}
-                  >
-                    <Check className="w-3 h-3 stroke-[3]" />
-                  </div>
-                  <span className="text-[11px] font-mono text-neutral-400 group-hover:text-neutral-200 transition-colors">
-                    Remember my details for next visit
-                  </span>
-                </button>
               </div>
             )}
 
