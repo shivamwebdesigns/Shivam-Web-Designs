@@ -61,7 +61,7 @@ export default async function ProjectDetailPage({
             className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-mono uppercase tracking-wider text-[#777777] hover:text-[#FFFFFF] bg-[#080808] border border-[#777777]/35 hover:border-[#FFFFFF] rounded-full transition-colors"
           >
             <ChevronLeftSymbol className="w-3.5 h-3.5" />
-            <span>All Projects</span>
+            <span>Other Projects</span>
           </Link>
         </div>
 
