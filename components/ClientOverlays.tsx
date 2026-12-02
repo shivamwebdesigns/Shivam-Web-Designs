@@ -12,10 +12,6 @@ const OrderSuccessToast = dynamic(
   () => import('@/components/OrderSuccessToast').then((m) => m.OrderSuccessToast),
   { ssr: false }
 );
-const IOSInstallPrompt = dynamic(
-  () => import('@/components/IOSInstallPrompt').then((m) => m.IOSInstallPrompt),
-  { ssr: false }
-);
 const ServiceWorkerRegister = dynamic(
   () => import('@/components/ServiceWorkerRegister').then((m) => m.ServiceWorkerRegister),
   { ssr: false }
@@ -36,7 +32,6 @@ export function ClientOverlays() {
       <GlobalCart />
       <BackToTop />
       <OrderSuccessToast />
-      <IOSInstallPrompt />
       <ServiceWorkerRegister />
       <CookieConsent />
     </>
