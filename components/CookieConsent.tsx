@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
 const CONSENT_KEY = 'swd-cookie-consent';
@@ -44,17 +43,9 @@ export function CookieConsent() {
       className="fixed bottom-[76px] left-3 right-3 md:bottom-5 md:right-5 md:left-auto md:max-w-sm z-[9990] rounded-2xl bg-[#080808]/95 backdrop-blur-xl border border-[#777777]/45 p-4 sm:p-5 shadow-2xl shadow-black/70"
     >
       <div className="space-y-3">
-        <div className="flex items-center justify-between gap-2">
-          <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#FFFFFF]">
-            Storage &amp; Privacy
-          </span>
-          <Link
-            href="/privacy"
-            className="text-[11px] font-mono text-[#777777] hover:text-[#FFFFFF] underline-offset-4 hover:underline transition-colors"
-          >
-            Privacy Policy
-          </Link>
-        </div>
+        <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#FFFFFF] block">
+          Cookies Consent
+        </span>
 
         <p className="text-xs text-[#777777] leading-relaxed">
           We use zero ad trackers. Essential browser storage only remembers your order cart and promo code.
