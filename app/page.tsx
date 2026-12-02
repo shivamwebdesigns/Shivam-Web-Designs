@@ -3,7 +3,6 @@ import type { Metadata } from 'next';
 import { Hero } from '@/components/Hero';
 import { WorkingProcess } from '@/components/WorkingProcess';
 import { FeaturedProjects } from '@/components/FeaturedProjects';
-import { StudioManifesto } from '@/components/StudioManifesto';
 import { PackagesSection } from '@/components/PackagesSection';
 import { FounderPreview } from '@/components/FounderPreview';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
@@ -46,7 +45,6 @@ export default function HomePage() {
         <Hero />
         <WorkingProcess />
         <FeaturedProjects />
-        <StudioManifesto />
         <PackagesSection />
         <FounderPreview />
         <LiveReviewsSection limit={3} />
