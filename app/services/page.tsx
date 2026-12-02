@@ -9,13 +9,14 @@ import {
 } from '@/components/ui/StudioSymbols';
 import { servicesData } from '@/data/services';
 import { InquiryCTA } from '@/components/InquiryCTA';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Services',
   description:
     'Explore the design and engineering services offered by ShivamWebDesigns — Website Design, Frontend Development, UI/UX Architecture, Redesigns, and Maintenance.',
-  alternates: { canonical: '/services' },
-};
+  path: '/services',
+});
 
 export default function ServicesPage() {
   return (

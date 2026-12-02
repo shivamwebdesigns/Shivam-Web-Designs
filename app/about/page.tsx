@@ -3,13 +3,14 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRightSymbol, CheckSealSymbol } from '@/components/ui/StudioSymbols';
 import { founderData } from '@/data/founder';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'About Us — ShivamWebDesigns',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'About Us',
   description:
     'Why ShivamWebDesigns was created, our mission, vision, design philosophy, working principles, and why founders partner with us.',
-  alternates: { canonical: '/about' },
-};
+  path: '/about',
+});
 
 export default function AboutPage() {
   const reasons = [

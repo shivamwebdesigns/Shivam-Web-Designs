@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { PROJECTS } from '@/data/projects';
 import { siteConfig } from '@/data/siteConfig';
+import { buildPageMetadata } from '@/lib/seo';
 import {
   ArrowLeftSymbol,
   ArrowRightSymbol,
@@ -24,19 +25,17 @@ export async function generateMetadata({
   const { slug } = await params;
   const project = PROJECTS.find((p) => p.id === slug);
   if (!project) {
-    return { title: 'Project Not Found | ShivamWebDesigns' };
+    return { title: 'Project Not Found' };
   }
-  return {
-    title: `${project.title} | Projects | ShivamWebDesigns`,
+  return buildPageMetadata({
+    title: `${project.title} — Projects`,
     description: project.description,
-    alternates: { canonical: `/projects/${project.id}` },
-    openGraph: {
-      title: `${project.title} | ShivamWebDesigns`,
-      description: project.description,
-      url: `${siteConfig.url}/projects/${project.id}`,
-      images: [project.bannerSrc],
-    },
-  };
+    path: `/projects/${project.id}`,
+    image: project.bannerSrc,
+    imageAlt: project.bannerAlt,
+    imageWidth: 2400,
+    imageHeight: 1260,
+  });
 }
 
 export default async function ProjectDetailPage({

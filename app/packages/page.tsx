@@ -2,11 +2,17 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { PackagesSection } from '@/components/PackagesSection';
 import { siteConfig } from '@/data/siteConfig';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Website Packages Starting at ₹999 | Shivam Web Designs',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Website Packages Starting at ₹999',
   description:
     'Website Packages Starting at ₹999. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
+  path: '/packages',
+  image: siteConfig.assets.socialPreview,
+  imageAlt: 'ShivamWebDesigns Packages & Transparent Pricing',
+  imageWidth: 1280,
+  imageHeight: 640,
   keywords: [
     'website packages',
     'web design pricing',
@@ -17,32 +23,7 @@ export const metadata: Metadata = {
     'shivam web designs',
     'web design india',
   ],
-  alternates: {
-    canonical: '/packages',
-  },
-  openGraph: {
-    title: 'Website Packages Starting at ₹999 | Shivam Web Designs',
-    description:
-      'Website Packages Starting at ₹999. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
-    url: `${siteConfig.url}/packages`,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: `${siteConfig.url}/assets/github-social-preview.png`,
-        width: 1280,
-        height: 640,
-        alt: 'ShivamWebDesigns Packages & Transparent Pricing',
-      },
-    ],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Website Packages Starting at ₹999 | Shivam Web Designs',
-    description:
-      'Website Packages Starting at ₹999. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
-    images: [`${siteConfig.url}/assets/github-social-preview.png`],
-  },
-};
+});
 
 export default function PackagesPage() {
   const jsonLd = {

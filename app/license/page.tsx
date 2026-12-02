@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
 import { LegalHub } from '@/components/LegalHub';
-import { siteConfig } from '@/data/siteConfig';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Legal Documentation',
   description:
     'Studio legal documentation, licensing terms (MIT), privacy policy, and terms of service for ShivamWebDesigns.',
-  alternates: {
-    canonical: `${siteConfig.url}/license`,
-  },
-};
+  path: '/license',
+});
 
 export default function LicensePage() {
   return <LegalHub initialTab="license" />;

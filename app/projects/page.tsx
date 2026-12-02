@@ -3,22 +3,15 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRightSymbol, ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
-import { siteConfig } from '@/data/siteConfig';
 import { PROJECTS } from '@/data/projects';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Projects | ShivamWebDesigns',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Projects',
   description:
     'Live web applications and digital products engineered by ShivamWebDesigns — including AnimeSenpai.',
-  alternates: { canonical: '/projects' },
-  openGraph: {
-    title: 'Projects | ShivamWebDesigns',
-    description:
-      'Live web applications and digital products engineered by ShivamWebDesigns.',
-    url: `${siteConfig.url}/projects`,
-    siteName: siteConfig.name,
-  },
-};
+  path: '/projects',
+});
 
 export default function ProjectsPage() {
   return (

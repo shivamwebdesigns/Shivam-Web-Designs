@@ -1,13 +1,14 @@
 import React, { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { ContactReviewHub } from '@/components/ContactReviewHub';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
-  title: 'Reviews | ShivamWebDesigns',
+export const metadata: Metadata = buildPageMetadata({
+  title: 'Reviews',
   description:
     'Read genuine published client reviews and share your honest feedback to unlock 10% off (REVIEW10).',
-  alternates: { canonical: '/reviews' },
-};
+  path: '/reviews',
+});
 
 export default function ReviewsPage() {
   return (

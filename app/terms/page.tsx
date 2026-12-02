@@ -1,15 +1,13 @@
 import type { Metadata } from 'next';
 import { LegalHub } from '@/components/LegalHub';
-import { siteConfig } from '@/data/siteConfig';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Terms of Service',
   description:
     'Terms of Service for ShivamWebDesigns. Direct studio engagements, milestone delivery, full IP transfer, and post-launch warranty.',
-  alternates: {
-    canonical: `${siteConfig.url}/terms`,
-  },
-};
+  path: '/terms',
+});
 
 export default function TermsPage() {
   return <LegalHub initialTab="terms" />;

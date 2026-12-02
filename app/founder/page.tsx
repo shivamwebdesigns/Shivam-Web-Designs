@@ -9,17 +9,17 @@ import {
   ChatBubbleSymbol,
 } from '@/components/ui/StudioSymbols';
 import { founderData } from '@/data/founder';
+import { buildPageMetadata } from '@/lib/seo';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: 'Founder — Shivam Purohit',
   description: `${founderData.name}, ${founderData.role} of ${founderData.company}. Explore his background, capabilities, and direct channels.`,
-  openGraph: {
-    title: `${founderData.name} — Founder & CEO of ${founderData.company}`,
-    description: founderData.intro,
-    images: [{ url: founderData.image }],
-  },
-  alternates: { canonical: '/founder' },
-};
+  path: '/founder',
+  image: founderData.image,
+  imageAlt: `${founderData.name} — ${founderData.role} of ${founderData.company}`,
+  imageWidth: 1200,
+  imageHeight: 1600,
+});
 
 export default function FounderPage() {
   return (
