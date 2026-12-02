@@ -100,7 +100,7 @@ export function FeaturedProjects() {
         </div>
 
         {/* Actions After Projects */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center sm:justify-start gap-3 pt-1">
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-1">
           <Link
             href="/projects"
             className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors active:scale-[0.98]"

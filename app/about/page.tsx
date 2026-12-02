@@ -34,54 +34,56 @@ export default function AboutPage() {
   return (
     <div className="flex flex-col">
       {/* Agency Journey Header */}
-      <section className="pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-white/[0.08]">
+      <section className="pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-[#777777]/25">
         <div className="w-full px-5 sm:px-10 lg:px-14 space-y-4">
-          <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-white leading-tight max-w-3xl">
+          <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[#FFFFFF] leading-tight max-w-3xl">
             Why ShivamWebDesigns was created
           </h1>
-          <p className="text-base sm:text-lg text-[#D0D0D0] max-w-2xl leading-relaxed">
-            Too many businesses settle for slow, cookie-cutter templates that look identical to their competitors. ShivamWebDesigns was built as an independent studio focused on strategic design, monochrome-gold clarity, and sub-second frontend craft.
+          <p className="text-base sm:text-lg text-[#777777] max-w-2xl leading-relaxed">
+            Too many businesses settle for slow, cookie-cutter templates that look identical to their competitors. ShivamWebDesigns was built as an independent studio focused on strategic design, crisp monochrome clarity, and sub-second frontend craft.
           </p>
         </div>
       </section>
 
       {/* Mission & Vision */}
-      <section className="py-14 sm:py-16 border-b border-white/[0.08]">
+      <section className="py-12 sm:py-16 lg:py-20 border-b border-[#777777]/25">
         <div className="w-full px-5 sm:px-10 lg:px-14 grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="p-6 sm:p-8 rounded-2xl border border-white/[0.1] space-y-4">
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FFFFFF]">Mission</p>
-            <h2 className="text-2xl font-medium text-white tracking-tight">
-              Build digital flagships that earn trust immediately
-            </h2>
-            <p className="text-sm text-[#D0D0D0] leading-relaxed">
-              Engineer lightning-fast, custom-designed websites that communicate credibility from the first visit and convert visitor attention into meaningful business inquiries.
-            </p>
-            <ul className="space-y-2 pt-3 border-t border-white/[0.08] text-xs font-mono text-[#D0D0D0]">
-              <li className="flex items-center gap-2">
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
+                Build digital flagships that earn trust immediately
+              </h2>
+              <p className="text-sm text-[#777777] leading-relaxed">
+                Engineer lightning-fast, custom-designed websites that communicate credibility from the first visit and convert visitor attention into meaningful business inquiries.
+              </p>
+            </div>
+            <ul className="space-y-2.5 pt-4 border-t border-[#777777]/20 text-xs font-mono text-[#FFFFFF]/85">
+              <li className="flex items-center gap-2.5">
                 <CheckSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                 <span>Hand-built code for every engagement</span>
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-2.5">
                 <CheckSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                 <span>Sub-second mobile performance</span>
               </li>
             </ul>
           </div>
 
-          <div className="p-6 sm:p-8 rounded-2xl border border-white/[0.1] space-y-4">
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FFFFFF]">Vision</p>
-            <h2 className="text-2xl font-medium text-white tracking-tight">
-              An independent standard for clarity and ownership
-            </h2>
-            <p className="text-sm text-[#D0D0D0] leading-relaxed">
-              Set a clear, honest benchmark for independent web studios—where refined aesthetic restraint, transparent pricing, and 100% client source ownership are the default.
-            </p>
-            <ul className="space-y-2 pt-3 border-t border-white/[0.08] text-xs font-mono text-[#D0D0D0]">
-              <li className="flex items-center gap-2">
+          <div className="p-6 sm:p-8 rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 flex flex-col justify-between gap-6">
+            <div className="space-y-3">
+              <h2 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
+                An independent standard for clarity and ownership
+              </h2>
+              <p className="text-sm text-[#777777] leading-relaxed">
+                Set a clear, honest benchmark for independent web studios—where refined aesthetic restraint, transparent pricing, and 100% client source ownership are the default.
+              </p>
+            </div>
+            <ul className="space-y-2.5 pt-4 border-t border-[#777777]/20 text-xs font-mono text-[#FFFFFF]/85">
+              <li className="flex items-center gap-2.5">
                 <CheckSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                 <span>Long-term technical reliability</span>
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-2.5">
                 <CheckSealSymbol className="w-3.5 h-3.5 text-[#FFFFFF] flex-shrink-0" />
                 <span>100% source code &amp; domain ownership</span>
               </li>
@@ -91,26 +93,23 @@ export default function AboutPage() {
       </section>
 
       {/* Design Philosophy & Guiding Principles */}
-      <section className="py-14 sm:py-16 border-b border-white/[0.08]">
-        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-10">
-          <div className="max-w-3xl space-y-2">
-            <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#FFFFFF]">
-              Design Philosophy
-            </p>
-            <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight leading-snug">
+      <section className="py-12 sm:py-16 lg:py-20 border-b border-[#777777]/25">
+        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-8 sm:space-y-10">
+          <div className="max-w-3xl">
+            <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight leading-snug">
               No templates. No page builders. No bloat. Just hand-built, lightning-fast websites that turn visitors into clients worth keeping.
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
             {founderData.philosophy.principles.map((p, idx) => (
               <div
                 key={p.headline}
-                className="p-6 rounded-2xl border border-white/[0.1] space-y-2"
+                className="p-6 rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 space-y-2.5"
               >
-                <span className="text-xs font-mono text-[#FFFFFF]">0{idx + 1}</span>
-                <h3 className="text-lg font-medium text-white">{p.headline}</h3>
-                <p className="text-sm text-[#D0D0D0] leading-relaxed">{p.description}</p>
+                <span className="text-xs font-mono text-[#777777] block">0{idx + 1}</span>
+                <h3 className="text-lg font-medium text-[#FFFFFF]">{p.headline}</h3>
+                <p className="text-sm text-[#777777] leading-relaxed">{p.description}</p>
               </div>
             ))}
           </div>
@@ -118,9 +117,9 @@ export default function AboutPage() {
       </section>
 
       {/* Why Clients Choose SWD */}
-      <section className="py-14 sm:py-16">
-        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-8">
-          <h2 className="text-2xl sm:text-3xl font-medium text-white tracking-tight">
+      <section className="py-12 sm:py-16 lg:py-20">
+        <div className="w-full px-5 sm:px-10 lg:px-14 space-y-8 sm:space-y-10">
+          <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
             Why clients choose ShivamWebDesigns
           </h2>
 
@@ -128,25 +127,25 @@ export default function AboutPage() {
             {reasons.map((r) => (
               <div
                 key={r.title}
-                className="p-5 rounded-2xl border border-white/[0.1] space-y-2"
+                className="p-5 sm:p-6 rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 space-y-2"
               >
-                <h3 className="text-base font-medium text-white">{r.title}</h3>
+                <h3 className="text-base font-medium text-[#FFFFFF]">{r.title}</h3>
                 <p className="text-xs sm:text-sm text-[#777777] leading-relaxed">{r.desc}</p>
               </div>
             ))}
           </div>
 
-          <div className="pt-2 flex flex-wrap items-center gap-3">
+          <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3">
             <Link
               href="/founder"
-              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors active:scale-[0.98]"
             >
               <span>Meet the Founder</span>
               <ArrowRightSymbol className="w-4 h-4" />
             </Link>
             <Link
               href="/start-project"
-              className="inline-flex items-center gap-2 min-h-[44px] px-6 rounded-xl border border-white/15 hover:border-white/35 text-white text-xs font-medium transition-colors"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-[#FFFFFF] text-xs font-medium transition-colors active:scale-[0.98]"
             >
               <span>Start a Project</span>
               <ArrowRightSymbol className="w-4 h-4" />

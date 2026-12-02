@@ -112,7 +112,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
       }`}
     >
       <div className="w-full px-5 sm:px-10 lg:px-14">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
           <div className="max-w-2xl space-y-2.5">
             {isPage ? (
               <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
@@ -131,7 +131,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
           {!isPage && (
             <Link
               href="/packages"
-              className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] hover:border-[#FFFFFF] border border-[#777777]/40 text-xs font-medium text-[#FFFFFF] transition-colors self-start md:self-auto"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] hover:border-[#FFFFFF] border border-[#777777]/40 text-xs font-medium text-[#FFFFFF] transition-colors self-end md:self-auto flex-shrink-0"
             >
               <span>Compare Packages &amp; Add-ons</span>
               <ArrowRightSymbol className="w-4 h-4" />
@@ -140,7 +140,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
         </div>
 
         {/* Strategic Formation — Responsive 3-Column Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">
           {PACKAGES.map((pkg) => {
             const isSelected = selectedPkg === pkg.id;
             const isRecommended = Boolean(pkg.recommended);

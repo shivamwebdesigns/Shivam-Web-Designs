@@ -22,3 +22,4 @@ This project strictly adheres to **The Vibe Coding Blueprint** documentation sys
 - **File Mirroring:** The canonical code lives in `website/`. Always mirror changes to root files (`index.html`, `styles.css`, `script.js`, `businesscard.html`, `privacy.html`, `terms.html`, `sitemap.xml`, `robots.txt`).
 - **Zero Slop:** No emoji icons (use clean SVGs), no purple gradients, no fake counters or metrics.
 - **Verify Before Delivery:** Always run `node -c` on scripts and verify HTTP status codes on all endpoints before marking a task complete.
+- **Button Alignment:** Section and page CTA button groups must always be aligned center or right (`justify-center` or `justify-end`), never left-aligned.
