@@ -86,15 +86,13 @@ export function FeaturedProjects() {
                     <span>Visit Live Site</span>
                     <ArrowUpRightSymbol className="w-3.5 h-3.5" />
                   </a>
-                  <a
-                    href={project.repoUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={`/projects/${project.id}`}
                     className="inline-flex flex-1 items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
                   >
-                    <span>GitHub</span>
-                    <ArrowUpRightSymbol className="w-3.5 h-3.5 text-[#777777]" />
-                  </a>
+                    <span>View All Details</span>
+                    <ArrowRightSymbol className="w-3.5 h-3.5 text-[#777777]" />
+                  </Link>
                 </div>
               </div>
             </article>
