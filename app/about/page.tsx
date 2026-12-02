@@ -36,10 +36,10 @@ export default function AboutPage() {
       {/* Agency Journey Header */}
       <section className="pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-[#777777]/25">
         <div className="w-full px-5 sm:px-10 lg:px-14 space-y-4">
-          <h1 className="text-4xl sm:text-5xl font-medium tracking-[-0.03em] text-[#FFFFFF] leading-tight max-w-3xl">
+          <h1 className="text-[clamp(1.18rem,5.1vw,3.15rem)] font-medium tracking-[-0.03em] text-[#FFFFFF] leading-tight whitespace-nowrap">
             Why ShivamWebDesigns was created
           </h1>
-          <p className="text-base sm:text-lg text-[#777777] max-w-2xl leading-relaxed">
+          <p className="text-base sm:text-lg text-[#777777] max-w-4xl leading-relaxed">
             Too many businesses settle for slow, cookie-cutter templates that look identical to their competitors. ShivamWebDesigns was built as an independent studio focused on strategic design, crisp monochrome clarity, and sub-second frontend craft.
           </p>
         </div>

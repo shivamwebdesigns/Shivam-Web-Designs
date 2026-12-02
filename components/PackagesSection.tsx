@@ -112,31 +112,33 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
       }`}
     >
       <div className="w-full px-5 sm:px-10 lg:px-14">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 sm:gap-6 mb-8 sm:mb-12">
-          <div className="max-w-2xl space-y-2.5">
+        <div className="flex flex-col gap-5 sm:gap-6 mb-8 sm:mb-12">
+          <div className="w-full space-y-2.5">
             {isPage ? (
-              <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
+              <h1 className="text-[clamp(1.125rem,4.9vw,3rem)] font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight whitespace-nowrap">
                 Website packages starting at ₹999
               </h1>
             ) : (
-              <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
+              <h2 className="text-[clamp(1.125rem,4.9vw,3rem)] font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight whitespace-nowrap">
                 Website packages starting at ₹999
               </h2>
             )}
-            <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
-              Fixed-price tiers engineered for founders, growing brands, and service businesses with zero hidden fees.
-            </p>
-          </div>
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+              <p className="text-sm sm:text-base text-[#777777] leading-relaxed max-w-3xl">
+                Fixed-price tiers engineered for founders, growing brands, and service businesses with zero hidden fees.
+              </p>
 
-          {!isPage && (
-            <Link
-              href="/packages"
-              className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] hover:border-[#FFFFFF] border border-[#777777]/40 text-xs font-medium text-[#FFFFFF] transition-colors self-end md:self-auto flex-shrink-0"
-            >
-              <span>Compare Packages &amp; Add-ons</span>
-              <ArrowRightSymbol className="w-4 h-4" />
-            </Link>
-          )}
+              {!isPage && (
+                <Link
+                  href="/packages"
+                  className="w-full sm:w-auto inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] hover:border-[#FFFFFF] border border-[#777777]/40 text-xs font-medium text-[#FFFFFF] transition-colors self-end md:self-auto flex-shrink-0"
+                >
+                  <span>Compare Packages &amp; Add-ons</span>
+                  <ArrowRightSymbol className="w-4 h-4" />
+                </Link>
+              )}
+            </div>
+          </div>
         </div>
 
         {/* Strategic Formation — Responsive 3-Column Grid */}
