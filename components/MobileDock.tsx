@@ -8,7 +8,7 @@ import {
   LayersStackSymbol,
   PackageCubeSymbol,
   CreditCard3DSymbol,
-  SpeedWaveSymbol,
+  ChatBubbleSymbol,
 } from '@/components/ui/StudioSymbols';
 
 type DockItem = {
@@ -26,6 +26,7 @@ const navItems: DockItem[] = [
   { label: 'Projects', href: '/projects', icon: LayersStackSymbol },
   { label: 'Packages', href: '/packages', icon: PackageCubeSymbol, match: ['/pricing'] },
   { label: '3D Card', href: '/businesscard', icon: CreditCard3DSymbol, isStatic: true },
+  { label: 'Contact', href: '/contact', icon: ChatBubbleSymbol },
 ];
 
 const itemBase =
@@ -41,8 +42,6 @@ export function MobileDock() {
     );
   };
 
-  const briefActive = isActiveRoute('/start-project');
-
   return (
     <nav
       className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-[#080808]/95 backdrop-blur-xl border-t border-white/10 px-2 pt-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] shadow-[0_-12px_36px_rgba(0,0,0,0.85)]"
@@ -52,10 +51,11 @@ export function MobileDock() {
         {navItems.map((item) => {
           const Icon = item.icon;
           const isActive = isActiveRoute(item.href, item.match);
-          const className = `${itemBase} ${isActive
-            ? 'text-white bg-[#1C1C1C] font-medium'
-            : 'text-[#8A8A8A] hover:text-white'
-            }`;
+          const className = `${itemBase} ${
+            isActive
+              ? 'text-white bg-[#1C1C1C] font-medium'
+              : 'text-[#8A8A8A] hover:text-white'
+          }`;
           const content = (
             <>
               <span className="flex h-5 w-5 items-center justify-center">
@@ -87,20 +87,6 @@ export function MobileDock() {
             </Link>
           );
         })}
-
-        <Link
-          href="/start-project"
-          aria-current={briefActive ? 'page' : undefined}
-          aria-label="Start a Project"
-          className={`${itemBase} bg-white hover:bg-[#F5F5F5] text-black font-medium`}
-        >
-          <span className="flex h-5 w-5 items-center justify-center">
-            <SpeedWaveSymbol className="h-5 w-5" />
-          </span>
-          <span className="w-full truncate text-center text-[11px] font-mono leading-none tracking-tight">
-            Brief
-          </span>
-        </Link>
       </div>
     </nav>
   );
