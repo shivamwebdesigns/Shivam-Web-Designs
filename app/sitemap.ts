@@ -36,7 +36,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
     {
-      url: `${baseUrl}/review-us`,
+      url: `${baseUrl}/reviews`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.85,

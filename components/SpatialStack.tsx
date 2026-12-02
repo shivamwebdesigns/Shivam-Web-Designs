@@ -432,7 +432,7 @@ export function SpatialStack() {
                           </div>
                         </div>
                         <Link
-                          href="/review-us"
+                          href="/reviews"
                           className="inline-flex items-center gap-1 text-xs font-medium text-[#FFFFFF] hover:underline"
                         >
                           <span>Reviews</span>
