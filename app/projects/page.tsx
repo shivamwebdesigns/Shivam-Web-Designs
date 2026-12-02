@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
+import { ArrowRightSymbol, ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
 import { siteConfig } from '@/data/siteConfig';
 import { PROJECTS } from '@/data/projects';
 
@@ -85,25 +85,23 @@ export default function ProjectsPage() {
                     </div>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-3 border-t border-[#777777]/20">
                     <a
                       href={project.liveUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+                      className="inline-flex flex-1 items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors active:scale-[0.98]"
                     >
                       <span>Visit Live Site</span>
-                      <ArrowUpRightSymbol className="w-4 h-4" />
+                      <ArrowUpRightSymbol className="w-4 h-4 flex-shrink-0" />
                     </a>
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
+                    <Link
+                      href={`/projects/${project.id}`}
+                      className="inline-flex flex-1 items-center justify-center gap-2 min-h-[44px] px-4 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors active:scale-[0.98]"
                     >
-                      <span>GitHub Repository</span>
-                      <ArrowUpRightSymbol className="w-4 h-4 text-[#777777]" />
-                    </a>
+                      <span>View All Details</span>
+                      <ArrowRightSymbol className="w-4 h-4 flex-shrink-0 text-[#FFFFFF]" />
+                    </Link>
                   </div>
                 </div>
               </article>
