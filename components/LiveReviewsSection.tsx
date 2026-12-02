@@ -5,34 +5,17 @@ import Link from 'next/link';
 import {
   StarSymbol,
   ArrowRightSymbol,
-  CheckSymbol,
-  CloseXSymbol,
-  SendPlaneSymbol,
 } from '@/components/ui/StudioSymbols';
 import type { ClientReview } from '@/lib/review-store';
-import { StarRadioRating } from '@/components/StarRadioRating';
-import { unlockLocalReviewDiscount } from '@/lib/review-discount';
 
 interface LiveReviewsSectionProps {
-  /** On homepage show up to 6 latest reviews; on /reviews show all */
+  /** On homepage show up to 3 latest reviews; on /reviews show all */
   limit?: number;
 }
 
 export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
   const [reviews, setReviews] = useState<ClientReview[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [submitSuccess, setSubmitSuccess] = useState(false);
-
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [company, setCompany] = useState('');
-  const [role, setRole] = useState('');
-  const [rating, setRating] = useState(5);
-  const [comment, setComment] = useState('');
-  const [packageName, setPackageName] = useState('Growth Website Package (₹1,999)');
-  const [formError, setFormError] = useState('');
 
   const fetchReviews = useCallback(async () => {
     try {
@@ -57,73 +40,10 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
     return () => window.removeEventListener('swd-review-submitted', handleLocalSubmit);
   }, [fetchReviews]);
 
-  useEffect(() => {
-    if (!isModalOpen) return;
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsModalOpen(false);
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [isModalOpen]);
-
   const uniqueReviews = Array.from(
     new Map(reviews.map((r) => [String(r.id), r])).values()
   );
   const visibleReviews = limit > 0 ? uniqueReviews.slice(0, limit) : uniqueReviews;
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    setFormError('');
-
-    if (!name.trim()) {
-      setFormError('Please enter your name.');
-      return;
-    }
-    if (!email.trim() || !/^\S+@\S+\.\S+$/.test(email.trim())) {
-      setFormError('Please enter a valid email address.');
-      return;
-    }
-    if (comment.trim().length < 5) {
-      setFormError('Please share at least a short sentence in your review.');
-      return;
-    }
-
-    setSubmitting(true);
-    try {
-      const res = await fetch('/api/reviews', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          company: company.trim(),
-          role: role.trim(),
-          rating,
-          comment: comment.trim(),
-          packageName,
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok) {
-        setFormError(data.error || 'Could not submit review.');
-        return;
-      }
-
-      unlockLocalReviewDiscount({
-        email: email.trim().toLowerCase(),
-        code: data.discount?.code || 'REVIEW10',
-        percent: data.discount?.percent || 10,
-      });
-
-      setSubmitSuccess(true);
-      window.dispatchEvent(new Event('swd-review-submitted'));
-      await fetchReviews();
-    } catch {
-      setFormError('Network error while submitting your review.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
 
   return (
     <section
@@ -145,17 +65,21 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setSubmitSuccess(false);
-                setFormError('');
-                setIsModalOpen(true);
-              }}
-              className="min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
-            >
-              Share your experience
-            </button>
+            {limit > 0 ? (
+              <Link
+                href="/reviews#write-review"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+              >
+                Share your experience
+              </Link>
+            ) : (
+              <a
+                href="#write-review"
+                className="inline-flex items-center justify-center min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+              >
+                Share your experience
+              </a>
+            )}
 
             {limit > 0 && (
               <Link
@@ -231,168 +155,6 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
           </div>
         )}
       </div>
-
-      {/* Review Submission Modal */}
-      {isModalOpen && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#080808]/80 backdrop-blur-md"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="review-modal-title"
-        >
-          <div className="w-full max-w-lg rounded-2xl bg-[#080808] border border-white/15 p-6 sm:p-8 shadow-2xl max-h-[90dvh] overflow-y-auto">
-            <div className="flex items-center justify-between gap-4 pb-4 border-b border-white/10">
-              <div>
-                <h3 id="review-modal-title" className="text-xl font-medium text-white">
-                  Share your experience
-                </h3>
-                <p className="text-xs text-[#777777] mt-0.5">
-                  Any honest rating unlocks a single-use 10% promo code.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setIsModalOpen(false)}
-                className="min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-xl bg-[#111111] border border-white/10 text-[#D0D0D0] hover:text-white"
-                aria-label="Close review modal"
-              >
-                <CloseXSymbol className="w-4 h-4" />
-              </button>
-            </div>
-
-            {submitSuccess ? (
-              <div className="py-8 text-center space-y-4">
-                <div className="w-12 h-12 rounded-full bg-white text-black mx-auto flex items-center justify-center">
-                  <CheckSymbol className="w-6 h-6" />
-                </div>
-                <h4 className="text-xl font-medium text-white">Thank you for your feedback</h4>
-                <p className="text-sm text-[#D0D0D0]">
-                  Your review is published and <span className="font-mono text-white">REVIEW10</span> (10% off) is unlocked for <span className="font-mono">{email}</span>.
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="min-h-[44px] px-6 rounded-xl bg-white text-black text-xs font-medium"
-                >
-                  Done
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-4 pt-5">
-                {formError && (
-                  <div className="p-3 rounded-xl bg-red-950/50 border border-red-500/40 text-xs text-red-200">
-                    {formError}
-                  </div>
-                )}
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label htmlFor="rev-name" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
-                      Name *
-                    </label>
-                    <input
-                      id="rev-name"
-                      type="text"
-                      required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="rev-email" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
-                      Email *
-                    </label>
-                    <input
-                      id="rev-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label htmlFor="rev-company" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
-                      Company (optional)
-                    </label>
-                    <input
-                      id="rev-company"
-                      type="text"
-                      value={company}
-                      onChange={(e) => setCompany(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
-                    />
-                  </div>
-                  <div>
-                    <label htmlFor="rev-role" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
-                      Role (optional)
-                    </label>
-                    <input
-                      id="rev-role"
-                      type="text"
-                      value={role}
-                      onChange={(e) => setRole(e.target.value)}
-                      className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
-                    />
-                  </div>
-                </div>
-
-                <div className="flex flex-col items-center justify-center text-center py-2">
-                  <label className="block text-xs font-mono text-[#D0D0D0] mb-2">
-                    Your Rating
-                  </label>
-                  <StarRadioRating value={rating} onChange={setRating} />
-                </div>
-
-                <div>
-                  <label htmlFor="rev-pkg" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
-                    Package / Service
-                  </label>
-                  <select
-                    id="rev-pkg"
-                    value={packageName}
-                    onChange={(e) => setPackageName(e.target.value)}
-                    className="w-full min-h-[44px] px-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
-                  >
-                    <option value="Starter Website Package (₹999)">Starter Website Package (₹999)</option>
-                    <option value="Growth Website Package (₹1,999)">Growth Website Package (₹1,999)</option>
-                    <option value="Pro Website Package (₹2,999)">Pro Website Package (₹2,999)</option>
-                    <option value="Custom / Consultation">Custom / Consultation</option>
-                  </select>
-                </div>
-
-                <div>
-                  <label htmlFor="rev-comment" className="block text-xs font-mono text-[#D0D0D0] mb-1.5">
-                    Your Review *
-                  </label>
-                  <textarea
-                    id="rev-comment"
-                    required
-                    rows={3}
-                    value={comment}
-                    onChange={(e) => setComment(e.target.value)}
-                    placeholder="Share your honest experience..."
-                    className="w-full p-3.5 rounded-xl bg-[#111111] border border-white/15 text-base sm:text-sm text-white focus:outline-none focus:border-white/50"
-                  />
-                </div>
-
-                <button
-                  type="submit"
-                  disabled={submitting}
-                  className="w-full min-h-[46px] rounded-xl bg-white hover:bg-[#F5F5F5] disabled:opacity-50 text-black text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors"
-                >
-                  <SendPlaneSymbol className="w-4 h-4" />
-                  <span>{submitting ? 'Publishing...' : 'Publish Review'}</span>
-                </button>
-              </form>
-            )}
-          </div>
-        </div>
-      )}
     </section>
   );
 }
