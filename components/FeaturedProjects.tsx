@@ -12,75 +12,63 @@ export function FeaturedProjects() {
     >
       <div className="w-full px-5 sm:px-10 lg:px-14 space-y-8 sm:space-y-10">
         {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 md:gap-8">
-          <div className="max-w-2xl space-y-2.5">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
-              Projects
-            </h2>
-            <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
-              Live web applications and digital products engineered for speed, clarity, and everyday usability.
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 flex-shrink-0">
-            <Link
-              href="/projects"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
-            >
-              <span>All Projects</span>
-              <ArrowRightSymbol className="w-4 h-4" />
-            </Link>
-            <Link
-              href="/start-project"
-              className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
-            >
-              <span>Start Your Build</span>
-              <ArrowRightSymbol className="w-4 h-4" />
-            </Link>
-          </div>
+        <div className="max-w-2xl space-y-2.5">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
+            Projects
+          </h2>
+          <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
+            Live web applications and digital products engineered for speed, clarity, and everyday usability.
+          </p>
         </div>
 
-        {/* All Projects Grid — Visible on Mobile & Desktop */}
+        {/* Project Cards Grid */}
         <div
           className={`grid gap-6 lg:gap-8 ${
-            PROJECTS.length === 1 ? 'grid-cols-1' : 'grid-cols-1 lg:grid-cols-2'
+            PROJECTS.length === 1
+              ? 'grid-cols-1 max-w-xl'
+              : PROJECTS.length === 2
+              ? 'grid-cols-1 md:grid-cols-2'
+              : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
           }`}
         >
           {PROJECTS.map((project) => (
             <article
               key={project.id}
-              className="group rounded-2xl bg-[#080808] border border-[#777777]/35 hover:border-[#FFFFFF]/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/40 grid grid-cols-1 lg:grid-cols-12"
+              className="group rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/35 hover:border-[#FFFFFF]/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/40 flex flex-col"
             >
-              {/* Banner */}
+              {/* Card Banner */}
               <Link
                 href={`/projects/${project.id}`}
-                className="relative aspect-[16/9] lg:aspect-auto lg:min-h-[300px] lg:col-span-6 bg-[#080808] border-b lg:border-b-0 lg:border-r border-[#777777]/25 overflow-hidden block"
+                className="relative aspect-[16/9] w-full bg-[#080808] border-b border-[#777777]/25 overflow-hidden block"
               >
                 <Image
                   src={project.bannerSrc}
                   alt={project.bannerAlt}
                   fill
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  sizes="(max-width: 1024px) 100vw, 50vw"
+                  sizes="(max-width: 768px) 100vw, 576px"
                 />
               </Link>
 
-              {/* Details */}
-              <div className="lg:col-span-6 p-6 sm:p-8 flex flex-col justify-between gap-6">
-                <div className="space-y-3.5">
-                  <Link href={`/projects/${project.id}`} className="inline-block hover:opacity-85 transition-opacity">
-                    <h3 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
+              {/* Card Body */}
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between gap-5">
+                <div className="space-y-3">
+                  <Link
+                    href={`/projects/${project.id}`}
+                    className="inline-block hover:opacity-85 transition-opacity"
+                  >
+                    <h3 className="text-xl sm:text-2xl font-medium text-[#FFFFFF] tracking-tight">
                       {project.title}
                     </h3>
                   </Link>
-                  <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
+                  <p className="text-sm text-[#777777] leading-relaxed">
                     {project.description}
                   </p>
-                  <div className="flex flex-wrap gap-2 pt-1">
+                  <div className="flex flex-wrap gap-1.5 pt-1">
                     {project.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="px-2.5 py-1 rounded-md border border-[#777777]/35 text-[11px] font-mono text-[#FFFFFF]"
+                        className="px-2.5 py-1 rounded-md bg-[#080808] border border-[#777777]/30 text-[11px] font-mono text-[#FFFFFF]/85"
                       >
                         {tag}
                       </span>
@@ -88,29 +76,47 @@ export function FeaturedProjects() {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 pt-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 pt-3 border-t border-[#777777]/20">
                   <a
                     href={project.liveUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+                    className="inline-flex flex-1 items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
                   >
                     <span>Visit Live Site</span>
-                    <ArrowUpRightSymbol className="w-4 h-4" />
+                    <ArrowUpRightSymbol className="w-3.5 h-3.5" />
                   </a>
                   <a
                     href={project.repoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
+                    className="inline-flex flex-1 items-center justify-center gap-2 min-h-[42px] px-4 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
                   >
                     <span>GitHub</span>
-                    <ArrowUpRightSymbol className="w-4 h-4 text-[#777777]" />
+                    <ArrowUpRightSymbol className="w-3.5 h-3.5 text-[#777777]" />
                   </a>
                 </div>
               </div>
             </article>
           ))}
+        </div>
+
+        {/* Actions After Projects */}
+        <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 pt-2">
+          <Link
+            href="/projects"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors"
+          >
+            <span>All Projects</span>
+            <ArrowRightSymbol className="w-4 h-4" />
+          </Link>
+          <Link
+            href="/start-project"
+            className="inline-flex items-center justify-center gap-2 min-h-[46px] px-6 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
+          >
+            <span>Start Your Build</span>
+            <ArrowRightSymbol className="w-4 h-4" />
+          </Link>
         </div>
       </div>
     </section>
