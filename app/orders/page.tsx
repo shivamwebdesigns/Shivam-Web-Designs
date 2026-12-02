@@ -465,7 +465,7 @@ export default function OrdersPage() {
                       required
                       autoComplete="email"
                       inputMode="email"
-                      placeholder="you@domain.com *"
+                      placeholder=""
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       className="min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-white/50"

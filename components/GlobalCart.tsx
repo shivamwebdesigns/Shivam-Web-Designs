@@ -726,7 +726,7 @@ export function GlobalCart() {
                           nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }
                       }}
-                      placeholder="you@domain.com"
+                      placeholder=""
                       className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
