@@ -67,10 +67,6 @@ export default async function ProjectDetailPage({
 
         {/* Header */}
         <div className="space-y-4 max-w-3xl">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#080808] border border-[#777777]/40 text-xs font-mono text-[#FFFFFF]">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] animate-pulse" />
-            <span>Live Production Build</span>
-          </div>
           <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] text-[#FFFFFF] leading-tight">
             {project.title}
           </h1>
@@ -113,7 +109,7 @@ export default async function ProjectDetailPage({
           <aside className="lg:col-span-5 rounded-2xl bg-[#080808] border border-[#777777]/30 p-6 sm:p-8 space-y-6">
             <div className="space-y-3">
               <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
-                Stack &amp; Infrastructure
+                Key Capabilities
               </span>
               <div className="flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
