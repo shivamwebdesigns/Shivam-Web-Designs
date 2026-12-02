@@ -622,9 +622,9 @@ export function GlobalCart() {
 
             {/* ── Client Profile ── */}
             {calc.itemCount > 0 && (
-              <div className="bg-neutral-900/40 border border-neutral-800/60 rounded-2xl p-3.5 sm:p-4 space-y-3">
+              <div className="rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 p-4 sm:p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-neutral-400">
+                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#FFFFFF]">
                     Your Details
                   </span>
                 </div>
@@ -632,11 +632,11 @@ export function GlobalCart() {
                 <form
                   autoComplete="on"
                   onSubmit={(e) => e.preventDefault()}
-                  className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-3"
                 >
                   {/* Full Name */}
                   <div>
-                    <label htmlFor="cart-name" className="text-[11px] font-mono text-neutral-400 block mb-1">
+                    <label htmlFor="cart-name" className="text-[11px] font-mono text-[#777777] block mb-1.5">
                       Full Name <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -660,14 +660,14 @@ export function GlobalCart() {
                           nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }
                       }}
-                      placeholder="Your full name"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                      placeholder=""
+                      className="w-full bg-[#080808] border border-[#777777]/35 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FFFFFF] transition-colors"
                     />
                   </div>
 
                   {/* Phone / WhatsApp */}
                   <div>
-                    <label htmlFor="cart-phone" className="text-[11px] font-mono text-neutral-400 block mb-1">
+                    <label htmlFor="cart-phone" className="text-[11px] font-mono text-[#777777] block mb-1.5">
                       Phone / WhatsApp <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -696,13 +696,13 @@ export function GlobalCart() {
                         }
                       }}
                       placeholder=""
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                      className="w-full bg-[#080808] border border-[#777777]/35 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm font-mono text-[#FFFFFF] focus:outline-none focus:border-[#FFFFFF] transition-colors"
                     />
                   </div>
 
                   {/* Email Address */}
                   <div className="sm:col-span-2">
-                    <label htmlFor="cart-email" className="text-[11px] font-mono text-neutral-400 block mb-1">
+                    <label htmlFor="cart-email" className="text-[11px] font-mono text-[#777777] block mb-1.5">
                       Email Address <span className="text-red-400">*</span>
                     </label>
                     <input
@@ -727,14 +727,14 @@ export function GlobalCart() {
                         }
                       }}
                       placeholder=""
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                      className="w-full bg-[#080808] border border-[#777777]/35 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FFFFFF] transition-colors"
                     />
                   </div>
 
                   {/* Existing Website */}
                   <div className="sm:col-span-2">
-                    <label htmlFor="cart-site" className="text-[11px] font-mono text-neutral-400 block mb-1">
-                      Existing Website <span className="text-neutral-600">(Optional)</span>
+                    <label htmlFor="cart-site" className="text-[11px] font-mono text-[#777777] block mb-1.5">
+                      Existing Website <span className="text-[#777777]/70">(Optional)</span>
                     </label>
                     <input
                       id="cart-site"
@@ -749,8 +749,8 @@ export function GlobalCart() {
                           e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }, 80);
                       }}
-                      placeholder="https://yourwebsite.com"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                      placeholder=""
+                      className="w-full bg-[#080808] border border-[#777777]/35 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-[#FFFFFF] focus:outline-none focus:border-[#FFFFFF] transition-colors"
                     />
                   </div>
                 </form>
