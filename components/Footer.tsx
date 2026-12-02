@@ -184,19 +184,7 @@ export function Footer() {
               href="/privacy"
               className="inline-flex items-center min-h-[40px] md:min-h-[32px] text-[#777777] hover:text-[#FFFFFF] transition-colors"
             >
-              Privacy
-            </Link>
-            <Link
-              href="/terms"
-              className="inline-flex items-center min-h-[40px] md:min-h-[32px] text-[#777777] hover:text-[#FFFFFF] transition-colors"
-            >
-              Terms
-            </Link>
-            <Link
-              href="/license"
-              className="inline-flex items-center min-h-[40px] md:min-h-[32px] text-[#777777] hover:text-[#FFFFFF] transition-colors"
-            >
-              License
+              Legal Documentation
             </Link>
             <Link
               href="/start-project"
