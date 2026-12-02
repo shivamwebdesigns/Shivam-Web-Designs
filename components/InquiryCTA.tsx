@@ -73,7 +73,7 @@ export const InquiryCTA: React.FC = () => {
       className="relative py-14 sm:py-20 lg:py-24 border-t border-[#777777]/25 scroll-mt-24"
     >
       <div className="w-full px-5 sm:px-10 lg:px-14">
-        <div className="rounded-3xl border border-[#777777]/30 bg-[#FFFFFF]/[0.02] px-5 py-10 sm:px-12 sm:py-16 lg:py-20 text-center space-y-8 sm:space-y-10">
+        <div className="rounded-3xl border border-[#777777]/30 bg-[#FFFFFF]/[0.02] px-5 py-10 sm:px-12 sm:py-16 lg:py-20 text-center space-y-6 sm:space-y-8">
           <h2 className="scroll-scrub-text text-2xl sm:text-3xl lg:text-[2.75rem] max-w-4xl mx-auto font-medium tracking-[-0.025em] leading-[1.24] text-balance">
             {words.map((word, i) => {
               const wordStart = i / words.length;
@@ -104,6 +104,10 @@ export const InquiryCTA: React.FC = () => {
               );
             })}
           </h2>
+
+          <p className="text-sm sm:text-base text-[#777777] max-w-xl mx-auto leading-relaxed">
+            Share your goals and timeline—every build is scoped clearly, engineered from scratch, and handed over with full source ownership.
+          </p>
 
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5 pt-1">
             <Link
