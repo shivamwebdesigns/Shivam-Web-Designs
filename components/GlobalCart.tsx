@@ -638,9 +638,6 @@ export function GlobalCart() {
                     <Tag className="w-3.5 h-3.5 text-[#777777]" />
                     <span>Promo Code</span>
                   </span>
-                  <span className="text-[10px] font-mono text-[#777777]">
-                    1 code / order · 1x use
-                  </span>
                 </div>
 
                 {appliedCoupon ? (

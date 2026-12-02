@@ -660,7 +660,7 @@ export function ContactReviewHub({
                               type="text"
                               value={revCompany}
                               onChange={(e) => setRevCompany(e.target.value)}
-                              placeholder="e.g. Acme Co."
+                              placeholder="Your brand"
                               className="w-full h-11 px-4 rounded-xl bg-[#111111] border border-white/[0.08] text-[#FFFFFF] text-[16px] sm:text-sm placeholder:text-[#66666d] focus:outline-none focus:border-[#FFFFFF]"
                             />
                           </div>
