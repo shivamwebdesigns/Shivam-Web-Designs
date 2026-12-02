@@ -27,7 +27,7 @@ export const PROJECTS: StudioProject[] = [
     ],
     liveUrl: 'https://www.animesenpai.online',
     repoUrl: 'https://github.com/PurohitBhagyesh/anime-watch-recommendation',
-    tags: ['Custom Web App', 'Live Catalog Search', 'Watchlist Tracker', 'Mobile-First UI'],
+    tags: ['Custom Web App', 'Live Catalog Search', 'Watchlist Tracker'],
     bannerSrc: '/assets/projects/animesenpai-banner.jpg',
     bannerAlt: 'AnimeSenpai — Full-Stack Anime Discovery & Watchlist Platform',
   },
