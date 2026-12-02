@@ -82,9 +82,6 @@ export const WorkingProcess: React.FC = () => {
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <div className="space-y-2.5 max-w-2xl">
-            <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#777777] block">
-              Execution Blueprint
-            </span>
             <h2 className="text-3xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
               How your flagship comes to life
             </h2>

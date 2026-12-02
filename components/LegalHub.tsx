@@ -100,9 +100,6 @@ export function LegalHub({ initialTab }: LegalHubProps) {
 
         {/* Header Section */}
         <div className="space-y-2 mb-6 pb-5 border-b border-[#777777]/25">
-          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
-            Legal Documentation
-          </span>
           <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF]">
             {activeTab === 'license' && 'Open Source License'}
             {activeTab === 'privacy' && 'Privacy Policy'}

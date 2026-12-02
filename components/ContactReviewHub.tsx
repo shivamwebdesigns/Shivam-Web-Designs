@@ -236,12 +236,7 @@ export function ContactReviewHub({
       {!hideContactSection && (
         <section id="send-enquiry" className="py-14 sm:py-20 border-b border-[#777777]/25 scroll-mt-20">
         <div className="w-full px-5 sm:px-10 lg:px-14">
-          <div className="mb-8 sm:mb-10 space-y-1.5">
-            {!hideReviewTab && (
-              <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
-                01 · Enquiry
-              </span>
-            )}
+          <div className="mb-8 sm:mb-10">
             <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
               Direct Contact &amp; Enquiry
             </h2>
@@ -251,9 +246,6 @@ export function ContactReviewHub({
             {/* Contact Links Column */}
             <aside className="lg:col-span-5 rounded-2xl bg-[#080808] border border-[#777777]/30 p-6 sm:p-8 space-y-6">
               <div className="space-y-1.5">
-                <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
-                  Contact Links
-                </span>
                 <h3 className="text-lg font-medium text-[#FFFFFF]">
                   Reach ShivamWebDesigns directly
                 </h3>
@@ -540,10 +532,7 @@ export function ContactReviewHub({
         <section id="reviews" className="pt-14 sm:pt-20 border-b border-[#777777]/25 scroll-mt-20">
           <div className="w-full px-5 sm:px-10 lg:px-14 pb-14 sm:pb-20">
             {!hideContactSection && (
-              <div className="mb-8 sm:mb-10 space-y-1.5">
-                <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
-                  02 · Reviews
-                </span>
+              <div className="mb-8 sm:mb-10">
                 <h2 className="text-2xl sm:text-3xl font-medium text-[#FFFFFF] tracking-tight">
                   Write a Review &amp; Client Messages
                 </h2>
@@ -552,9 +541,6 @@ export function ContactReviewHub({
 
             <div id="write-review" className="rounded-2xl bg-[#080808] border border-[#777777]/30 p-5 sm:p-10 scroll-mt-24">
                     <div className="mb-6 flex flex-col items-center justify-center space-y-1.5 text-center">
-                      <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
-                        Write a review
-                      </span>
                       <h3 className="text-2xl font-medium text-[#FFFFFF] tracking-tight">
                         Share your experience
                       </h3>

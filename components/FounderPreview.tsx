@@ -32,9 +32,6 @@ export function FounderPreview() {
 
           {/* Founder & About Preview */}
           <div className="lg:col-span-8 space-y-5 sm:space-y-6">
-            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
-              Founder &amp; Studio
-            </span>
             <h2 className="text-2xl sm:text-4xl font-medium tracking-tight text-[#FFFFFF] leading-tight">
               Direct collaboration with the person designing and engineering your website.
             </h2>

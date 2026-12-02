@@ -11,10 +11,6 @@ export const InquiryCTA: React.FC = () => {
     >
       <div className="w-full px-5 sm:px-10 lg:px-14">
         <div className="rounded-3xl border border-[#777777]/30 bg-[#FFFFFF]/[0.02] px-6 py-12 sm:px-12 sm:py-16 lg:py-20 text-center space-y-6">
-          <span className="inline-block text-xs font-mono uppercase tracking-[0.16em] text-[#777777]">
-            Commission Your Build
-          </span>
-
           <h2 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-medium tracking-[-0.03em] text-[#FFFFFF] leading-[1.08] max-w-3xl mx-auto text-balance">
             BUILT FOR BRANDS THAT REFUSE TO BLEND IN.
           </h2>

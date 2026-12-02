@@ -114,9 +114,6 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
       <div className="w-full px-5 sm:px-10 lg:px-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 sm:mb-12">
           <div className="max-w-2xl space-y-2.5">
-            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
-              Packages &amp; Pricing
-            </span>
             {isPage ? (
               <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
                 Website packages starting at ₹999

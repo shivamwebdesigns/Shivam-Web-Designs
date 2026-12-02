@@ -53,9 +53,6 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
       <div className="w-full px-5 sm:px-10 lg:px-14">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-14">
           <div className="max-w-2xl space-y-3">
-            <span className="text-xs font-mono text-[#777777] uppercase tracking-wider block">
-              Verified Feedback
-            </span>
             <h2 className="text-3xl sm:text-5xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
               Client &amp; studio reviews
             </h2>

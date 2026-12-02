@@ -26,14 +26,11 @@ export default function ProjectsPage() {
       {/* Header */}
       <section className="pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-[#777777]/25">
         <div className="w-full px-5 sm:px-10 lg:px-14 space-y-4">
-          <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
-            Projects
-          </span>
           <h1 className="text-4xl sm:text-6xl font-medium tracking-[-0.03em] text-[#FFFFFF] leading-tight">
-            Built with purpose and precision
+            Engineering that speaks in production
           </h1>
           <p className="text-base sm:text-lg text-[#777777] max-w-2xl leading-relaxed">
-            Full-stack web applications and digital products engineered for speed, clarity, and everyday usability.
+            Bespoke full-stack applications and interactive digital products—hand-coded from the ground up for sub-second speed, architectural clarity, and real-world scale.
           </p>
         </div>
       </section>
