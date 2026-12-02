@@ -2,11 +2,15 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 const CONSENT_KEY = 'swd-cookie-consent';
 
 export function CookieConsent() {
+  const pathname = usePathname() ?? '';
   const [visible, setVisible] = useState(false);
+
+  const isProjectsRoute = pathname === '/projects' || pathname.startsWith('/projects/');
 
   useEffect(() => {
     try {
@@ -31,7 +35,7 @@ export function CookieConsent() {
     setVisible(false);
   };
 
-  if (!visible) return null;
+  if (!visible || isProjectsRoute) return null;
 
   return (
     <aside
