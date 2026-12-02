@@ -55,10 +55,10 @@ export function Footer() {
 
   return (
     <footer className="relative z-10 bg-[#080808] border-t border-[#777777]/25 text-[#FFFFFF]">
-      <div className="w-full px-5 sm:px-10 lg:px-14 pt-10 sm:pt-12 pb-8">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 md:gap-10">
+      <div className="w-full px-5 sm:px-10 lg:px-14 pt-12 sm:pt-14 pb-10">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10 md:gap-8 items-start">
           {/* Brand Column */}
-          <div className="col-span-2 md:col-span-6 space-y-5">
+          <div className="col-span-2 md:col-span-7 lg:col-span-6 space-y-5">
             <Link
               href="/"
               className="inline-flex items-center gap-2.5 group rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]/60"
@@ -76,12 +76,12 @@ export function Footer() {
               </span>
             </Link>
 
-            <p className="text-sm text-[#8A8A8A] max-w-md leading-relaxed">
+            <p className="text-sm text-[#8A8A8A] max-w-lg leading-relaxed">
               An independent web engineering studio crafting bespoke, hand-coded digital flagships. Every build is architected from the ground up for sub-second edge performance, editorial clarity, and 100% client-owned source code—with zero templates or agency bloat.
             </p>
 
-            {/* Action cards: stacked on mobile, side by side from sm up */}
-            <div className="flex flex-col sm:flex-row gap-3 max-w-xl">
+            {/* Action cards: equal 2-column grid from sm up */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl pt-1">
               <div className={actionCard}>
                 <div className="min-w-0 space-y-0.5">
                   <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A8A8A] block">
@@ -118,11 +118,11 @@ export function Footer() {
           </div>
 
           {/* Discover Column */}
-          <nav className="col-span-1 md:col-span-3" aria-label="Discover">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white mb-2 md:mb-3 font-medium">
+          <nav className="col-span-1 md:col-span-2 lg:col-span-2 lg:col-start-8" aria-label="Discover">
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white mb-3 font-medium">
               Discover
             </p>
-            <ul>
+            <ul className="space-y-0.5">
               {discoverLinks.map((item) => (
                 <li key={item.href}>
                   <Link href={item.href} className={linkClass}>
@@ -134,11 +134,11 @@ export function Footer() {
           </nav>
 
           {/* Connect Column */}
-          <nav className="col-span-1 md:col-span-3" aria-label="Connect">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white mb-2 md:mb-3 font-medium">
+          <nav className="col-span-1 md:col-span-3 lg:col-span-3 lg:col-start-10" aria-label="Connect">
+            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white mb-3 font-medium">
               Connect
             </p>
-            <ul>
+            <ul className="space-y-0.5">
               {connectLinks.map((item) => {
                 const isDirect =
                   item.external ||

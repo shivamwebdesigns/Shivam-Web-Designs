@@ -1,12 +1,14 @@
 'use client';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { CheckSymbol } from '@/components/ui/StudioSymbols';
 
 const STORAGE_SCRATCH_KEY = 'swd-welcome-scratched';
 const REWARD_CODE = ['WEL', 'COME', '20'].join('');
 
 export function WelcomeScratchCard() {
+  const router = useRouter();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const containerRef = useRef<HTMLDivElement | null>(null);
   const isDrawingRef = useRef(false);
@@ -121,12 +123,29 @@ export function WelcomeScratchCard() {
   };
 
   const handleApplyToOrder = () => {
+    let hasItems = false;
     try {
       localStorage.setItem('swd-active-promo', REWARD_CODE);
       window.dispatchEvent(new Event('swd-promo-change'));
       setApplied(true);
+
+      const rawCart = localStorage.getItem('swd-cart');
+      if (rawCart) {
+        const parsed = JSON.parse(rawCart);
+        const hasPkg = Boolean(parsed?.pkg);
+        const hasAddons = Object.values(parsed?.addons || {}).some((qty) => Number(qty) > 0);
+        hasItems = hasPkg || hasAddons;
+      }
     } catch {
-      // Ignore
+      // Ignore storage access errors
+    }
+
+    if (hasItems) {
+      window.dispatchEvent(new CustomEvent('swd-open-cart'));
+    } else if (window.location.pathname === '/packages') {
+      document.getElementById('packages')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      router.push('/packages');
     }
   };
 
