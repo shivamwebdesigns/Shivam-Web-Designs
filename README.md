@@ -114,7 +114,8 @@ Authoritative GitHub engineering specifications maintained under [`docs/`](docs/
     - **Itemized Breakdown:** Package card and individual modular add-on rows with active `+` / `−` quantity counters and `✕` delete buttons.
     - **Client Contact Form:** Name, Email, and Phone/WhatsApp fields with instant validation and persistent Local DB auto-saving (`swd-client-profile`).
     - **Existing Website Link Integration:** Direct URL input field for redesign or add-on auditing with automatic local persistence.
-    - **Explicit Arithmetic Breakdown:** Clear order math (`Package` + `+ Add-ons` − `Offers applied` = `Total Amount`).
+    - **Single-Use Promo Code System (`WELCOME20` / `REVIEW10`):** Built into both the global **Your Orders** drawer (`components/GlobalCart.tsx`) and `/orders` (`app/orders/page.tsx`). Strictly enforces **one promo code per order** and **one-time use** via `localStorage` (`swd-used-coupons`) plus server-side `/api/coupons/validate` redemption on checkout.
+    - **Explicit Arithmetic Breakdown:** Clear order math (`Package` + `+ Add-ons` − `Promo Code` = `Total Amount`).
     - **Sticky Action Bar:** Real-time payable summary and high-priority **"Send Cart on WhatsApp"** checkout action.
   - **Unconstrained Full-Width Main Layout:** Removed the cramped inline sidebar cart that previously compressed package cards when items were selected. The 3 package tiers permanently occupy an expansive 3-column grid (`grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8`) with full-width modular add-ons and FAQ accordion on both desktop and mobile viewports.
 - **The 3D Architecture Stack & Interactive Physics (`components/SpatialStack.tsx`):**

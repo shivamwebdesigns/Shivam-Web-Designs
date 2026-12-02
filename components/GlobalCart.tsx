@@ -42,14 +42,35 @@ export function GlobalCart() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [rememberDetails, setRememberDetails] = useState(true);
   const [reviewDiscount, setReviewDiscount] = useState<ReviewDiscountInfo | null>(null);
+  const [appliedCoupon, setAppliedCoupon] = useState<{ code: string; percent: number; label: string } | null>(null);
+  const [couponInput, setCouponInput] = useState('');
+  const [couponError, setCouponError] = useState('');
+  const [validatingCoupon, setValidatingCoupon] = useState(false);
   const scrollBodyRef = useRef<HTMLDivElement>(null);
 
-  /* ── Sync 10% Review Discount Reward ── */
+  /* ── Sync 10% Review Discount Reward & Single-Use Promo Code ── */
   useEffect(() => {
-    setReviewDiscount(getLocalReviewDiscount());
-    const onDiscountUnlock = () => setReviewDiscount(getLocalReviewDiscount());
-    window.addEventListener('swd-discount-unlocked', onDiscountUnlock);
-    return () => window.removeEventListener('swd-discount-unlocked', onDiscountUnlock);
+    const syncDiscount = () => {
+      const local = getLocalReviewDiscount();
+      setReviewDiscount(local);
+      if (local && local.percent > 0) {
+        try {
+          const usedRaw = localStorage.getItem('swd-used-coupons');
+          const usedList: string[] = usedRaw ? JSON.parse(usedRaw) : [];
+          const code = (local.code || 'REVIEW10').toUpperCase();
+          if (!usedList.includes(code)) {
+            setAppliedCoupon((prev) =>
+              prev ?? { code, percent: local.percent, label: `${local.percent}% Review Discount` }
+            );
+          }
+        } catch {
+          // Ignore storage error
+        }
+      }
+    };
+    syncDiscount();
+    window.addEventListener('swd-discount-unlocked', syncDiscount);
+    return () => window.removeEventListener('swd-discount-unlocked', syncDiscount);
   }, []);
 
   /* ── Verify 10% Review Discount automatically when user types a valid email ── */
@@ -172,7 +193,7 @@ export function GlobalCart() {
       }
     });
 
-    const discountPercent = reviewDiscount ? reviewDiscount.percent : 0;
+    const discountPercent = appliedCoupon ? appliedCoupon.percent : 0;
     const discountAmount =
       discountPercent > 0 ? Math.round(subtotalOneTime * (discountPercent / 100)) : 0;
     const totalOneTime = Math.max(0, subtotalOneTime - discountAmount);
@@ -191,7 +212,56 @@ export function GlobalCart() {
       activeAddons,
       itemCount,
     };
-  }, [selectedPkg, addons, reviewDiscount]);
+  }, [selectedPkg, addons, appliedCoupon]);
+
+  /* ── Single-use, one-code-per-order Promo Code handlers ── */
+  const handleApplyCoupon = async () => {
+    setCouponError('');
+    const code = couponInput.trim().toUpperCase();
+    if (!code) {
+      setCouponError('Please enter a promo code.');
+      return;
+    }
+    if (appliedCoupon) {
+      setCouponError('Only one promo code can be applied per order. Remove the current code first.');
+      return;
+    }
+    try {
+      const usedRaw = localStorage.getItem('swd-used-coupons');
+      const usedList: string[] = usedRaw ? JSON.parse(usedRaw) : [];
+      if (usedList.includes(code)) {
+        setCouponError('This promo code has already been used.');
+        return;
+      }
+    } catch {
+      // Ignore storage error
+    }
+
+    setValidatingCoupon(true);
+    try {
+      const res = await fetch('/api/coupons/validate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ codes: [code], email: clientEmail.trim() }),
+      });
+      const data = await res.json();
+      if (!res.ok || !Array.isArray(data.discounts) || data.discounts.length === 0) {
+        setCouponError(data.error || 'Could not validate promo code.');
+        return;
+      }
+      setAppliedCoupon(data.discounts[0]);
+      setCouponInput('');
+    } catch {
+      setCouponError('Network error validating promo code.');
+    } finally {
+      setValidatingCoupon(false);
+    }
+  };
+
+  const removeCoupon = () => {
+    setAppliedCoupon(null);
+    setCouponError('');
+  };
 
   /* ── Cart mutations ── */
   const persist = (pkg: string | null, add: Record<string, number>) => {
@@ -268,9 +338,9 @@ export function GlobalCart() {
     if (clientEmail) lines.push(`Client Email: ${clientEmail}`);
     if (clientPhone) lines.push(`Client Phone/WA: ${clientPhone}`);
     if (existingSite) lines.push(`Existing Website: ${existingSite}`);
-    if (calc.discountPercent > 0) {
+    if (calc.discountPercent > 0 && appliedCoupon) {
       lines.push('', `Subtotal: ${fmt(calc.subtotalOneTime)}`);
-      lines.push(`Offer Applied: ${calc.discountPercent}% Review Discount (${reviewDiscount?.code || 'REVIEW10'}) -> -${fmt(calc.discountAmount)}`);
+      lines.push(`Promo Code Applied: ${appliedCoupon.code} (-${appliedCoupon.percent}%) -> -${fmt(calc.discountAmount)}`);
     }
     lines.push('', `Final Estimated Total: ${fmt(calc.totalOneTime)}${calc.monthly > 0 ? ` + ${fmt(calc.monthly)} / month` : ''}`);
     lines.push('', 'Please confirm and share the next steps.');
@@ -308,6 +378,42 @@ export function GlobalCart() {
       return;
     }
     setContactError(''); setIsSubmitting(true);
+
+    // Redeem single-use promo code server-side before dispatching order
+    if (appliedCoupon) {
+      try {
+        const couponRes = await fetch('/api/coupons/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            codes: [appliedCoupon.code],
+            email,
+            redeem: true,
+          }),
+        });
+        const couponData = await couponRes.json();
+        if (!couponRes.ok) {
+          setContactError(couponData.error || 'Promo code validation failed.');
+          setIsSubmitting(false);
+          return;
+        }
+        try {
+          const usedRaw = localStorage.getItem('swd-used-coupons');
+          const usedList: string[] = usedRaw ? JSON.parse(usedRaw) : [];
+          if (!usedList.includes(appliedCoupon.code)) {
+            usedList.push(appliedCoupon.code);
+            localStorage.setItem('swd-used-coupons', JSON.stringify(usedList));
+          }
+        } catch {
+          // Ignore storage error
+        }
+      } catch {
+        setContactError('Could not verify promo code. Please try again.');
+        setIsSubmitting(false);
+        return;
+      }
+    }
+
     const orderText = buildOrderMessage();
     const waUrl = `https://wa.me/917861965480?text=${encodeURIComponent(orderText)}`;
     setWaOrderUrl(waUrl);
@@ -319,10 +425,11 @@ export function GlobalCart() {
           name,
           email,
           phone,
-          subject: `[Package Order] ${calc.pkgItem ? `${calc.pkgItem.name} Package` : 'Add-ons Only'} (${fmt(calc.totalOneTime)}${calc.discountPercent > 0 ? ' · 10% Review Discount Applied' : ''}) - ${name}`,
+          subject: `[Package Order] ${calc.pkgItem ? `${calc.pkgItem.name} Package` : 'Add-ons Only'} (${fmt(calc.totalOneTime)}${appliedCoupon ? ` · ${appliedCoupon.code} (-${appliedCoupon.percent}%)` : ''}) - ${name}`,
           message: orderText,
         }),
       });
+      setAppliedCoupon(null);
     } catch (_) { }
     setTimeout(() => {
       try { window.open(waUrl, '_blank', 'noopener,noreferrer'); } catch (_) { }
@@ -512,55 +619,101 @@ export function GlobalCart() {
               </div>
             )}
 
-            {/* ── Animated 10% Review Reward Offer Card ── */}
+            {/* ── Single-Use Promo Code Card (1 code per order) ── */}
             {calc.itemCount > 0 && (
               <div
-                className={`relative overflow-hidden rounded-2xl border p-3.5 transition-all duration-300 ${calc.discountPercent > 0
-                    ? 'bg-[#FFFFFF]/[0.04] border-[#777777]/40 shadow-lg shadow-black/50'
-                    : 'bg-neutral-900/50 border-neutral-800/80 hover:border-[#777777]/40'
-                  }`}
+                className={`relative overflow-hidden rounded-2xl border p-3.5 sm:p-4 transition-all duration-300 ${
+                  appliedCoupon
+                    ? 'bg-[#FFFFFF]/[0.04] border-[#777777]/50 shadow-lg shadow-black/50'
+                    : 'bg-[#080808] border-[#777777]/30 hover:border-[#777777]/60'
+                }`}
               >
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#777777]/60 to-transparent"
                 />
-                {calc.discountPercent > 0 ? (
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="flex items-center gap-2.5 min-w-0">
-                      <div className="w-8 h-8 rounded-xl bg-[#19191b] border border-white/[0.08] flex items-center justify-center flex-shrink-0 text-[#FFFFFF]">
-                        <Tag className="w-4 h-4" />
-                      </div>
-                      <div className="min-w-0">
-                        <span className="text-[11px] font-mono font-medium text-[#FFFFFF] tracking-wide flex items-center gap-1.5">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF]" />
-                          {calc.discountPercent}% Review Offer Active ({reviewDiscount?.code || 'REVIEW10'})
-                        </span>
-                        <span className="text-[11px] font-mono text-[#85858b] block truncate mt-0.5">
-                          Unlocked for {reviewDiscount?.email}
-                        </span>
-                      </div>
-                    </div>
-                    <span className="text-xs font-mono font-semibold text-[#FFFFFF] flex-shrink-0 tabular-nums">
-                      -{fmt(calc.discountAmount)}
-                    </span>
-                  </div>
-                ) : (
+
+                <div className="flex items-center justify-between gap-2 mb-2.5">
+                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] flex items-center gap-1.5">
+                    <Tag className="w-3.5 h-3.5 text-[#777777]" />
+                    <span>Promo Code</span>
+                  </span>
+                  <span className="text-[10px] font-mono text-[#777777]">
+                    1 code / order · 1x use
+                  </span>
+                </div>
+
+                {appliedCoupon ? (
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
-                      <span className="text-xs font-medium text-[#FFFFFF] block">
-                        Get <span className="text-[#FFFFFF]">10% OFF</span> instantly
+                      <span className="text-xs font-mono font-medium text-[#FFFFFF] flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] animate-pulse" />
+                        <span>{appliedCoupon.code}</span>
+                        <span className="text-[#777777]">(-{appliedCoupon.percent}%)</span>
                       </span>
-                      <span className="text-[11px] font-mono text-[#85858b] block truncate mt-0.5">
-                        Submit a quick review with your Email ID
+                      <span className="text-[11px] font-mono text-[#777777] block truncate mt-0.5">
+                        {appliedCoupon.label}
                       </span>
                     </div>
-                    <Link
-                      href="/review-us"
-                      onClick={() => setCartOpen(false)}
-                      className="min-h-[44px] px-3 py-1.5 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#000000] font-mono text-[11px] font-medium inline-flex items-center justify-center flex-shrink-0 transition-[background-color,transform] duration-150 active:scale-[0.98]"
-                    >
-                      Review Us →
-                    </Link>
+                    <div className="flex items-center gap-2 flex-shrink-0">
+                      <span className="text-xs font-mono font-semibold text-[#FFFFFF] tabular-nums">
+                        -{fmt(calc.discountAmount)}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={removeCoupon}
+                        className="min-h-[36px] px-2.5 rounded-lg border border-[#777777]/40 hover:border-[#FFFFFF] text-[11px] font-mono text-[#FFFFFF] transition-colors active:scale-95"
+                      >
+                        Remove
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2">
+                      <input
+                        id="cart-promo-code"
+                        type="text"
+                        value={couponInput}
+                        onChange={(e) => {
+                          setCouponInput(e.target.value);
+                          if (couponError) setCouponError('');
+                        }}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            e.preventDefault();
+                            handleApplyCoupon();
+                          }
+                        }}
+                        placeholder="Enter promo code"
+                        autoCapitalize="characters"
+                        autoComplete="off"
+                        className="flex-1 min-w-0 min-h-[44px] px-3 rounded-lg bg-[#080808] border border-[#777777]/35 text-[16px] sm:text-sm font-mono uppercase tracking-wider text-[#FFFFFF] placeholder:text-[#777777]/70 placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-[#FFFFFF] transition-colors"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleApplyCoupon}
+                        disabled={validatingCoupon}
+                        className="min-h-[44px] px-4 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] font-mono text-xs font-semibold transition-all active:scale-95 disabled:opacity-50 flex-shrink-0"
+                      >
+                        {validatingCoupon ? 'Checking…' : 'Apply'}
+                      </button>
+                    </div>
+                    {couponError && (
+                      <p className="text-[11px] font-mono text-red-400">{couponError}</p>
+                    )}
+                    <div className="flex items-center justify-between gap-2 pt-0.5">
+                      <span className="text-[11px] font-mono text-[#777777]">
+                        Need a code? Leave a review for 10% off
+                      </span>
+                      <Link
+                        href="/reviews#write-review"
+                        onClick={() => setCartOpen(false)}
+                        className="text-[11px] font-mono text-[#FFFFFF] hover:underline flex-shrink-0"
+                      >
+                        Review →
+                      </Link>
+                    </div>
                   </div>
                 )}
               </div>
