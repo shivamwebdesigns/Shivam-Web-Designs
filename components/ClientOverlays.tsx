@@ -20,6 +20,10 @@ const ServiceWorkerRegister = dynamic(
   () => import('@/components/ServiceWorkerRegister').then((m) => m.ServiceWorkerRegister),
   { ssr: false }
 );
+const CookieConsent = dynamic(
+  () => import('@/components/CookieConsent').then((m) => m.CookieConsent),
+  { ssr: false }
+);
 
 /**
  * ClientOverlays
@@ -34,6 +38,7 @@ export function ClientOverlays() {
       <OrderSuccessToast />
       <IOSInstallPrompt />
       <ServiceWorkerRegister />
+      <CookieConsent />
     </>
   );
 }

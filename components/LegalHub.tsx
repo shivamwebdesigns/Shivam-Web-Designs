@@ -31,10 +31,10 @@ export function LegalHub({ initialTab }: LegalHubProps) {
   };
 
   return (
-    <div className="pt-28 pb-16 sm:pt-32 sm:pb-24 bg-[#080808] min-h-screen text-[#FFFFFF]">
+    <div className="pt-24 pb-12 sm:pt-28 sm:pb-16 bg-[#080808] min-h-screen text-[#FFFFFF]">
       <div className="w-full px-5 sm:px-10 lg:px-14">
         {/* Navigation Breadcrumb */}
-        <div className="mb-8">
+        <div className="mb-5">
           <Link
             href="/"
             className="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 text-xs font-mono uppercase tracking-wider text-[#777777] hover:text-[#FFFFFF] bg-[#080808] border border-[#777777]/35 hover:border-[#FFFFFF] rounded-full transition-colors active:scale-95"
@@ -45,7 +45,7 @@ export function LegalHub({ initialTab }: LegalHubProps) {
         </div>
 
         {/* Unified Tab Switcher */}
-        <div className="mb-10">
+        <div className="mb-6">
           <div
             role="tablist"
             aria-label="Legal Documentation Sections"
@@ -99,7 +99,7 @@ export function LegalHub({ initialTab }: LegalHubProps) {
         </div>
 
         {/* Header Section */}
-        <div className="space-y-3 mb-10 pb-8 border-b border-[#777777]/25">
+        <div className="space-y-2 mb-6 pb-5 border-b border-[#777777]/25">
           <span className="text-xs font-mono uppercase tracking-[0.14em] text-[#777777] block">
             Legal Documentation
           </span>
@@ -170,7 +170,7 @@ SOFTWARE.`}
 
         {/* Tab 2: Privacy Policy */}
         {activeTab === 'privacy' && (
-          <div className="space-y-8 sm:space-y-10 max-w-4xl">
+          <div className="space-y-5 sm:space-y-6 max-w-4xl">
             <section className="space-y-3">
               <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#FFFFFF] border-b border-[#777777]/25 pb-2.5">
                 1. Minimal, Honest Data Collection
@@ -227,7 +227,7 @@ SOFTWARE.`}
 
         {/* Tab 3: Terms of Service */}
         {activeTab === 'terms' && (
-          <div className="space-y-8 sm:space-y-10 max-w-4xl">
+          <div className="space-y-5 sm:space-y-6 max-w-4xl">
             <section className="space-y-3">
               <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#FFFFFF] border-b border-[#777777]/25 pb-2.5">
                 1. Studio Engagements &amp; Proposals
@@ -285,7 +285,7 @@ SOFTWARE.`}
         )}
 
         {/* Studio Direct Contact Footer */}
-        <div className="mt-14 pt-8 border-t border-[#777777]/25 flex flex-col sm:flex-row items-center justify-between text-xs text-[#777777] gap-4">
+        <div className="mt-8 pt-6 border-t border-[#777777]/25 flex flex-col sm:flex-row items-center justify-between text-xs text-[#777777] gap-3">
           <p>Questions regarding our policies or open source code?</p>
           <a
             href={siteConfig.social.email}

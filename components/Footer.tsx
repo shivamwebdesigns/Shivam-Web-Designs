@@ -45,18 +45,18 @@ export function Footer() {
   ];
 
   const linkClass =
-    'inline-flex items-center gap-1 min-h-[44px] md:min-h-[32px] text-sm text-[#9A9A9A] hover:text-white focus-visible:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 rounded transition-colors';
+    'inline-flex items-center gap-1 min-h-[38px] md:min-h-[30px] text-sm text-[#777777] hover:text-[#FFFFFF] focus-visible:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]/60 rounded transition-colors';
 
   const actionCard =
     'flex flex-1 items-center justify-between gap-4 p-4 rounded-xl bg-[#080808] border border-[#777777]/30';
 
   const actionButton =
-    'inline-flex shrink-0 items-center justify-center gap-1.5 min-h-[44px] px-4 rounded-lg text-sm font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 active:scale-95';
+    'inline-flex shrink-0 items-center justify-center gap-1.5 min-h-[42px] px-4 rounded-lg text-xs font-medium whitespace-nowrap transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]/60 active:scale-95';
 
   return (
-    <footer className="relative z-10 bg-[#080808] border-t border-white/[0.08] text-[#D0D0D0]">
-      <div className="w-full px-5 sm:px-10 lg:px-14 pt-12 sm:pt-14 pb-10">
-        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-10 md:gap-10">
+    <footer className="relative z-10 bg-[#080808] border-t border-[#777777]/25 text-[#FFFFFF]">
+      <div className="w-full px-5 sm:px-10 lg:px-14 pt-10 sm:pt-12 pb-8">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-x-6 gap-y-8 md:gap-10">
           {/* Brand Column */}
           <div className="col-span-2 md:col-span-6 space-y-5">
             <Link
@@ -173,22 +173,34 @@ export function Footer() {
       </div>
 
       {/* Bottom Legal & Action Bar */}
-      <div className="border-t border-white/[0.08] bg-[#080808]">
-        <div className="w-full px-5 sm:px-10 lg:px-14 pt-5 pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:pb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs text-[#8A8A8A] gap-3 sm:gap-4">
+      <div className="border-t border-[#777777]/25 bg-[#080808]">
+        <div className="w-full px-5 sm:px-10 lg:px-14 pt-4 pb-[calc(6rem+env(safe-area-inset-bottom))] md:pb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between text-xs text-[#777777] gap-3 sm:gap-4">
           <p className="text-center sm:text-left order-2 sm:order-1">
             &copy; {currentYear} {siteConfig.name}. All rights reserved.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-6 gap-y-1 order-1 sm:order-2">
+          <div className="flex flex-wrap items-center justify-center sm:justify-end gap-x-5 gap-y-1 order-1 sm:order-2">
+            <Link
+              href="/privacy"
+              className="inline-flex items-center min-h-[40px] md:min-h-[32px] text-[#777777] hover:text-[#FFFFFF] transition-colors"
+            >
+              Privacy
+            </Link>
+            <Link
+              href="/terms"
+              className="inline-flex items-center min-h-[40px] md:min-h-[32px] text-[#777777] hover:text-[#FFFFFF] transition-colors"
+            >
+              Terms
+            </Link>
             <Link
               href="/license"
-              className="inline-flex items-center min-h-[44px] md:min-h-[36px] text-[#8A8A8A] hover:text-white transition-colors"
+              className="inline-flex items-center min-h-[40px] md:min-h-[32px] text-[#777777] hover:text-[#FFFFFF] transition-colors"
             >
-              Legal Documentation
+              License
             </Link>
             <Link
               href="/start-project"
-              className="inline-flex items-center min-h-[44px] md:min-h-[36px] text-white font-medium transition-colors"
+              className="inline-flex items-center min-h-[40px] md:min-h-[32px] text-[#FFFFFF] font-medium transition-colors"
             >
               Start a Project &rarr;
             </Link>
