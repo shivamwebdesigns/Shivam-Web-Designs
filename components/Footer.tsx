@@ -76,8 +76,8 @@ export function Footer() {
               </span>
             </Link>
 
-            <p className="text-sm text-[#8A8A8A] max-w-sm leading-relaxed">
-              Custom-crafted websites designed for speed, clarity, and lasting digital presence.
+            <p className="text-sm text-[#8A8A8A] max-w-md leading-relaxed">
+              An independent web engineering studio crafting bespoke, hand-coded digital flagships. Every build is architected from the ground up for sub-second edge performance, editorial clarity, and 100% client-owned source code—with zero templates or agency bloat.
             </p>
 
             {/* Action cards: stacked on mobile, side by side from sm up */}
