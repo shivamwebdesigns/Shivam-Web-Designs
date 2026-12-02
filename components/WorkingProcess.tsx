@@ -5,7 +5,6 @@ interface StrategyStage {
   phase: string;
   title: string;
   description: string;
-  deliverables: string[];
 }
 
 const STRATEGY_STAGES: StrategyStage[] = [
@@ -15,7 +14,6 @@ const STRATEGY_STAGES: StrategyStage[] = [
     title: 'Map the Edge',
     description:
       'We strip away guesswork—mapping your audience, sharpest market angle, and highest-leverage conversion path before a single pixel is drawn.',
-    deliverables: ['Site Architecture', 'Conversion Flow', 'Content Hierarchy'],
   },
   {
     step: '02',
@@ -23,7 +21,6 @@ const STRATEGY_STAGES: StrategyStage[] = [
     title: 'Sculpt the Interface',
     description:
       'Bespoke typography, disciplined monochrome contrast, and tactile micro-interactions crafted from scratch so your brand feels unmistakable in three seconds.',
-    deliverables: ['Custom Design System', 'Responsive Layouts', 'Motion Spec'],
   },
   {
     step: '03',
@@ -31,7 +28,6 @@ const STRATEGY_STAGES: StrategyStage[] = [
     title: 'Engineer for Speed',
     description:
       'Hand-written semantic code tuned for instant mobile loads, fluid 60fps transitions, accessible keyboard navigation, and stability across every viewport.',
-    deliverables: ['Hand-Coded Frontend', 'Edge Optimization', 'WCAG 2.2 AA'],
   },
   {
     step: '04',
@@ -39,7 +35,6 @@ const STRATEGY_STAGES: StrategyStage[] = [
     title: 'Launch & Handover',
     description:
       'Custom domain routing, SSL hardening, metadata, and search indexing go live—followed by complete source code and credential ownership transferred directly to you.',
-    deliverables: ['Edge Deployment', 'SEO & Metadata', 'Full Repo Ownership'],
   },
 ];
 
@@ -65,37 +60,24 @@ export const WorkingProcess: React.FC = () => {
           {STRATEGY_STAGES.map((stage) => (
             <article
               key={stage.step}
-              className="snap-start flex-shrink-0 w-[84vw] max-w-[330px] sm:w-[340px] sm:max-w-none lg:w-[calc((100%-3rem)/4)] flex flex-col justify-between gap-6 rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 hover:border-[#FFFFFF]/60 p-5 sm:p-6 transition-colors"
+              className="snap-start flex-shrink-0 w-[84vw] max-w-[330px] sm:w-[340px] sm:max-w-none lg:w-[calc((100%-3rem)/4)] flex flex-col gap-4 rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 hover:border-[#FFFFFF]/60 p-5 sm:p-6 transition-colors"
             >
-              <div className="space-y-4">
-                <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#777777]/20">
-                  <span className="text-xs font-mono tracking-[0.12em] text-[#FFFFFF]">
-                    {stage.step}
-                  </span>
-                  <span className="text-xs font-mono text-[#777777] truncate">
-                    {stage.phase}
-                  </span>
-                </div>
-
-                <div className="space-y-2">
-                  <h3 className="text-xl font-medium tracking-tight text-[#FFFFFF]">
-                    {stage.title}
-                  </h3>
-                  <p className="text-sm text-[#777777] leading-relaxed">
-                    {stage.description}
-                  </p>
-                </div>
+              <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#777777]/20">
+                <span className="text-xs font-mono tracking-[0.12em] text-[#FFFFFF]">
+                  {stage.step}
+                </span>
+                <span className="text-xs font-mono text-[#777777] truncate">
+                  {stage.phase}
+                </span>
               </div>
 
-              <div className="flex flex-wrap gap-1.5 pt-2">
-                {stage.deliverables.map((item) => (
-                  <span
-                    key={item}
-                    className="inline-flex items-center px-2.5 py-1 rounded-md bg-[#080808] border border-[#777777]/25 text-[11px] font-mono text-[#FFFFFF]/80"
-                  >
-                    {item}
-                  </span>
-                ))}
+              <div className="space-y-2">
+                <h3 className="text-xl font-medium tracking-tight text-[#FFFFFF]">
+                  {stage.title}
+                </h3>
+                <p className="text-sm text-[#777777] leading-relaxed">
+                  {stage.description}
+                </p>
               </div>
             </article>
           ))}
