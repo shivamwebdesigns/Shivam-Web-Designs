@@ -477,7 +477,7 @@ export default function OrdersPage() {
                       autoComplete="tel"
                       inputMode="tel"
                       maxLength={15}
-                      placeholder="+91 98765 43210 *"
+                      placeholder=""
                       value={clientPhone}
                       onFocus={() => {
                         if (!clientPhone) setClientPhone('+91 ');
@@ -504,7 +504,7 @@ export default function OrdersPage() {
                             handleApplyCoupon(e as unknown as React.FormEvent);
                           }
                         }}
-                        placeholder="e.g. WELCOME20"
+                        placeholder=""
                         className="flex-1 min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white uppercase font-mono placeholder:text-[#777777] placeholder:normal-case focus:outline-none focus:border-white/50"
                       />
                       <button

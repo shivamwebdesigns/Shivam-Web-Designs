@@ -162,10 +162,10 @@ export function WelcomeScratchCard() {
                 {applied ? (
                   <>
                     <CheckSymbol className="w-3.5 h-3.5" />
-                    <span>Saved</span>
+                    <span>Redeemed</span>
                   </>
                 ) : (
-                  <span>Copy &amp; Save</span>
+                  <span>Redeem</span>
                 )}
               </button>
             </>

@@ -695,7 +695,7 @@ export function GlobalCart() {
                           nextEl?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }
                       }}
-                      placeholder="+91 98765 43210"
+                      placeholder=""
                       className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
@@ -843,7 +843,7 @@ export function GlobalCart() {
                             handleApplyCoupon();
                           }
                         }}
-                        placeholder="e.g. WELCOME20"
+                        placeholder=""
                         autoCapitalize="characters"
                         autoComplete="off"
                         className="flex-1 min-w-0 min-h-[44px] px-3 rounded-lg bg-[#080808] border border-[#777777]/35 text-[16px] sm:text-sm font-mono uppercase tracking-wider text-[#FFFFFF] placeholder:text-[#777777] placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-[#FFFFFF] transition-colors"
