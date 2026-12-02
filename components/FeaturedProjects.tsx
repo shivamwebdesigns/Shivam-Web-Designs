@@ -14,10 +14,10 @@ export function FeaturedProjects() {
             Selected Work
           </span>
           <h2 className="text-3xl sm:text-4xl font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
-            Client Case Studies Coming Soon
+            FeelPod 3D &amp; AnimeSenpai
           </h2>
           <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
-            We publish only verified client builds. Active projects will appear here as NDAs clear.
+            Explore our live builds—from tactile Three.js 3D hardware simulations to full-stack GraphQL discovery platforms.
           </p>
         </div>
 
