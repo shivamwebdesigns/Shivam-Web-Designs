@@ -14,6 +14,7 @@ import {
 } from '@/components/ui/StudioSymbols';
 import { PACKAGES, ADDONS, AddonItem } from '@/data/packages';
 import { OrderStatusModal } from '@/components/OrderStatusModal';
+import { formatFixedIndianPhone } from '@/lib/phone';
 import {
   getLocalReviewDiscount,
   unlockLocalReviewDiscount,
@@ -628,7 +629,11 @@ export function GlobalCart() {
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <form
+                  autoComplete="on"
+                  onSubmit={(e) => e.preventDefault()}
+                  className="grid grid-cols-1 sm:grid-cols-2 gap-2.5"
+                >
                   {/* Full Name */}
                   <div>
                     <label htmlFor="cart-name" className="text-[11px] font-mono text-neutral-400 block mb-1">
@@ -672,14 +677,12 @@ export function GlobalCart() {
                       value={clientPhone}
                       autoComplete="tel"
                       inputMode="tel"
-                      onChange={(e) => {
-                        // Allow digits, a leading +, spaces, hyphens, and parentheses.
-                        const value = e.target.value
-                          .replace(/[^\d+()\s-]/g, '')
-                          .replace(/(?!^)\+/g, '');
-                        handleProfile('phone', value);
-                      }}
+                      maxLength={15}
+                      onChange={(e) => handleProfile('phone', formatFixedIndianPhone(e.target.value))}
                       onFocus={(e) => {
+                        if (!clientPhone) {
+                          handleProfile('phone', '+91 ');
+                        }
                         setTimeout(() => {
                           e.target.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
                         }, 80);
@@ -693,7 +696,7 @@ export function GlobalCart() {
                         }
                       }}
                       placeholder="+91 98765 43210"
-                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
+                      className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm font-mono text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
 
@@ -750,7 +753,7 @@ export function GlobalCart() {
                       className="w-full bg-[#080808]/60 border border-neutral-800/80 rounded-lg px-3 py-2.5 min-h-[44px] text-[16px] sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-neutral-500 transition-colors"
                     />
                   </div>
-                </div>
+                </form>
 
                 {contactError && (
                   <p className="text-xs text-rose-400 font-mono leading-relaxed">{contactError}</p>

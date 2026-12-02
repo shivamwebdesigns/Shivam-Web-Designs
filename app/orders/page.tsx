@@ -4,6 +4,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { PACKAGES, ADDONS, type AddonItem } from '@/data/packages';
 import { getLocalReviewDiscount } from '@/lib/review-discount';
+import { formatFixedIndianPhone } from '@/lib/phone';
 import {
   ArrowRightSymbol,
   CheckSealSymbol,
@@ -441,7 +442,7 @@ export default function OrdersPage() {
 
               {/* Client Details + Promo Code + Dispatch */}
               {calc.itemCount > 0 && (
-                <form onSubmit={handleSubmitOrder} className="pt-4 border-t border-white/10 space-y-3">
+                <form onSubmit={handleSubmitOrder} autoComplete="on" className="pt-4 border-t border-white/10 space-y-3">
                   {submitError && (
                     <div className="p-3 rounded-xl bg-red-950/50 border border-red-500/40 text-xs text-red-200">
                       {submitError}
@@ -449,28 +450,40 @@ export default function OrdersPage() {
                   )}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <input
+                      name="name"
                       type="text"
                       required
+                      autoComplete="name"
                       placeholder="Your full name *"
                       value={clientName}
                       onChange={(e) => setClientName(e.target.value)}
                       className="min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-white/50"
                     />
                     <input
+                      name="email"
                       type="email"
                       required
+                      autoComplete="email"
+                      inputMode="email"
                       placeholder="you@domain.com *"
                       value={clientEmail}
                       onChange={(e) => setClientEmail(e.target.value)}
                       className="min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-white/50"
                     />
                     <input
+                      name="tel"
                       type="tel"
                       required
+                      autoComplete="tel"
+                      inputMode="tel"
+                      maxLength={15}
                       placeholder="+91 98765 43210 *"
                       value={clientPhone}
-                      onChange={(e) => setClientPhone(e.target.value)}
-                      className="min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm text-white placeholder:text-[#777777] focus:outline-none focus:border-white/50"
+                      onFocus={() => {
+                        if (!clientPhone) setClientPhone('+91 ');
+                      }}
+                      onChange={(e) => setClientPhone(formatFixedIndianPhone(e.target.value))}
+                      className="min-h-[44px] px-3.5 rounded-xl bg-[#080808]/60 border border-white/15 text-base sm:text-sm font-mono text-white placeholder:text-[#777777] focus:outline-none focus:border-white/50"
                     />
                   </div>
 
