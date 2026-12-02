@@ -98,9 +98,6 @@ Authoritative GitHub engineering specifications maintained under [`docs/`](docs/
   - **"Your Orders" Embedded in Three Lines Navigation Menu:** Inside the mobile navigation drawer, "Your Orders" occupies the top flagship position with real-time item count and order total (`₹X,XXX`) displayed prominently on the right side. Tapping it closes the menu and smoothly slides open the "Your Orders" spec drawer.
   - **Desktop Navigation Micro-Interactions:** Rounded navigation pills with smooth background transitions, active route badges, dedicated Cart button with live counter pill, and an elevated "Start a Project" CTA with hover offset animation.
   - **Footer Monogram & Legal Integration (`components/Footer.tsx`):** Identical transparent HD monogram mark with calibrated clear space, expanded studio positioning statement, accessible focus rings, and a consolidated **Legal Documentation** link.
-- **Tactile Web Audio Sound Engine (`components/SoundFeedbackProvider.tsx`):**
-  - **Zero-Dependency Synthesis:** Uses the native browser `AudioContext` (no external `.mp3`/`.wav` assets or network requests) to synthesize subtle, damped mechanical button clicks, glass-tap link/tab tones, and ultra-quiet rate-limited desktop hover ticks.
-  - **Gesture-Safe & Accessible:** Lazily unlocks on first user interaction, supports keyboard activation (`Enter` / `Space`), and allows per-element opt-out via `data-no-sound="true"`.
 - **Closing Manifesto & CTA (`components/InquiryCTA.tsx`):**
   - **Word-by-Word Scroll Reveal:** Dynamically reveals *"No templates. No page builders. No bloat. Just hand-built, lightning-fast websites that turn visitors into clients worth keeping."* via `requestAnimationFrame` lerp tracking inside a framed monochromatic card, paired with `Start a Project` and `Chat on WhatsApp` CTAs. Respects `prefers-reduced-motion`.
 - **Packages & Fixed Pricing Architecture (`/packages`, `/pricing`, & Embedded on `/`):**

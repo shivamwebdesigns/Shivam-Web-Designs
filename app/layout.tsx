@@ -6,7 +6,6 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { MobileDock } from '@/components/MobileDock';
 import { ScrollAnimationProvider } from '@/components/ScrollAnimationProvider';
-import { SoundFeedbackProvider } from '@/components/SoundFeedbackProvider';
 import { ClientOverlays } from '@/components/ClientOverlays';
 import { Ambient3DStage } from '@/components/ui/Ambient3DStage';
 import { siteConfig } from '@/data/siteConfig';
@@ -312,7 +311,6 @@ export default function RootLayout({
         </a>
         <Ambient3DStage />
         <ScrollAnimationProvider />
-        <SoundFeedbackProvider />
         <Navbar />
         <main id="main-content" className="flex-1 relative z-10 min-w-0">
           {children}
