@@ -89,7 +89,7 @@ export function ScrollTextReveal({
         return (
           <React.Fragment key={`${word}-${i}`}>
             <span
-              className={`inline-block transition-all duration-400 ease-[cubic-bezier(0.16,1,0.3,1)] transform-gpu will-change-[transform,opacity,filter] ${
+              className={`inline-block transition-all duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] transform-gpu will-change-[transform,opacity,filter] ${
                 isRevealed ? 'text-[#FFFFFF] font-normal' : 'text-[#777777] font-light'
               } ${wordClassName}`}
               style={{

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { usePathname } from 'next/navigation';
 
 type LenisInstance = {
@@ -12,14 +12,14 @@ type LenisInstance = {
 /**
  * ScrollAnimationProvider
  * 1. Desktop Inertia Scrolling: Lenis dynamically loaded on desktop only (0KB for mobile).
- *    Mobile devices (touch screens) use 100% native 120Hz ProMotion touch scrolling.
+ *    Mobile devices (touch screens) use native 120Hz touch scrolling.
  * 2. Route Navigation Scroll Reset: Instantly resets scroll position to top (0)
- *    when navigating to pages like /contact so user never lands clamped at footer.
- * 3. Hairline Scroll Progress Bar: 2px top indicator with smooth scaleX.
- * 4. Section Reveal Observer:
- *    - Threshold [0, 0.05] with 40px rootMargin so sections reveal immediately upon entering view.
- *    - Hero section is strictly excluded from opacity animation for instant sub-second LCP.
- *    - Immediate check on load to prevent any initial blank state.
+ *    when navigating between routes.
+ * 3. Universal Section & Item Reveal Observer:
+ *    - Observes sections and `[data-reveal-item]` elements across initial load,
+ *      client-side route transitions, and Suspense-resolved mounts.
+ *    - Defers DOM attribute writes to requestAnimationFrame to prevent hydration mismatches.
+ *    - Hero section is strictly excluded from opacity animation for instant LCP.
  */
 export function ScrollAnimationProvider() {
   const pathname = usePathname();
@@ -33,20 +33,22 @@ export function ScrollAnimationProvider() {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   }, [pathname]);
 
+  // 1. Desktop-only Lenis Inertia (mounted once)
   useEffect(() => {
-    // Check prefers-reduced-motion
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isTouch = window.matchMedia('(pointer: coarse)').matches || 'ontouchstart' in window;
 
-    // 1. Desktop-only Lenis Inertia — dynamically imported (0KB bundle on mobile)
-    let rafId: number;
+    let rafId = 0;
+    let cancelled = false;
 
     if (!prefersReducedMotion && !isTouch) {
       import('lenis').then(({ default: Lenis }) => {
+        if (cancelled) return;
         const lenis = new Lenis({
-          duration: 1.1,
+          duration: 1.15,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           orientation: 'vertical',
+          wheelMultiplier: 0.95,
           smoothWheel: true,
         });
 
@@ -61,50 +63,87 @@ export function ScrollAnimationProvider() {
       });
     }
 
-    // Section Reveal IntersectionObserver (Hero is excluded for instant LCP)
-    let observer: IntersectionObserver | null = null;
-
-    if (!prefersReducedMotion) {
-      const sections = document.querySelectorAll('section:not(#hero):not([data-no-reveal])');
-
-      observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.setAttribute('data-revealed', 'true');
-            } else if (entry.boundingClientRect.top > window.innerHeight) {
-              entry.target.setAttribute('data-revealed', 'false');
-            }
-          });
-        },
-        {
-          threshold: [0, 0.05],
-          rootMargin: '0px 0px 40px 0px',
-        }
-      );
-
-      sections.forEach((section) => {
-        section.setAttribute('data-reveal-section', 'true');
-
-        const rect = section.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 1.05 && rect.bottom > 0) {
-          section.setAttribute('data-revealed', 'true');
-        } else {
-          section.setAttribute('data-revealed', 'false');
-        }
-
-        observer?.observe(section);
-      });
-    }
-
     return () => {
+      cancelled = true;
       if (rafId) cancelAnimationFrame(rafId);
       lenisRef.current?.destroy();
       lenisRef.current = null;
       (window as unknown as { lenis?: unknown | null }).lenis = null;
-      observer?.disconnect();
     };
   }, []);
+
+  // 2. Universal Section & Card Reveal Observer (runs on load, route change, and Suspense mount)
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const observedElements = new WeakSet<Element>();
+    let observer: IntersectionObserver | null = null;
+    let mutationObserver: MutationObserver | null = null;
+    let scanRaf = 0;
+
+    const registerElements = () => {
+      if (!observer) return;
+      const targets = document.querySelectorAll(
+        'section:not(#hero):not([data-no-reveal]), [data-reveal-item]'
+      );
+
+      targets.forEach((el) => {
+        if (observedElements.has(el)) return;
+        observedElements.add(el);
+
+        const isSection = el.tagName === 'SECTION';
+        if (isSection) {
+          el.setAttribute('data-reveal-section', 'true');
+        }
+
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.98 && rect.bottom > 0) {
+          el.setAttribute('data-revealed', 'true');
+        } else {
+          el.setAttribute('data-revealed', 'false');
+        }
+
+        observer?.observe(el);
+      });
+    };
+
+    const scheduleScan = () => {
+      if (scanRaf) cancelAnimationFrame(scanRaf);
+      scanRaf = requestAnimationFrame(registerElements);
+    };
+
+    observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute('data-revealed', 'true');
+          } else if (entry.boundingClientRect.top > window.innerHeight) {
+            entry.target.setAttribute('data-revealed', 'false');
+          }
+        });
+      },
+      {
+        threshold: [0, 0.05],
+        rootMargin: '0px 0px 40px 0px',
+      }
+    );
+
+    // Defer initial DOM scan until after hydration completes
+    scanRaf = requestAnimationFrame(registerElements);
+
+    const rootTarget = document.getElementById('main-content') || document.body;
+    mutationObserver = new MutationObserver(() => {
+      scheduleScan();
+    });
+    mutationObserver.observe(rootTarget, { childList: true, subtree: true });
+
+    return () => {
+      if (scanRaf) cancelAnimationFrame(scanRaf);
+      mutationObserver?.disconnect();
+      observer?.disconnect();
+    };
+  }, [pathname]);
 
   return null;
 }

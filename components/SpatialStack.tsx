@@ -330,9 +330,10 @@ export function SpatialStack() {
                         <Image
                           src={siteConfig.assets.logoPng}
                           alt="SWD Monogram"
-                          width={34}
-                          height={22}
-                          className="h-5 w-auto object-contain"
+                          width={498}
+                          height={338}
+                          unoptimized
+                          className="h-5 w-[30px] object-contain flex-shrink-0 brightness-110"
                         />
                         <span className="text-xs font-medium text-[#ededed]">
                           Shivam Purohit

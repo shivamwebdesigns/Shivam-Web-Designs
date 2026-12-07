@@ -61,15 +61,16 @@ export function Footer() {
           <div className="col-span-2 md:col-span-7 lg:col-span-6 space-y-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 group rounded-lg p-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]/60"
+              className="inline-flex items-center gap-2.5 group rounded-lg p-0.5 transition-opacity duration-200 active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FFFFFF]/60"
               aria-label="ShivamWebDesigns — Home"
             >
               <Image
                 src={siteConfig.assets.logoPng}
                 alt="ShivamWebDesigns Monogram"
-                width={48}
-                height={32}
-                className="h-8 w-auto object-contain mix-blend-screen opacity-90 group-hover:opacity-100 transition-opacity"
+                width={498}
+                height={338}
+                unoptimized
+                className="h-8 w-[47px] object-contain flex-shrink-0 brightness-110 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
               />
               <span className="text-sm font-medium text-white tracking-tight">
                 {siteConfig.name}

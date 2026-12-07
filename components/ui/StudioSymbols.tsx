@@ -236,9 +236,9 @@ export function CreditCard3DSymbol({ className = 'w-4 h-4' }: SymbolProps) {
       className={className}
       aria-hidden="true"
     >
-      <rect x="2.75" y="5.25" width="18.5" height="13.5" rx="2.75" />
-      <path d="M2.75 9.75H21.25" />
-      <path d="M6.75 14.75H10.5" />
+      <rect x="2.5" y="4.75" width="19" height="14.75" rx="2.75" />
+      <path d="M2.5 9.75H21.5" />
+      <path d="M6.5 15H11" />
     </svg>
   );
 }

@@ -421,7 +421,7 @@ export function ContactReviewHub({
                               htmlFor="contact-name"
                               className="block text-xs text-[#D0D0D0] mb-1.5"
                             >
-                              Your name *
+                              Your name <span className="text-red-400" aria-hidden="true">*</span>
                             </label>
                             <input
                               id="contact-name"
@@ -444,7 +444,7 @@ export function ContactReviewHub({
                               htmlFor="contact-email"
                               className="block text-xs text-[#D0D0D0] mb-1.5"
                             >
-                              Email address *
+                              Email address <span className="text-red-400" aria-hidden="true">*</span>
                             </label>
                             <input
                               id="contact-email"
@@ -489,7 +489,7 @@ export function ContactReviewHub({
                             htmlFor="contact-message"
                             className="block text-xs text-[#D0D0D0] mb-1.5"
                           >
-                            Message *
+                            Message <span className="text-red-400" aria-hidden="true">*</span>
                           </label>
                           <textarea
                             id="contact-message"
@@ -608,7 +608,7 @@ export function ContactReviewHub({
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <label htmlFor="hub-rev-name" className="block text-xs text-[#D0D0D0] mb-1.5">
-                              Your name *
+                              Your name <span className="text-red-400" aria-hidden="true">*</span>
                             </label>
                             <input
                               id="hub-rev-name"
@@ -622,7 +622,7 @@ export function ContactReviewHub({
                           </div>
                           <div>
                             <label htmlFor="hub-rev-email" className="block text-xs text-[#D0D0D0] mb-1.5">
-                              Email ID (for 10% off) *
+                              Email ID (for 10% off) <span className="text-red-400" aria-hidden="true">*</span>
                             </label>
                             <input
                               id="hub-rev-email"
@@ -684,7 +684,7 @@ export function ContactReviewHub({
 
                         <div>
                           <label htmlFor="hub-rev-comment" className="block text-xs text-[#D0D0D0] mb-1.5">
-                            Your review *
+                            Your review <span className="text-red-400" aria-hidden="true">*</span>
                           </label>
                           <textarea
                             id="hub-rev-comment"

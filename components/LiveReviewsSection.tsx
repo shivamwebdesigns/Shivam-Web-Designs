@@ -108,9 +108,11 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {visibleReviews.map((review) => (
+            {visibleReviews.map((review, idx) => (
               <article
                 key={review.id}
+                data-reveal-item
+                style={{ '--reveal-delay': `${(idx % 3) * 70}ms` } as React.CSSProperties}
                 className="rounded-2xl bg-[#080808] border border-[#777777]/30 hover:border-[#FFFFFF]/45 p-7 sm:p-8 flex flex-col justify-between gap-6 transition-colors duration-200 text-center"
               >
                 <div className="space-y-5">

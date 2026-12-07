@@ -19,6 +19,8 @@ type DockItem = {
   match?: string[];
   // Static files (public/*.html) must be a plain anchor, not a client-side Link
   isStatic?: boolean;
+  // Highlighted CTA pill in the dock
+  isFeatured?: boolean;
 };
 
 const navItems: DockItem[] = [
@@ -26,11 +28,11 @@ const navItems: DockItem[] = [
   { label: 'Projects', href: '/projects', icon: LayersStackSymbol },
   { label: 'Packages', href: '/packages', icon: PackageCubeSymbol, match: ['/pricing'] },
   { label: 'Contact', href: '/contact', icon: ChatBubbleSymbol },
-  { label: '3D Card', href: '/businesscard', icon: CreditCard3DSymbol, isStatic: true },
+  { label: '3D Card', href: '/businesscard', icon: CreditCard3DSymbol, isStatic: true, isFeatured: true },
 ];
 
 const itemBase =
-  'flex flex-1 min-w-0 flex-col items-center justify-center gap-0.5 min-h-[48px] py-1.5 px-1 rounded-xl transition-all active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60';
+  'flex flex-1 min-w-0 flex-col items-center justify-center gap-1 min-h-[48px] py-1.5 px-1 rounded-xl transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60';
 
 export function MobileDock() {
   const pathname = usePathname() ?? '';
@@ -52,7 +54,9 @@ export function MobileDock() {
           const Icon = item.icon;
           const isActive = isActiveRoute(item.href, item.match);
           const className = `${itemBase} ${
-            isActive
+            item.isFeatured
+              ? 'bg-white hover:bg-[#F5F5F5] text-[#080808] font-medium shadow-[0_4px_14px_rgba(255,255,255,0.12)]'
+              : isActive
               ? 'text-white bg-[#1C1C1C] font-medium'
               : 'text-[#8A8A8A] hover:text-white'
           }`;

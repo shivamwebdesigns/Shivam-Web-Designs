@@ -143,13 +143,15 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
 
         {/* Strategic Formation — Responsive 3-Column Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 sm:gap-6 mb-10 sm:mb-12">
-          {PACKAGES.map((pkg) => {
+          {PACKAGES.map((pkg, idx) => {
             const isSelected = selectedPkg === pkg.id;
             const isRecommended = Boolean(pkg.recommended);
 
             return (
               <article
                 key={pkg.id}
+                data-reveal-item
+                style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
                 className={`relative flex flex-col rounded-2xl p-6 sm:p-7 border transition-colors ${
                   isSelected
                     ? 'border-[#FFFFFF] bg-white/[0.04]'
@@ -377,15 +379,26 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                         <span className="text-sm font-medium text-white group-hover:text-[#D0D0D0] transition-colors">
                           {faq.q}
                         </span>
-                        <span className="font-mono text-[#D0D0D0] text-base flex-shrink-0">
-                          {isOpen ? '−' : '+'}
+                        <span
+                          className={`font-mono text-[#D0D0D0] text-base flex-shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                            isOpen ? 'rotate-45' : 'rotate-0'
+                          }`}
+                          aria-hidden="true"
+                        >
+                          +
                         </span>
                       </button>
-                      {isOpen && (
-                        <div className="px-2 pb-4 text-xs sm:text-sm text-[#D0D0D0] leading-relaxed">
-                          {faq.a}
+                      <div
+                        className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                          isOpen ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+                        }`}
+                      >
+                        <div className="overflow-hidden">
+                          <div className="px-2 pb-4 text-xs sm:text-sm text-[#D0D0D0] leading-relaxed">
+                            {faq.a}
+                          </div>
                         </div>
-                      )}
+                      </div>
                     </div>
                   );
                 })}

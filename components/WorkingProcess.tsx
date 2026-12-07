@@ -57,10 +57,12 @@ export const WorkingProcess: React.FC = () => {
 
         {/* Edge-to-Edge Card Window Track */}
         <div className="-mx-5 px-5 sm:-mx-10 sm:px-10 lg:-mx-14 lg:px-14 flex items-stretch gap-4 overflow-x-auto snap-x snap-mandatory scroll-px-5 sm:scroll-px-10 lg:scroll-px-14 overscroll-x-contain pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {STRATEGY_STAGES.map((stage) => (
+          {STRATEGY_STAGES.map((stage, idx) => (
             <article
               key={stage.step}
-              className="snap-start flex-shrink-0 w-[84vw] max-w-[330px] sm:w-[340px] sm:max-w-none lg:w-[calc((100%-3rem)/4)] flex flex-col gap-4 rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 hover:border-[#FFFFFF]/60 p-5 sm:p-6 transition-colors"
+              data-reveal-item
+              style={{ '--reveal-delay': `${idx * 65}ms` } as React.CSSProperties}
+              className="snap-start flex-shrink-0 w-[84vw] max-w-[330px] sm:w-[340px] sm:max-w-none lg:w-[calc((100%-3rem)/4)] flex flex-col gap-4 rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 hover:border-[#FFFFFF]/60 p-5 sm:p-6 transition-colors active:scale-[0.99]"
             >
               <div className="flex items-center justify-between gap-3 pb-3 border-b border-[#777777]/20">
                 <span className="text-xs font-mono tracking-[0.12em] text-[#FFFFFF]">

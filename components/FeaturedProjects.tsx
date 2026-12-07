@@ -31,9 +31,11 @@ export function FeaturedProjects() {
               : 'grid-cols-1 md:grid-cols-2 lg:grid-cols-3'
           }`}
         >
-          {PROJECTS.map((project) => (
+          {PROJECTS.map((project, idx) => (
             <article
               key={project.id}
+              data-reveal-item
+              style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
               className="group rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/35 hover:border-[#FFFFFF]/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/40 flex flex-col"
             >
               {/* Card Banner */}

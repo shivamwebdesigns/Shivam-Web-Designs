@@ -13,7 +13,10 @@ export function FounderPreview() {
       <div className="w-full px-5 sm:px-10 lg:px-14">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 sm:gap-10 lg:gap-14 items-center">
           {/* Portrait */}
-          <div className="lg:col-span-4 max-w-xs sm:max-w-sm mx-auto lg:max-w-none w-full">
+          <div
+            data-reveal-item
+            className="lg:col-span-4 max-w-xs sm:max-w-sm mx-auto lg:max-w-none w-full"
+          >
             <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-[#777777]/35 bg-[#080808]">
               <Image
                 src={founderData.image}

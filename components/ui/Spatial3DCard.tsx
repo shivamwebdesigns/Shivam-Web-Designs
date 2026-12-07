@@ -31,9 +31,7 @@ export function Spatial3DCard({
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
-    reducedMotionRef.current =
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches ||
-      window.matchMedia('(pointer: coarse)').matches;
+    reducedMotionRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
@@ -80,7 +78,10 @@ export function Spatial3DCard({
     <Component
       ref={cardRef}
       id={id}
+      onPointerDown={handlePointerMove}
       onPointerMove={handlePointerMove}
+      onPointerUp={handlePointerLeave}
+      onPointerCancel={handlePointerLeave}
       onPointerLeave={handlePointerLeave}
       style={{
         transform:

@@ -96,9 +96,9 @@ export default function PackagesPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <main className="flex flex-col min-h-screen">
+      <div className="flex flex-col min-h-screen">
         <PackagesSection isPage={true} />
-      </main>
+      </div>
     </>
   );
 }

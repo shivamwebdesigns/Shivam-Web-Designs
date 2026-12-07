@@ -128,7 +128,7 @@ export function Navbar() {
       {/* Tap-outside backdrop for the mobile menu (sits below the header) */}
       {mobileMenuOpen && (
         <div
-          className="lg:hidden fixed inset-0 z-40 bg-black/60"
+          className="lg:hidden fixed inset-0 z-40 bg-black/60 animate-fade-in"
           onClick={() => setMobileMenuOpen(false)}
           aria-hidden="true"
         />
@@ -145,18 +145,19 @@ export function Navbar() {
             {/* Brand */}
             <Link
               href="/"
-              className={`inline-flex items-center gap-2 sm:gap-2.5 group rounded-lg p-1 min-w-0 ${focusRing}`}
+              className={`inline-flex items-center gap-2 sm:gap-2.5 group rounded-lg p-1 min-w-0 transition-opacity duration-200 active:scale-[0.98] ${focusRing}`}
               aria-label="ShivamWebDesigns | Web Agency — Home"
             >
               <Image
                 src={siteConfig.assets.logoPng}
                 alt="ShivamWebDesigns Monogram"
-                width={48}
-                height={32}
-                className="h-8 w-auto object-contain flex-shrink-0 mix-blend-screen opacity-90 group-hover:opacity-100 transition-opacity"
+                width={498}
+                height={338}
+                unoptimized
+                className="h-8 w-[47px] object-contain flex-shrink-0 brightness-110 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                 priority
               />
-              <span className="font-medium text-sm text-white tracking-tight truncate">
+              <span className="font-medium text-sm text-white tracking-tight truncate transition-colors duration-200 group-hover:text-white">
                 ShivamWebDesigns
               </span>
             </Link>
@@ -261,7 +262,7 @@ export function Navbar() {
         {mobileMenuOpen && (
           <div
             id="mobile-menu"
-            className="lg:hidden bg-[#080808]/98 backdrop-blur-2xl border-t border-white/10 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-3 max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain"
+            className="lg:hidden bg-[#080808]/98 backdrop-blur-2xl border-t border-white/10 px-4 pt-3 pb-[max(1.5rem,env(safe-area-inset-bottom))] space-y-3 max-h-[calc(100dvh-4rem-env(safe-area-inset-top))] overflow-y-auto overscroll-contain animate-slide-down"
             data-lenis-prevent
           >
             {/* Your Orders: flagship slot, opens the orders drawer */}

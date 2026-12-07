@@ -221,6 +221,21 @@
   }
 }
 
+@keyframes pageEnter {
+  0% {
+    opacity: 0.72;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 .animate-fade-in {
   animation: fadeIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -345,14 +360,14 @@ html.lenis, html.lenis body {
    Section Reveals On Page Scroll (3D Spatial Depth Reveal)
    ========================================================== */
 section[data-reveal-section] {
-  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.62s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 section[data-reveal-section]:not([data-revealed="true"]) {
-  opacity: 0.35;
-  transform: translate3d(0, 14px, 0);
+  opacity: 0.32;
+  transform: translate3d(0, 16px, 0);
 }
 
 section[data-reveal-section][data-revealed="true"] {
@@ -363,8 +378,8 @@ section[data-reveal-section][data-revealed="true"] {
 section[data-reveal-section]:not([data-revealed="true"]) h1:not(.scroll-scrub-text),
 section[data-reveal-section]:not([data-revealed="true"]) h2:not(.scroll-scrub-text),
 section[data-reveal-section]:not([data-revealed="true"]) h3:not(.scroll-scrub-text) {
-  opacity: 0.45;
-  transform: translate3d(0, 8px, 0);
+  opacity: 0.42;
+  transform: translate3d(0, 10px, 0);
 }
 
 section[data-reveal-section][data-revealed="true"] h1:not(.scroll-scrub-text),
@@ -372,8 +387,8 @@ section[data-reveal-section][data-revealed="true"] h2:not(.scroll-scrub-text),
 section[data-reveal-section][data-revealed="true"] h3:not(.scroll-scrub-text) {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.56s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 section[data-reveal-section][data-revealed="true"] h1 {
@@ -384,6 +399,38 @@ section[data-reveal-section][data-revealed="true"] h2 {
 }
 section[data-reveal-section][data-revealed="true"] h3 {
   transition-delay: 0.12s;
+}
+
+/* Staggered card & block reveals on mobile & desktop scroll */
+[data-reveal-item] {
+  transition: opacity 0.58s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+              transform 0.64s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+              border-color 0.25s ease,
+              background-color 0.25s ease;
+  will-change: opacity, transform;
+}
+
+[data-reveal-item][data-revealed="false"] {
+  opacity: 0.25;
+  transform: translate3d(0, 18px, 0) scale(0.985);
+}
+
+[data-reveal-item][data-revealed="true"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+@keyframes foilSheenSweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-18deg);
+  }
+}
+
+.animate-foil-sheen {
+  animation: foilSheenSweep 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
