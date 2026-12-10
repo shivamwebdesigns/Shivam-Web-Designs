@@ -20,6 +20,10 @@ const CookieConsent = dynamic(
   () => import('@/components/CookieConsent').then((m) => m.CookieConsent),
   { ssr: false }
 );
+const SwdAiAssistant = dynamic(
+  () => import('@/components/SwdAiAssistant').then((m) => m.SwdAiAssistant),
+  { ssr: false }
+);
 
 /**
  * ClientOverlays
@@ -31,6 +35,7 @@ export function ClientOverlays() {
     <>
       <GlobalCart />
       <BackToTop />
+      <SwdAiAssistant />
       <OrderSuccessToast />
       <ServiceWorkerRegister />
       <CookieConsent />

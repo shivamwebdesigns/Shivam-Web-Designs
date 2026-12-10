@@ -126,7 +126,7 @@ export const founderData: FounderProfile = {
     signoff: 'Shivam Purohit — Founder & CEO, ShivamWebDesigns',
   },
   social: {
-    linkedin: 'https://www.linkedin.com/in/purohit-bhagyesh-193766413/',
+    linkedin: 'https://www.linkedin.com/in/purohitbhagyesh/',
     github: 'https://github.com/PurohitBhagyesh',
     instagram: 'https://www.instagram.com/purohitshivam23/',
     email: 'purohitunofficialbhagyesh@gmail.com',

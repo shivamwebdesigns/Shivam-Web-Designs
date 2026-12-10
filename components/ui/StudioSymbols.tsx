@@ -608,3 +608,100 @@ export function ProjectsGridSymbol({ className = 'w-4 h-4' }: SymbolProps) {
     </svg>
   );
 }
+
+export function SparkAiSymbol({ className = 'w-4 h-4' }: SymbolProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M12 3L14.3 9.7L21 12L14.3 14.3L12 21L9.7 14.3L3 12L9.7 9.7L12 3Z" />
+    </svg>
+  );
+}
+
+export function MicSymbol({ className = 'w-4 h-4' }: SymbolProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="9" y="2.75" width="6" height="11.5" rx="3" />
+      <path d="M5.25 10.75A6.75 6.75 0 0 0 18.75 10.75" />
+      <path d="M12 17.5V21.25" />
+      <path d="M8.75 21.25H15.25" />
+    </svg>
+  );
+}
+
+export function VolumeSymbol({ className = 'w-4 h-4' }: SymbolProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4.5 9.25H8.5L13.5 5V19L8.5 14.75H4.5V9.25Z" />
+      <path d="M16.75 8.75A4.75 4.75 0 0 1 16.75 15.25" />
+      <path d="M19.25 6.25A8.25 8.25 0 0 1 19.25 17.75" />
+    </svg>
+  );
+}
+
+export function VolumeOffSymbol({ className = 'w-4 h-4' }: SymbolProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M4.5 9.25H8.5L13.5 5V19L8.5 14.75H4.5V9.25Z" />
+      <path d="M16.5 9.5L21 14" />
+      <path d="M21 9.5L16.5 14" />
+    </svg>
+  );
+}
+
+export function SlidersSymbol({ className = 'w-4 h-4' }: SymbolProps) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.6}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M20.5 8H14" />
+      <path d="M10 8H3.5" />
+      <path d="M20.5 16H12" />
+      <path d="M8 16H3.5" />
+      <circle cx="12" cy="8" r="2" />
+      <circle cx="10" cy="16" r="2" />
+    </svg>
+  );
+}

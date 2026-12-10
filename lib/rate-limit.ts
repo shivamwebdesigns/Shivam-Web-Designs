@@ -17,16 +17,24 @@ export function getClientIp(request: Request): string {
   return 'unknown';
 }
 
+export interface RateLimitResult {
+  allowed: boolean;
+  limit: number;
+  remaining: number;
+  resetAt: number;
+  retryAfterSec: number;
+  response?: NextResponse;
+}
+
 /**
- * In-memory sliding window rate limiter for API routes.
- * Returns null if allowed, or a 429 NextResponse if limit exceeded.
+ * In-memory sliding window rate limiter returning quota metadata and optional 429 response.
  */
-export function checkRateLimit(
+export function evaluateRateLimit(
   request: Request,
   bucket: string,
   maxRequests: number,
   windowMs: number
-): NextResponse | null {
+): RateLimitResult {
   const now = Date.now();
   const ip = getClientIp(request);
   const key = `${bucket}:${ip}`;
@@ -40,23 +48,64 @@ export function checkRateLimit(
 
   const existing = store.get(key);
   if (!existing || existing.resetAt <= now) {
-    store.set(key, { count: 1, resetAt: now + windowMs });
-    return null;
+    const resetAt = now + windowMs;
+    store.set(key, { count: 1, resetAt });
+    return {
+      allowed: true,
+      limit: maxRequests,
+      remaining: Math.max(0, maxRequests - 1),
+      resetAt,
+      retryAfterSec: 0,
+    };
   }
 
   if (existing.count >= maxRequests) {
     const retryAfterSec = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
-    return NextResponse.json(
-      { error: 'Too many requests. Please wait a moment before trying again.' },
+    const response = NextResponse.json(
+      {
+        error: `Rate limit reached for SWD AI. Please wait ${retryAfterSec}s before sending another message.`,
+        retryAfterSec,
+      },
       {
         status: 429,
         headers: {
           'Retry-After': String(retryAfterSec),
+          'X-RateLimit-Limit': String(maxRequests),
+          'X-RateLimit-Remaining': '0',
+          'X-RateLimit-Reset': String(Math.ceil(existing.resetAt / 1000)),
         },
       }
     );
+    return {
+      allowed: false,
+      limit: maxRequests,
+      remaining: 0,
+      resetAt: existing.resetAt,
+      retryAfterSec,
+      response,
+    };
   }
 
   existing.count += 1;
-  return null;
+  return {
+    allowed: true,
+    limit: maxRequests,
+    remaining: Math.max(0, maxRequests - existing.count),
+    resetAt: existing.resetAt,
+    retryAfterSec: 0,
+  };
+}
+
+/**
+ * In-memory sliding window rate limiter for API routes.
+ * Returns null if allowed, or a 429 NextResponse if limit exceeded.
+ */
+export function checkRateLimit(
+  request: Request,
+  bucket: string,
+  maxRequests: number,
+  windowMs: number
+): NextResponse | null {
+  const result = evaluateRateLimit(request, bucket, maxRequests, windowMs);
+  return result.allowed ? null : (result.response ?? null);
 }
