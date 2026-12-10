@@ -10,24 +10,17 @@ export const runtime = 'nodejs';
 
 const MAX_MESSAGE_CHARS = 800;
 const MAX_HISTORY_TURNS = 8;
-const BURST_LIMIT = 10;
-const BURST_WINDOW_MS = 60_000;
-const HOURLY_LIMIT = 45;
-const HOURLY_WINDOW_MS = 3_600_000;
+const LIMIT_COUNT = 15;
+const LIMIT_WINDOW_MS = 5 * 60 * 60 * 1000; // 5 hours
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
 }
 
 export async function POST(request: Request) {
-  const burst = evaluateRateLimit(request, 'swd-ai-minute', BURST_LIMIT, BURST_WINDOW_MS);
-  if (!burst.allowed && burst.response) {
-    return burst.response;
-  }
-
-  const hourly = evaluateRateLimit(request, 'swd-ai-hour', HOURLY_LIMIT, HOURLY_WINDOW_MS);
-  if (!hourly.allowed && hourly.response) {
-    return hourly.response;
+  const limitCheck = evaluateRateLimit(request, 'swd-ai-5h', LIMIT_COUNT, LIMIT_WINDOW_MS);
+  if (!limitCheck.allowed && limitCheck.response) {
+    return limitCheck.response;
   }
 
   let payload: unknown;
@@ -78,23 +71,23 @@ export async function POST(request: Request) {
   }
 
   const result = await generateSwdAiReply(sanitized, mode);
-  const remaining = Math.min(burst.remaining, hourly.remaining);
+  const remaining = limitCheck.remaining;
 
   return NextResponse.json(
     {
       name: 'SWD AI',
       ...result,
       rateLimit: {
-        limit: BURST_LIMIT,
+        limit: LIMIT_COUNT,
         remaining,
-        resetAt: burst.resetAt,
+        resetAt: limitCheck.resetAt,
       },
     },
     {
       headers: {
-        'X-RateLimit-Limit': String(BURST_LIMIT),
+        'X-RateLimit-Limit': String(LIMIT_COUNT),
         'X-RateLimit-Remaining': String(remaining),
-        'X-RateLimit-Reset': String(Math.ceil(burst.resetAt / 1000)),
+        'X-RateLimit-Reset': String(Math.ceil(limitCheck.resetAt / 1000)),
       },
     }
   );

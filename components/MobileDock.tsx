@@ -7,8 +7,8 @@ import {
   StudioFrameSymbol,
   LayersStackSymbol,
   PackageCubeSymbol,
-  CreditCard3DSymbol,
   ChatBubbleSymbol,
+  SparkAiSymbol,
 } from '@/components/ui/StudioSymbols';
 
 type DockItem = {
@@ -17,8 +17,8 @@ type DockItem = {
   icon: React.ComponentType<{ className?: string }>;
   // Extra route prefixes that should also light up this item
   match?: string[];
-  // Static files (public/*.html) must be a plain anchor, not a client-side Link
-  isStatic?: boolean;
+  // Button action instead of route navigation
+  isAction?: boolean;
   // Highlighted CTA pill in the dock
   isFeatured?: boolean;
 };
@@ -28,7 +28,7 @@ const navItems: DockItem[] = [
   { label: 'Projects', href: '/projects', icon: LayersStackSymbol },
   { label: 'Packages', href: '/packages', icon: PackageCubeSymbol, match: ['/pricing'] },
   { label: 'Contact', href: '/contact', icon: ChatBubbleSymbol },
-  { label: '3D Card', href: '/businesscard', icon: CreditCard3DSymbol, isStatic: true, isFeatured: true },
+  { label: 'SWD AI', href: '#swd-ai', icon: SparkAiSymbol, isAction: true, isFeatured: true },
 ];
 
 const itemBase =
@@ -38,6 +38,7 @@ export function MobileDock() {
   const pathname = usePathname() ?? '';
 
   const isActiveRoute = (href: string, match: string[] = []) => {
+    if (href.startsWith('#')) return false;
     if (href === '/') return pathname === '/';
     return [href, ...match].some(
       (p) => pathname === p || pathname.startsWith(`${p}/`)
@@ -71,15 +72,16 @@ export function MobileDock() {
             </>
           );
 
-          return item.isStatic ? (
-            <a
+          return item.isAction ? (
+            <button
               key={item.label}
-              href={item.href}
-              aria-current={isActive ? 'page' : undefined}
+              type="button"
+              onClick={() => window.dispatchEvent(new CustomEvent('swd-open-ai'))}
+              aria-label="Open SWD AI Assistant"
               className={className}
             >
               {content}
-            </a>
+            </button>
           ) : (
             <Link
               key={item.label}

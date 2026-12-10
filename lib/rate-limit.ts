@@ -61,9 +61,15 @@ export function evaluateRateLimit(
 
   if (existing.count >= maxRequests) {
     const retryAfterSec = Math.max(1, Math.ceil((existing.resetAt - now) / 1000));
+    const waitLabel =
+      retryAfterSec >= 3600
+        ? `${Math.floor(retryAfterSec / 3600)}h ${Math.ceil((retryAfterSec % 3600) / 60)}m`
+        : retryAfterSec >= 60
+        ? `${Math.ceil(retryAfterSec / 60)}m`
+        : `${retryAfterSec}s`;
     const response = NextResponse.json(
       {
-        error: `Rate limit reached for SWD AI. Please wait ${retryAfterSec}s before sending another message.`,
+        error: `Rate limit reached (${maxRequests} requests per 5 hours). Refreshes in ${waitLabel}.`,
         retryAfterSec,
       },
       {

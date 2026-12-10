@@ -5,11 +5,7 @@ import Link from 'next/link';
 import {
   SparkAiSymbol,
   MicSymbol,
-  VolumeSymbol,
-  VolumeOffSymbol,
-  SlidersSymbol,
   SendPlaneSymbol,
-  ResetArcSymbol,
   CloseXSymbol,
   ArrowRightSymbol,
 } from '@/components/ui/StudioSymbols';
@@ -24,8 +20,6 @@ interface UiMessage {
   refused?: boolean;
 }
 
-type VoiceLang = 'en-IN' | 'en-US' | 'hi-IN';
-type VoiceMode = 'default' | 'chat';
 type VoiceState = 'idle' | 'listening' | 'thinking' | 'speaking';
 
 interface SpeechRecognitionAlternativeLike {
@@ -75,12 +69,6 @@ const QUICK_PROMPTS = [
 const SOFT_VOICE_NAME =
   /\b(?:female|samantha|ava|allison|aria|jenny|jessa|susan|siri|zira|veena|lekha|madhurima|aditi|hazel|sonia|karen|moira|tessa|fiona|tina|victoria)\b|^google us english$/i;
 
-const VOICE_PREVIEWS: Record<VoiceLang, string> = {
-  'en-IN': 'Hi, I am SWD AI. Ask me about ShivamWebDesigns packages, services, or starting a build.',
-  'en-US': 'Hi, I am SWD AI. Ask me about ShivamWebDesigns packages, services, or starting a build.',
-  'hi-IN': 'नमस्ते, मैं SWD AI हूँ। आप हमारी वेबसाइट पैकेज और सेवाओं के बारे में पूछ सकते हैं।',
-};
-
 const INITIAL_MESSAGE: UiMessage = {
   id: 'swd-ai-welcome',
   role: 'assistant',
@@ -103,20 +91,11 @@ function getSpeechRecognitionCtor(): SpeechRecognitionConstructor | null {
   return win.SpeechRecognition || win.webkitSpeechRecognition || null;
 }
 
-function selectPlaybackVoice(
-  voices: SpeechSynthesisVoice[],
-  lang: VoiceLang,
-  preferredUri: string
-): SpeechSynthesisVoice | undefined {
-  if (preferredUri) {
-    const explicit = voices.find((v) => v.voiceURI === preferredUri);
-    if (explicit) return explicit;
-  }
-  const baseLang = lang.split('-')[0];
-  const matching = voices.filter((v) => v.lang.toLowerCase().startsWith(baseLang));
+function selectPlaybackVoice(voices: SpeechSynthesisVoice[]): SpeechSynthesisVoice | undefined {
+  const matching = voices.filter((v) => v.lang.toLowerCase().startsWith('en'));
   const sorted = [...matching].sort(
     (a, b) =>
-      Number(b.lang === lang) - Number(a.lang === lang) ||
+      Number(b.lang === 'en-IN') - Number(a.lang === 'en-IN') ||
       Number(b.localService) - Number(a.localService)
   );
   return sorted.find((v) => SOFT_VOICE_NAME.test(v.name)) || sorted[0];
@@ -128,30 +107,14 @@ export function SwdAiAssistant() {
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [errorBanner, setErrorBanner] = useState<string | null>(null);
-  const [rateInfo, setRateInfo] = useState<{ remaining: number; limit: number }>({
-    remaining: 10,
-    limit: 10,
-  });
 
-  // Voice state
   const [speechSupported, setSpeechSupported] = useState(false);
   const [ttsSupported, setTtsSupported] = useState(false);
-  const [voiceMode, setVoiceMode] = useState<VoiceMode>('default');
-  const [voiceLang, setVoiceLang] = useState<VoiceLang>('en-IN');
-  const [autoSpeak, setAutoSpeak] = useState(true);
-  const [showVoiceSettings, setShowVoiceSettings] = useState(false);
   const [voiceState, setVoiceState] = useState<VoiceState>('idle');
   const [interimTranscript, setInterimTranscript] = useState('');
-  const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
-  const [selectedVoiceUri, setSelectedVoiceUri] = useState('');
 
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
-  const voiceActiveRef = useRef(false);
-  const voiceModeRef = useRef<VoiceMode>('default');
-  const autoSpeakRef = useRef(true);
-  const voiceLangRef = useRef<VoiceLang>('en-IN');
-  const selectedVoiceUriRef = useRef('');
   const messagesRef = useRef<UiMessage[]>(messages);
   const sendQueryRef = useRef<(text: string, source: 'chat' | 'voice') => Promise<void>>(
     async () => {}
@@ -160,35 +123,20 @@ export function SwdAiAssistant() {
   useScrollLock(open);
 
   useEffect(() => {
-    voiceModeRef.current = voiceMode;
-  }, [voiceMode]);
-
-  useEffect(() => {
-    autoSpeakRef.current = autoSpeak;
-  }, [autoSpeak]);
-
-  useEffect(() => {
-    voiceLangRef.current = voiceLang;
-  }, [voiceLang]);
-
-  useEffect(() => {
-    selectedVoiceUriRef.current = selectedVoiceUri;
-  }, [selectedVoiceUri]);
-
-  useEffect(() => {
     messagesRef.current = messages;
   }, [messages]);
+
+  useEffect(() => {
+    const onOpenAi = () => setOpen(true);
+    window.addEventListener('swd-open-ai', onOpenAi);
+    return () => window.removeEventListener('swd-open-ai', onOpenAi);
+  }, []);
 
   useEffect(() => {
     setSpeechSupported(Boolean(getSpeechRecognitionCtor()));
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       setTtsSupported(true);
-      const loadVoices = () => {
-        setVoices(window.speechSynthesis.getVoices());
-      };
-      loadVoices();
-      window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
-      return () => window.speechSynthesis.removeEventListener('voiceschanged', loadVoices);
+      window.speechSynthesis.getVoices();
     }
   }, []);
 
@@ -206,7 +154,6 @@ export function SwdAiAssistant() {
   }, []);
 
   const stopListening = useCallback(() => {
-    voiceActiveRef.current = false;
     setInterimTranscript('');
     if (recognitionRef.current) {
       try {
@@ -241,7 +188,7 @@ export function SwdAiAssistant() {
     }
 
     const recognition = new Ctor();
-    recognition.lang = voiceLangRef.current;
+    recognition.lang = 'en-IN';
     recognition.continuous = false;
     recognition.interimResults = true;
     recognition.maxAlternatives = 1;
@@ -265,27 +212,15 @@ export function SwdAiAssistant() {
     recognition.onerror = (event: SpeechRecognitionErrorEventLike) => {
       const err = event?.error || '';
       recognitionRef.current = null;
+      setVoiceState('idle');
       if (err === 'not-allowed' || err === 'service-not-allowed') {
-        voiceActiveRef.current = false;
-        setVoiceState('idle');
         setErrorBanner('Microphone permission was blocked. Allow microphone access in browser settings.');
         return;
       }
       if (err === 'no-speech') {
-        if (voiceActiveRef.current && voiceModeRef.current === 'chat') {
-          setVoiceState('idle');
-          setTimeout(() => {
-            if (voiceActiveRef.current) startListening();
-          }, 250);
-          return;
-        }
-        voiceActiveRef.current = false;
-        setVoiceState('idle');
         setErrorBanner('No speech detected. Tap the microphone and speak clearly.');
         return;
       }
-      voiceActiveRef.current = false;
-      setVoiceState('idle');
       setErrorBanner('Could not capture voice input. Try again or type your message.');
     };
 
@@ -296,23 +231,16 @@ export function SwdAiAssistant() {
 
       if (transcript) {
         void sendQueryRef.current(transcript, 'voice');
-      } else if (voiceActiveRef.current && voiceModeRef.current === 'chat') {
-        setTimeout(() => {
-          if (voiceActiveRef.current) startListening();
-        }, 250);
       } else {
-        voiceActiveRef.current = false;
         setVoiceState('idle');
       }
     };
 
     try {
-      voiceActiveRef.current = true;
       recognitionRef.current = recognition;
       setVoiceState('listening');
       recognition.start();
     } catch {
-      voiceActiveRef.current = false;
       recognitionRef.current = null;
       setVoiceState('idle');
       setErrorBanner('Could not start the microphone in this browser.');
@@ -320,42 +248,28 @@ export function SwdAiAssistant() {
   }, [stopSpeaking]);
 
   const speakText = useCallback(
-    (text: string, resumeAfter = false) => {
+    (text: string) => {
       if (!ttsSupported || !text.trim() || typeof window === 'undefined') {
-        if (resumeAfter && voiceActiveRef.current && voiceModeRef.current === 'chat') {
-          startListening();
-        }
+        setVoiceState('idle');
         return;
       }
 
       window.speechSynthesis.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
-      const available = window.speechSynthesis.getVoices();
-      const chosen = selectPlaybackVoice(
-        available,
-        voiceLangRef.current,
-        selectedVoiceUriRef.current
-      );
-      utterance.lang = chosen?.lang || voiceLangRef.current;
+      const chosen = selectPlaybackVoice(window.speechSynthesis.getVoices());
+      utterance.lang = chosen?.lang || 'en-IN';
       if (chosen) utterance.voice = chosen;
       utterance.rate = 0.96;
       utterance.pitch = 1.03;
 
       utterance.onstart = () => setVoiceState('speaking');
-      utterance.onend = () => {
-        setVoiceState('idle');
-        if (resumeAfter && voiceActiveRef.current && voiceModeRef.current === 'chat') {
-          startListening();
-        }
-      };
-      utterance.onerror = () => {
-        setVoiceState('idle');
-      };
+      utterance.onend = () => setVoiceState('idle');
+      utterance.onerror = () => setVoiceState('idle');
 
       setVoiceState('speaking');
       window.speechSynthesis.speak(utterance);
     },
-    [startListening, ttsSupported]
+    [ttsSupported]
   );
 
   const sendQuery = useCallback(
@@ -391,25 +305,15 @@ export function SwdAiAssistant() {
         const data = await res.json().catch(() => ({}));
 
         if (res.status === 429) {
-          const waitSec = Number(data?.retryAfterSec) || 30;
-          setRateInfo((prev) => ({ ...prev, remaining: 0 }));
           setErrorBanner(
-            data?.error || `Rate limit reached. Please wait ${waitSec}s before asking again.`
+            data?.error || 'Rate limit reached (15 requests per 5 hours). Please try again later.'
           );
-          voiceActiveRef.current = false;
           setVoiceState('idle');
           return;
         }
 
         if (!res.ok) {
           throw new Error(data?.error || 'Could not reach SWD AI right now.');
-        }
-
-        if (data?.rateLimit && typeof data.rateLimit.remaining === 'number') {
-          setRateInfo({
-            remaining: data.rateLimit.remaining,
-            limit: data.rateLimit.limit || 10,
-          });
         }
 
         const assistantMsg: UiMessage = {
@@ -423,24 +327,12 @@ export function SwdAiAssistant() {
 
         setMessages((prev) => [...prev, assistantMsg]);
 
-        const shouldSpeak =
-          source === 'voice'
-            ? autoSpeakRef.current || voiceModeRef.current === 'chat'
-            : autoSpeakRef.current && voiceState !== 'idle';
-
-        if (source === 'voice' && shouldSpeak) {
-          speakText(
-            assistantMsg.spokenReply || assistantMsg.content,
-            voiceModeRef.current === 'chat'
-          );
+        if (source === 'voice') {
+          speakText(assistantMsg.spokenReply || assistantMsg.content);
         } else {
-          if (voiceModeRef.current !== 'chat') {
-            voiceActiveRef.current = false;
-          }
           setVoiceState('idle');
         }
       } catch (err) {
-        voiceActiveRef.current = false;
         setVoiceState('idle');
         setErrorBanner(
           err instanceof Error ? err.message : 'Something went wrong. Please try again.'
@@ -449,14 +341,13 @@ export function SwdAiAssistant() {
         setLoading(false);
       }
     },
-    [loading, speakText, voiceState]
+    [loading, speakText]
   );
 
   useEffect(() => {
     sendQueryRef.current = sendQuery;
   }, [sendQuery]);
 
-  // Escape to close & cleanup mic/audio on close or unmount
   useEffect(() => {
     if (!open) {
       stopListening();
@@ -484,35 +375,20 @@ export function SwdAiAssistant() {
     }
     if (voiceState === 'speaking') {
       stopSpeaking();
-      if (voiceMode === 'chat') {
-        startListening();
-      }
       return;
     }
     startListening();
   };
 
-  const handleReset = () => {
-    stopListening();
-    stopSpeaking();
-    setErrorBanner(null);
-    setMessages([INITIAL_MESSAGE]);
-  };
-
-  const lastAssistantMsg = [...messages].reverse().find((m) => m.role === 'assistant');
-  const languageVoices = voices.filter((v) =>
-    v.lang.toLowerCase().startsWith(voiceLang.split('-')[0])
-  );
-
   return (
     <>
-      {/* Floating SWD AI Launcher */}
+      {/* Desktop Floating SWD AI Launcher (mobile uses MobileDock SWD AI slot) */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
           aria-label="Open SWD AI Assistant"
-          className="fixed z-40 bottom-[78px] left-4 sm:bottom-8 sm:left-8 min-h-[44px] px-3.5 rounded-full bg-[#111111]/95 hover:bg-[#1C1C1C] text-white border border-white/15 hover:border-white/35 shadow-2xl shadow-black/80 backdrop-blur-xl inline-flex items-center gap-2 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          className="hidden md:inline-flex fixed z-40 bottom-8 left-8 min-h-[44px] px-3.5 rounded-full bg-[#111111]/95 hover:bg-[#1C1C1C] text-white border border-white/15 hover:border-white/35 shadow-2xl shadow-black/80 backdrop-blur-xl items-center gap-2 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
           <SparkAiSymbol className="w-4 h-4 text-white" />
           <span className="text-xs font-medium tracking-tight">SWD AI</span>
@@ -526,7 +402,7 @@ export function SwdAiAssistant() {
           onClick={() => setOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="SWD AI Work Assistant"
+          aria-label="SWD AI"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -539,177 +415,28 @@ export function SwdAiAssistant() {
                   <SparkAiSymbol className="w-4 h-4 text-white" />
                 </div>
                 <div className="min-w-0">
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-sm font-medium text-white tracking-tight">SWD AI</h2>
-                    <span className="px-1.5 py-0.5 rounded bg-[#111111] border border-white/10 text-[10px] font-mono text-[#D0D0D0]">
-                      WORK
-                    </span>
-                  </div>
-                  <p className="text-[11px] font-mono text-[#8A8A8A] truncate">
-                    {voiceState === 'listening'
-                      ? 'Listening · speak now'
-                      : voiceState === 'thinking'
-                      ? 'Thinking…'
-                      : voiceState === 'speaking'
-                      ? 'Speaking reply…'
-                      : voiceMode === 'chat'
-                      ? 'Chat & hands-free voice ready'
-                      : 'Chat & voice · studio info only'}
-                  </p>
+                  <h2 className="text-sm font-medium text-white tracking-tight">SWD AI</h2>
+                  {voiceState !== 'idle' && (
+                    <p className="text-[11px] font-mono text-[#8A8A8A] truncate">
+                      {voiceState === 'listening'
+                        ? 'Listening…'
+                        : voiceState === 'thinking'
+                        ? 'Thinking…'
+                        : 'Speaking reply…'}
+                    </p>
+                  )}
                 </div>
               </div>
 
-              <div className="flex items-center gap-1 flex-shrink-0">
-                {ttsSupported && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      if (voiceState === 'speaking') stopSpeaking();
-                      setAutoSpeak((v) => !v);
-                    }}
-                    aria-label={autoSpeak ? 'Mute voice replies' : 'Enable voice replies'}
-                    title={autoSpeak ? 'Voice playback on' : 'Voice playback muted'}
-                    className={`w-9 h-9 min-h-[36px] rounded-lg inline-flex items-center justify-center transition-colors ${
-                      autoSpeak
-                        ? 'text-white hover:bg-[#111111]'
-                        : 'text-[#777777] hover:text-white hover:bg-[#111111]'
-                    }`}
-                  >
-                    {autoSpeak ? (
-                      <VolumeSymbol className="w-4 h-4" />
-                    ) : (
-                      <VolumeOffSymbol className="w-4 h-4" />
-                    )}
-                  </button>
-                )}
-
-                <button
-                  type="button"
-                  onClick={() => setShowVoiceSettings((v) => !v)}
-                  aria-expanded={showVoiceSettings}
-                  aria-label="Voice settings"
-                  title="Voice settings"
-                  className={`w-9 h-9 min-h-[36px] rounded-lg inline-flex items-center justify-center transition-colors ${
-                    showVoiceSettings
-                      ? 'bg-[#1C1C1C] text-white'
-                      : 'text-[#8A8A8A] hover:text-white hover:bg-[#111111]'
-                  }`}
-                >
-                  <SlidersSymbol className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={handleReset}
-                  aria-label="Reset conversation"
-                  title="New chat"
-                  className="w-9 h-9 min-h-[36px] rounded-lg text-[#8A8A8A] hover:text-white hover:bg-[#111111] inline-flex items-center justify-center transition-colors"
-                >
-                  <ResetArcSymbol className="w-4 h-4" />
-                </button>
-
-                <button
-                  type="button"
-                  onClick={() => setOpen(false)}
-                  aria-label="Close SWD AI"
-                  className="w-9 h-9 min-h-[36px] rounded-lg text-[#8A8A8A] hover:text-white hover:bg-[#111111] inline-flex items-center justify-center transition-colors"
-                >
-                  <CloseXSymbol className="w-4 h-4" />
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setOpen(false)}
+                aria-label="Close SWD AI"
+                className="w-9 h-9 min-h-[36px] rounded-lg text-[#8A8A8A] hover:text-white hover:bg-[#111111] inline-flex items-center justify-center transition-colors flex-shrink-0"
+              >
+                <CloseXSymbol className="w-4 h-4" />
+              </button>
             </header>
-
-            {/* Voice Settings Drawer (inspired by reference console) */}
-            {showVoiceSettings && (
-              <div className="px-4 py-3 border-b border-white/10 bg-[#111111]/95 space-y-3 text-xs flex-shrink-0 animate-slide-down">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] uppercase tracking-wider text-[#D0D0D0]">
-                    Voice &amp; Audio
-                  </span>
-                  <div className="inline-flex rounded-lg bg-[#080808] border border-white/10 p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => setVoiceMode('default')}
-                      className={`min-h-[30px] px-2.5 rounded-md text-[11px] font-mono transition-colors ${
-                        voiceMode === 'default'
-                          ? 'bg-white text-black font-medium'
-                          : 'text-[#8A8A8A] hover:text-white'
-                      }`}
-                    >
-                      Default
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setVoiceMode('chat')}
-                      className={`min-h-[30px] px-2.5 rounded-md text-[11px] font-mono transition-colors ${
-                        voiceMode === 'chat'
-                          ? 'bg-white text-black font-medium'
-                          : 'text-[#8A8A8A] hover:text-white'
-                      }`}
-                    >
-                      Chat-to-chat
-                    </button>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-2 gap-2">
-                  <label className="space-y-1">
-                    <span className="block text-[11px] font-mono text-[#8A8A8A]">Language</span>
-                    <select
-                      value={voiceLang}
-                      onChange={(e) => setVoiceLang(e.target.value as VoiceLang)}
-                      className="w-full min-h-[36px] px-2.5 rounded-lg bg-[#080808] border border-white/15 text-white text-xs focus:outline-none focus:border-white"
-                    >
-                      <option value="en-IN">English (India)</option>
-                      <option value="en-US">English (US)</option>
-                      <option value="hi-IN">Hindi</option>
-                    </select>
-                  </label>
-
-                  <label className="space-y-1">
-                    <span className="block text-[11px] font-mono text-[#8A8A8A]">Playback voice</span>
-                    <select
-                      value={selectedVoiceUri}
-                      onChange={(e) => setSelectedVoiceUri(e.target.value)}
-                      disabled={!ttsSupported}
-                      className="w-full min-h-[36px] px-2.5 rounded-lg bg-[#080808] border border-white/15 text-white text-xs focus:outline-none focus:border-white disabled:opacity-50"
-                    >
-                      <option value="">Auto smooth voice</option>
-                      {languageVoices.map((v) => (
-                        <option key={v.voiceURI} value={v.voiceURI}>
-                          {v.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-
-                <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                  <button
-                    type="button"
-                    disabled={!ttsSupported}
-                    onClick={() => speakText(VOICE_PREVIEWS[voiceLang])}
-                    className="min-h-[34px] px-3 rounded-lg bg-[#080808] border border-white/15 hover:border-white/40 text-[11px] text-white transition-colors disabled:opacity-40"
-                  >
-                    Preview voice
-                  </button>
-                  <button
-                    type="button"
-                    disabled={!ttsSupported || !lastAssistantMsg}
-                    onClick={() => {
-                      if (voiceState === 'speaking') {
-                        stopSpeaking();
-                      } else if (lastAssistantMsg) {
-                        speakText(lastAssistantMsg.spokenReply || lastAssistantMsg.content);
-                      }
-                    }}
-                    className="min-h-[34px] px-3 rounded-lg bg-[#080808] border border-white/15 hover:border-white/40 text-[11px] text-white transition-colors disabled:opacity-40"
-                  >
-                    {voiceState === 'speaking' ? 'Stop reading' : 'Read last reply'}
-                  </button>
-                </div>
-              </div>
-            )}
 
             {/* Chat Feed */}
             <div
@@ -803,9 +530,7 @@ export function SwdAiAssistant() {
                   <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
                   <span>
                     {voiceState === 'listening'
-                      ? voiceMode === 'chat'
-                        ? 'Hands-free listening…'
-                        : 'Listening… tap mic to stop'
+                      ? 'Listening… tap mic to stop'
                       : voiceState === 'thinking'
                       ? 'Processing voice turn…'
                       : 'Speaking aloud…'}
@@ -814,13 +539,10 @@ export function SwdAiAssistant() {
                 {voiceState === 'speaking' ? (
                   <button
                     type="button"
-                    onClick={() => {
-                      stopSpeaking();
-                      if (voiceMode === 'chat') startListening();
-                    }}
+                    onClick={stopSpeaking}
                     className="min-h-[28px] px-2.5 rounded-md bg-white text-black font-medium"
                   >
-                    Interrupt
+                    Stop
                   </button>
                 ) : (
                   <button
@@ -840,7 +562,7 @@ export function SwdAiAssistant() {
                 e.preventDefault();
                 void sendQuery(input, 'chat');
               }}
-              className="p-3 border-t border-white/10 bg-[#080808] space-y-2 flex-shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+              className="p-3 border-t border-white/10 bg-[#080808] flex-shrink-0 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
             >
               <div className="flex items-center gap-2">
                 <input
@@ -865,7 +587,7 @@ export function SwdAiAssistant() {
                   }
                   title={
                     speechSupported
-                      ? `Voice chat (${voiceMode === 'chat' ? 'Chat-to-chat' : 'Default'})`
+                      ? 'Voice chat'
                       : 'Voice input unavailable in this browser'
                   }
                   className={`w-11 h-11 min-h-[44px] rounded-xl border inline-flex items-center justify-center flex-shrink-0 transition-all active:scale-95 disabled:opacity-40 ${
@@ -885,13 +607,6 @@ export function SwdAiAssistant() {
                 >
                   <SendPlaneSymbol className="w-4 h-4" />
                 </button>
-              </div>
-
-              <div className="flex items-center justify-between text-[10px] font-mono text-[#777777] px-0.5">
-                <span>Work queries only · No personal data</span>
-                <span className="tabular-nums">
-                  {rateInfo.remaining}/{rateInfo.limit} msgs/min
-                </span>
               </div>
             </form>
           </div>
