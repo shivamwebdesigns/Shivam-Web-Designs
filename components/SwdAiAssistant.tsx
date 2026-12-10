@@ -60,7 +60,7 @@ type SpeechRecognitionConstructor = new () => SpeechRecognitionLike;
 
 const QUICK_PROMPTS = [
   'Compare packages',
-  'What services do you offer?',
+  'What add-ons do you offer?',
   'How do 20% & 10% vouchers work?',
   'Tell me about AnimeSenpai',
   'How do I start a project?',
@@ -73,9 +73,9 @@ const INITIAL_MESSAGE: UiMessage = {
   id: 'swd-ai-welcome',
   role: 'assistant',
   content:
-    'Hello! I am ShivamWebDesigns AI. Ask me anything about ShivamWebDesigns—website packages starting at ₹999, modular add-ons, services, live projects, promo vouchers, or starting your build.',
+    'Hello! I am ShivamWebDesigns AI. Ask me anything about ShivamWebDesigns—website packages starting at ₹999, modular add-ons, live projects, promo vouchers, or starting your build.',
   spokenReply:
-    'Hello! I am ShivamWebDesigns AI. Ask me anything about ShivamWebDesigns packages, services, projects, or starting your build.',
+    'Hello! I am ShivamWebDesigns AI. Ask me anything about ShivamWebDesigns packages, add-ons, projects, or starting your build.',
   links: [
     { label: 'View Packages', href: '/packages' },
     { label: 'Start a Project', href: '/start-project' },
@@ -572,7 +572,7 @@ export function SwdAiAssistant() {
                   value={input}
                   onChange={(e) => setInput(e.target.value)}
                   maxLength={800}
-                  placeholder="Ask about packages, services, or work…"
+                  placeholder="Ask about packages, add-ons, or work…"
                   aria-label="Message ShivamWebDesigns AI"
                   className="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-[#111111] border border-white/10 text-white placeholder:text-[#66666d] focus:outline-none focus:border-white text-[16px] sm:text-sm transition-colors"
                 />
