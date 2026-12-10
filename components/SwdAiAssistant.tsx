@@ -73,9 +73,9 @@ const INITIAL_MESSAGE: UiMessage = {
   id: 'swd-ai-welcome',
   role: 'assistant',
   content:
-    'Hello! I am SWD AI. Ask me anything about ShivamWebDesigns—website packages starting at ₹999, modular add-ons, services, live projects, promo vouchers, or starting your build.',
+    'Hello! I am ShivamWebDesigns AI. Ask me anything about ShivamWebDesigns—website packages starting at ₹999, modular add-ons, services, live projects, promo vouchers, or starting your build.',
   spokenReply:
-    'Hello! I am SWD AI. Ask me anything about ShivamWebDesigns packages, services, projects, or starting your build.',
+    'Hello! I am ShivamWebDesigns AI. Ask me anything about ShivamWebDesigns packages, services, projects, or starting your build.',
   links: [
     { label: 'View Packages', href: '/packages' },
     { label: 'Start a Project', href: '/start-project' },
@@ -313,7 +313,7 @@ export function SwdAiAssistant() {
         }
 
         if (!res.ok) {
-          throw new Error(data?.error || 'Could not reach SWD AI right now.');
+          throw new Error(data?.error || 'Could not reach ShivamWebDesigns AI right now.');
         }
 
         const assistantMsg: UiMessage = {
@@ -382,27 +382,27 @@ export function SwdAiAssistant() {
 
   return (
     <>
-      {/* Desktop Floating SWD AI Launcher (mobile uses MobileDock SWD AI slot) */}
+      {/* Desktop Floating ShivamWebDesigns AI Launcher (mobile uses MobileDock slot) */}
       {!open && (
         <button
           type="button"
           onClick={() => setOpen(true)}
-          aria-label="Open SWD AI Assistant"
+          aria-label="Open ShivamWebDesigns AI Assistant"
           className="hidden md:inline-flex fixed z-40 bottom-8 left-8 min-h-[44px] px-3.5 rounded-full bg-[#111111]/95 hover:bg-[#1C1C1C] text-white border border-white/15 hover:border-white/35 shadow-2xl shadow-black/80 backdrop-blur-xl items-center gap-2 transition-all duration-200 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
         >
           <SparkAiSymbol className="w-4 h-4 text-white" />
-          <span className="text-xs font-medium tracking-tight">SWD AI</span>
+          <span className="text-xs font-medium tracking-tight">ShivamWebDesigns AI</span>
         </button>
       )}
 
-      {/* SWD AI Chat & Voice Drawer */}
+      {/* ShivamWebDesigns AI Chat & Voice Drawer */}
       {open && (
         <div
           className="fixed inset-0 z-[70] flex items-end sm:items-end sm:justify-start p-0 sm:p-6 bg-black/65 backdrop-blur-sm animate-fade-in"
           onClick={() => setOpen(false)}
           role="dialog"
           aria-modal="true"
-          aria-label="SWD AI"
+          aria-label="ShivamWebDesigns AI"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -415,7 +415,9 @@ export function SwdAiAssistant() {
                   <SparkAiSymbol className="w-4 h-4 text-white" />
                 </div>
                 <div className="min-w-0">
-                  <h2 className="text-sm font-medium text-white tracking-tight">SWD AI</h2>
+                  <h2 className="text-sm font-medium text-white tracking-tight">
+                    ShivamWebDesigns AI
+                  </h2>
                   {voiceState !== 'idle' && (
                     <p className="text-[11px] font-mono text-[#8A8A8A] truncate">
                       {voiceState === 'listening'
@@ -431,7 +433,7 @@ export function SwdAiAssistant() {
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close SWD AI"
+                aria-label="Close ShivamWebDesigns AI"
                 className="w-9 h-9 min-h-[36px] rounded-lg text-[#8A8A8A] hover:text-white hover:bg-[#111111] inline-flex items-center justify-center transition-colors flex-shrink-0"
               >
                 <CloseXSymbol className="w-4 h-4" />
@@ -505,7 +507,7 @@ export function SwdAiAssistant() {
               {loading && (
                 <div className="flex justify-start">
                   <div className="rounded-2xl rounded-bl-sm px-3.5 py-2.5 bg-[#111111] border border-white/10 text-xs font-mono text-[#8A8A8A]">
-                    SWD AI is replying…
+                    ShivamWebDesigns AI is replying…
                   </div>
                 </div>
               )}
@@ -571,7 +573,7 @@ export function SwdAiAssistant() {
                   onChange={(e) => setInput(e.target.value)}
                   maxLength={800}
                   placeholder="Ask about packages, services, or work…"
-                  aria-label="Message SWD AI"
+                  aria-label="Message ShivamWebDesigns AI"
                   className="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-[#111111] border border-white/10 text-white placeholder:text-[#66666d] focus:outline-none focus:border-white text-[16px] sm:text-sm transition-colors"
                 />
 
@@ -602,7 +604,7 @@ export function SwdAiAssistant() {
                 <button
                   type="submit"
                   disabled={!input.trim() || loading}
-                  aria-label="Send message to SWD AI"
+                  aria-label="Send message to ShivamWebDesigns AI"
                   className="w-11 h-11 min-h-[44px] rounded-xl bg-white hover:bg-[#F5F5F5] text-black inline-flex items-center justify-center flex-shrink-0 transition-all active:scale-95 disabled:opacity-40"
                 >
                   <SendPlaneSymbol className="w-4 h-4" />

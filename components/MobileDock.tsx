@@ -77,7 +77,7 @@ export function MobileDock() {
               key={item.label}
               type="button"
               onClick={() => window.dispatchEvent(new CustomEvent('swd-open-ai'))}
-              aria-label="Open SWD AI Assistant"
+              aria-label="Open ShivamWebDesigns AI Assistant"
               className={className}
             >
               {content}

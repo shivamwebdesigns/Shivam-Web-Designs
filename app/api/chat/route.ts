@@ -75,7 +75,7 @@ export async function POST(request: Request) {
 
   return NextResponse.json(
     {
-      name: 'SWD AI',
+      name: 'ShivamWebDesigns AI',
       ...result,
       rateLimit: {
         limit: LIMIT_COUNT,

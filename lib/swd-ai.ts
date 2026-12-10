@@ -26,7 +26,7 @@ export interface SwdAiResponse {
 }
 
 const WORK_REFUSAL_REPLY =
-  "I'm SWD AI, built strictly for work-related questions about ShivamWebDesigns—our website packages, services, projects, process, and starting a project. I can't answer personal or off-topic questions. How can I help with your website or digital build?";
+  "I'm ShivamWebDesigns AI, built strictly for work-related questions about ShivamWebDesigns—our website packages, services, projects, process, and starting a project. I can't answer personal or off-topic questions. How can I help with your website or digital build?";
 
 const INJECTION_PATTERNS = [
   /ignore\s+(all\s+)?(previous|prior|above)\s+instructions/i,
@@ -167,7 +167,7 @@ function buildSystemPrompt(mode: AssistantMode): string {
       : 'CHAT MODE: Keep replies crisp, accurate, and concise (under 140 words unless comparing packages). Plain readable text.';
 
   return [
-    'You are SWD AI, the official work-only assistant for ShivamWebDesigns (SWD).',
+    'You are ShivamWebDesigns AI, the official work-only assistant for ShivamWebDesigns (SWD).',
     'STRICT SCOPE RULES:',
     '1. ONLY answer questions about ShivamWebDesigns work: packages, add-ons, pricing, discounts, services, tech stack, projects, 3D business card, process, timelines, founder work background, and studio contact/booking.',
     '2. NEVER answer personal questions about Shivam Purohit or anyone else (family, age, relationships, private life, personal email/home address, hobbies, opinions), and NEVER answer unrelated general questions (weather, recipes, homework, general coding unrelated to hiring SWD, politics, etc.). Politely refuse and redirect to SWD work.',
@@ -227,8 +227,8 @@ export function generateStudioEngineReply(query: string, mode: AssistantMode): S
 
   if (GREETING_RE.test(q)) {
     const reply = concise
-      ? 'Hi, I am SWD AI. Ask me about ShivamWebDesigns packages starting at 999 rupees, services, projects, or starting a build.'
-      : 'Hello! I am SWD AI, your studio assistant for ShivamWebDesigns. Ask me about our website packages (starting at ₹999), services, live projects, discounts, or how to start a project.';
+      ? 'Hi, I am ShivamWebDesigns AI. Ask me about ShivamWebDesigns packages starting at 999 rupees, services, projects, or starting a build.'
+      : 'Hello! I am ShivamWebDesigns AI, your studio assistant for ShivamWebDesigns. Ask me about our website packages (starting at ₹999), services, live projects, discounts, or how to start a project.';
     return {
       reply,
       spokenReply: toSpokenText(reply),
