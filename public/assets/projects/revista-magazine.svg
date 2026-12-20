@@ -13,11 +13,10 @@
 
   <!-- Editorial layout grid inside mockup -->
   <g transform="translate(80, 160)">
-    <text x="0" y="40" fill="#888888" font-family="monospace" font-size="14" letter-spacing="0.2em">CASE STUDY // SHIVAMWEBDESIGNS</text>
-    <text x="0" y="110" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="800" font-size="48" letter-spacing="-0.03em">REVISTA MAGAZINE</text>
+    <text x="0" y="110" fill="#ffffff" font-family="system-ui, sans-serif" font-weight="600" font-size="48" letter-spacing="-0.03em">REVISTA MAGAZINE</text>
     <text x="0" y="160" fill="#aaaaaa" font-family="system-ui, sans-serif" font-size="22">Swiss Editorial Longform Reader</text>
     <line x1="0" y1="210" x2="600" y2="210" stroke="#262626" stroke-width="1.5"/>
-    <text x="0" y="250" fill="#ffffff" font-family="monospace" font-size="14">STACK: Static Gen • Accessible • Zero Ads</text>
+    <text x="0" y="250" fill="#ffffff" font-family="monospace" font-size="14">Stack: Static Gen • Accessible • Zero Ads</text>
   </g>
 
   <!-- Geometric Abstract Visual Element -->

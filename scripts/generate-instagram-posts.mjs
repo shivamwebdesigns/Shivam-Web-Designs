@@ -22,93 +22,87 @@ const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 const posts = [
   {
     filename: 'post-1-bespoke-flagship.png',
-    eyebrow: '01 // ARCHITECTURAL MANIFESTO',
-    headline: 'The Death of Template Websites.',
-    subheadline: 'Why generic 5MB WordPress templates are costing you high-ticket clients — and how bespoke Next.js architecture changes everything.',
+    headline: 'Hand-Built Websites Without Template Bloat',
+    subheadline: 'Why generic 5MB WordPress templates cost you high-ticket clients — and how bespoke Next.js architecture changes everything.',
     cards: [
       {
-        tag: 'PERFORMANCE BENCHMARK',
-        title: '< 1.2s Core Web Vitals',
+        label: 'Performance benchmark',
+        title: 'Sub-second Core Web Vitals',
         desc: 'Sub-second Largest Contentful Paint with zero Cumulative Layout Shift across mobile 4G.',
         metric: '100/100',
-        metricLabel: 'SPEED SCORE'
+        metricLabel: 'Speed score'
       },
       {
-        tag: 'ENGINEERING CRAFT',
-        title: 'Zero Third-Party Bloat',
-        desc: 'Hand-crafted semantic HTML5, modern Tailwind CSS, and pure TypeScript with zero plugin vulnerabilities.',
+        label: 'Engineering craft',
+        title: 'Zero third-party bloat',
+        desc: 'Hand-crafted semantic HTML5, Tailwind CSS, and pure TypeScript with zero plugin vulnerabilities.',
         metric: '0.000',
-        metricLabel: 'CLS DRIFT'
+        metricLabel: 'CLS drift'
       },
       {
-        tag: 'COLLABORATION',
-        title: 'Direct Founder Access',
-        desc: 'Work directly with Shivam Purohit. Zero account managers, zero outsourcing, zero game of telephone.',
+        label: 'Direct workflow',
+        title: 'Founder-led delivery',
+        desc: 'Work directly with Shivam Purohit from architecture to launch. Zero account managers, zero outsourcing.',
         metric: '1-on-1',
-        metricLabel: 'FOUNDER LED'
+        metricLabel: 'Direct access'
       }
-    ],
-    footerTag: 'SHIVAMWEBDESIGNS // BESPOKE DIGITAL FLAGSHIPS'
+    ]
   },
   {
     filename: 'post-2-spatial-card.png',
-    eyebrow: '02 // SPATIAL IDENTITY & 3D INTERFACES',
-    headline: 'Paper Business Cards Are Obsolete.',
-    subheadline: 'The future of executive networking is an interactive 3D spatial card that responds to physics and lives right on your client\'s phone.',
+    headline: 'Paper Business Cards Are Obsolete',
+    subheadline: 'An interactive 3D spatial identity that responds to physics and saves directly to your client phone.',
     cards: [
       {
-        tag: 'REAL-TIME 3D PHYSICS',
-        title: 'Euler Spatial Geometry',
+        label: '3D physics',
+        title: 'Euler spatial geometry',
         desc: 'Hardware-accelerated CSS 3D transforms responding to finger drags and smartphone gyroscope tilt.',
-        metric: '60 FPS',
-        metricLabel: 'GPU KINETICS'
+        metric: '60 fps',
+        metricLabel: 'Motion loop'
       },
       {
-        tag: 'CONVERSION FLOW',
-        title: '1-Tap vCard 3.0 Import',
-        desc: 'Instant native contact saving directly into Apple Contacts & Android Address Book with zero manual typing.',
-        metric: '1-TAP',
+        label: 'Contact flow',
+        title: 'One-tap vCard 3.0 import',
+        desc: 'Instant native contact saving directly into Apple Contacts and Android Address Book with zero typing.',
+        metric: '1-tap',
         metricLabel: 'VCF 3.0'
       },
       {
-        tag: 'CROSS PLATFORM',
-        title: 'Standalone Web Clip (PWA)',
-        desc: 'Runs flawlessly in iOS Safari standalone mode with zero notch clipping and instant offline access.',
-        metric: '100%',
-        metricLabel: 'STANDALONE'
+        label: 'Standalone PWA',
+        title: 'Home-screen web clip',
+        desc: 'Runs cleanly in iOS Safari standalone mode with safe-area padding, Share Card image, and QR download.',
+        metric: '360°',
+        metricLabel: 'Full flip'
       }
-    ],
-    footerTag: 'SHIVAMWEBDESIGNS // SPATIAL 3D IDENTITY • /BUSINESSCARD'
+    ]
   },
   {
     filename: 'post-3-fixed-sprints.png',
-    eyebrow: '03 // TRANSPARENT COMMERCIAL ARCHITECTURE',
-    headline: 'Fixed Sprints. Zero Hidden Fees.',
-    subheadline: 'We eliminated the dreaded 45-minute discovery call and opaque agency pricing. Transparent bespoke packages starting at ₹499.',
+    headline: 'Fixed Sprints with Zero Hidden Fees',
+    subheadline: 'Transparent website packages starting at ₹999, engineered for speed and 100% source code ownership.',
     cards: [
       {
-        tag: 'STARTER TIER',
-        title: 'Starter Package • ₹499',
-        desc: 'Complete high-performance digital profile page with contact triggers. Delivered in 2–3 business days.',
-        metric: '₹499',
-        metricLabel: 'FIXED PRICE'
-      },
-      {
-        tag: 'GROWTH TIER (MOST POPULAR)',
-        title: 'Growth Package • ₹999',
-        desc: 'Complete one-page business flagship with 4–5 sections, custom inquiry form & basic SEO. 3–5 days turnaround.',
+        label: 'Starter tier',
+        title: 'Starter Package',
+        desc: 'Single scrolling digital profile with mobile-first layout, WhatsApp triggers, and 7 days support in 1–2 days.',
         metric: '₹999',
-        metricLabel: 'ONE-TIME'
+        metricLabel: 'Fixed price'
       },
       {
-        tag: 'PRO FLAGSHIP',
-        title: 'Pro Flagship • ₹1,499',
-        desc: 'Expansive multi-page flagship up to 3 pages with advanced Core Web Vitals tuning & free subdomain setup.',
-        metric: '₹1,499',
-        metricLabel: 'PRO SPRINT'
+        label: 'Most popular',
+        title: 'Growth Package',
+        desc: '4–5 custom sections, custom domain setup, lead inquiry alerts, and basic SEO in 3–5 days.',
+        metric: '₹1,999',
+        metricLabel: 'One-time'
+      },
+      {
+        label: 'Pro flagship',
+        title: 'Pro Package',
+        desc: 'Up to 3 Next.js pages, 100/100 CWV tuning, GA4, sitemap setup, free subdomain, and 30 days support.',
+        metric: '₹2,999',
+        metricLabel: '5–7 days'
       }
-    ],
-    footerTag: 'SHIVAMWEBDESIGNS // TRANSPARENT SPRINT PRICING • SHIVAMWEBDESIGNS.ONLINE'
+    ]
   }
 ];
 
@@ -121,57 +115,27 @@ function generateHtml(post) {
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 1080px;
-    height: 1350px;
+    height: 1440px;
     overflow: hidden;
-    background-color: #050507;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    color: #ffffff;
+    background-color: #0f0f10;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #ededed;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 72px 76px;
+    padding: 68px 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Ambient dark luxury radial glows */
-  .bg-glow-top {
-    position: absolute;
-    top: -120px;
-    left: 25%;
-    width: 600px;
-    height: 500px;
-    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.015) 50%, transparent 70%);
-    pointer-events: none;
-  }
-  .bg-glow-emerald {
-    position: absolute;
-    bottom: 140px;
-    right: 5%;
-    width: 450px;
-    height: 350px;
-    background: radial-gradient(ellipse at center, rgba(52, 211, 153, 0.05) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .bg-grid {
-    position: absolute;
-    inset: 0;
-    background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
-    background-size: 32px 32px;
-    opacity: 0.35;
-    pointer-events: none;
-  }
-
-  /* Outer Border Frame */
   .border-frame {
     position: absolute;
     inset: 28px;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(237, 237, 237, 0.08);
     border-radius: 28px;
     pointer-events: none;
   }
 
-  /* Content wrapper */
   .header-zone {
     position: relative;
     z-index: 10;
@@ -180,7 +144,7 @@ function generateHtml(post) {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 40px;
+    margin-bottom: 32px;
   }
   .logo-group {
     display: flex;
@@ -188,77 +152,34 @@ function generateHtml(post) {
     gap: 16px;
   }
   .logo-img {
-    height: 48px;
+    height: 44px;
     width: auto;
     object-fit: contain;
   }
-  .brand-titles {
-    display: flex;
-    flex-direction: column;
-  }
   .brand-name {
     font-size: 20px;
-    font-weight: 800;
+    font-weight: 500;
     letter-spacing: -0.02em;
-    color: #ffffff;
-  }
-  .brand-subtitle {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    font-size: 11px;
-    color: #a3a3a3;
-    text-transform: uppercase;
-    letter-spacing: 0.22em;
-    margin-top: 2px;
-  }
-  .status-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 8px 16px;
-    border-radius: 9999px;
-    background: rgba(255, 255, 255, 0.04);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    font-size: 11px;
-    color: #e5e5e5;
-    letter-spacing: 0.08em;
-  }
-  .status-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #34d399;
-    box-shadow: 0 0 10px #34d399;
+    color: #ededed;
   }
 
-  .eyebrow {
-    display: inline-block;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    font-size: 13px;
-    font-weight: 700;
-    letter-spacing: 0.24em;
-    color: #34d399;
-    text-transform: uppercase;
-    margin-bottom: 18px;
-  }
   .headline {
-    font-size: 54px;
-    font-weight: 900;
+    font-size: 60px;
+    font-weight: 500;
     line-height: 1.08;
-    letter-spacing: -0.035em;
-    color: #ffffff;
-    margin-bottom: 22px;
-    max-width: 900px;
+    letter-spacing: -0.03em;
+    color: #ededed;
+    margin-bottom: 20px;
+    max-width: 920px;
   }
   .subheadline {
-    font-size: 20px;
+    font-size: 21px;
     line-height: 1.5;
-    color: #a3a3a3;
-    max-width: 860px;
+    color: #a1a1a6;
+    max-width: 840px;
     font-weight: 400;
   }
 
-  /* Cards Grid */
   .cards-zone {
     position: relative;
     z-index: 10;
@@ -268,115 +189,85 @@ function generateHtml(post) {
     margin: 40px 0;
   }
   .card-item {
-    background: rgba(18, 18, 22, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 20px;
-    padding: 26px 32px;
+    background: #19191b;
+    border: 1px solid rgba(237, 237, 237, 0.08);
+    border-radius: 16px;
+    padding: 32px 36px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    backdrop-filter: blur(16px);
+    gap: 32px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
   .card-info {
-    max-width: 660px;
+    max-width: 650px;
   }
-  .card-tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.2em;
-    color: #737373;
+  .card-label {
+    font-size: 14px;
+    font-weight: 400;
+    color: #85858b;
     margin-bottom: 8px;
   }
   .card-title {
-    font-size: 24px;
-    font-weight: 800;
+    font-size: 26px;
+    font-weight: 500;
     letter-spacing: -0.02em;
-    color: #ffffff;
+    color: #ededed;
     margin-bottom: 8px;
   }
   .card-desc {
-    font-size: 15px;
-    line-height: 1.45;
-    color: #a3a3a3;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #a1a1a6;
   }
   .card-metric-block {
     text-align: right;
-    min-width: 140px;
+    min-width: 160px;
     flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
   }
   .card-metric-num {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    font-size: 32px;
-    font-weight: 800;
-    color: #ffffff;
-    letter-spacing: -0.03em;
+    font-size: 34px;
+    font-weight: 500;
+    color: #ededed;
+    letter-spacing: -0.02em;
   }
   .card-metric-label {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    font-size: 10px;
-    font-weight: 700;
-    color: #34d399;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: #85858b;
+    margin-top: 6px;
   }
 
-  /* Footer Zone */
   .footer-zone {
     position: relative;
     z-index: 10;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    padding-top: 28px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
+    justify-content: flex-end;
+    padding-top: 24px;
+    border-top: 1px solid rgba(237, 237, 237, 0.08);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-  .footer-tag {
-    font-size: 12px;
-    color: #737373;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-  }
-  .footer-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    font-weight: 700;
-    color: #ffffff;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .footer-cta span {
-    color: #34d399;
+  .footer-url {
+    font-size: 14px;
+    color: #ededed;
+    letter-spacing: 0.02em;
   }
 </style>
 </head>
 <body>
-  <div class="bg-glow-top"></div>
-  <div class="bg-glow-emerald"></div>
-  <div class="bg-grid"></div>
   <div class="border-frame"></div>
 
   <div class="header-zone">
     <div class="brand-row">
       <div class="logo-group">
         ${logoBase64 ? `<img src="data:image/png;base64,${logoBase64}" class="logo-img" alt="SWD Monogram">` : ''}
-        <div class="brand-titles">
-          <div class="brand-name">ShivamWebDesigns</div>
-          <div class="brand-subtitle">Web Agency</div>
-        </div>
-      </div>
-      <div class="status-pill">
-        <div class="status-dot"></div>
-        <span>BESPOKE ENGINEERING</span>
+        <div class="brand-name">ShivamWebDesigns</div>
       </div>
     </div>
 
-    <div class="eyebrow">${post.eyebrow}</div>
     <h1 class="headline">${post.headline}</h1>
     <p class="subheadline">${post.subheadline}</p>
   </div>
@@ -385,7 +276,7 @@ function generateHtml(post) {
     ${post.cards.map(c => `
       <div class="card-item">
         <div class="card-info">
-          <div class="card-tag">${c.tag}</div>
+          <div class="card-label">${c.label}</div>
           <div class="card-title">${c.title}</div>
           <div class="card-desc">${c.desc}</div>
         </div>
@@ -398,14 +289,13 @@ function generateHtml(post) {
   </div>
 
   <div class="footer-zone">
-    <div class="footer-tag">${post.footerTag}</div>
-    <div class="footer-cta">SWD STUDIO <span>→</span> LINK IN BIO</div>
+    <div class="footer-url">shivamwebdesigns.online</div>
   </div>
 </body>
 </html>`;
 }
 
-console.log('Generating 3 Ultra-Premium Instagram Posts (1080x1350)...');
+console.log('Generating 3 Unslopped Instagram Posts (1080x1440)...');
 
 for (const post of posts) {
   const tempHtml = path.join(rootDir, `.temp_ig_${post.filename}.html`);
@@ -413,10 +303,10 @@ for (const post of posts) {
 
   const outputPng = path.join(outDir, post.filename);
   console.log(`Rendering ${post.filename}...`);
-  execSync(`"${chromePath}" --headless --disable-gpu --screenshot="${outputPng}" --window-size=1080,1350 --default-background-color=050507 "${tempHtml}"`);
+  execSync(`"${chromePath}" --headless --disable-gpu --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`);
 
   fs.unlinkSync(tempHtml);
   console.log(`✓ Saved: ${outputPng}`);
 }
 
-console.log('All 3 Instagram posts successfully generated in public/assets/instagram/');
+console.log('All 3 unslopped Instagram posts saved to public/assets/instagram/');

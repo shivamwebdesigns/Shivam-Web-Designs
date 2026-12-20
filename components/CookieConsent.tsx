@@ -43,7 +43,7 @@ export function CookieConsent() {
       className="fixed bottom-[76px] left-3 right-3 md:bottom-5 md:right-5 md:left-auto md:max-w-sm z-[9990] rounded-2xl bg-[#080808]/95 backdrop-blur-xl border border-[#777777]/45 p-4 sm:p-5 shadow-2xl shadow-black/70"
     >
       <div className="space-y-3">
-        <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#FFFFFF] block">
+        <span className="text-xs font-medium text-[#FFFFFF] block">
           Cookies Consent
         </span>
 

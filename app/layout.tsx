@@ -149,6 +149,9 @@ export const metadata: Metadata = {
   verification: {
     google: 'ONplQImUSelTNhTgSSnep0MQPNXUMLPRvObAmuWHL8k',
   },
+  other: {
+    'google-adsense-account': 'ca-pub-7916799992208650',
+  },
 };
 
 const jsonLd = {
@@ -367,6 +370,11 @@ export default function RootLayout({
           type="text/plain"
           title="ShivamWebDesigns LLMs.txt"
           href={`${siteConfig.url}/llms.txt`}
+        />
+        <script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7916799992208650"
+          crossOrigin="anonymous"
         />
         {/* Structured JSON-LD Knowledge Graph Schema */}
         <script

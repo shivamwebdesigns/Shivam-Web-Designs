@@ -88,26 +88,6 @@ function buildSlideHtml(slide) {
       </div>
     `;
 
-  const floatingBadges = isInterface
-    ? `
-      <div class="float-badge float-top-right">
-        <span class="pulse-dot"></span>
-        <span>CHAT &amp; VOICE READY</span>
-      </div>
-      <div class="float-badge float-bottom-left">
-        <span>WORK-ONLY STUDIO ENGINE</span>
-      </div>
-    `
-    : `
-      <div class="float-badge float-top-left">
-        <span class="pulse-dot"></span>
-        <span>INSTANT PACKAGE ANSWERS</span>
-      </div>
-      <div class="float-badge float-bottom-right">
-        <span>ZERO TEMPLATES · 100% OWNERSHIP</span>
-      </div>
-    `;
-
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -118,9 +98,9 @@ function buildSlideHtml(slide) {
     width: 1080px;
     height: 1440px;
     overflow: hidden;
-    background: #080808;
+    background: #0f0f10;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: #ffffff;
+    color: #ededed;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -175,10 +155,10 @@ function buildSlideHtml(slide) {
   }
   .headline {
     font-size: 62px;
-    font-weight: 600;
+    font-weight: 500;
     line-height: 1.07;
-    letter-spacing: -0.035em;
-    color: #ffffff;
+    letter-spacing: -0.03em;
+    color: #ededed;
     max-width: 936px;
   }
 
@@ -448,36 +428,6 @@ function buildSlideHtml(slide) {
     justify-content: center;
   }
 
-  /* Floating 3D depth callouts */
-  .float-badge {
-    position: absolute;
-    z-index: 20;
-    display: inline-flex;
-    align-items: center;
-    gap: 9px;
-    padding: 11px 18px;
-    border-radius: 9999px;
-    background: rgba(18, 18, 20, 0.92);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.75);
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    color: #ffffff;
-  }
-  .float-top-right { top: 26px; right: 20px; }
-  .float-bottom-left { bottom: 32px; left: 20px; }
-  .float-top-left { top: 26px; left: 20px; }
-  .float-bottom-right { bottom: 32px; right: 20px; }
-
-  .pulse-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #ffffff;
-    box-shadow: 0 0 10px rgba(255, 255, 255, 0.85);
-  }
-
   /* Footer */
   .footer-bar {
     position: relative;
@@ -486,19 +436,13 @@ function buildSlideHtml(slide) {
     align-items: center;
     justify-content: flex-end;
     padding-top: 26px;
-    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(237, 237, 237, 0.08);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .footer-url {
-    font-size: 13px;
-    color: #ffffff;
-    letter-spacing: 0.12em;
-  }
-  .footer-hint {
-    font-size: 12px;
-    color: #8a8a8a;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 14px;
+    color: #ededed;
+    letter-spacing: 0.02em;
   }
 </style>
 </head>
@@ -542,20 +486,12 @@ const slides = [
   {
     type: 'interface',
     filename: 'post-4-ai-interface-3d.png',
-    pill: '01 / 02',
-    eyebrow: 'INTRODUCING SHIVAMWEBDESIGNS AI',
-    headline: 'Ask About Our Studio.<br>Type or Speak.',
-    subtitle: 'Built-in chat & voice assistant trained exclusively on our packages, add-ons, projects, and workflow.',
-    footerHint: 'SWIPE FOR LIVE AI ANSWER →',
+    headline: 'Ask About Our Studio.<br>Type or Speak',
   },
   {
     type: 'answer',
     filename: 'post-5-ai-answer-3d.png',
-    pill: '02 / 02',
-    eyebrow: 'INSTANT TRANSPARENT ANSWERS',
-    headline: 'Clear Pricing &amp; Scope<br>in Seconds.',
-    subtitle: 'Compare Starter (₹999), Growth (₹1,999), and Pro (₹2,999) — or jump straight to your build.',
-    footerHint: 'TRY LIVE AT SHIVAMWEBDESIGNS.ONLINE',
+    headline: 'Clear Pricing &amp; Scope<br>in Seconds',
   },
 ];
 
@@ -564,7 +500,7 @@ for (const slide of slides) {
   const outputPng = path.join(outDir, slide.filename);
   fs.writeFileSync(tempHtml, buildSlideHtml(slide));
   execSync(
-    `"${chromePath}" --headless --disable-gpu --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=080808 "${tempHtml}"`
+    `"${chromePath}" --headless --disable-gpu --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`
   );
   fs.unlinkSync(tempHtml);
   console.log(`Generated ${outputPng}`);

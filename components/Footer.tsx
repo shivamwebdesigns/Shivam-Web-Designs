@@ -85,7 +85,7 @@ export function Footer() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-xl pt-1">
               <div className={actionCard}>
                 <div className="min-w-0 space-y-0.5">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A8A8A] block">
+                  <span className="text-xs text-[#8A8A8A] block">
                     Send enquiry
                   </span>
                   <p className="text-sm font-medium text-white">Project or general</p>
@@ -101,7 +101,7 @@ export function Footer() {
 
               <div className={actionCard}>
                 <div className="min-w-0 space-y-1">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#8A8A8A] block">
+                  <span className="text-xs text-[#8A8A8A] block">
                     Leave a review
                   </span>
                   <StarRow />
@@ -120,7 +120,7 @@ export function Footer() {
 
           {/* Discover Column */}
           <nav className="col-span-1 md:col-span-2 lg:col-span-2 lg:col-start-8" aria-label="Discover">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white mb-3 font-medium">
+            <p className="text-xs text-white mb-3 font-medium">
               Discover
             </p>
             <ul className="space-y-0.5">
@@ -136,7 +136,7 @@ export function Footer() {
 
           {/* Connect Column */}
           <nav className="col-span-1 md:col-span-3 lg:col-span-3 lg:col-start-10" aria-label="Connect">
-            <p className="text-[11px] font-mono uppercase tracking-[0.14em] text-white mb-3 font-medium">
+            <p className="text-xs text-white mb-3 font-medium">
               Connect
             </p>
             <ul className="space-y-0.5">
