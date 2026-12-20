@@ -226,17 +226,15 @@
 
 @keyframes pageEnter {
   0% {
-    opacity: 0.72;
-    transform: translate3d(0, 10px, 0);
+    opacity: 0.92;
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
   }
 }
 
 .animate-page-enter {
-  animation: pageEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: pageEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .animate-fade-in {

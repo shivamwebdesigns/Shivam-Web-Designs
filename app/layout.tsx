@@ -438,6 +438,12 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth motion-reduce:scroll-auto dark`}
     >
       <head>
+        <style
+          dangerouslySetInnerHTML={{
+            __html:
+              'html,body{margin:0;padding:0;background-color:#080808;color:#ffffff;}',
+          }}
+        />
         <link
           rel="alternate"
           type="text/plain"

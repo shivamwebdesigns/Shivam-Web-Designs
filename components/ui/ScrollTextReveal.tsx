@@ -8,6 +8,7 @@ interface ScrollTextRevealProps {
   className?: string;
   wordClassName?: string;
   enable3D?: boolean;
+  immediate?: boolean;
 }
 
 /**
@@ -21,11 +22,16 @@ export function ScrollTextReveal({
   className = '',
   wordClassName = '',
   enable3D = true,
+  immediate = false,
 }: ScrollTextRevealProps) {
   const containerRef = useRef<HTMLElement>(null);
-  const [progress, setProgress] = useState(0);
+  const [progress, setProgress] = useState(immediate ? 1 : 0);
 
   useEffect(() => {
+    if (immediate) {
+      setProgress(1);
+      return;
+    }
     const el = containerRef.current;
     if (!el) return;
 
@@ -63,7 +69,7 @@ export function ScrollTextReveal({
       window.removeEventListener('scroll', handleScroll);
       window.removeEventListener('resize', handleScroll);
     };
-  }, []);
+  }, [immediate]);
 
   const words = text.split(/\s+/).filter(Boolean);
 
@@ -89,8 +95,8 @@ export function ScrollTextReveal({
         return (
           <React.Fragment key={`${word}-${i}`}>
             <span
-              className={`inline-block transition-all duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] transform-gpu will-change-[transform,opacity,filter] ${
-                isRevealed ? 'text-[#FFFFFF] font-normal' : 'text-[#777777] font-light'
+              className={`inline-block font-normal transition-[color,opacity,transform,filter] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)] transform-gpu will-change-[transform,opacity,filter] ${
+                isRevealed ? 'text-[#FFFFFF]' : 'text-[#777777]'
               } ${wordClassName}`}
               style={{
                 opacity,

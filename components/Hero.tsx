@@ -20,13 +20,15 @@ export function Hero() {
 
       <div className="w-full px-5 sm:px-10 lg:px-14 relative z-10 text-center flex flex-col items-center [perspective:1200px]">
         <div className="w-full max-w-5xl mx-auto space-y-5 sm:space-y-7">
-          <h1 data-speakable="true" className="text-[clamp(2.15rem,9vw,4.25rem)] font-medium tracking-[-0.03em] text-[#FFFFFF] leading-[1.06] text-balance animate-slide-up">
+          <h1 data-speakable="true" className="text-[clamp(2.15rem,9vw,4.25rem)] font-medium tracking-[-0.03em] text-[#FFFFFF] leading-[1.06] text-balance">
             {siteConfig.headline}
           </h1>
 
           <div data-speakable="true">
             <ScrollTextReveal
               text={siteConfig.supportingText}
+              immediate={true}
+              enable3D={false}
               className="text-[15px] sm:text-xl text-[#777777] max-w-md sm:max-w-xl mx-auto leading-relaxed font-normal text-balance"
             />
           </div>

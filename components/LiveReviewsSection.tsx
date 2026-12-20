@@ -95,7 +95,7 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
             {Array.from({ length: 3 }).map((_, i) => (
               <div
                 key={i}
-                className="h-56 rounded-2xl bg-[#080808] border border-[#777777]/25 animate-pulse p-7"
+                className="min-h-[256px] rounded-2xl bg-[#080808] border border-[#777777]/25 animate-pulse p-7"
               />
             ))}
           </div>
