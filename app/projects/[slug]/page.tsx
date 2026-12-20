@@ -50,8 +50,45 @@ export default async function ProjectDetailPage({
     notFound();
   }
 
+  const projectJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'BreadcrumbList',
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${siteConfig.url}/` },
+          { '@type': 'ListItem', position: 2, name: 'Projects', item: `${siteConfig.url}/projects` },
+          {
+            '@type': 'ListItem',
+            position: 3,
+            name: project.title,
+            item: `${siteConfig.url}/projects/${project.id}`,
+          },
+        ],
+      },
+      {
+        '@type': 'CreativeWork',
+        name: project.title,
+        description: project.overview,
+        url: `${siteConfig.url}/projects/${project.id}`,
+        sameAs: project.liveUrl,
+        image: `${siteConfig.url}${project.bannerSrc}`,
+        keywords: project.tags.join(', '),
+        creator: {
+          '@type': 'Organization',
+          name: siteConfig.name,
+          url: siteConfig.url,
+        },
+      },
+    ],
+  };
+
   return (
     <div className="flex flex-col pt-24 pb-16 sm:pt-28 sm:pb-24">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(projectJsonLd).replace(/</g, '\\u003c') }}
+      />
       <div className="w-full px-5 sm:px-10 lg:px-14 space-y-8 sm:space-y-10">
         {/* Back Link */}
         <div>

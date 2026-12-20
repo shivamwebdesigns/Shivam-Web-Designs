@@ -2,7 +2,6 @@
 
 Canonical Website: https://shivamwebdesigns.online
 Digital 3D Card: https://shivamwebdesigns.online/businesscard
-Legacy Domain Redirect: https://shivamwebdesigns.devs.li permanently redirects (HTTP 308) to https://shivamwebdesigns.online
 
 ## Overview
 ShivamWebDesigns (SWD) is an independent, founder-led web design and frontend engineering studio founded by Shivam Purohit in India, serving clients worldwide. Every website is hand-coded using Next.js 15, React 19, TypeScript, and Tailwind CSS with zero WordPress/Wix/Elementor template bloat, sub-second Core Web Vitals, WCAG accessibility, JSON-LD SEO/AEO/GEO metadata, and 100% source-code ownership transferred to the client.

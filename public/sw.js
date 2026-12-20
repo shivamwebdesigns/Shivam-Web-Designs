@@ -1,4 +1,4 @@
-const CACHE_NAME = 'swd-cache-v3';
+const CACHE_NAME = 'swd-cache-v4';
 const PRECACHE_ASSETS = [
   '/',
   '/packages',
@@ -46,6 +46,21 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
   if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/admin')) {
+    return;
+  }
+
+  // Always network-first for QR/card share textures, ads.txt, robots, sitemaps, and AI manifests
+  if (
+    url.pathname.startsWith('/assets/businesscard-') ||
+    url.pathname === '/ads.txt' ||
+    url.pathname === '/robots.txt' ||
+    url.pathname === '/sitemap.xml' ||
+    url.pathname === '/llms.txt' ||
+    url.pathname === '/llms-full.txt'
+  ) {
+    event.respondWith(
+      fetch(event.request).catch(() => caches.match(event.request))
+    );
     return;
   }
 

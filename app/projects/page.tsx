@@ -11,6 +11,12 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Live web applications and digital products engineered by ShivamWebDesigns — including AnimeSenpai.',
   path: '/projects',
+  keywords: [
+    'ShivamWebDesigns projects',
+    'AnimeSenpai case study',
+    'Next.js portfolio India',
+    'custom web applications',
+  ],
 });
 
 export default function ProjectsPage() {

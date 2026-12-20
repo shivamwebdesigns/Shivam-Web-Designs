@@ -174,7 +174,7 @@ dialog pre{margin:0 0 16px;white-space:pre-wrap;word-break:break-all;font:13px/1
     </div>
     <p class="modal-sub">Scan on another mobile phone to open and save this digital business card directly.</p>
     <div class="qr-container">
-      <img src="/assets/businesscard-qr.png" alt="ShivamWebDesigns Digital Business Card QR Code" width="200" height="200" class="qr-img" />
+      <img src="/assets/businesscard-qr.png?v=6" alt="ShivamWebDesigns Digital Business Card QR Code" width="200" height="200" class="qr-img" />
       <span class="qr-url">shivamwebdesigns.online/businesscard</span>
     </div>
     <div class="modal-actions">
@@ -197,7 +197,7 @@ dialog pre{margin:0 0 16px;white-space:pre-wrap;word-break:break-all;font:13px/1
     </div>
     <p class="modal-sub">Single portrait image containing both sides of our digital business card.</p>
     <div class="share-preview-container">
-      <img src="/assets/businesscard-share.png" alt="ShivamWebDesigns Digital Business Card — Both Sides" class="share-preview-img" id="share-preview-img" />
+      <img src="/assets/businesscard-share.png?v=6" alt="ShivamWebDesigns Digital Business Card — Both Sides" class="share-preview-img" id="share-preview-img" />
     </div>
     <div class="share-msg-preview" id="share-msg-preview"></div>
     <div class="modal-actions" style="flex-direction:column; gap:8px;">
@@ -330,7 +330,7 @@ let cachedShareBlob = null;
 async function getCombinedCardBlob() {
   if (cachedShareBlob) return cachedShareBlob;
   try {
-    const res = await fetch('/assets/businesscard-share.png');
+    const res = await fetch('/assets/businesscard-share.png?v=6');
     if (res.ok) {
       cachedShareBlob = await res.blob();
       return cachedShareBlob;
@@ -423,8 +423,8 @@ async function getCombinedCardBlob() {
       const m = s.backgroundImage.match(/url\(["']?(data:image\/[^"')]+)["']?\)/);
       return m ? m[1] : null;
     };
-    frontImg.src = getBg(frontEl) || '/assets/businesscard-share.png';
-    backImg.src = getBg(backEl) || '/assets/businesscard-share.png';
+    frontImg.src = getBg(frontEl) || '/assets/businesscard-share.png?v=6';
+    backImg.src = getBg(backEl) || '/assets/businesscard-share.png?v=6';
   });
 }
 
@@ -480,7 +480,7 @@ $('share-dl').onclick = async () => {
     showToast('Combined card PNG downloaded!');
   } catch (_) {
     const a = document.createElement('a');
-    a.href = '/assets/businesscard-share.png';
+    a.href = '/assets/businesscard-share.png?v=6';
     a.download = 'ShivamWebDesigns-BusinessCard.png';
     document.body.appendChild(a);
     a.click();
@@ -515,7 +515,7 @@ $('qr-copy').onclick=async()=>{
 };
 $('qr-dl').onclick=()=>{
   const a=document.createElement('a');
-  a.href='/assets/businesscard-qr.png';
+  a.href='/assets/businesscard-qr.png?v=6';
   a.download='ShivamWebDesigns-BusinessCard-QR.png';
   document.body.appendChild(a);
   a.click();

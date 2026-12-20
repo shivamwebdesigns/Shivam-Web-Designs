@@ -21,6 +21,7 @@ const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome
 
 const ARROW_SVG = `<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10H16"/><path d="M11 5L16 10L11 15"/></svg>`;
 const TAG_SVG = `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z"/><circle cx="7.5" cy="7.5" r=".5" fill="currentColor"/></svg>`;
+const CHECK_SVG = `<svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 10.5 8 14.5 16 6.5"/></svg>`;
 
 function buildFeedGiveawayHtml() {
   return `<!DOCTYPE html>
@@ -38,8 +39,7 @@ function buildFeedGiveawayHtml() {
     color: #ededed;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 68px 72px;
+    padding: 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
@@ -50,12 +50,17 @@ function buildFeedGiveawayHtml() {
     border-radius: 28px;
     pointer-events: none;
   }
-  .top-section { position: relative; z-index: 2; }
+
+  .top-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 44px;
+  }
   .brand-row {
     display: flex;
     align-items: center;
     gap: 14px;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
   .logo-img { height: 42px; width: auto; object-fit: contain; }
   .brand-title { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; color: #ededed; }
@@ -66,53 +71,53 @@ function buildFeedGiveawayHtml() {
     line-height: 1.07;
     letter-spacing: -0.03em;
     color: #ededed;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .subheadline {
     font-size: 22px;
     line-height: 1.5;
     color: #a1a1a6;
-    max-width: 820px;
+    max-width: 840px;
     font-weight: 400;
   }
 
   .center-stack {
     position: relative;
     z-index: 2;
+    flex: 1;
     display: flex;
     flex-direction: column;
+    justify-content: center;
     gap: 20px;
   }
 
-  .shift-card {
+  .domain-bar {
     background: #141415;
     border: 1px solid rgba(237, 237, 237, 0.08);
     border-radius: 16px;
-    padding: 28px 32px;
+    padding: 24px 32px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
-  .domain-old {
-    font-size: 20px;
-    color: #85858b;
-    text-decoration: line-through;
-  }
-  .domain-arrow {
-    color: #85858b;
-    display: inline-flex;
-    align-items: center;
+  .domain-label {
+    font-size: 18px;
+    color: #a1a1a6;
+    font-weight: 400;
   }
   .domain-new {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 22px;
     font-weight: 500;
     color: #ededed;
     background: #232325;
     border: 1px solid rgba(237, 237, 237, 0.14);
-    padding: 10px 18px;
+    padding: 10px 20px;
     border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
   }
 
   .voucher-card {
@@ -132,31 +137,32 @@ function buildFeedGiveawayHtml() {
     gap: 24px;
   }
   .offer-num {
-    font-size: 96px;
+    font-size: 100px;
     font-weight: 500;
-    line-height: 0.95;
+    line-height: 0.94;
     letter-spacing: -0.04em;
     color: #ededed;
     font-variant-numeric: tabular-nums;
   }
   .offer-meta {
-    font-size: 18px;
+    font-size: 19px;
     color: #a1a1a6;
     margin-top: 14px;
   }
   .code-block {
-    background: #232325;
-    border: 1px solid rgba(237, 237, 237, 0.14);
+    background: #ededed;
+    color: #0f0f10;
     border-radius: 14px;
-    padding: 20px 28px;
+    padding: 22px 30px;
     display: flex;
     flex-direction: column;
     align-items: flex-end;
-    gap: 8px;
+    gap: 6px;
   }
   .code-label {
     font-size: 13px;
-    color: #85858b;
+    color: #525252;
+    font-weight: 500;
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -164,8 +170,8 @@ function buildFeedGiveawayHtml() {
   .code-value {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
     font-size: 32px;
-    font-weight: 500;
-    color: #ededed;
+    font-weight: 600;
+    color: #0f0f10;
     letter-spacing: 0.04em;
   }
 
@@ -183,27 +189,50 @@ function buildFeedGiveawayHtml() {
     background: #141415;
     border: 1px solid rgba(237, 237, 237, 0.08);
     border-radius: 12px;
-    padding: 20px 22px;
+    padding: 22px 24px;
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    gap: 8px;
     font-variant-numeric: tabular-nums;
   }
-  .cell-name { font-size: 14px; color: #85858b; }
+  .cell-name { font-size: 15px; color: #85858b; }
   .cell-prices { display: flex; align-items: baseline; gap: 10px; }
-  .cell-now { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 28px; font-weight: 500; color: #ededed; }
+  .cell-now { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 30px; font-weight: 500; color: #ededed; }
   .cell-was { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 16px; color: #85858b; text-decoration: line-through; }
+
+  .eligibility-strip {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .elig-pill {
+    background: #141415;
+    border: 1px solid rgba(237, 237, 237, 0.08);
+    border-radius: 14px;
+    padding: 22px 26px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    color: #ededed;
+  }
+  .elig-icon {
+    color: #a1a1a6;
+    display: inline-flex;
+    flex-shrink: 0;
+  }
 
   .footer-bar {
     position: relative;
     z-index: 2;
+    margin-top: 36px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     padding-top: 24px;
     border-top: 1px solid rgba(237, 237, 237, 0.08);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 14px;
+    font-size: 15px;
     color: #ededed;
   }
 </style>
@@ -217,21 +246,20 @@ function buildFeedGiveawayHtml() {
       <span class="brand-title">ShivamWebDesigns</span>
     </div>
     <h1 class="headline">We Shifted to<br>shivamwebdesigns.online</h1>
-    <p class="subheadline">Celebrating our new domain with 40% off your existing website redesign or first custom website build.</p>
+    <p class="subheadline">Celebrating our official new domain with 40% off your existing website redesign or first custom website build.</p>
   </div>
 
   <div class="center-stack">
-    <div class="shift-card">
-      <span class="domain-old">shivamwebdesigns.devs.li</span>
-      <span class="domain-arrow">${ARROW_SVG}</span>
-      <span class="domain-new">shivamwebdesigns.online</span>
+    <div class="domain-bar">
+      <span class="domain-label">New Official Studio Home</span>
+      <span class="domain-new"><span>shivamwebdesigns.online</span>${ARROW_SVG}</span>
     </div>
 
     <div class="voucher-card">
       <div class="voucher-top">
         <div>
           <div class="offer-num">40% Off</div>
-          <div class="offer-meta">Valid on Starter, Growth &amp; Pro builds</div>
+          <div class="offer-meta">Launch giveaway across Starter, Growth &amp; Pro</div>
         </div>
         <div class="code-block">
           <span class="code-label">${TAG_SVG}<span>Promo code</span></span>
@@ -265,9 +293,20 @@ function buildFeedGiveawayHtml() {
         </div>
       </div>
     </div>
+
+    <div class="eligibility-strip">
+      <div class="elig-pill">
+        <span class="elig-icon">${CHECK_SVG}</span>
+        <span>First Website Build</span>
+      </div>
+      <div class="elig-pill">
+        <span class="elig-icon">${CHECK_SVG}</span>
+        <span>Existing Site Redesign</span>
+      </div>
+    </div>
   </div>
 
-  <div class="footer-bar">shivamwebdesigns.online</div>
+  <div class="footer-bar">shivamwebdesigns.online/packages</div>
 </body>
 </html>`;
 }
@@ -276,19 +315,19 @@ function buildAdPosterHtml() {
   const tiers = [
     {
       name: 'Starter Package',
-      scope: '1 scrolling page · 1–2 days delivery',
+      scope: '1 scrolling page · responsive mobile design · 1–2 days delivery',
       was: '₹999',
       now: '₹599',
     },
     {
       name: 'Growth Package',
-      scope: '4–5 sections · custom domain · SEO basics',
+      scope: '4–5 custom sections · lead forms · custom domain · SEO setup',
       was: '₹1,999',
       now: '₹1,199',
     },
     {
       name: 'Pro Package',
-      scope: 'Up to 3 Next.js pages · GA4 · 100 CWV tuning',
+      scope: 'Up to 3 Next.js pages · GA4 tracking · Core Web Vitals tuning',
       was: '₹2,999',
       now: '₹1,799',
     },
@@ -309,8 +348,7 @@ function buildAdPosterHtml() {
     color: #ededed;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 68px 72px;
+    padding: 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
@@ -321,12 +359,16 @@ function buildAdPosterHtml() {
     border-radius: 28px;
     pointer-events: none;
   }
-  .top-section { position: relative; z-index: 2; }
+  .top-section {
+    position: relative;
+    z-index: 2;
+    margin-bottom: 40px;
+  }
   .brand-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
   .brand-left { display: flex; align-items: center; gap: 14px; }
   .logo-img { height: 42px; width: auto; object-fit: contain; }
@@ -338,36 +380,38 @@ function buildAdPosterHtml() {
     line-height: 1.07;
     letter-spacing: -0.03em;
     color: #ededed;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
   }
   .subheadline {
     font-size: 22px;
     line-height: 1.5;
     color: #a1a1a6;
-    max-width: 820px;
+    max-width: 840px;
     font-weight: 400;
   }
 
   .tiers-stack {
     position: relative;
     z-index: 2;
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    justify-content: center;
+    gap: 18px;
   }
   .tier-row {
     background: #19191b;
-    border: 1px solid rgba(237, 237, 237, 0.08);
+    border: 1px solid rgba(237, 237, 237, 0.09);
     border-radius: 16px;
-    padding: 28px 34px;
+    padding: 32px 34px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 24px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
-  .tier-name { font-size: 24px; font-weight: 500; color: #ededed; margin-bottom: 6px; letter-spacing: -0.02em; }
-  .tier-scope { font-size: 16px; color: #a1a1a6; }
+  .tier-name { font-size: 25px; font-weight: 500; color: #ededed; margin-bottom: 8px; letter-spacing: -0.02em; }
+  .tier-scope { font-size: 16px; color: #a1a1a6; line-height: 1.4; }
   .tier-price-box {
     display: flex;
     align-items: baseline;
@@ -376,42 +420,61 @@ function buildAdPosterHtml() {
     font-variant-numeric: tabular-nums;
   }
   .tier-was { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 18px; color: #85858b; text-decoration: line-through; }
-  .tier-now { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 36px; font-weight: 500; color: #ededed; }
+  .tier-now { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 38px; font-weight: 500; color: #ededed; }
 
   .ad-cta-bar {
-    margin-top: 8px;
+    margin-top: 6px;
     background: #ededed;
     color: #0f0f10;
     border-radius: 16px;
-    padding: 28px 34px;
+    padding: 30px 34px;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 20px;
   }
-  .cta-copy { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
-  .cta-sub { font-size: 15px; color: #525252; margin-top: 4px; }
+  .cta-copy { font-size: 23px; font-weight: 600; letter-spacing: -0.02em; }
+  .cta-sub { font-size: 16px; color: #525252; margin-top: 4px; }
   .cta-pill {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 20px;
+    font-size: 21px;
     font-weight: 600;
     background: #0f0f10;
     color: #ededed;
-    padding: 14px 24px;
+    padding: 15px 26px;
     border-radius: 10px;
     letter-spacing: 0.04em;
+  }
+
+  .guarantees-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-top: 4px;
+  }
+  .g-item {
+    background: #141415;
+    border: 1px solid rgba(237, 237, 237, 0.07);
+    border-radius: 12px;
+    padding: 18px 20px;
+    font-size: 15px;
+    color: #a1a1a6;
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
 
   .footer-bar {
     position: relative;
     z-index: 2;
+    margin-top: 36px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     padding-top: 24px;
     border-top: 1px solid rgba(237, 237, 237, 0.08);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 14px;
+    font-size: 15px;
     color: #ededed;
   }
 </style>
@@ -454,6 +517,12 @@ function buildAdPosterHtml() {
       </div>
       <div class="cta-pill">NEWDOMAIN</div>
     </div>
+
+    <div class="guarantees-row">
+      <div class="g-item">${CHECK_SVG}<span>Zero Templates</span></div>
+      <div class="g-item">${CHECK_SVG}<span>Direct Founder Build</span></div>
+      <div class="g-item">${CHECK_SVG}<span>Sub-Second Speed</span></div>
+    </div>
   </div>
 
   <div class="footer-bar">shivamwebdesigns.online</div>
@@ -477,8 +546,9 @@ function buildStoryPosterHtml() {
     color: #ededed;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    padding: 168px 72px 196px;
+    justify-content: center;
+    gap: 44px;
+    padding: 164px 72px 196px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
@@ -495,10 +565,10 @@ function buildStoryPosterHtml() {
     display: flex;
     align-items: center;
     gap: 16px;
-    margin-bottom: 44px;
+    margin-bottom: 34px;
   }
   .logo-img { height: 48px; width: auto; object-fit: contain; }
-  .brand-title { font-size: 22px; font-weight: 500; letter-spacing: -0.02em; color: #ededed; }
+  .brand-title { font-size: 23px; font-weight: 500; letter-spacing: -0.02em; color: #ededed; }
 
   .headline {
     font-size: 76px;
@@ -506,14 +576,14 @@ function buildStoryPosterHtml() {
     line-height: 1.05;
     letter-spacing: -0.035em;
     color: #ededed;
-    margin-bottom: 24px;
+    margin-bottom: 22px;
   }
   .subheadline {
-    font-size: 25px;
+    font-size: 26px;
     line-height: 1.5;
     color: #a1a1a6;
     font-weight: 400;
-    max-width: 860px;
+    max-width: 880px;
   }
 
   .story-card {
@@ -522,26 +592,29 @@ function buildStoryPosterHtml() {
     background: #19191b;
     border: 1px solid rgba(237, 237, 237, 0.12);
     border-radius: 24px;
-    padding: 48px;
+    padding: 46px;
     display: flex;
     flex-direction: column;
-    gap: 36px;
+    gap: 34px;
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
   }
-  .shift-pill {
+  .domain-pill {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
     background: #141415;
     border: 1px solid rgba(237, 237, 237, 0.08);
-    border-radius: 12px;
-    padding: 18px 24px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 20px;
+    border-radius: 14px;
+    padding: 20px 26px;
   }
-  .old-d { color: #85858b; text-decoration: line-through; }
-  .new-d { color: #ededed; font-weight: 500; }
+  .domain-tag { font-size: 18px; color: #85858b; }
+  .new-d {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 21px;
+    color: #ededed;
+    font-weight: 500;
+  }
 
   .hero-discount {
     display: flex;
@@ -550,23 +623,23 @@ function buildStoryPosterHtml() {
     gap: 24px;
   }
   .big-40 {
-    font-size: 112px;
+    font-size: 116px;
     font-weight: 500;
-    line-height: 0.95;
+    line-height: 0.94;
     letter-spacing: -0.04em;
     color: #ededed;
     font-variant-numeric: tabular-nums;
   }
   .big-sub {
-    font-size: 20px;
+    font-size: 21px;
     color: #a1a1a6;
     margin-top: 14px;
   }
   .code-tile {
     background: #ededed;
     color: #0f0f10;
-    border-radius: 14px;
-    padding: 24px 32px;
+    border-radius: 16px;
+    padding: 26px 34px;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -575,7 +648,7 @@ function buildStoryPosterHtml() {
   .code-tile-label { font-size: 14px; color: #525252; font-weight: 500; }
   .code-tile-code {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 30px;
+    font-size: 32px;
     font-weight: 600;
     letter-spacing: 0.04em;
   }
@@ -585,7 +658,7 @@ function buildStoryPosterHtml() {
   .story-tiers {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: 22px;
     font-variant-numeric: tabular-nums;
   }
   .story-tier-row {
@@ -593,12 +666,30 @@ function buildStoryPosterHtml() {
     align-items: center;
     justify-content: space-between;
     font-size: 22px;
+    padding: 4px 0;
   }
-  .st-name { color: #ededed; font-weight: 500; }
-  .st-desc { color: #85858b; font-size: 17px; margin-top: 4px; }
+  .st-name { color: #ededed; font-weight: 500; font-size: 24px; }
+  .st-desc { color: #85858b; font-size: 17px; margin-top: 6px; }
   .st-price { display: flex; align-items: baseline; gap: 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
   .st-was { font-size: 18px; color: #85858b; text-decoration: line-through; }
-  .st-now { font-size: 28px; color: #ededed; font-weight: 500; }
+  .st-now { font-size: 32px; color: #ededed; font-weight: 500; }
+
+  .story-perks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .perk-box {
+    background: #141415;
+    border: 1px solid rgba(237, 237, 237, 0.08);
+    border-radius: 14px;
+    padding: 20px 22px;
+    font-size: 18px;
+    color: #ededed;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
   .story-link-cue {
     position: relative;
@@ -608,13 +699,13 @@ function buildStoryPosterHtml() {
     justify-content: space-between;
     background: #19191b;
     border: 1px solid rgba(237, 237, 237, 0.14);
-    border-radius: 14px;
-    padding: 24px 30px;
+    border-radius: 16px;
+    padding: 26px 32px;
   }
-  .cue-label { font-size: 18px; color: #a1a1a6; }
+  .cue-label { font-size: 19px; color: #a1a1a6; }
   .cue-url {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 20px;
+    font-size: 21px;
     color: #ededed;
     font-weight: 500;
     display: inline-flex;
@@ -632,13 +723,12 @@ function buildStoryPosterHtml() {
       <span class="brand-title">ShivamWebDesigns</span>
     </div>
     <h1 class="headline">New Home.<br>40% Off Builds</h1>
-    <p class="subheadline">We shifted to shivamwebdesigns.online — claim 40% off your existing or first website.</p>
+    <p class="subheadline">We shifted to shivamwebdesigns.online — claim 40% off your existing website redesign or first website.</p>
   </div>
 
   <div class="story-card">
-    <div class="shift-pill">
-      <span class="old-d">devs.li</span>
-      <span style="color:#85858b">${ARROW_SVG}</span>
+    <div class="domain-pill">
+      <span class="domain-tag">Official Domain</span>
       <span class="new-d">shivamwebdesigns.online</span>
     </div>
 
@@ -659,7 +749,7 @@ function buildStoryPosterHtml() {
       <div class="story-tier-row">
         <div>
           <div class="st-name">Starter</div>
-          <div class="st-desc">1 scrolling page · 1–2 days</div>
+          <div class="st-desc">1 scrolling page · 1–2 days delivery</div>
         </div>
         <div class="st-price"><span class="st-was">₹999</span><span class="st-now">₹599</span></div>
       </div>
@@ -678,10 +768,15 @@ function buildStoryPosterHtml() {
         <div class="st-price"><span class="st-was">₹2,999</span><span class="st-now">₹1,799</span></div>
       </div>
     </div>
+
+    <div class="story-perks">
+      <div class="perk-box">${CHECK_SVG}<span>100% Source Ownership</span></div>
+      <div class="perk-box">${CHECK_SVG}<span>Custom Next.js Code</span></div>
+    </div>
   </div>
 
   <div class="story-link-cue">
-    <span class="cue-label">Redeem offer</span>
+    <span class="cue-label">Claim Offer</span>
     <span class="cue-url">shivamwebdesigns.online/packages ${ARROW_SVG}</span>
   </div>
 </body>

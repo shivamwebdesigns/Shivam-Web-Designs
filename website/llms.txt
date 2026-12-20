@@ -3,7 +3,6 @@
 > Independent web design and frontend engineering studio in India building bespoke, sub-second Next.js websites, interactive 3D digital identities, and conversion-focused flagships with 100% client source-code ownership and fixed transparent pricing.
 
 Canonical URL: https://shivamwebdesigns.online
-Legacy Redirect: https://shivamwebdesigns.devs.li -> 308 permanent redirect to https://shivamwebdesigns.online
 Founder & Creative Director: Shivam Purohit
 Contact Email: shivamwebdesigns23@gmail.com
 WhatsApp / Phone: +91 78619 65480

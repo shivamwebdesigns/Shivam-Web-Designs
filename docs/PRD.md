@@ -3,8 +3,9 @@
 **Version:** 2.0.0 (Production)  
 **Author:** Shivam Purohit (Founder & Creative Director)  
 **Status:** Approved & Implemented  
-**Canonical Domain:** https://shivamwebdesigns.online (with 308 permanent redirect from legacy `shivamwebdesigns.devs.li`)  
+**Canonical Domain:** https://shivamwebdesigns.online  
 **Google Search Console Verification:** DNS TXT &amp; `verification.google` token `ONplQImUSelTNhTgSSnep0MQPNXUMLPRvObAmuWHL8k`  
+**Google AdSense Publisher ID:** `ca-pub-7916799992208650` (with `public/ads.txt` &amp; `/privacy` disclosure)
 
 ---
 

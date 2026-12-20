@@ -7,6 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Studio legal documentation, licensing terms (MIT), privacy policy, and terms of service for ShivamWebDesigns.',
   path: '/license',
+  keywords: ['ShivamWebDesigns MIT license', 'studio legal documentation'],
 });
 
 export default function LicensePage() {

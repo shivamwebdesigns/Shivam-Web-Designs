@@ -19,6 +19,12 @@ export const metadata: Metadata = buildPageMetadata({
   imageAlt: `${founderData.name} — ${founderData.role} of ${founderData.company}`,
   imageWidth: 1200,
   imageHeight: 1600,
+  keywords: [
+    'Shivam Purohit',
+    'ShivamWebDesigns founder',
+    'frontend architect India',
+    'Next.js UI UX engineer',
+  ],
 });
 
 export default function FounderPage() {

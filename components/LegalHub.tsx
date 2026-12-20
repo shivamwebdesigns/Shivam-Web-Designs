@@ -173,7 +173,7 @@ SOFTWARE.`}
                 1. Minimal, Honest Data Collection
               </h2>
               <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
-                We collect only what is strictly necessary to communicate and deliver client work. We do not sell your personal data, and we do not use invasive third-party tracking pixels or cross-site advertising networks.
+                We collect only what is necessary to communicate, deliver client projects, and sustain our free digital resources. We never sell your personal information.
               </p>
               <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-[#777777]">
                 <li><strong className="text-[#FFFFFF]">Inquiry Data:</strong> Your name, email, phone/WhatsApp, and project details submitted through our forms or order drawer.</li>
@@ -192,25 +192,57 @@ SOFTWARE.`}
 
             <section className="space-y-3">
               <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#FFFFFF] border-b border-[#777777]/25 pb-2.5">
-                3. Your Rights &amp; Data Control
+                3. Google AdSense &amp; Advertising Cookies
               </h2>
               <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
-                In compliance with the Digital Personal Data Protection (DPDP) Act 2023 and GDPR standards, you retain full ownership of your personal information. You can request immediate inspection, correction, or permanent deletion of your inquiry records at any time.
+                This website uses <strong className="text-[#FFFFFF]">Google AdSense</strong> (<span className="font-mono text-xs text-[#FFFFFF]">ca-pub-7916799992208650</span>) to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on a user&apos;s prior visits to this website or other websites on the Internet.
+              </p>
+              <ul className="list-disc pl-5 space-y-1.5 text-sm sm:text-base text-[#777777]">
+                <li>Google&apos;s use of advertising cookies enables it and its partners to serve ads to visitors based on their visit to <strong className="text-[#FFFFFF]">shivamwebdesigns.online</strong> and/or other sites on the Internet.</li>
+                <li>
+                  You may opt out of personalized advertising at any time by visiting{' '}
+                  <a
+                    href="https://adssettings.google.com/authenticated"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#FFFFFF] underline underline-offset-2"
+                  >
+                    Google Ads Settings
+                  </a>{' '}
+                  or by visiting{' '}
+                  <a
+                    href="https://www.aboutads.info/choices/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#FFFFFF] underline underline-offset-2"
+                  >
+                    www.aboutads.info/choices
+                  </a>.
+                </li>
+              </ul>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#FFFFFF] border-b border-[#777777]/25 pb-2.5">
+                4. Essential Local Storage
+              </h2>
+              <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
+                We use essential browser local storage strictly on your device to remember your selected package order, optional contact details, cookie choice, and promo code state (such as <span className="font-mono text-xs text-[#FFFFFF]">NEWDOMAIN</span> or <span className="font-mono text-xs text-[#FFFFFF]">WELCOME20</span>).
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#FFFFFF] border-b border-[#777777]/25 pb-2.5">
-                4. Cookies &amp; Local Storage Policy
+                5. Your Rights &amp; Data Control (DPDP Act &amp; GDPR)
               </h2>
               <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
-                ShivamWebDesigns uses zero third-party advertising or cross-site tracking cookies. We only use essential browser local storage strictly on your device to remember your selected package order, optional contact details, and single-use promo code status.
+                In compliance with the Digital Personal Data Protection (DPDP) Act 2023 and GDPR standards, you retain full ownership of your personal information and may request immediate inspection, correction, or permanent deletion of your inquiry records at any time.
               </p>
             </section>
 
             <section className="space-y-3">
               <h2 className="text-lg sm:text-xl font-medium tracking-tight text-[#FFFFFF] border-b border-[#777777]/25 pb-2.5">
-                5. Studio Privacy Contact
+                6. Studio Privacy Contact
               </h2>
               <p className="text-sm sm:text-base text-[#777777] leading-relaxed">
                 For any privacy requests or data inquiries, contact Shivam Purohit directly at{' '}

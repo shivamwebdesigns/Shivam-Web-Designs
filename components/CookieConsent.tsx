@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 
 const CONSENT_STORAGE_KEY = 'swd-cookie-consent';
 
@@ -38,7 +39,10 @@ export function CookieConsent() {
     >
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <p className="text-xs text-[#a1a1a6] leading-snug">
-          Essential storage only for your cart &amp; promo codes.
+          Essential storage &amp; Google AdSense cookies.{' '}
+          <Link href="/privacy" className="text-[#ededed] underline underline-offset-2 hover:text-white">
+            Privacy
+          </Link>
         </p>
 
         <div className="flex items-center gap-2 flex-shrink-0">

@@ -83,6 +83,8 @@ export const metadata: Metadata = {
   authors: [{ name: 'Shivam Purohit', url: siteConfig.url }],
   creator: 'Shivam Purohit',
   publisher: siteConfig.name,
+  category: 'technology',
+  classification: 'Web Design & Software Engineering Studio',
   applicationName: 'ShivamWebDesigns',
   appleWebApp: {
     capable: true,

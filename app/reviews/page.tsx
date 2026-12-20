@@ -8,6 +8,12 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Read genuine published client reviews and share your honest feedback to unlock 10% off (REVIEW10).',
   path: '/reviews',
+  keywords: [
+    'ShivamWebDesigns reviews',
+    'verified client feedback',
+    'REVIEW10 voucher',
+    'web design testimonials India',
+  ],
 });
 
 export default function ReviewsPage() {

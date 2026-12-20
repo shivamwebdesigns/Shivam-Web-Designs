@@ -29,10 +29,10 @@
 - Referrer Policy: `strict-origin-when-cross-origin`.
 
 ## 5. Privacy & Legal Compliance
-- DPDP Act 2023 (India) & GDPR Compliance:
-  - Transparent Privacy Policy published at `/privacy`.
+- DPDP Act 2023 (India), GDPR & Google AdSense Compliance:
+  - Transparent Privacy Policy published at `/privacy`, including Google AdSense (`ca-pub-7916799992208650`) advertising cookie disclosures and opt-out links (`adssettings.google.com` & `aboutads.info`).
+  - `ads.txt` published at `/ads.txt` (`google.com, pub-7916799992208650, DIRECT, f08c47fec0942fa0`).
   - Terms of Service published at `/terms`.
-  - Zero third-party behavioral cookies or telemetry tracking pixels.
   - Project briefs and contact messages are processed by Firebase Firestore and, when configured, Resend; retention is limited to follow-up and legal needs.
   - Direct email line to Studio Data Officer (`shivamwebdesigns23@gmail.com`).
 

@@ -6,7 +6,12 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: '*',
-        allow: ['/', '/llms.txt', '/llms-full.txt'],
+        allow: ['/', '/ads.txt', '/llms.txt', '/llms-full.txt'],
+        disallow: ['/api/', '/admin', '/orders'],
+      },
+      {
+        userAgent: ['Mediapartners-Google', 'AdsBot-Google', 'Googlebot'],
+        allow: ['/', '/ads.txt', '/llms.txt', '/llms-full.txt'],
         disallow: ['/api/', '/admin'],
       },
       {
@@ -22,7 +27,7 @@ export default function robots(): MetadataRoute.Robots {
           'bingbot',
         ],
         allow: ['/', '/llms.txt', '/llms-full.txt'],
-        disallow: ['/api/', '/admin'],
+        disallow: ['/api/', '/admin', '/orders'],
       },
     ],
     host: siteConfig.url,

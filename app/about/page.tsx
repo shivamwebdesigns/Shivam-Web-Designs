@@ -9,6 +9,12 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Why ShivamWebDesigns was created, our mission, vision, design philosophy, working principles, and why founders partner with us.',
   path: '/about',
+  keywords: [
+    'about ShivamWebDesigns',
+    'independent web studio India',
+    'bespoke Next.js agency',
+    'Shivam Purohit studio',
+  ],
 });
 
 /* ---------- Shared style tokens (single place to tweak the look) ---------- */

@@ -7,6 +7,7 @@ export const metadata: Metadata = buildPageMetadata({
   description:
     'Terms of Service for ShivamWebDesigns. Direct studio engagements, milestone delivery, full IP transfer, and post-launch warranty.',
   path: '/terms',
+  keywords: ['ShivamWebDesigns terms of service', 'website development contract terms'],
 });
 
 export default function TermsPage() {
