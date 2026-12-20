@@ -41,7 +41,7 @@ export const founderData: FounderProfile = {
   company: 'ShivamWebDesigns',
   image: '/assets/founder-hd.jpg',
   intro:
-    'Designer, frontend engineer, and founder dedicated to building purposeful digital flagships that fuse Swiss aesthetic restraint with uncompromising technical performance.',
+    'Founder, designer, and frontend engineer building fast, clean custom websites and interactive web products by hand—with zero templates or bloat.',
   story: {
     title: 'The Journey Behind ShivamWebDesigns',
     paragraphs: [
