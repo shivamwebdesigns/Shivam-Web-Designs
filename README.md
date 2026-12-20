@@ -193,7 +193,7 @@ Authoritative GitHub engineering specifications maintained under [`docs/`](docs/
   - **Hero Clarity & Conversion Focus (`components/Hero.tsx` &amp; `components/FeaturedProjects.tsx`):** Removed decorative floating eyebrow badges in favor of direct commercial positioning, concrete performance benchmarks (`<1.0s`, `98+`, `60 fps`, `100%`), and trust-focused production proof linking to client endorsements and transparent studio pricing.
   - **Proprietary Vector Symbol Library (`components/ui/StudioSymbols.tsx`) &amp; Centered Review UX:** Replaced generic third-party icon dependencies across core UI, navigation, packages, modals, and mobile dock with bespoke 1.5px architectural SVGs built exclusively for ShivamWebDesigns. Centered the interactive 5-star selector (`StarRadioRating`), review summary stars, "Write a review" button layout, modal/form inputs (`>=16px` mobile font-size to prevent iOS Safari zoom), and `44px+` touch targets across desktop and mobile viewports.
 - **ShivamWebDesigns AI Assistant (`components/SwdAiAssistant.tsx`, `lib/swd-ai.ts`, `app/api/chat/route.ts`):**
-  - **Work-Only Chat & Voice Assistant:** Answers questions strictly about ShivamWebDesigns work—packages, add-ons, services, projects, 3D business card, discounts, and booking—while refusing personal, off-topic, and prompt-injection queries.
+  - **Work-Only Chat & Voice Assistant:** Answers questions strictly about ShivamWebDesigns work—packages, add-ons, projects, 3D business card, discounts, and booking—while refusing personal, off-topic, and prompt-injection queries.
   - **Hybrid Engine & Optional Cloud LLMs:** Uses a built-in deterministic studio knowledge engine out of the box and automatically upgrades when `GEMINI_API_KEY` or `OPENAI_API_KEY` is configured on the server.
   - **Voice Chat Support:** Built-in browser `SpeechRecognition` mic input and `speechSynthesis` spoken replies directly from the composer, launched via the desktop floating button (`bottom-8 left-8`) or the `SWD AI` slot in `MobileDock`.
   - **5-Hour Sliding-Window Rate Limit:** Enforces **15 requests per 5 hours** per client IP via `evaluateRateLimit` in `lib/rate-limit.ts`, returning HTTP `429` with `Retry-After` and `X-RateLimit-*` headers.
@@ -237,7 +237,7 @@ To preserve operational professionalism, company channels and personal founder c
   - Studio Website (`site.webmanifest`): Standalone mobile web application with name `ShivamWebDesigns` (`SWD`) and crisp 512×512 / 180×180 maskable icons.
   - Digital Business Card (`businesscard.webmanifest`): Dedicated standalone card launcher named `SWD Card` with direct start URL `/businesscard` and custom icon set.
   - Offline Service Worker (`sw.js`) and cross-platform "Add to Home Screen" prompts (`IOSInstallPrompt.tsx`).
-- **SEO & Search Console:** Pre-configured `google5fefb455a4f252a7.html` verification and JSON-LD structured schemas
+- **SEO & Search Console:** Configured for `https://shivamwebdesigns.online` with Google Search Console DNS TXT verification (`google-site-verification=ONplQImUSelTNhTgSSnep0MQPNXUMLPRvObAmuWHL8k`), `verification.google` metadata (`app/layout.tsx`), `google5fefb455a4f252a7.html`, and JSON-LD structured schemas.
 
 ---
 
@@ -278,6 +278,11 @@ npm run build
 ## 9. Changelog
 
 ### Changed & Improved
+- **Official Domain Migration (`shivamwebdesigns.online`), Legacy QR Redirects, Google Search Console Verification & Services Cleanup (December 2026):**
+  - **Canonical Domain Migration (`shivamwebdesigns.online`):** Updated `data/siteConfig.ts`, Next.js metadata/sitemap/robots, API intake notes (`app/api/inquiry/route.ts`), static HTML/XML/TXT mirrors (`public/`, `website/`, root mirrors), project SVG previews (`public/assets/projects/`), social previews (`scripts/generate-social-preview.mjs`), Instagram carousel assets (`scripts/generate-instagram-posts.mjs`, `scripts/generate-ai-instagram-post.mjs`), and engineering documentation (`README.md`, `docs/*`) to `https://shivamwebdesigns.online`.
+  - **BigRock DNS, Vercel Routing & Legacy QR Compatibility (`next.config.ts`, `public/businesscard.html`, `public/assets/businesscard-qr.*`):** Configured BigRock `A` (`216.198.79.1`) and `CNAME www` (`85bc915747fae801.vercel-dns-017.com`) records with `shivamwebdesigns.online` as Vercel Production primary, kept `shivamwebdesigns.devs.li` attached as a permanent **308 redirect** (plus `next.config.ts` host redirect rule) so existing printed business card QR codes continue redirecting to `https://shivamwebdesigns.online/businesscard`, and regenerated QR codes and 3D card back PNG textures for `shivamwebdesigns.online`.
+  - **Google Search Console Verification:** Added `google-site-verification=ONplQImUSelTNhTgSSnep0MQPNXUMLPRvObAmuWHL8k` via DNS TXT record on BigRock and Next.js `metadata.verification.google` in `app/layout.tsx`.
+  - **Services Removal:** Removed `data/services.ts`, `app/services/page.tsx`, `components/ServicesSection.tsx`, `/services` from `app/sitemap.ts`, and `services` references from **ShivamWebDesigns AI** (`lib/swd-ai.ts`, `components/SwdAiAssistant.tsx`) and AI Instagram slides.
 - **ShivamWebDesigns AI Assistant, Living Scratch Card, Route Smoothness & Visual Polish (December 2026):**
   - **ShivamWebDesigns AI (`components/SwdAiAssistant.tsx`, `lib/swd-ai.ts`, `app/api/chat/route.ts`):** Added a monochrome work-only text and voice assistant (with desktop floating launcher and `MobileDock` trigger), strict personal/off-topic guardrails, optional `GEMINI_API_KEY`/`OPENAI_API_KEY` support with built-in studio knowledge fallback, and a **15 requests per 5 hours** IP rate limit (`lib/rate-limit.ts`).
   - **Living Welcome Offer Scratch Card (`components/WelcomeScratchCard.tsx`):** Upgraded to a dual-canvas animated brushed metallic foil with light sweep, pointer spotlight, scratch flake particles, 3D tilt, sparkle reveal burst, and `"Redeem 20% off voucher"` copy.

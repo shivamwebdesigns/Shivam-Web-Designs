@@ -14,7 +14,7 @@
 - **Status:** Done
 - **User Story:** As an organic visitor, I want every studio route to load instantaneously so that I experience zero latency or loading spinners.
 - **Acceptance Criteria:**
-  - All 22 routes (`/`, `/about`, `/packages`, `/services`, `/projects`, `/founder`, `/contact`, `/start-project`, `/privacy`, `/terms`, `/license`) pre-render as static HTML at build time (`○ Static`).
+  - All static routes (`/`, `/about`, `/packages`, `/projects`, `/founder`, `/contact`, `/reviews`, `/orders`, `/start-project`, `/privacy`, `/terms`, `/license`) pre-render as static HTML at build time (`○ Static`).
   - First Load JS shared by all routes remains under 105 kB.
   - Zero hydration errors or server-client mismatch warnings.
 - **Verification Command:** `npm run build` (Exit code 0, 22/22 routes prerendered).

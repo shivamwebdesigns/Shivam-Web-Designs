@@ -62,7 +62,6 @@
 │   ├── page.tsx                   # Studio Homepage (Hero, Stack, Process, Pricing, Founder)
 │   ├── globals.css                # Tailwind base, typography tokens, luxury scrollbars
 │   ├── packages/page.tsx          # Dedicated packages showcase & add-ons configurator
-│   ├── services/page.tsx          # Studio capabilities & technical deliverables
 │   ├── start-project/page.tsx     # Structured project brief intake generator
 │   ├── contact/page.tsx           # Contact channels & fallback communication form
 │   ├── founder/page.tsx           # Founder biography, creative direction & manifesto

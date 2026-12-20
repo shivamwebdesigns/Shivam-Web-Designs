@@ -145,9 +145,9 @@ export const metadata: Metadata = {
     ],
   },
   manifest: '/site.webmanifest',
-  // Note: the previous `verification.google` held a filename, which is not a
-  // valid token. Your google5fefb455a4f252a7.html file in /public already
-  // handles verification, so the meta tag was removed.
+  verification: {
+    google: 'ONplQImUSelTNhTgSSnep0MQPNXUMLPRvObAmuWHL8k',
+  },
 };
 
 const jsonLd = {

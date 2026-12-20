@@ -9,7 +9,7 @@
 ## 1. Authentication & Access Control Architecture
 
 ### 1.1 Public Surface (Zero Authentication Barrier)
-The public studio platform (`/`, `/packages`, `/services`, `/projects`, `/founder`, `/businesscard`, `/contact`, `/start-project`) operates with zero authentication hurdles. Visitors are never coerced into creating user accounts, maintaining passwords, or accepting intrusive tracking cookies to evaluate work or place inquiries.
+The public studio platform (`/`, `/packages`, `/projects`, `/founder`, `/businesscard`, `/contact`, `/reviews`, `/orders`, `/start-project`) operates with zero authentication hurdles. Visitors are never coerced into creating user accounts, maintaining passwords, or accepting intrusive tracking cookies to evaluate work or place inquiries.
 
 ### 1.2 Private Owner Administration Portal (`/admin`)
 - **Restricted Access Boundary:** The administration dashboard is an unlinked, private owner interface marked with `<meta name="robots" content="noindex, nofollow" />`.
