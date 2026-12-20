@@ -113,21 +113,6 @@ dialog pre{margin:0 0 16px;white-space:pre-wrap;word-break:break-all;font:13px/1
 .back-link:hover{background:#222;border-color:#666;color:#fff;transform:translateX(-2px)}
 @media(max-width:540px){.top-nav{top:calc(10px + env(safe-area-inset-top,0px));padding:0 14px}}
 .action-grid{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(390px,92vw);flex-shrink:0}
-.wallet-btn{display:none;width:100%;align-items:center;justify-content:center;gap:10px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:999px;min-height:48px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
-.wallet-btn:hover{background:#121212;border-color:rgba(255,255,255,.5)}
-.wallet-btn:active{transform:scale(.97)}
-.is-ios .save{display:none}
-.is-ios .wallet-btn{display:inline-flex}
-.wallet-pass{background:linear-gradient(155deg,#18181b 0%,#09090b 100%);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;margin:10px 0 14px;display:flex;flex-direction:column;gap:12px}
-.wallet-pass-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:600;color:#f5f5f5}
-.wallet-pass-sub{font-size:11px;color:#8e8e93;font-family:ui-monospace,Menlo,monospace}
-.wallet-pass-meta{display:flex;flex-direction:column;gap:8px;font-size:12px}
-.wallet-pass-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.wallet-pass-row span{font-size:11px;color:#8e8e93;flex-shrink:0}
-.wallet-pass-row strong,.wallet-pass-row a{font-weight:500;color:#f5f5f5;font-size:12px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
-.wallet-pass-qr{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:12px;width:fit-content;margin:4px auto 0;line-height:0}
-.wallet-pass-qr img{width:132px;height:132px;display:block;border-radius:4px}
-.wallet-note{font-size:11px;color:#8e8e93;line-height:1.45;margin:12px 0 0;text-align:center}
 .sub-actions{display:flex;gap:8px;width:100%}
 .action-btn{flex:1;background:#141414;color:#e5e5e5;border:1px solid #333;font-size:13px;font-weight:500;min-height:42px;border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .2s}
 .action-btn:hover{background:#222;border-color:#555;color:#fff}
@@ -171,16 +156,6 @@ dialog pre{margin:0 0 16px;white-space:pre-wrap;word-break:break-all;font:13px/1
 <div class="ctl"><button id="fl">Flip</button><button id="rot"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 2v6h-6"/><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M3 22v-6h6"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/></svg><span id="rl">Portrait view</span></button></div>
 <div class="action-grid">
 <button class="save" id="save"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>Add to Contacts</button>
-<button class="wallet-btn" id="wallet-btn" type="button" aria-label="Add to Apple Wallet">
-  <svg width="22" height="18" viewBox="0 0 24 20" fill="none" aria-hidden="true">
-    <rect x="2" y="1.5" width="20" height="17" rx="3.2" fill="#1c1c1e" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
-    <rect x="3.5" y="3" width="17" height="3.2" rx="1.2" fill="#3291ff"/>
-    <rect x="3.5" y="5" width="17" height="3.2" rx="1.2" fill="#f5a623"/>
-    <rect x="3.5" y="7" width="17" height="3.2" rx="1.2" fill="#34c759"/>
-    <path d="M2 8.8h6.4c.7 0 1.3.4 1.6 1 .4.8 1.1 1.2 2 1.2s1.6-.4 2-1.2c.3-.6.9-1 1.6-1H22v6.5a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V8.8z" fill="#111" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
-  </svg>
-  <span>Add to Apple Wallet</span>
-</button>
 <div class="sub-actions">
   <button class="action-btn" id="share-btn">
     <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
@@ -242,39 +217,6 @@ dialog pre{margin:0 0 16px;white-space:pre-wrap;word-break:break-all;font:13px/1
         </button>
       </div>
     </div>
-  </div>
-</dialog>
-<dialog id="wallet-dlg" class="modal">
-  <div class="modal-box">
-    <div class="modal-header">
-      <h2>Apple Wallet Pass</h2>
-      <button class="close-x" id="wallet-close" aria-label="Close Apple Wallet Modal">&times;</button>
-    </div>
-    <p class="modal-sub">Add ShivamWebDesigns to your iPhone Contacts, Photos, or Home Screen.</p>
-    <div class="wallet-pass">
-      <div class="wallet-pass-top">
-        <span>ShivamWebDesigns</span>
-        <span class="wallet-pass-sub">SWD PASS</span>
-      </div>
-      <div class="wallet-pass-meta">
-        <div class="wallet-pass-row"><span>Holder</span><strong>Shivam Purohit</strong></div>
-        <div class="wallet-pass-row"><span>Website</span><strong>shivamwebdesigns.online</strong></div>
-        <div class="wallet-pass-row"><span>Phone</span><strong>+91 78619 65480</strong></div>
-        <div class="wallet-pass-row"><span>Email</span><strong>shivamwebdesigns23@gmail.com</strong></div>
-      </div>
-      <div class="wallet-pass-qr">
-        <img src="/assets/businesscard-qr.png?v=6" alt="ShivamWebDesigns Pass QR" width="132" height="132" />
-      </div>
-    </div>
-    <div class="modal-actions">
-      <button id="wallet-vcf" class="modal-btn primary" type="button" style="white-space:nowrap;">
-        <span>Save Contact</span>
-      </button>
-      <button id="wallet-img" class="modal-btn secondary" type="button" style="white-space:nowrap;">
-        <span>Save Pass Card</span>
-      </button>
-    </div>
-    <p class="wallet-note">Direct .pkpass import requires a paid Apple Developer Pass Type ID certificate; tap Share &rarr; Add to Home Screen in Safari to pin SWD Card.</p>
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
@@ -354,13 +296,10 @@ function vcf(){
  L.push('NOTE:'+esc(CONTACT.note),'END:VCARD');return L.join('\r\n')}
 function plain(){return [CONTACT.name,CONTACT.title,CONTACT.phone,CONTACT.email,...Object.entries(LINKS).map(([n,u])=>n+': '+u)].filter(Boolean).join('\n')}
 function openSheet(){$('txt').textContent=plain();$('dlg').showModal()}
-const isIOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(isIOS)document.documentElement.classList.add('is-ios');
-function triggerVcfSave(){
+$('save').onclick=()=>{
  // inside the claude.ai preview, file saves are blocked: show a copyable sheet. On a normal website, download the .vcf.
  if(typeof claude!=='undefined'||window.self!==window.top){openSheet();return}
- try{const u=URL.createObjectURL(new Blob([vcf()],{type:'text/vcard;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='ShivamWebDesigns.vcf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(_){openSheet()}}
-$('save').onclick=triggerVcfSave;
+ try{const u=URL.createObjectURL(new Blob([vcf()],{type:'text/vcard;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='ShivamWebDesigns.vcf';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}catch(_){openSheet()}};
 $('cl').onclick=()=>$('dlg').close();
 $('cp').onclick=async()=>{try{await navigator.clipboard.writeText(plain());$('cp').textContent='Copied ✓'}catch(_){const r=document.createRange();r.selectNodeContents($('txt'));getSelection().removeAllRanges();getSelection().addRange(r);$('cp').textContent='Selected – press copy'}setTimeout(()=>$('cp').textContent='Copy details',2000)};
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
@@ -583,36 +522,5 @@ $('qr-dl').onclick=()=>{
   a.click();
   a.remove();
   showToast('QR code downloaded!');
-};
-$('wallet-btn').onclick=async()=>{
-  try{
-    const res=await fetch('/api/wallet-pass?format=status');
-    if(res.ok){
-      const d=await res.json();
-      if(d&&d.available){window.location.href='/api/wallet-pass';return}
-    }
-  }catch(_){}
-  $('wallet-dlg').showModal();
-};
-$('wallet-close').onclick=()=>$('wallet-dlg').close();
-$('wallet-dlg').addEventListener('click',e=>{if(e.target===$('wallet-dlg'))$('wallet-dlg').close()});
-$('wallet-vcf').onclick=()=>{triggerVcfSave();showToast('Opening iPhone Contacts card...');};
-$('wallet-img').onclick=async()=>{
-  try{
-    const blob=await getCombinedCardBlob();
-    const file=new File([blob],'ShivamWebDesigns-Wallet-Pass.png',{type:'image/png'});
-    if(navigator.canShare&&navigator.canShare({files:[file]})){
-      await navigator.share({title:'ShivamWebDesigns Pass',files:[file]});
-      showToast('Pass shared!');
-      return;
-    }
-  }catch(err){if(err&&err.name==='AbortError')return}
-  const a=document.createElement('a');
-  a.href='/assets/businesscard-share.png?v=6';
-  a.download='ShivamWebDesigns-Wallet-Pass.png';
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  showToast('Pass image saved!');
 };
 </script></body></html>

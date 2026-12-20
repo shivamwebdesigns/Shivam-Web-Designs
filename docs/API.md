@@ -70,11 +70,7 @@
 - Cache: `Cache-Control: private, no-store`
 - Errors: `401` missing/invalid token, `403` unauthorized account, `400` invalid cursor, `503` missing Firebase configuration or storage failure
 
-## 7. Protocol 5: Apple Wallet Pass Status (`/api/wallet-pass`)
-- Endpoint: `GET /api/wallet-pass?format=status` (`app/api/wallet-pass/route.ts`)
-- Purpose: Reports whether Apple Developer PassKit `.pkpass` signing credentials (`APPLE_PASS_TYPE_ID`, `APPLE_TEAM_ID`, `APPLE_PASS_CERT_P12`, `APPLE_PASS_CERT_PASSWORD`) are configured on the server; powers the iPhone **Add to Apple Wallet** button & pass modal on `/businesscard`.
-
-## 8. Protocol 6: Schema.org JSON-LD Knowledge Graph
+## 7. Protocol 5: Schema.org JSON-LD Knowledge Graph
 - Location: `<script type="application/ld+json">` in `app/layout.tsx`, `app/packages/page.tsx`, and `app/projects/[slug]/page.tsx`
 - Entities:
   - `@type: ["ProfessionalService"]`
