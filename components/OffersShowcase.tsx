@@ -65,13 +65,13 @@ export function OffersShowcase() {
               <OfferTagSymbol className="w-3.5 h-3.5" />
               <span>NEWDOMAIN</span>
             </span>
-            <span className="text-xs font-mono text-[#a1a1a6] tabular-nums">40% off launch offer</span>
+            <span className="text-xs font-mono text-[#a1a1a6] tabular-nums">40% off</span>
           </div>
           <p className="text-base sm:text-lg font-medium text-white leading-snug">
-            We shifted to shivamwebdesigns.online — claim 40% off
+            Save 40% to celebrate shivamwebdesigns.online
           </p>
           <p className="text-xs sm:text-sm text-[#a1a1a6]">
-            Valid on your existing website redesign or first custom website build. One promo code per order.
+            Applies to your first website build or a redesign of your existing site.
           </p>
         </div>
 

@@ -1,5 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="format-detection" content="telephone=no, email=no, address=no">
 <meta name="theme-color" content="#050505">
 <title>3D Business Card | ShivamWebDesigns</title>
 <meta name="description" content="Interactive 3D business card for ShivamWebDesigns (SWD). Rotate 360°, flip, toggle portrait/landscape, scan QR, and download direct contact details (.vcf). Designed & engineered by Shivam Purohit.">
@@ -112,19 +113,21 @@ dialog pre{margin:0 0 16px;white-space:pre-wrap;word-break:break-all;font:13px/1
 .back-link:hover{background:#222;border-color:#666;color:#fff;transform:translateX(-2px)}
 @media(max-width:540px){.top-nav{top:calc(10px + env(safe-area-inset-top,0px));padding:0 14px}}
 .action-grid{display:flex;flex-direction:column;align-items:center;gap:8px;width:min(390px,92vw);flex-shrink:0}
-.wallet-btn{display:none;width:100%;align-items:center;justify-content:center;gap:10px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:999px;min-height:46px;padding:10px 18px;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
+.wallet-btn{display:none;width:100%;align-items:center;justify-content:center;gap:10px;background:#000;color:#fff;border:1px solid rgba(255,255,255,.26);border-radius:999px;min-height:48px;padding:10px 18px;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,border-color .2s,transform .15s}
 .wallet-btn:hover{background:#121212;border-color:rgba(255,255,255,.5)}
 .wallet-btn:active{transform:scale(.97)}
+.is-ios .save{display:none}
 .is-ios .wallet-btn{display:inline-flex}
-.wallet-pass{background:linear-gradient(155deg,#18181b 0%,#09090b 100%);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;margin:10px 0 12px;display:flex;flex-direction:column;gap:12px}
-.wallet-pass-top{display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:#f5f5f5}
+.wallet-pass{background:linear-gradient(155deg,#18181b 0%,#09090b 100%);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:16px;margin:10px 0 14px;display:flex;flex-direction:column;gap:12px}
+.wallet-pass-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.08);font-size:14px;font-weight:600;color:#f5f5f5}
 .wallet-pass-sub{font-size:11px;color:#8e8e93;font-family:ui-monospace,Menlo,monospace}
-.wallet-pass-meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;font-size:12px}
-.wallet-pass-meta span{display:block;font-size:10px;color:#8e8e93;margin-bottom:2px}
-.wallet-pass-meta strong{font-weight:500;color:#f5f5f5;font-size:12px;word-break:break-word}
-.wallet-pass-qr{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:10px;padding:10px;margin:2px auto 0}
-.wallet-pass-qr img{width:116px;height:116px;display:block}
-.wallet-note{font-size:11px;color:#8e8e93;line-height:1.45;margin:10px 0 0;text-align:center}
+.wallet-pass-meta{display:flex;flex-direction:column;gap:8px;font-size:12px}
+.wallet-pass-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.wallet-pass-row span{font-size:11px;color:#8e8e93;flex-shrink:0}
+.wallet-pass-row strong,.wallet-pass-row a{font-weight:500;color:#f5f5f5;font-size:12px;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.wallet-pass-qr{display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:12px;width:fit-content;margin:4px auto 0;line-height:0}
+.wallet-pass-qr img{width:132px;height:132px;display:block;border-radius:4px}
+.wallet-note{font-size:11px;color:#8e8e93;line-height:1.45;margin:12px 0 0;text-align:center}
 .sub-actions{display:flex;gap:8px;width:100%}
 .action-btn{flex:1;background:#141414;color:#e5e5e5;border:1px solid #333;font-size:13px;font-weight:500;min-height:42px;border-radius:999px;padding:8px 14px;display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:all .2s}
 .action-btn:hover{background:#222;border-color:#555;color:#fff}
@@ -148,7 +151,7 @@ dialog pre{margin:0 0 16px;white-space:pre-wrap;word-break:break-all;font:13px/1
 .modal-btn.secondary:hover{background:#262626}
 .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(30px);background:#fff;color:#000;font-size:13px;font-weight:600;padding:10px 22px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.8);opacity:0;pointer-events:none;transition:all .25s ease-out;z-index:9999}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-@media (max-width:480px){.bar a{padding:9px 14px}.ctl button{padding:8px 16px}body{gap:10px}.is-ios .stage[data-mode="port"]{--ch:max(220px,min(390px,calc(100dvh - 335px),calc(80vw * 1.5)))}}
+@media (max-width:480px){.bar a{padding:9px 14px}.ctl button{padding:8px 16px}body{gap:10px}}
 @media all and (display-mode:standalone),(display-mode:fullscreen){body{gap:10px;padding-top:calc(56px + env(safe-area-inset-top,20px));padding-bottom:calc(14px + env(safe-area-inset-bottom,20px))}.top-nav{top:calc(10px + env(safe-area-inset-top,18px))}.stage[data-mode="port"]{--ch:max(240px,min(380px,calc(100dvh - 280px),calc(80vw * 1.5)));--cw:calc(var(--ch)/1.75)}.ctl button{min-height:38px;padding:7px 16px;font-size:13px}.save{min-height:44px;font-size:14px;width:min(370px,92vw)}.action-btn{min-height:38px;font-size:12.5px;padding:7px 12px}.hint{font-size:11px;line-height:1.35}}
 @media (max-height:480px) and (orientation:landscape){body{display:grid;grid-template-columns:auto minmax(0,1fr);align-content:center;justify-items:center;gap:14px 28px;padding:12px 22px}.wrap{grid-row:1/span 3;margin:0}.hint{display:none}.stage[data-mode="land"]{--cw:min(56vw,calc((100dvh - 44px) * 1.75))}.stage[data-mode="port"]{--ch:calc(100dvh - 44px)}.save{width:100%}.bar{grid-column:2}}
 @media (prefers-reduced-motion:reduce){.wrap{animation:none}*{transition:none!important}}
@@ -244,34 +247,34 @@ dialog pre{margin:0 0 16px;white-space:pre-wrap;word-break:break-all;font:13px/1
 <dialog id="wallet-dlg" class="modal">
   <div class="modal-box">
     <div class="modal-header">
-      <h2>iPhone Wallet Pass</h2>
+      <h2>Apple Wallet Pass</h2>
       <button class="close-x" id="wallet-close" aria-label="Close Apple Wallet Modal">&times;</button>
     </div>
-    <p class="modal-sub">Save ShivamWebDesigns straight to your iPhone Contacts, Photos, or Home Screen.</p>
+    <p class="modal-sub">Add ShivamWebDesigns to your iPhone Contacts, Photos, or Home Screen.</p>
     <div class="wallet-pass">
       <div class="wallet-pass-top">
         <span>ShivamWebDesigns</span>
         <span class="wallet-pass-sub">SWD PASS</span>
       </div>
       <div class="wallet-pass-meta">
-        <div><span>Holder</span><strong>Shivam Purohit</strong></div>
-        <div><span>Website</span><strong>shivamwebdesigns.online</strong></div>
-        <div><span>Phone</span><strong>+91 78619 65480</strong></div>
-        <div><span>Email</span><strong>shivamwebdesigns23@gmail.com</strong></div>
+        <div class="wallet-pass-row"><span>Holder</span><strong>Shivam Purohit</strong></div>
+        <div class="wallet-pass-row"><span>Website</span><strong>shivamwebdesigns.online</strong></div>
+        <div class="wallet-pass-row"><span>Phone</span><strong>+91 78619 65480</strong></div>
+        <div class="wallet-pass-row"><span>Email</span><strong>shivamwebdesigns23@gmail.com</strong></div>
       </div>
       <div class="wallet-pass-qr">
-        <img src="/assets/businesscard-qr.png?v=6" alt="ShivamWebDesigns Pass QR" width="116" height="116" />
+        <img src="/assets/businesscard-qr.png?v=6" alt="ShivamWebDesigns Pass QR" width="132" height="132" />
       </div>
     </div>
     <div class="modal-actions">
-      <button id="wallet-vcf" class="modal-btn primary" type="button">
-        <span>Save to Contacts (.vcf)</span>
+      <button id="wallet-vcf" class="modal-btn primary" type="button" style="white-space:nowrap;">
+        <span>Save Contact</span>
       </button>
-      <button id="wallet-img" class="modal-btn secondary" type="button">
+      <button id="wallet-img" class="modal-btn secondary" type="button" style="white-space:nowrap;">
         <span>Save Pass Card</span>
       </button>
     </div>
-    <p class="wallet-note">Signed .pkpass files require an Apple Developer Pass Type ID cert; tap Share &rarr; Add to Home Screen in Safari to pin SWD Card on your iPhone.</p>
+    <p class="wallet-note">Direct .pkpass import requires a paid Apple Developer Pass Type ID certificate; tap Share &rarr; Add to Home Screen in Safari to pin SWD Card.</p>
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
