@@ -33,7 +33,7 @@
 
 ---
 
-### Ticket SWD-103: Standalone PWA Architecture & Cache-First Service Worker (v3)
+### Ticket SWD-103: Standalone PWA Architecture & Service Worker (v4)
 - **Type:** Feature / Reliability
 - **Priority:** P1
 - **Status:** Done
@@ -41,7 +41,8 @@
 - **Acceptance Criteria:**
   - Top navigation applies safe area inset (`paddingTop: max(0.85rem, env(safe-area-inset-top))`) to clear Dynamic Island and notch.
   - Internal links stay within standalone container (`window.navigator.standalone`).
-  - Service Worker (`sw.js`) caches modern font files (`.woff2`) and images (`.webp`) under cache bucket `swd-cache-v3`.
+  - Service Worker (`sw.js`) caches modern font files (`.woff2`) and images (`.webp`) under cache bucket `swd-cache-v4` while serving QR/share textures, `/ads.txt`, `robots.txt`, and `sitemap.xml` network-first.
+  - iPhone devices also display **Add to Apple Wallet** (`#wallet-btn`) on `/businesscard`, backed by `/api/wallet-pass?format=status` and an iPhone Quick Pass sheet (`#wallet-dlg`).
 - **Verification Command:** Audit via Chrome DevTools Lighthouse PWA checklist.
 
 ---

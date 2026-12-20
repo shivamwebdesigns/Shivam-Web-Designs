@@ -23,87 +23,90 @@ const posts = [
   {
     filename: 'post-1-bespoke-flagship.png',
     headline: 'Hand-Built Websites Without Template Bloat',
-    subheadline: 'Why generic 5MB WordPress templates cost you high-ticket clients — and how bespoke Next.js architecture changes everything.',
+    subheadline:
+      'Why generic 5MB WordPress templates cost you high-ticket clients — and how bespoke Next.js architecture changes everything.',
     cards: [
       {
         label: 'Performance benchmark',
         title: 'Sub-second Core Web Vitals',
-        desc: 'Sub-second Largest Contentful Paint with zero Cumulative Layout Shift across mobile 4G.',
+        desc: 'Sub-second Largest Contentful Paint with zero Cumulative Layout Shift across mobile 4G connections.',
         metric: '100/100',
-        metricLabel: 'Speed score'
+        metricLabel: 'Speed score',
       },
       {
         label: 'Engineering craft',
         title: 'Zero third-party bloat',
         desc: 'Hand-crafted semantic HTML5, Tailwind CSS, and pure TypeScript with zero plugin vulnerabilities.',
         metric: '0.000',
-        metricLabel: 'CLS drift'
+        metricLabel: 'CLS drift',
       },
       {
         label: 'Direct workflow',
         title: 'Founder-led delivery',
         desc: 'Work directly with Shivam Purohit from architecture to launch. Zero account managers, zero outsourcing.',
         metric: '1-on-1',
-        metricLabel: 'Direct access'
-      }
-    ]
+        metricLabel: 'Direct access',
+      },
+    ],
   },
   {
     filename: 'post-2-spatial-card.png',
     headline: 'Paper Business Cards Are Obsolete',
-    subheadline: 'An interactive 3D spatial identity that responds to physics and saves directly to your client phone.',
+    subheadline:
+      'An interactive 3D spatial identity that responds to physics and saves directly to your client phone.',
     cards: [
       {
         label: '3D physics',
         title: 'Euler spatial geometry',
         desc: 'Hardware-accelerated CSS 3D transforms responding to finger drags and smartphone gyroscope tilt.',
         metric: '60 fps',
-        metricLabel: 'Motion loop'
+        metricLabel: 'Motion loop',
       },
       {
         label: 'Contact flow',
         title: 'One-tap vCard 3.0 import',
         desc: 'Instant native contact saving directly into Apple Contacts and Android Address Book with zero typing.',
         metric: '1-tap',
-        metricLabel: 'VCF 3.0'
+        metricLabel: 'VCF 3.0',
       },
       {
         label: 'Standalone PWA',
         title: 'Home-screen web clip',
         desc: 'Runs cleanly in iOS Safari standalone mode with safe-area padding, Share Card image, and QR download.',
         metric: '360°',
-        metricLabel: 'Full flip'
-      }
-    ]
+        metricLabel: 'Full flip',
+      },
+    ],
   },
   {
     filename: 'post-3-fixed-sprints.png',
     headline: 'Fixed Sprints with Zero Hidden Fees',
-    subheadline: 'Transparent website packages starting at ₹999, engineered for speed and 100% source code ownership.',
+    subheadline:
+      'Transparent website packages starting at ₹999, engineered for speed and 100% source code ownership.',
     cards: [
       {
         label: 'Starter tier',
         title: 'Starter Package',
         desc: 'Single scrolling digital profile with mobile-first layout, WhatsApp triggers, and 7 days support in 1–2 days.',
         metric: '₹999',
-        metricLabel: 'Fixed price'
+        metricLabel: 'Fixed price',
       },
       {
         label: 'Most popular',
         title: 'Growth Package',
         desc: '4–5 custom sections, custom domain setup, lead inquiry alerts, and basic SEO in 3–5 days.',
         metric: '₹1,999',
-        metricLabel: 'One-time'
+        metricLabel: 'One-time',
       },
       {
         label: 'Pro flagship',
         title: 'Pro Package',
         desc: 'Up to 3 Next.js pages, 100/100 CWV tuning, GA4, sitemap setup, free subdomain, and 30 days support.',
         metric: '₹2,999',
-        metricLabel: '5–7 days'
-      }
-    ]
-  }
+        metricLabel: '5–7 days',
+      },
+    ],
+  },
 ];
 
 function generateHtml(post) {
@@ -122,7 +125,6 @@ function generateHtml(post) {
     color: #ededed;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     padding: 68px 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
@@ -139,12 +141,13 @@ function generateHtml(post) {
   .header-zone {
     position: relative;
     z-index: 10;
+    margin-bottom: 36px;
   }
   .brand-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
   .logo-group {
     display: flex;
@@ -169,30 +172,31 @@ function generateHtml(post) {
     line-height: 1.08;
     letter-spacing: -0.03em;
     color: #ededed;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     max-width: 920px;
   }
   .subheadline {
-    font-size: 21px;
-    line-height: 1.5;
+    font-size: 22px;
+    line-height: 1.48;
     color: #a1a1a6;
-    max-width: 840px;
+    max-width: 860px;
     font-weight: 400;
   }
 
   .cards-zone {
     position: relative;
     z-index: 10;
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 20px;
-    margin: 40px 0;
   }
   .card-item {
+    flex: 1;
     background: #19191b;
     border: 1px solid rgba(237, 237, 237, 0.08);
-    border-radius: 16px;
-    padding: 32px 36px;
+    border-radius: 18px;
+    padding: 36px 40px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -203,46 +207,47 @@ function generateHtml(post) {
     max-width: 650px;
   }
   .card-label {
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 400;
     color: #85858b;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .card-title {
-    font-size: 26px;
+    font-size: 28px;
     font-weight: 500;
     letter-spacing: -0.02em;
     color: #ededed;
-    margin-bottom: 8px;
+    margin-bottom: 10px;
   }
   .card-desc {
-    font-size: 16px;
+    font-size: 17px;
     line-height: 1.5;
     color: #a1a1a6;
   }
   .card-metric-block {
     text-align: right;
-    min-width: 160px;
+    min-width: 170px;
     flex-shrink: 0;
     font-variant-numeric: tabular-nums;
   }
   .card-metric-num {
     font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, monospace;
-    font-size: 34px;
+    font-size: 38px;
     font-weight: 500;
     color: #ededed;
     letter-spacing: -0.02em;
   }
   .card-metric-label {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: 400;
     color: #85858b;
-    margin-top: 6px;
+    margin-top: 8px;
   }
 
   .footer-zone {
     position: relative;
     z-index: 10;
+    margin-top: 36px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
@@ -251,7 +256,7 @@ function generateHtml(post) {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
   .footer-url {
-    font-size: 14px;
+    font-size: 15px;
     color: #ededed;
     letter-spacing: 0.02em;
   }
@@ -273,7 +278,9 @@ function generateHtml(post) {
   </div>
 
   <div class="cards-zone">
-    ${post.cards.map(c => `
+    ${post.cards
+      .map(
+        (c) => `
       <div class="card-item">
         <div class="card-info">
           <div class="card-label">${c.label}</div>
@@ -285,7 +292,9 @@ function generateHtml(post) {
           <div class="card-metric-label">${c.metricLabel}</div>
         </div>
       </div>
-    `).join('')}
+    `
+      )
+      .join('')}
   </div>
 
   <div class="footer-zone">
@@ -303,10 +312,12 @@ for (const post of posts) {
 
   const outputPng = path.join(outDir, post.filename);
   console.log(`Rendering ${post.filename}...`);
-  execSync(`"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`);
+  execSync(
+    `"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`
+  );
 
   fs.unlinkSync(tempHtml);
-  console.log(`✓ Saved: ${outputPng}`);
+  console.log(`Saved: ${outputPng}`);
 }
 
 console.log('All 3 unslopped Instagram posts saved to public/assets/instagram/');
