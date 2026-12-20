@@ -94,6 +94,21 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async redirects() {
+    return [
+      {
+        source: '/:path*',
+        has: [
+          {
+            type: 'host',
+            value: 'shivamwebdesigns.devs.li',
+          },
+        ],
+        destination: 'https://shivamwebdesigns.online/:path*',
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {

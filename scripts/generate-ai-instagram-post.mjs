@@ -532,7 +532,7 @@ function buildSlideHtml(slide) {
   </div>
 
   <div class="footer-bar">
-    <div class="footer-url">shivamwebdesigns.devs.li</div>
+    <div class="footer-url">shivamwebdesigns.online</div>
   </div>
 </body>
 </html>`;
@@ -555,7 +555,7 @@ const slides = [
     eyebrow: 'INSTANT TRANSPARENT ANSWERS',
     headline: 'Clear Pricing &amp; Scope<br>in Seconds.',
     subtitle: 'Compare Starter (₹999), Growth (₹1,999), and Pro (₹2,999) — or jump straight to your build.',
-    footerHint: 'TRY LIVE AT SHIVAMWEBDESIGNS.DEVS.LI',
+    footerHint: 'TRY LIVE AT SHIVAMWEBDESIGNS.ONLINE',
   },
 ];
 

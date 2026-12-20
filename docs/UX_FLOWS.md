@@ -2,7 +2,7 @@
 # 09 / UX_FLOWS.md
 
 ## Flow 1: Client Landing & Hero Inspection
-1. User navigates to `https://shivamwebdesigns.devs.li/`.
+1. User navigates to `https://shivamwebdesigns.online/`.
 2. Page loads instantly (< 1.8s) displaying the obsidian studio aesthetic, brand monogram `S/WD`, and Hero value proposition.
 3. User moves cursor or touches screen: hero badge and interactive spatial elements respond with subtle perspective tilt.
 4. User clicks "Initiate Project Brief" or scrolls down to explore selected works.

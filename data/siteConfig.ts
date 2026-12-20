@@ -66,7 +66,7 @@ export const siteConfig: SiteConfig = {
     twitterDescription:
       'Bespoke websites, interactive 3D cards, and transparent packages starting at ₹999.',
   },
-  url: 'https://shivamwebdesigns.devs.li',
+  url: 'https://shivamwebdesigns.online',
   assets: {
     logoPng: '/assets/swd-monogram.png',
     favicon: '/assets/favicon-512.png',
@@ -82,7 +82,7 @@ export const siteConfig: SiteConfig = {
     location: 'India — Serving Clients Worldwide',
   },
   social: {
-    website: 'https://shivamwebdesigns.devs.li',
+    website: 'https://shivamwebdesigns.online',
     linkedin: 'https://www.linkedin.com/company/shivamwebdesigns/',
     github: 'https://github.com/shivamwebdesigns',
     instagram: 'https://www.instagram.com/shivamwebdesigns/',

@@ -157,7 +157,7 @@ export async function POST(request: Request) {
       'Additional notes:',
       additionalRequirementsValue || 'None',
       '',
-      'Submitted via https://shivamwebdesigns.devs.li/start-project',
+      'Submitted via https://shivamwebdesigns.online/start-project',
     ].join('\n'),
   });
 

@@ -2,7 +2,7 @@
 # 10 / API.md
 
 ## 1. Conventions
-- Base URL: `https://shivamwebdesigns.devs.li`
+- Base URL: `https://shivamwebdesigns.online`
 - Architecture: Next.js App Router APIs + Vercel static edge rewrites
 - Data Formats: MIME `text/vcard; charset=utf-8` (vCard), MIME `application/ld+json` (Schema.org), RFC 6068 `mailto:` URI scheme
 - Clean URLs: Enforced by Vercel (`cleanUrls: true`)
@@ -52,7 +52,7 @@
   Additional notes:
   [Optional notes]
 
-  Submitted via https://shivamwebdesigns.devs.li/start-project
+  Submitted via https://shivamwebdesigns.online/start-project
   ```
 
 ## 5. Protocol 3: Contact Message Persistence & Notification

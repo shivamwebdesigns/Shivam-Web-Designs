@@ -3,4 +3,4 @@ User-agent: *
 Allow: /
 
 # Canonical Sitemap
-Sitemap: https://shivamwebdesigns.devs.li/sitemap.xml
+Sitemap: https://shivamwebdesigns.online/sitemap.xml

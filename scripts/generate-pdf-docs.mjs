@@ -171,7 +171,7 @@ const welcomeKitHtml = `<!DOCTYPE html>
 
   <div class="footer">
     <div>ShivamWebDesigns &bull; Creative Director: Shivam Purohit</div>
-    <div><a href="https://shivamwebdesigns.devs.li">shivamwebdesigns.devs.li</a> &bull; +91 78619 65480</div>
+    <div><a href="https://shivamwebdesigns.online">shivamwebdesigns.online</a> &bull; +91 78619 65480</div>
   </div>
 </body>
 </html>`;

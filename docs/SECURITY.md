@@ -10,7 +10,7 @@
 
 ## 2. Secrets Management
 - Zero Secrets in Frontend: No private API tokens, database passwords, or secret keys are stored in the client codebase or git repository.
-- Public Configuration: Only public constants (e.g., domain `https://shivamwebdesigns.devs.li`, contact email `shivamwebdesigns23@gmail.com`) are embedded.
+- Public Configuration: Only public constants (e.g., domain `https://shivamwebdesigns.online`, contact email `shivamwebdesigns23@gmail.com`) are embedded.
 - Environment Variables: Firebase Admin service-account values, the owner allowlist, and Resend credentials are configured only in local ignored `.env.local` and Vercel server environment settings.
 - Public Firebase web configuration may use `NEXT_PUBLIC_FIREBASE_*`; private key and client email must never use the `NEXT_PUBLIC_` prefix.
 
@@ -43,7 +43,7 @@
 - [x] Admin inquiry API requires server-side Firebase authentication and owner allowlist authorization.
 - [x] Admin inquiry API requires a verified owner ID token authenticated with Google.
 - [x] Firestore client rules deny direct browser access.
-- [x] HTTPS enforced globally on `shivamwebdesigns.devs.li`.
+- [x] HTTPS enforced globally on `shivamwebdesigns.online`.
 - [x] Error handling displays user-friendly notices without leaking stack traces.
 - [x] Dependencies audited after Firebase SDK installation; patched transitive gRPC and PostCSS versions are pinned without a major framework upgrade.
 - [x] File downloads restricted to safe MIME type (`text/vcard`).

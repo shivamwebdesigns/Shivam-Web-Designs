@@ -56,7 +56,7 @@ ORG:Shivam Web Designs
 TITLE:Founder & Creative Director
 EMAIL;TYPE=WORK,INTERNET:shivamwebdesigns23@gmail.com
 TEL;TYPE=WORK,VOICE:+919876543210
-URL:https://shivamwebdesigns.devs.li
+URL:https://shivamwebdesigns.online
 URL;TYPE=LinkedIn:https://www.linkedin.com/company/shivamwebdesigns/
 URL;TYPE=GitHub:https://github.com/shivamwebdesigns/Shivam-Web-Designs
 URL;TYPE=Instagram:https://www.instagram.com/shivamwebdesigns/
@@ -105,7 +105,7 @@ interface CaseStudy {
 
 ## 8. Firebase Project Setup
 1. Create a Firebase project and a Web App; copy its API key, auth domain, project ID, and app ID into the matching `NEXT_PUBLIC_FIREBASE_*` variables in `.env.local` and Vercel.
-2. Enable Google as a sign-in provider in Firebase Authentication and add `shivamwebdesigns.devs.li` to Authorized domains.
+2. Enable Google as a sign-in provider in Firebase Authentication and add `shivamwebdesigns.online` to Authorized domains.
 3. Create a Cloud Firestore database, then paste the contents of `firestore.rules` into the Firestore Rules editor and publish them. These rules deny all direct browser access.
 4. Create a service-account key in Firebase Project Settings. Set its `project_id`, `client_email`, and `private_key` as `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, and `FIREBASE_PRIVATE_KEY` in server-only environment variables.
 5. Set `FIREBASE_ADMIN_EMAIL` to `shivamwebdesigns23@gmail.com`. Configure `RESEND_API_KEY` and a verified `CONTACT_FROM_EMAIL` only if email notifications are desired.

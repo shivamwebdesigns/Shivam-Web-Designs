@@ -3,7 +3,7 @@
 **Version:** 2.0.0 (Production)  
 **Author:** Shivam Purohit (Founder & Creative Director)  
 **Status:** Approved & Implemented  
-**Canonical Domain:** https://shivamwebdesigns.devs.li  
+**Canonical Domain:** https://shivamwebdesigns.online  
 
 ---
 

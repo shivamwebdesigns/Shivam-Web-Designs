@@ -331,7 +331,7 @@ const agencyProfileHtml = `<!DOCTYPE html>
 
   <div class="doc-footer">
     <div>ShivamWebDesigns &bull; Creative Director: Shivam Purohit</div>
-    <div>Page 1 of 2 &bull; <a href="https://shivamwebdesigns.devs.li">shivamwebdesigns.devs.li</a></div>
+    <div>Page 1 of 2 &bull; <a href="https://shivamwebdesigns.online">shivamwebdesigns.online</a></div>
   </div>
 
   <div class="page-break"></div>
@@ -421,8 +421,8 @@ const agencyProfileHtml = `<!DOCTYPE html>
   <h2>Official Studio Coordinates</h2>
   <div class="grid-2">
     <div>
-      <p style="font-size: 8pt; margin-bottom: 2px;"><strong>Studio Website:</strong> <a href="https://shivamwebdesigns.devs.li">shivamwebdesigns.devs.li</a></p>
-      <p style="font-size: 8pt; margin-bottom: 2px;"><strong>Digital Business Card:</strong> <a href="https://shivamwebdesigns.devs.li/businesscard">shivamwebdesigns.devs.li/businesscard</a></p>
+      <p style="font-size: 8pt; margin-bottom: 2px;"><strong>Studio Website:</strong> <a href="https://shivamwebdesigns.online">shivamwebdesigns.online</a></p>
+      <p style="font-size: 8pt; margin-bottom: 2px;"><strong>Digital Business Card:</strong> <a href="https://shivamwebdesigns.online/businesscard">shivamwebdesigns.online/businesscard</a></p>
       <p style="font-size: 8pt; margin-bottom: 0;"><strong>Official Inquiries:</strong> shivamwebdesigns23@gmail.com</p>
     </div>
     <div>
@@ -434,7 +434,7 @@ const agencyProfileHtml = `<!DOCTYPE html>
 
   <div class="doc-footer">
     <div>ShivamWebDesigns &bull; Creative Director: Shivam Purohit</div>
-    <div>Page 2 of 2 &bull; <a href="https://shivamwebdesigns.devs.li">shivamwebdesigns.devs.li</a></div>
+    <div>Page 2 of 2 &bull; <a href="https://shivamwebdesigns.online">shivamwebdesigns.online</a></div>
   </div>
 </body>
 </html>`;
@@ -534,7 +534,7 @@ const welcomeKitHtml = `<!DOCTYPE html>
 
   <div class="doc-footer">
     <div>ShivamWebDesigns &bull; Creative Director: Shivam Purohit</div>
-    <div>Official Client Document &bull; <a href="https://shivamwebdesigns.devs.li">shivamwebdesigns.devs.li</a></div>
+    <div>Official Client Document &bull; <a href="https://shivamwebdesigns.online">shivamwebdesigns.online</a></div>
   </div>
 </body>
 </html>`;
@@ -629,7 +629,7 @@ const projectProposalHtml = `<!DOCTYPE html>
 
   <div class="doc-footer">
     <div>ShivamWebDesigns &bull; Proposal: [Client Company Name]</div>
-    <div>Page 1 of 2 &bull; <a href="https://shivamwebdesigns.devs.li">shivamwebdesigns.devs.li</a></div>
+    <div>Page 1 of 2 &bull; <a href="https://shivamwebdesigns.online">shivamwebdesigns.online</a></div>
   </div>
 
   <div class="page-break"></div>
@@ -740,7 +740,7 @@ const projectProposalHtml = `<!DOCTYPE html>
 
   <div class="doc-footer">
     <div>ShivamWebDesigns &bull; Proposal: [Client Company Name]</div>
-    <div>Page 2 of 2 &bull; <a href="https://shivamwebdesigns.devs.li">shivamwebdesigns.devs.li</a></div>
+    <div>Page 2 of 2 &bull; <a href="https://shivamwebdesigns.online">shivamwebdesigns.online</a></div>
   </div>
 </body>
 </html>`;
@@ -870,7 +870,7 @@ const quotationTemplateHtml = `<!DOCTYPE html>
 
   <div class="doc-footer">
     <div>ShivamWebDesigns &bull; Quotation Ref: SWD-QUO-2026-XXXX</div>
-    <div>Official Commercial Quote &bull; <a href="https://shivamwebdesigns.devs.li">shivamwebdesigns.devs.li</a></div>
+    <div>Official Commercial Quote &bull; <a href="https://shivamwebdesigns.online">shivamwebdesigns.online</a></div>
   </div>
 </body>
 </html>`;

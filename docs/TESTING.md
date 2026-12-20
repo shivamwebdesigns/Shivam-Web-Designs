@@ -55,7 +55,7 @@ python3 -c "
 import urllib.request
 routes = ['', 'businesscard', 'card', 'privacy', 'terms', 'sitemap.xml', 'robots.txt']
 for r in routes:
-    res = urllib.request.urlopen(f'https://shivamwebdesigns.devs.li/{r}')
+    res = urllib.request.urlopen(f'https://shivamwebdesigns.online/{r}')
     print(f'{r:25} -> {res.status} OK')
 "
 ```

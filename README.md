@@ -11,8 +11,8 @@
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?style=flat&logo=vercel)](https://vercel.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 
-**Live Production URL:** [https://shivamwebdesigns.devs.li](https://shivamwebdesigns.devs.li)  
-**Digital Business Card:** [https://shivamwebdesigns.devs.li/businesscard](https://shivamwebdesigns.devs.li/businesscard)
+**Live Production URL:** [https://shivamwebdesigns.online](https://shivamwebdesigns.online)  
+**Digital Business Card:** [https://shivamwebdesigns.online/businesscard](https://shivamwebdesigns.online/businesscard)
 
 ---
 
@@ -206,8 +206,8 @@ Authoritative GitHub engineering specifications maintained under [`docs/`](docs/
 To preserve operational professionalism, company channels and personal founder credentials are strictly separated:
 
 ### Studio Channels (ShivamWebDesigns)
-- **Website:** [https://shivamwebdesigns.devs.li](https://shivamwebdesigns.devs.li)
-- **Business Card:** [https://shivamwebdesigns.devs.li/businesscard](https://shivamwebdesigns.devs.li/businesscard)
+- **Website:** [https://shivamwebdesigns.online](https://shivamwebdesigns.online)
+- **Business Card:** [https://shivamwebdesigns.online/businesscard](https://shivamwebdesigns.online/businesscard)
 - **GitHub:** [https://github.com/shivamwebdesigns](https://github.com/shivamwebdesigns)
 - **LinkedIn:** [https://www.linkedin.com/company/shivamwebdesigns/](https://www.linkedin.com/company/shivamwebdesigns/)
 - **Instagram:** [https://www.instagram.com/shivamwebdesigns/](https://www.instagram.com/shivamwebdesigns/)

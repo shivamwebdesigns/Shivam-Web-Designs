@@ -5,7 +5,7 @@ SHIVAMWEBDESIGNS BRAND KIT
 2_Business_Card  Front + back PNG (3.5x2 in, 600 dpi) and a 2-page PDF for printing
 3_3D_Card        Interactive 3D card (swipe to turn, tap links, QR). Open the HTML in a browser.
                  Online version: https://claude.ai/artifact/NTHfS5nb2gRmrqtGCv33Y7
-4_Logo_and_QR    Original logo and website QR code (https://shivamwebdesigns.devs.li)
+4_Logo_and_QR    Original logo and website QR code (https://shivamwebdesigns.online)
 
 Notes
 - Check the GitHub link before printing: github.com/shivamwebdesigns is an assumed address.

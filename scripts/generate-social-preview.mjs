@@ -280,7 +280,7 @@ const htmlContent = `<!DOCTYPE html>
           <span>Accepting New Projects &bull; Worldwide</span>
         </div>
         <div class="domain-pill">
-          <span>shivamwebdesigns.devs.li</span>
+          <span>shivamwebdesigns.online</span>
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <line x1="7" y1="17" x2="17" y2="7"></line>
             <polyline points="7 7 17 7 17 17"></polyline>
