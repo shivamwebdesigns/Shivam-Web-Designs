@@ -10,7 +10,8 @@ import { ClientOverlays } from '@/components/ClientOverlays';
 import { Ambient3DStage } from '@/components/ui/Ambient3DStage';
 import { siteConfig } from '@/data/siteConfig';
 import { founderData } from '@/data/founder';
-import { FAQS } from '@/data/packages';
+import { PACKAGES, ADDONS, FAQS } from '@/data/packages';
+import { PROJECTS } from '@/data/projects';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -158,7 +159,7 @@ const jsonLd = {
       '@id': `${siteConfig.url}/#website`,
       url: siteConfig.url,
       name: siteConfig.name,
-      alternateName: siteConfig.shortName,
+      alternateName: [siteConfig.shortName, 'Shivam Web Designs'],
       description: siteConfig.description,
       publisher: {
         '@id': `${siteConfig.url}/#organization`,
@@ -166,72 +167,77 @@ const jsonLd = {
       inLanguage: 'en-US',
     },
     {
+      '@type': 'WebPage',
+      '@id': `${siteConfig.url}/#webpage`,
+      url: siteConfig.url,
+      name: siteConfig.seo.title,
+      description: siteConfig.seo.description,
+      isPartOf: { '@id': `${siteConfig.url}/#website` },
+      about: { '@id': `${siteConfig.url}/#organization` },
+      speakable: {
+        '@type': 'SpeakableSpecification',
+        cssSelector: ['h1', 'h2', '[data-speakable="true"]'],
+      },
+    },
+    {
       '@type': 'ProfessionalService',
       '@id': `${siteConfig.url}/#organization`,
       name: siteConfig.name,
       alternateName: [siteConfig.shortName, 'Shivam Web Designs'],
+      slogan: siteConfig.headline,
+      description: siteConfig.description,
       url: siteConfig.url,
       logo: `${siteConfig.url}${siteConfig.assets.logoPng}`,
       image: `${siteConfig.url}${siteConfig.assets.bannerDesktop}`,
       telephone: siteConfig.contact.phone,
       email: siteConfig.contact.email,
-      priceRange: '$$',
-      currenciesAccepted: 'USD, INR, EUR, GBP',
-      paymentAccepted: 'Bank Transfer, UPI, Credit Card, Stripe, PayPal',
-      aggregateRating: {
-        '@type': 'AggregateRating',
-        ratingValue: '5.0',
-        reviewCount: '1',
-        bestRating: '5',
-        worstRating: '1',
-      },
+      priceRange: '₹999 - ₹2,999',
+      currenciesAccepted: 'INR, USD, EUR, GBP',
+      paymentAccepted: 'UPI, Bank Transfer, Credit Card',
+      knowsLanguage: ['en', 'hi'],
+      knowsAbout: [
+        'Bespoke Next.js Web Engineering',
+        'Custom Responsive UI/UX Architecture',
+        'Core Web Vitals Optimization',
+        'SEO, AEO, and GEO Optimization',
+        'Interactive 3D Digital Business Cards',
+      ],
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
-        name: 'Web Design & Digital Architecture Packages',
+        name: 'Website Packages & Modular Add-ons',
         itemListElement: [
-          {
+          ...PACKAGES.map((pkg) => ({
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Starter Package',
-              description:
-                '1-page essential launchpad for local businesses, portfolios, and rapid online presence.',
+              name: `${pkg.name} Website Package`,
+              description: `${pkg.tagline} ${pkg.scope} Delivery: ${pkg.delivery}.`,
             },
-            price: '999',
+            price: String(pkg.price),
             priceCurrency: 'INR',
-          },
-          {
+            url: `${siteConfig.url}/packages`,
+          })),
+          ...ADDONS.map((addon) => ({
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: 'Growth Package',
-              description:
-                'Complete multi-section business flagship with high-converting sections and animations.',
+              name: `${addon.name} Add-on`,
+              description: addon.desc,
             },
-            price: '1999',
+            price: String(addon.price),
             priceCurrency: 'INR',
-          },
-          {
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: 'Pro Package',
-              description:
-                'High-performance multi-page digital flagship with interactive 3D physics and custom sub-pages.',
-            },
-            price: '2999',
-            priceCurrency: 'INR',
-          },
+            url: `${siteConfig.url}/packages`,
+          })),
         ],
       },
       address: {
         '@type': 'PostalAddress',
         addressCountry: 'IN',
       },
-      areaServed: {
-        '@type': 'Country',
-        name: 'Worldwide',
-      },
+      areaServed: [
+        { '@type': 'Country', name: 'India' },
+        { '@type': 'Place', name: 'Worldwide' },
+      ],
       founder: {
         '@id': `${siteConfig.url}/#founder`,
       },
@@ -243,10 +249,26 @@ const jsonLd = {
       ],
     },
     {
+      '@type': 'SoftwareApplication',
+      '@id': `${siteConfig.url}/#ai`,
+      name: 'ShivamWebDesigns AI',
+      applicationCategory: 'BusinessApplication',
+      operatingSystem: 'Web',
+      url: siteConfig.url,
+      description:
+        'Built-in studio chat and voice assistant providing instant answers on website packages, modular add-ons, timelines, live projects, promo vouchers, and starting a project.',
+      provider: { '@id': `${siteConfig.url}/#organization` },
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'INR',
+      },
+    },
+    {
       '@type': 'Person',
       '@id': `${siteConfig.url}/#founder`,
       name: 'Shivam Purohit',
-      url: `${siteConfig.url}/about#founder`,
+      url: `${siteConfig.url}/founder`,
       jobTitle: 'Founder & Creative Director',
       worksFor: {
         '@id': `${siteConfig.url}/#organization`,
@@ -260,6 +282,8 @@ const jsonLd = {
         'Spatial 3D Web Interfaces',
         'Core Web Vitals Optimization',
         'Search Engine Optimization (SEO)',
+        'Answer Engine Optimization (AEO)',
+        'Generative Engine Optimization (GEO)',
       ],
       sameAs: [
         founderData.social.linkedin,
@@ -268,6 +292,47 @@ const jsonLd = {
         founderData.social.whatsapp,
       ],
     },
+    {
+      '@type': 'HowTo',
+      '@id': `${siteConfig.url}/#process`,
+      name: 'How ShivamWebDesigns Builds a Custom Website',
+      description: '4-step bespoke website engineering workflow from strategy through source code handover.',
+      step: [
+        {
+          '@type': 'HowToStep',
+          position: 1,
+          name: 'Map the Edge',
+          text: 'Analyze business goals, audience, and page structure for clear conversion flow.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 2,
+          name: 'Sculpt the Interface',
+          text: 'Design monochrome editorial typography, responsive layouts, and interactive UI with zero templates.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 3,
+          name: 'Engineer for Speed',
+          text: 'Hand-code Next.js, TypeScript, Tailwind CSS, SEO/AEO/GEO metadata, and sub-second Core Web Vitals.',
+        },
+        {
+          '@type': 'HowToStep',
+          position: 4,
+          name: 'Launch & Handover',
+          text: 'Connect custom domain DNS, SSL, analytics, Search Console, and transfer 100% source code ownership.',
+        },
+      ],
+    },
+    ...PROJECTS.map((project) => ({
+      '@type': 'CreativeWork',
+      '@id': `${siteConfig.url}/projects/${project.id}/#work`,
+      name: project.title,
+      description: project.description,
+      url: `${siteConfig.url}/projects/${project.id}`,
+      sameAs: project.liveUrl,
+      creator: { '@id': `${siteConfig.url}/#organization` },
+    })),
     {
       '@type': 'FAQPage',
       '@id': `${siteConfig.url}/#faq`,
@@ -297,6 +362,12 @@ export default function RootLayout({
       className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth motion-reduce:scroll-auto dark`}
     >
       <head>
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="ShivamWebDesigns LLMs.txt"
+          href={`${siteConfig.url}/llms.txt`}
+        />
         {/* Structured JSON-LD Knowledge Graph Schema */}
         <script
           type="application/ld+json"

@@ -1,0 +1,64 @@
+# ShivamWebDesigns — Complete Studio Reference (GEO / AEO)
+
+Canonical Website: https://shivamwebdesigns.online
+Digital 3D Card: https://shivamwebdesigns.online/businesscard
+Legacy Domain Redirect: https://shivamwebdesigns.devs.li permanently redirects (HTTP 308) to https://shivamwebdesigns.online
+
+## Overview
+ShivamWebDesigns (SWD) is an independent, founder-led web design and frontend engineering studio founded by Shivam Purohit in India, serving clients worldwide. Every website is hand-coded using Next.js 15, React 19, TypeScript, and Tailwind CSS with zero WordPress/Wix/Elementor template bloat, sub-second Core Web Vitals, WCAG accessibility, JSON-LD SEO/AEO/GEO metadata, and 100% source-code ownership transferred to the client.
+
+## Fixed-Price Packages (Zero Hidden Fees)
+1. **Starter — ₹999 (Delivery: 1–2 business days)**
+   - Scope: Complete high-performance single-page scrolling digital profile for solo founders, local businesses, and creators.
+   - Includes: Custom responsive design (mobile-first), 1 core scrolling page, instant WhatsApp/call buttons, free high-speed subdomain, 3 free revision rounds, and 7 days post-launch support.
+2. **Growth — ₹1,999 (Delivery: 3–5 business days, Most Popular)**
+   - Scope: Full business flagship website engineered for conversion, credibility, and organic search ranking.
+   - Includes: Everything in Starter plus 4–5 comprehensive custom sections, lead inquiry form with email alerts, basic SEO setup (titles, meta tags, social preview), custom domain connection support, 3 free revision rounds, and 15 days post-launch support.
+3. **Pro — ₹2,999 (Delivery: 5–7 business days)**
+   - Scope: Multi-page custom digital flagship with rich analytics and deep optimization.
+   - Includes: Everything in Growth plus up to 3 custom Next.js pages, sub-second edge performance & Core Web Vitals tuning, Google Analytics 4 (GA4) tracking, XML sitemap & Search Console verification setup, free subdomain setup included (saves ₹299), 3 free revision rounds, and 30 days post-launch support.
+
+## Modular Add-Ons
+- **Logo design:** ₹199 (unique, monochrome-ready brand emblem & favicon)
+- **Free subdomain & setup:** ₹299 (zero hosting fee via studio subdomain routing; included free with Pro)
+- **Copywriting (per page):** ₹399 (persuasive, conversion-optimized headline & copy hierarchy)
+- **Extra revisions:** ₹399 (unlock additional design refinement cycles beyond initial package allocation)
+- **Extra page:** ₹599 (expand architecture with bespoke internal pages like /about or /team)
+- **Monthly maintenance:** ₹599/month (continuous security updates, minor text/asset updates, and uptime monitoring)
+
+## Promotional Vouchers
+- **WELCOME20 (20% Off):** Unlocked via the Welcome Offer Scratch Card on https://shivamwebdesigns.online/packages.
+- **REVIEW10 (10% Off):** Unlocked after submitting an honest client review on https://shivamwebdesigns.online/reviews.
+- Policy: Single-use per promo code; one promo code applies per order.
+
+## Featured Live Project
+- **AnimeSenpai** (`https://animesenpai.online`, Case Study: `https://shivamwebdesigns.online/projects/animesenpai`): Minimalist dark-mode anime discovery catalog and personal watchlist tracker engineered with real-time search/filtering, AniList GraphQL API integration, and mobile-first responsive UX.
+
+## Built-In Assistant: ShivamWebDesigns AI
+- Built-in monochrome chat and voice assistant (desktop launcher and mobile dock trigger) trained strictly on verified ShivamWebDesigns work—packages, add-ons, timelines, projects, 3D business card, discounts, and project kickoff. Rate-limited at 15 requests per 5 hours.
+
+## Working Process (4-Step Sprint)
+1. **01 · Map the Edge:** Deep dive into business model, target users, and competitive gap to lay out clear sitemap and conversion architecture.
+2. **02 · Sculpt the Interface:** Craft typography, motion curves, and visual hierarchy around the brand with zero templates.
+3. **03 · Engineer for Speed:** Hand-coded Next.js 15 / React 19 / TypeScript build tuned for sub-second load speed, clean SEO/AEO/GEO metadata, and interactive 3D elements.
+4. **04 · Launch & Handover:** Custom domain DNS wiring, SSL, analytics, Search Console verification, and 100% source code ownership transfer.
+
+## Frequently Asked Questions
+- **What is the difference between Starter, Growth, and Pro?**
+  Starter (₹999) delivers 1 scrolling page in 1–2 days. Growth (₹1,999) delivers 4–5 sections with an inquiry form, custom domain connection, and SEO basics in 3–5 days. Pro (₹2,999) delivers up to 3 pages with GA4 analytics, sitemap/Search Console setup, free subdomain setup, and 30 days support in 5–7 days.
+- **Who buys the domain?**
+  Domains are purchased directly in the client's name at standard registrar cost so the client retains 100% domain ownership.
+- **How does payment work?**
+  Starter is paid at kickoff. Growth and Pro follow a 50% upfront / 50% before final DNS launch milestone split.
+- **Do clients get full source code ownership?**
+  Yes. Upon final delivery and settlement, 100% of custom source code and assets belong to the client with zero lock-in.
+
+## Verified Channels
+- Website: https://shivamwebdesigns.online
+- 3D Business Card: https://shivamwebdesigns.online/businesscard
+- Email: shivamwebdesigns23@gmail.com
+- WhatsApp: https://wa.me/917861965480?s=p
+- LinkedIn (Company): https://www.linkedin.com/company/shivamwebdesigns/
+- GitHub: https://github.com/shivamwebdesigns
+- Instagram: https://www.instagram.com/shivamwebdesigns/
+- Founder LinkedIn (Shivam Purohit): https://www.linkedin.com/in/purohitbhgyesh?utm_source=share_via&utm_content=profile&utm_medium=member_ios

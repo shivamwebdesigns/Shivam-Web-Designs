@@ -95,18 +95,43 @@ const nextConfig: NextConfig = {
     ];
   },
   async redirects() {
+    const legacyHosts = [
+      'shivamwebdesigns.devs.li',
+      'www.shivamwebdesigns.devs.li',
+      'www.shivamwebdesigns.online',
+      'shivam-web-designs.vercel.app',
+      'shivamwebdesigns.vercel.app',
+    ];
+
     return [
-      {
+      ...legacyHosts.map((host) => ({
         source: '/:path*',
         has: [
           {
-            type: 'host',
-            value: 'shivamwebdesigns.devs.li',
+            type: 'host' as const,
+            value: host,
           },
         ],
         destination: 'https://shivamwebdesigns.online/:path*',
         permanent: true,
-      },
+      })),
+      { source: '/services', destination: '/packages', permanent: true },
+      { source: '/services/:path*', destination: '/packages', permanent: true },
+      { source: '/review-us', destination: '/reviews', permanent: true },
+      { source: '/home', destination: '/', permanent: true },
+      { source: '/index.html', destination: '/', permanent: true },
+      { source: '/packages.html', destination: '/packages', permanent: true },
+      { source: '/pricing.html', destination: '/packages', permanent: true },
+      { source: '/about.html', destination: '/about', permanent: true },
+      { source: '/founder.html', destination: '/founder', permanent: true },
+      { source: '/contact.html', destination: '/contact', permanent: true },
+      { source: '/reviews.html', destination: '/reviews', permanent: true },
+      { source: '/privacy.html', destination: '/privacy', permanent: true },
+      { source: '/terms.html', destination: '/terms', permanent: true },
+      { source: '/license.html', destination: '/license', permanent: true },
+      { source: '/businesscard/index.html', destination: '/businesscard', permanent: true },
+      { source: '/business-card.html', destination: '/businesscard', permanent: true },
+      { source: '/card.html', destination: '/businesscard', permanent: true },
     ];
   },
   async rewrites() {
