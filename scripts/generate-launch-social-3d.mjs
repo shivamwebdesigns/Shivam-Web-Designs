@@ -236,8 +236,16 @@ function buildIg3dSlideHtml(mode) {
     justify-content: space-between;
     gap: 16px;
   }
-  .win-dots { display: flex; gap: 8px; }
-  .win-dots span { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
+  .win-dots { display: flex; align-items: center; gap: 9px; }
+  .win-dots span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.75px rgba(0, 0, 0, 0.25);
+  }
+  .win-dots span:nth-child(1) { background: #ff5f56; }
+  .win-dots span:nth-child(2) { background: #ffbd2e; }
+  .win-dots span:nth-child(3) { background: #27c93f; }
   .win-url {
     flex: 1;
     max-width: 520px;
@@ -489,206 +497,242 @@ function buildLinkedIn3dHtml() {
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
-    width: 1200px;
-    height: 630px;
+    width: 1080px;
+    height: 1350px;
     overflow: hidden;
     background: #0f0f10;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #ededed;
-    display: grid;
-    grid-template-columns: 510px 1fr;
-    align-items: center;
-    padding: 48px 56px;
-    gap: 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 58px 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
   .bg-radial {
     position: absolute;
     inset: 0;
-    background: radial-gradient(520px circle at 74% 52%, rgba(255, 255, 255, 0.1), transparent 70%);
+    background: radial-gradient(640px circle at 52% 58%, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.025) 48%, transparent 74%);
     pointer-events: none;
   }
   .outer-frame {
     position: absolute;
-    inset: 18px;
-    border: 1px solid rgba(255, 255, 255, 0.09);
-    border-radius: 22px;
+    inset: 28px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 28px;
     pointer-events: none;
   }
 
-  .left-col {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    height: 100%;
-    padding: 10px 0;
-  }
-  .brand-row { display: flex; align-items: center; gap: 12px; }
-  .logo-img { height: 34px; width: auto; object-fit: contain; }
-  .brand-title { font-size: 17px; font-weight: 500; color: #ffffff; letter-spacing: -0.02em; }
+  .top-section { position: relative; z-index: 10; }
+  .brand-row { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .logo-img { height: 42px; width: auto; object-fit: contain; filter: brightness(1.1); }
+  .brand-title { font-size: 20px; font-weight: 500; color: #ffffff; letter-spacing: -0.02em; }
 
-  .left-mid { display: flex; flex-direction: column; gap: 16px; }
   .headline {
-    font-size: 46px;
+    font-size: 58px;
     font-weight: 500;
     line-height: 1.07;
     letter-spacing: -0.03em;
     color: #ededed;
+    margin-bottom: 14px;
   }
   .sub {
-    font-size: 17px;
-    line-height: 1.5;
+    font-size: 21px;
+    line-height: 1.48;
     color: #a1a1a6;
-  }
-  .promo-pill-row {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    background: #19191b;
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    border-radius: 12px;
-    padding: 10px 14px;
-    width: fit-content;
-  }
-  .promo-code {
-    background: #ffffff;
-    color: #080808;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 16px;
-    font-weight: 700;
-    padding: 6px 12px;
-    border-radius: 8px;
-    letter-spacing: 0.04em;
-  }
-  .promo-meta { font-size: 14px; color: #ededed; font-weight: 500; }
-
-  .url-line {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 14px;
-    color: #a1a1a6;
+    max-width: 820px;
   }
 
-  .right-col {
+  .stage-3d {
     position: relative;
     z-index: 10;
+    flex: 1;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
+    padding-bottom: 16px;
   }
   .floor-shadow {
     position: absolute;
-    width: 560px;
-    height: 70px;
-    bottom: 14px;
-    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, transparent 72%);
-    filter: blur(16px);
+    width: 880px;
+    height: 100px;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.45) 45%, transparent 72%);
+    filter: blur(22px);
+    pointer-events: none;
   }
+
   .card-3d-li {
-    width: 560px;
-    transform: perspective(1500px) rotateX(8deg) rotateY(-14deg) rotateZ(1.4deg);
+    position: relative;
+    width: 896px;
+    transform: perspective(1750px) rotateX(10deg) rotateY(-13deg) rotateZ(1.5deg) scale(1.01);
     transform-style: preserve-3d;
-    border-radius: 20px;
-    background: linear-gradient(155deg, #17171a 0%, #0a0a0c 100%);
-    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 26px;
+    background: linear-gradient(155deg, #17171a 0%, #0b0b0c 55%, #070708 100%);
+    border: 1px solid rgba(255, 255, 255, 0.28);
     box-shadow:
-      24px 30px 64px rgba(0, 0, 0, 0.92),
-      4px 5px 0 #26262a,
-      8px 10px 0 #1a1a1e,
-      12px 15px 0 #101013,
-      inset 0 1px 0 rgba(255, 255, 255, 0.26);
+      30px 42px 88px rgba(0, 0, 0, 0.92),
+      4px 6px 0px #28282c,
+      8px 12px 0px #1c1c20,
+      12px 18px 0px #111114,
+      inset 0 1px 0 rgba(255, 255, 255, 0.3);
     overflow: hidden;
   }
+  .card-3d-li::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(122deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.02) 28%, transparent 52%);
+    pointer-events: none;
+  }
+
   .li-win-top {
-    padding: 14px 18px;
-    background: #0d0d0f;
+    padding: 20px 26px;
+    background: rgba(10, 10, 12, 0.96);
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: space-between;
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 13px;
-    color: #ededed;
+    gap: 16px;
   }
-  .li-dots { display: flex; gap: 6px; }
-  .li-dots span { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); }
-  .li-win-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; background: #080808; }
-  .li-hero-strip {
+  .li-dots { display: flex; align-items: center; gap: 9px; }
+  .li-dots span {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 0.75px rgba(0, 0, 0, 0.25);
+  }
+  .li-dots span:nth-child(1) { background: #ff5f56; }
+  .li-dots span:nth-child(2) { background: #ffbd2e; }
+  .li-dots span:nth-child(3) { background: #27c93f; }
+
+  .li-url-bar {
+    flex: 1;
+    max-width: 500px;
+    margin: 0 auto;
     background: #141416;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 14px;
-    padding: 16px 18px;
+    border-radius: 10px;
+    padding: 9px 16px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px;
+    color: #ededed;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .li-live-pill {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: #080808;
+    background: #ffffff;
+    padding: 6px 12px;
+    border-radius: 8px;
+  }
+
+  .li-win-body {
+    padding: 32px 34px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #080808;
+  }
+  .li-hero-strip {
+    background: #141416;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 18px;
+    padding: 26px 28px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 20px;
   }
-  .li-off { font-size: 28px; font-weight: 600; color: #ffffff; letter-spacing: -0.02em; }
-  .li-off-sub { font-size: 13px; color: #a1a1a6; margin-top: 2px; }
+  .li-off { font-size: 34px; font-weight: 500; color: #ffffff; letter-spacing: -0.02em; }
+  .li-off-sub { font-size: 16px; color: #a1a1a6; margin-top: 6px; }
   .li-tag {
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-    font-size: 14px;
+    font-size: 20px;
     font-weight: 700;
     background: #ffffff;
     color: #080808;
-    padding: 8px 14px;
-    border-radius: 8px;
+    padding: 13px 20px;
+    border-radius: 12px;
+    letter-spacing: 0.04em;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
   }
   .li-tier {
     background: #111113;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 13px 16px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 16px;
+    padding: 20px 26px;
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
   }
-  .li-t-name { font-size: 15px; font-weight: 500; color: #ffffff; }
-  .li-t-sub { font-size: 12px; color: #85858b; margin-top: 2px; }
-  .li-t-pr { display: flex; align-items: baseline; gap: 8px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-  .li-t-was { font-size: 12px; color: #85858b; text-decoration: line-through; }
-  .li-t-now { font-size: 19px; font-weight: 600; color: #ffffff; }
+  .li-t-name { font-size: 20px; font-weight: 500; color: #ffffff; }
+  .li-t-sub { font-size: 15px; color: #a1a1a6; margin-top: 4px; }
+  .li-t-pr {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+    flex-shrink: 0;
+  }
+  .li-t-was { font-size: 16px; color: #85858b; text-decoration: line-through; }
+  .li-t-now { font-size: 26px; font-weight: 600; color: #ffffff; }
+
+  .bottom-footer {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 22px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    color: #ededed;
+  }
 </style>
 </head>
 <body>
   <div class="bg-radial"></div>
   <div class="outer-frame"></div>
 
-  <div class="left-col">
+  <div class="top-section">
     <div class="brand-row">
       ${logoBase64 ? `<img src="data:image/png;base64,${logoBase64}" class="logo-img" alt="SWD">` : ''}
       <span class="brand-title">ShivamWebDesigns</span>
     </div>
-
-    <div class="left-mid">
-      <h1 class="headline">40% Off Builds on<br>Our New Domain</h1>
-      <p class="sub">We officially moved to shivamwebdesigns.online — claim 40% off your existing website redesign or first custom build.</p>
-      <div class="promo-pill-row">
-        <span class="promo-code">NEWDOMAIN</span>
-        <span class="promo-meta">40% Off Giveaway · Existing or First Website</span>
-      </div>
-    </div>
-
-    <div class="url-line">https://shivamwebdesigns.online/</div>
+    <h1 class="headline">We're Live on<br>shivamwebdesigns.online</h1>
+    <p class="sub">40% off giveaway on your existing website redesign or first custom website build.</p>
   </div>
 
-  <div class="right-col">
+  <div class="stage-3d">
     <div class="floor-shadow"></div>
     <div class="card-3d-li">
       <div class="li-win-top">
         <div class="li-dots"><span></span><span></span><span></span></div>
-        <span>https://shivamwebdesigns.online/</span>
-        <span>Live</span>
+        <div class="li-url-bar">${LOCK_SVG}<span>https://shivamwebdesigns.online/</span></div>
+        <div class="li-live-pill">Live</div>
       </div>
       <div class="li-win-body">
         <div class="li-hero-strip">
           <div>
-            <div class="li-off">40% Off Launch Offer</div>
+            <div class="li-off">40% Off Giveaway</div>
             <div class="li-off-sub">Hand-coded Next.js · 100% Ownership</div>
           </div>
-          <span class="li-tag">NEWDOMAIN</span>
+          <span class="li-tag">${TAG_SVG}<span>NEWDOMAIN</span></span>
         </div>
         <div class="li-tier">
           <div>
@@ -700,7 +744,7 @@ function buildLinkedIn3dHtml() {
         <div class="li-tier">
           <div>
             <div class="li-t-name">Growth Package</div>
-            <div class="li-t-sub">4–5 sections · custom domain · SEO</div>
+            <div class="li-t-sub">4–5 sections · custom domain · SEO setup</div>
           </div>
           <div class="li-t-pr"><span class="li-t-was">₹1,999</span><span class="li-t-now">₹1,199</span></div>
         </div>
@@ -714,6 +758,8 @@ function buildLinkedIn3dHtml() {
       </div>
     </div>
   </div>
+
+  <div class="bottom-footer">https://shivamwebdesigns.online/</div>
 </body>
 </html>`;
 }
@@ -721,7 +767,7 @@ function buildLinkedIn3dHtml() {
 const jobs = [
   { outPath: path.join(igDir, 'post-8-newdomain-launch-3d.png'), width: 1080, height: 1350, html: buildIg3dSlideHtml('launch') },
   { outPath: path.join(igDir, 'post-9-newdomain-cart-3d.png'), width: 1080, height: 1350, html: buildIg3dSlideHtml('cart') },
-  { outPath: path.join(liDir, 'newdomain-40off-launch-3d.png'), width: 1200, height: 630, html: buildLinkedIn3dHtml() },
+  { outPath: path.join(liDir, 'newdomain-40off-launch-3d.png'), width: 1080, height: 1350, html: buildLinkedIn3dHtml() },
 ];
 
 for (const job of jobs) {
