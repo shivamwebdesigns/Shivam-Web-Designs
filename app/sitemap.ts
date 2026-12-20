@@ -11,18 +11,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 1.0,
+      images: [
+        `${baseUrl}${siteConfig.assets.bannerDesktop}`,
+        `${baseUrl}${siteConfig.assets.bannerMobile}`,
+        `${baseUrl}${siteConfig.assets.logoPng}`,
+      ],
     },
     {
       url: `${baseUrl}/packages`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.9,
+      images: [`${baseUrl}${siteConfig.assets.socialPreview}`],
     },
     {
       url: `${baseUrl}/about`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.85,
+      images: [`${baseUrl}${siteConfig.assets.founderImage}`],
     },
     {
       url: `${baseUrl}/reviews`,
@@ -35,18 +42,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.85,
+      images: PROJECTS.map((project) => `${baseUrl}${project.bannerSrc}`),
     },
     ...PROJECTS.map((project) => ({
       url: `${baseUrl}/projects/${project.id}`,
       lastModified: new Date(),
       changeFrequency: 'monthly' as const,
       priority: 0.8,
+      images: [`${baseUrl}${project.bannerSrc}`],
     })),
     {
       url: `${baseUrl}/founder`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
+      images: [`${baseUrl}${siteConfig.assets.founderImage}`],
     },
     {
       url: `${baseUrl}/contact`,
@@ -65,6 +75,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.8,
+      images: [
+        `${baseUrl}/assets/banner-mobile.png`,
+        `${baseUrl}/assets/businesscard-qr.png`,
+      ],
     },
     {
       url: `${baseUrl}/privacy`,

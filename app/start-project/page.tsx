@@ -1,6 +1,7 @@
 import React, { Suspense } from 'react';
 import Link from 'next/link';
 import { ContactReviewHub } from '@/components/ContactReviewHub';
+import { buildRoutePageJsonLd } from '@/lib/seo';
 import {
   ShieldSealSymbol,
   SpeedWaveSymbol,
@@ -33,8 +34,29 @@ const STANDARDS = [
 ];
 
 export default function StartProjectPage() {
+  const pageJsonLd = buildRoutePageJsonLd({
+    pageType: 'WebPage',
+    name: 'Start a Project — ShivamWebDesigns',
+    description: 'Share your project goals with ShivamWebDesigns through the project inquiry form.',
+    path: '/start-project',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Start a Project', path: '/start-project' },
+    ],
+    extra: {
+      potentialAction: {
+        '@type': 'OrderAction',
+        target: 'https://shivamwebdesigns.online/start-project',
+      },
+    },
+  });
+
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: pageJsonLd }}
+      />
       <Suspense
         fallback={
           <div className="min-h-screen pt-32 text-center text-xs font-mono text-[#777777]">

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LegalHub } from '@/components/LegalHub';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Terms of Service',
@@ -11,5 +11,18 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function TermsPage() {
-  return <LegalHub initialTab="terms" />;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Terms of Service', path: '/terms' },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+      />
+      <LegalHub initialTab="terms" />
+    </>
+  );
 }

@@ -35,7 +35,14 @@ export const metadata: Metadata = {
     description: siteConfig.seo.twitterDescription,
     images: [siteConfig.assets.bannerDesktop],
   },
-  alternates: { canonical: '/' },
+  alternates: {
+    canonical: '/',
+    languages: {
+      'en-IN': '/',
+      'en-US': '/',
+      'x-default': '/',
+    },
+  },
 };
 
 export default function HomePage() {

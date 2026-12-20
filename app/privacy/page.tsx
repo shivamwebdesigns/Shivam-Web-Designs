@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { LegalHub } from '@/components/LegalHub';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Privacy Policy',
@@ -15,5 +15,18 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function PrivacyPage() {
-  return <LegalHub initialTab="privacy" />;
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Privacy Policy', path: '/privacy' },
+  ]);
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+      />
+      <LegalHub initialTab="privacy" />
+    </>
+  );
 }

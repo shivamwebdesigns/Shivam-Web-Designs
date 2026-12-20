@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRightSymbol, ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
 import { PROJECTS } from '@/data/projects';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, buildRoutePageJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Projects',
@@ -20,16 +20,34 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ProjectsPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: 'Home', path: '/' },
-    { name: 'Projects', path: '/projects' },
-  ]);
+  const pageJsonLd = buildRoutePageJsonLd({
+    pageType: 'CollectionPage',
+    name: 'Projects — ShivamWebDesigns',
+    description:
+      'Live web applications and digital products engineered by ShivamWebDesigns — including AnimeSenpai.',
+    path: '/projects',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Projects', path: '/projects' },
+    ],
+    extra: {
+      mainEntity: {
+        '@type': 'ItemList',
+        itemListElement: PROJECTS.map((p, idx) => ({
+          '@type': 'ListItem',
+          position: idx + 1,
+          url: `https://shivamwebdesigns.online/projects/${p.id}`,
+          name: p.title,
+        })),
+      },
+    },
+  });
 
   return (
     <div className="flex flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+        dangerouslySetInnerHTML={{ __html: pageJsonLd }}
       />
       {/* Header */}
       <section className="pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-[#777777]/25">

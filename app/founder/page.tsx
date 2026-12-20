@@ -9,12 +9,13 @@ import {
   ChatBubbleSymbol,
 } from '@/components/ui/StudioSymbols';
 import { founderData } from '@/data/founder';
-import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
+import { buildPageMetadata, buildRoutePageJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Founder — Shivam Purohit',
   description: `${founderData.name}, ${founderData.role} of ${founderData.company}. Explore his background, capabilities, and direct channels.`,
   path: '/founder',
+  type: 'profile',
   image: founderData.image,
   imageAlt: `${founderData.name} — ${founderData.role} of ${founderData.company}`,
   imageWidth: 1200,
@@ -28,16 +29,25 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function FounderPage() {
-  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
-    { name: 'Home', path: '/' },
-    { name: 'Founder', path: '/founder' },
-  ]);
+  const pageJsonLd = buildRoutePageJsonLd({
+    pageType: 'ProfilePage',
+    name: `${founderData.name} — ${founderData.role}, ${founderData.company}`,
+    description: founderData.intro,
+    path: '/founder',
+    breadcrumbs: [
+      { name: 'Home', path: '/' },
+      { name: 'Founder', path: '/founder' },
+    ],
+    extra: {
+      mainEntity: { '@id': 'https://shivamwebdesigns.online/#founder' },
+    },
+  });
 
   return (
     <div className="flex flex-col">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+        dangerouslySetInnerHTML={{ __html: pageJsonLd }}
       />
       {/* Founder Hero */}
       <section className="pt-28 pb-14 sm:pt-32 sm:pb-16 border-b border-white/[0.08]">

@@ -98,6 +98,11 @@ export const metadata: Metadata = {
   // canonical. A fixed siteConfig.url here would point every page at the homepage.
   alternates: {
     canonical: './',
+    languages: {
+      'en-IN': './',
+      'en-US': './',
+      'x-default': './',
+    },
   },
   robots: {
     index: true,
@@ -113,6 +118,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
+    alternateLocale: ['en_IN', 'en_GB'],
     url: './',
     title: siteConfig.seo.ogTitle,
     description: siteConfig.seo.ogDescription,
@@ -258,12 +264,22 @@ const jsonLd = {
       },
       address: {
         '@type': 'PostalAddress',
+        addressRegion: 'Gujarat',
         addressCountry: 'IN',
       },
       areaServed: [
+        { '@type': 'AdministrativeArea', name: 'Gujarat' },
         { '@type': 'Country', name: 'India' },
         { '@type': 'Place', name: 'Worldwide' },
       ],
+      contactPoint: {
+        '@type': 'ContactPoint',
+        telephone: siteConfig.contact.phone,
+        email: siteConfig.contact.email,
+        contactType: 'customer service',
+        areaServed: ['IN', 'US', 'GB', 'AE', 'Worldwide'],
+        availableLanguage: ['English', 'Hindi'],
+      },
       founder: {
         '@id': `${siteConfig.url}/#founder`,
       },
@@ -400,6 +416,16 @@ export default function RootLayout({
           title="ShivamWebDesigns LLMs Full Specification"
           href={`${siteConfig.url}/llms-full.txt`}
         />
+        <link
+          rel="sitemap"
+          type="application/xml"
+          title="ShivamWebDesigns XML Sitemap"
+          href={`${siteConfig.url}/sitemap.xml`}
+        />
+        <link rel="author" href={`${siteConfig.url}/founder`} />
+        <link rel="me" href={siteConfig.social.linkedin} />
+        <link rel="me" href={siteConfig.social.github} />
+        <link rel="me" href={siteConfig.social.instagram} />
         <script
           async
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7916799992208650"

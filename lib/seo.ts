@@ -5,6 +5,7 @@ interface PageSeoOptions {
   title: string;
   description: string;
   path: string;
+  type?: 'website' | 'profile' | 'article';
   image?: string;
   imageAlt?: string;
   imageWidth?: number;
@@ -14,13 +15,14 @@ interface PageSeoOptions {
 }
 
 /**
- * Builds consistent canonical, OpenGraph, and Twitter metadata for studio routes.
+ * Builds consistent canonical, hreflang, OpenGraph, and Twitter metadata for studio routes.
  * Uses short route titles so root layout's `| ShivamWebDesigns` template never duplicates.
  */
 export function buildPageMetadata({
   title,
   description,
   path,
+  type = 'website',
   image = siteConfig.assets.bannerDesktop,
   imageAlt = `${title} — ${siteConfig.name}`,
   imageWidth = 1920,
@@ -29,14 +31,20 @@ export function buildPageMetadata({
   noIndex = false,
 }: PageSeoOptions): Metadata {
   const fullTitle = `${title} | ${siteConfig.name}`;
-  const canonicalUrl = path.startsWith('/') ? `${siteConfig.url}${path}` : `${siteConfig.url}/${path}`;
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const canonicalUrl = `${siteConfig.url}${normalizedPath}`;
 
   return {
     title,
     description,
     ...(keywords ? { keywords } : {}),
     alternates: {
-      canonical: path,
+      canonical: normalizedPath,
+      languages: {
+        'en-IN': normalizedPath,
+        'en-US': normalizedPath,
+        'x-default': normalizedPath,
+      },
     },
     ...(noIndex
       ? {
@@ -47,8 +55,9 @@ export function buildPageMetadata({
         }
       : {}),
     openGraph: {
-      type: 'website',
+      type,
       locale: 'en_US',
+      alternateLocale: ['en_IN', 'en_GB'],
       url: canonicalUrl,
       siteName: siteConfig.name,
       title: fullTitle,
@@ -78,12 +87,8 @@ export interface BreadcrumbItem {
   path: string;
 }
 
-/**
- * Generates Schema.org BreadcrumbList JSON-LD for SXO and AI overview hierarchy clarity.
- */
-export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
-  const data = {
-    '@context': 'https://schema.org',
+function buildBreadcrumbListNode(items: BreadcrumbItem[]) {
+  return {
     '@type': 'BreadcrumbList',
     itemListElement: items.map((item, index) => ({
       '@type': 'ListItem',
@@ -92,5 +97,59 @@ export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
       item: item.path.startsWith('/') ? `${siteConfig.url}${item.path}` : `${siteConfig.url}/${item.path}`,
     })),
   };
+}
+
+/**
+ * Generates Schema.org BreadcrumbList JSON-LD for SXO and AI overview hierarchy clarity.
+ */
+export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
+  const data = {
+    '@context': 'https://schema.org',
+    ...buildBreadcrumbListNode(items),
+  };
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}
+
+export interface RoutePageSchemaOptions {
+  pageType: 'AboutPage' | 'ProfilePage' | 'CollectionPage' | 'ContactPage' | 'WebPage';
+  name: string;
+  description: string;
+  path: string;
+  breadcrumbs: BreadcrumbItem[];
+  extra?: Record<string, unknown>;
+}
+
+/**
+ * Builds a unified @graph combining BreadcrumbList with a semantic Schema.org page entity
+ * (AboutPage, ProfilePage, CollectionPage, ContactPage, or WebPage).
+ */
+export function buildRoutePageJsonLd({
+  pageType,
+  name,
+  description,
+  path,
+  breadcrumbs,
+  extra,
+}: RoutePageSchemaOptions): string {
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  const pageUrl = `${siteConfig.url}${normalizedPath}`;
+
+  const data = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      buildBreadcrumbListNode(breadcrumbs),
+      {
+        '@type': pageType,
+        '@id': `${pageUrl}/#webpage`,
+        url: pageUrl,
+        name,
+        description,
+        isPartOf: { '@id': `${siteConfig.url}/#website` },
+        about: { '@id': `${siteConfig.url}/#organization` },
+        ...(extra ?? {}),
+      },
+    ],
+  };
+
   return JSON.stringify(data).replace(/</g, '\\u003c');
 }
