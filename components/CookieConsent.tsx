@@ -33,7 +33,6 @@ export function CookieConsent() {
 
   return (
     <aside
-      role="dialog"
       aria-label="Cookie notice"
       className="fixed bottom-[76px] left-3 right-3 md:bottom-5 md:right-5 md:left-auto md:max-w-lg z-[9990] rounded-2xl bg-[#141415]/95 backdrop-blur-md border border-white/[0.1] px-4 py-3 shadow-lg shadow-black/40"
     >

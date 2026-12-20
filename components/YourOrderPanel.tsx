@@ -63,7 +63,7 @@ export function YourOrderPanel({
       className="fixed inset-0 z-50 bg-[#080808]/60 backdrop-blur-sm overflow-hidden"
       onClick={onClose}
     >
-      <aside
+      <div
         role="dialog"
         aria-modal="true"
         aria-label="Your Order"
@@ -147,7 +147,7 @@ export function YourOrderPanel({
             Place order
           </button>
         </footer>
-      </aside>
+      </div>
     </div>,
     document.body,
   );

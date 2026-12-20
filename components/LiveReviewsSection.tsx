@@ -118,6 +118,7 @@ export function LiveReviewsSection({ limit = 3 }: LiveReviewsSectionProps) {
                 <div className="space-y-5">
                   <div className="flex items-center justify-center">
                     <div
+                      role="img"
                       className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-full bg-[#FFFFFF]/[0.03] border border-[#777777]/25"
                       aria-label={`${review.rating} out of 5 stars`}
                     >
