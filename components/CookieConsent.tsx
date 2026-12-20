@@ -1,68 +1,58 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { usePathname } from 'next/navigation';
 
-const CONSENT_KEY = 'swd-cookie-consent';
+const CONSENT_STORAGE_KEY = 'swd-cookie-consent';
 
 export function CookieConsent() {
-  const pathname = usePathname() ?? '';
   const [visible, setVisible] = useState(false);
-
-  const isProjectsRoute = pathname === '/projects' || pathname.startsWith('/projects/');
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem(CONSENT_KEY);
+      const saved = localStorage.getItem(CONSENT_STORAGE_KEY);
       if (!saved) {
-        setVisible(true);
+        const timer = window.setTimeout(() => setVisible(true), 600);
+        return () => window.clearTimeout(timer);
       }
     } catch {
       // Ignore storage access errors
     }
   }, []);
 
-  const handleChoice = (choice: 'accepted' | 'essential') => {
+  const handleChoice = (choice: 'essential' | 'accepted') => {
     try {
-      localStorage.setItem(
-        CONSENT_KEY,
-        JSON.stringify({ status: choice, updatedAt: new Date().toISOString() })
-      );
+      localStorage.setItem(CONSENT_STORAGE_KEY, choice);
     } catch {
       // Ignore storage access errors
     }
     setVisible(false);
   };
 
-  if (!visible || isProjectsRoute) return null;
+  if (!visible) return null;
 
   return (
     <aside
       role="dialog"
-      aria-label="Cookie and local storage consent"
-      className="fixed bottom-[76px] left-3 right-3 md:bottom-5 md:right-5 md:left-auto md:max-w-sm z-[9990] rounded-2xl bg-[#080808]/95 backdrop-blur-xl border border-[#777777]/45 p-4 sm:p-5 shadow-2xl shadow-black/70"
+      aria-label="Cookie notice"
+      className="fixed bottom-[76px] left-3 right-3 md:bottom-5 md:right-5 md:left-auto md:max-w-md z-[9990] rounded-2xl bg-[#141415]/95 backdrop-blur-md border border-white/[0.1] px-4 py-3 shadow-lg shadow-black/40"
     >
-      <div className="space-y-3">
-        <span className="text-xs font-medium text-[#FFFFFF] block">
-          Cookies Consent
-        </span>
-
-        <p className="text-xs text-[#777777] leading-relaxed">
-          We use zero ad trackers. Essential browser storage only remembers your order cart and promo code.
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <p className="text-xs text-[#a1a1a6] leading-snug">
+          Essential storage only for your cart &amp; promo codes.
         </p>
 
-        <div className="grid grid-cols-2 gap-2 pt-0.5">
+        <div className="flex items-center gap-2 flex-shrink-0">
           <button
             type="button"
             onClick={() => handleChoice('essential')}
-            className="min-h-[40px] px-3 rounded-xl bg-[#080808] border border-[#777777]/40 hover:border-[#FFFFFF] text-xs font-medium text-[#FFFFFF] transition-colors active:scale-95"
+            className="min-h-[36px] px-3 rounded-lg border border-white/[0.12] hover:border-white/30 text-xs font-medium text-[#ededed] transition-colors active:scale-95 whitespace-nowrap"
           >
-            Essential Only
+            Essential
           </button>
           <button
             type="button"
             onClick={() => handleChoice('accepted')}
-            className="min-h-[40px] px-3 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-xs font-medium text-[#080808] transition-colors active:scale-95"
+            className="min-h-[36px] px-3.5 rounded-lg bg-[#ededed] hover:bg-white text-xs font-medium text-[#0f0f10] transition-colors active:scale-95 whitespace-nowrap"
           >
             Accept
           </button>

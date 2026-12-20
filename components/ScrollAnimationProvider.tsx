@@ -45,10 +45,10 @@ export function ScrollAnimationProvider() {
       import('lenis').then(({ default: Lenis }) => {
         if (cancelled) return;
         const lenis = new Lenis({
-          duration: 1.15,
+          duration: 0.92,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           orientation: 'vertical',
-          wheelMultiplier: 0.95,
+          wheelMultiplier: 1.0,
           smoothWheel: true,
         });
 
@@ -124,8 +124,8 @@ export function ScrollAnimationProvider() {
         });
       },
       {
-        threshold: [0, 0.05],
-        rootMargin: '0px 0px 40px 0px',
+        threshold: [0, 0.04],
+        rootMargin: '0px 0px -16px 0px',
       }
     );
 

@@ -273,7 +273,7 @@ const outputPng = path.join(rootDir, 'public', 'assets', 'github-social-preview.
 const chromePath = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 console.log('Rendering Unslopped 1280x640 Social Preview...');
-execSync(`"${chromePath}" --headless --disable-gpu --screenshot="${outputPng}" --window-size=1280,640 --default-background-color=0f0f10 "${tempHtml}"`);
+execSync(`"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1280,640 --default-background-color=0f0f10 "${tempHtml}"`);
 
 fs.unlinkSync(tempHtml);
 

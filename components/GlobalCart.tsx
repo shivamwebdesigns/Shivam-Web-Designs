@@ -138,15 +138,51 @@ export function GlobalCart() {
     const onChange = () => syncCartFromStorage();
     const onOpen = () => setCartOpen(true);
     const onClose = () => setCartOpen(false);
+    const onApplyExternalCoupon = async (ev: Event) => {
+      const code = ((ev as CustomEvent<{ code?: string }>).detail?.code || '').trim().toUpperCase();
+      if (!code) return;
+      setCouponError('');
+      try {
+        const usedRaw = localStorage.getItem('swd-used-coupons');
+        const usedList: string[] = usedRaw ? JSON.parse(usedRaw) : [];
+        if (usedList.includes(code)) {
+          setCouponError('This promo code has already been used.');
+          return;
+        }
+      } catch {
+        // Ignore storage error
+      }
+      setValidatingCoupon(true);
+      try {
+        const res = await fetch('/api/coupons/validate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ codes: [code], email: '' }),
+        });
+        const data = await res.json();
+        if (res.ok && Array.isArray(data.discounts) && data.discounts.length > 0) {
+          setAppliedCoupon(data.discounts[0]);
+          setCouponInput('');
+        } else if (data?.error) {
+          setCouponError(data.error);
+        }
+      } catch {
+        // Ignore network error
+      } finally {
+        setValidatingCoupon(false);
+      }
+    };
     window.addEventListener('swd-cart-change', onChange);
     window.addEventListener('storage', onChange);
     window.addEventListener('swd-open-cart', onOpen);
     window.addEventListener('swd-close-cart', onClose);
+    window.addEventListener('swd-apply-coupon', onApplyExternalCoupon);
     return () => {
       window.removeEventListener('swd-cart-change', onChange);
       window.removeEventListener('storage', onChange);
       window.removeEventListener('swd-open-cart', onOpen);
       window.removeEventListener('swd-close-cart', onClose);
+      window.removeEventListener('swd-apply-coupon', onApplyExternalCoupon);
     };
   }, []);
 
@@ -624,7 +660,7 @@ export function GlobalCart() {
             {calc.itemCount > 0 && (
               <div className="rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/30 p-4 sm:p-5 space-y-4">
                 <div className="flex items-center justify-between">
-                  <span className="text-[11px] font-mono font-bold uppercase tracking-widest text-[#FFFFFF]">
+                  <span className="text-xs font-medium text-[#FFFFFF]">
                     Your Details
                   </span>
                 </div>
@@ -795,9 +831,9 @@ export function GlobalCart() {
                 />
 
                 <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="text-[11px] font-mono uppercase tracking-wider text-[#FFFFFF] flex items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5 text-[#777777]" />
-                    <span>Promo Code</span>
+                  <span className="text-xs font-medium text-[#FFFFFF] flex items-center gap-1.5">
+                    <Tag className="w-3.5 h-3.5 text-[#85858b]" />
+                    <span>Promo code</span>
                   </span>
                 </div>
 
@@ -805,9 +841,9 @@ export function GlobalCart() {
                   <div className="flex items-center justify-between gap-3">
                     <div className="min-w-0">
                       <span className="text-xs font-mono font-medium text-[#FFFFFF] flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#FFFFFF] animate-pulse" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#ededed]" />
                         <span>{appliedCoupon.code}</span>
-                        <span className="text-[#777777]">(-{appliedCoupon.percent}%)</span>
+                        <span className="text-[#85858b]">(-{appliedCoupon.percent}%)</span>
                       </span>
                       <span className="text-[11px] font-mono text-[#777777] block truncate mt-0.5">
                         {appliedCoupon.label}

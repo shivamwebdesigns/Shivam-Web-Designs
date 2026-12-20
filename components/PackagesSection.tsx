@@ -174,7 +174,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                 </p>
 
                 <div className="mt-5 pt-5 border-t border-white/10 tabular-nums">
-                  <span className="text-[11px] font-mono uppercase tracking-[0.14em] text-[#777777]">
+                  <span className="text-xs text-[#85858b]">
                     Starting at
                   </span>
                   <div className="text-3xl sm:text-4xl font-medium font-mono tracking-tight text-white mt-1">

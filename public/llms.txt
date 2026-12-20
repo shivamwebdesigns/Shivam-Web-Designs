@@ -10,7 +10,7 @@ WhatsApp / Phone: +91 78619 65480
 
 ## Core Pages
 - [Home](https://shivamwebdesigns.online/): Overview, interactive working steps, fixed-price packages, verified client reviews, and direct inquiry CTAs.
-- [Packages](https://shivamwebdesigns.online/packages): Fixed-price builds (Starter ₹999, Growth ₹1,999, Pro ₹2,999), modular add-ons (₹199–₹599/mo), Welcome Offer Scratch Card (20% off via WELCOME20), and FAQs.
+- [Packages](https://shivamwebdesigns.online/packages): Fixed-price builds (Starter ₹999, Growth ₹1,999, Pro ₹2,999), modular add-ons (₹199–₹599/mo), New Domain Launch Offer (40% off via NEWDOMAIN), Welcome Offer Scratch Card (20% off via WELCOME20), and FAQs.
 - [Projects](https://shivamwebdesigns.online/projects): Portfolio showcase featuring AnimeSenpai ([Case Study](https://shivamwebdesigns.online/projects/animesenpai)).
 - [3D Business Card](https://shivamwebdesigns.online/businesscard): Interactive 3D metallic digital business card with gyroscope physics, 1-tap vCard 3.0 download, and QR sharing.
 - [About](https://shivamwebdesigns.online/about): Studio manifesto, operating principles, engineering philosophy, and leadership.

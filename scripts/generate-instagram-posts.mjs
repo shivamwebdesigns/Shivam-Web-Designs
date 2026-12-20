@@ -303,7 +303,7 @@ for (const post of posts) {
 
   const outputPng = path.join(outDir, post.filename);
   console.log(`Rendering ${post.filename}...`);
-  execSync(`"${chromePath}" --headless --disable-gpu --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`);
+  execSync(`"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`);
 
   fs.unlinkSync(tempHtml);
   console.log(`✓ Saved: ${outputPng}`);

@@ -500,7 +500,7 @@ for (const slide of slides) {
   const outputPng = path.join(outDir, slide.filename);
   fs.writeFileSync(tempHtml, buildSlideHtml(slide));
   execSync(
-    `"${chromePath}" --headless --disable-gpu --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`
+    `"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`
   );
   fs.unlinkSync(tempHtml);
   console.log(`Generated ${outputPng}`);

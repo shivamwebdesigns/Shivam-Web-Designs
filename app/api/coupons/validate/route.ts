@@ -52,7 +52,10 @@ export async function POST(request: Request) {
   let percent = 0;
   let label = '';
 
-  if (code === 'WELCOME20') {
+  if (code === 'NEWDOMAIN') {
+    percent = 40;
+    label = 'New Domain Launch Offer (40% off)';
+  } else if (code === 'WELCOME20') {
     percent = 20;
     label = 'Welcome Offer (20% off)';
   } else if (code === 'REVIEW10') {

@@ -59,7 +59,7 @@ const OFF_TOPIC_PATTERNS = [
 ];
 
 const WORK_SIGNAL_RE =
-  /\b(swd|shivamwebdesigns|shivam|purohit|website|websites|web\s*design|web\s*dev|web\s*development|ui|ux|frontend|next\.?js|react|typescript|tailwind|package|packages|pricing|price|prices|cost|costs|plan|plans|tier|tiers|starter|growth|pro|addon|addons|add-on|add-ons|logo|logos|copywriting|subdomain|maintenance|revision|revisions|redesign|landing\s*page|project|projects|portfolio|animesenpai|3d\s*card|business\s*card|vcard|qr|discount|discounts|voucher|vouchers|coupon|coupons|promo|promos|offer|offers|welcome20|review10|scratch|founder|studio|agency|about|contact|whatsapp|email|hire|book|order|orders|cart|timeline|timelines|delivery|domain|domains|hosting|seo|ownership|source\s*code|payment|payments|milestone|inquiry|inquiries|enquiry|enquiries|start|build|builds|launch|vercel|figma|wcag|faq|faqs|work|bana|banwana|kitne|kaam)\b/i;
+  /\b(swd|shivamwebdesigns|shivam|purohit|website|websites|web\s*design|web\s*dev|web\s*development|ui|ux|frontend|next\.?js|react|typescript|tailwind|package|packages|pricing|price|prices|cost|costs|plan|plans|tier|tiers|starter|growth|pro|addon|addons|add-on|add-ons|logo|logos|copywriting|subdomain|maintenance|revision|revisions|redesign|landing\s*page|project|projects|portfolio|animesenpai|3d\s*card|business\s*card|vcard|qr|discount|discounts|voucher|vouchers|coupon|coupons|promo|promos|offer|offers|newdomain|welcome20|review10|40%|scratch|founder|studio|agency|about|contact|whatsapp|email|hire|book|order|orders|cart|timeline|timelines|delivery|domain|domains|hosting|seo|ownership|source\s*code|payment|payments|milestone|inquiry|inquiries|enquiry|enquiries|start|build|builds|launch|vercel|figma|wcag|faq|faqs|work|bana|banwana|kitne|kaam)\b/i;
 
 const GREETING_RE =
   /^(hi|hello|hey|hii+|hola|namaste|good\s*(morning|afternoon|evening)|yo|sup|greetings?)[!.\s]*$/i;
@@ -144,7 +144,7 @@ function buildStudioContext(): string {
     `SITE ROUTES: Home (/), Projects (/projects), Packages (/packages), Founder (/founder), About (/about), Contact (/contact), Reviews (/reviews), Orders (/orders), Start a Project (/start-project), Interactive 3D Business Card (/businesscard).`,
     `PACKAGES:\n${pkgLines}`,
     `ADD-ONS:\n${addonLines}`,
-    `PROMO OFFERS: WELCOME20 (20% off via the Welcome Offer Scratch Card on /packages) and REVIEW10 (10% off after submitting a genuine review on /reviews). One promo code per order.`,
+    `PROMO OFFERS: NEWDOMAIN (40% off celebrating our move to shivamwebdesigns.online — valid on your existing or first website), WELCOME20 (20% off via the Welcome Offer Scratch Card on /packages), and REVIEW10 (10% off after submitting a genuine review on /reviews). Single-use per promo code; one promo code per order.`,
     `PROJECTS:\n${projectLines}`,
     `WORKING PROCESS: 01 Map the Edge (Discovery & Architecture) -> 02 Sculpt the Interface (Visual Direction) -> 03 Engineer for Speed (Full-Stack Engineering) -> 04 Launch & Handover (Deployment, SSL, metadata, and 100% source ownership).`,
     `FAQS:\n${faqLines}`,
@@ -180,7 +180,7 @@ function inferLinks(text: string): AssistantLink[] {
     }
   };
 
-  if (/\b(package|pricing|price|starter|growth|pro|addon|add-on|discount|voucher|welcome20|scratch|999|1999|2999|design|develop|redesign|ui|ux|landing|maintenance|stack|next)\b/.test(q)) {
+  if (/\b(package|pricing|price|starter|growth|pro|addon|add-on|discount|voucher|newdomain|welcome20|scratch|40%|999|1999|2999|design|develop|redesign|ui|ux|landing|maintenance|stack|next)\b/.test(q)) {
     push('View Packages', '/packages');
   }
   if (/\b(start|hire|book|build|inquiry|enquiry|quote|project\s*brief)\b/.test(q)) {
@@ -288,10 +288,10 @@ export function generateStudioEngineReply(query: string, mode: AssistantMode): S
   }
 
   // Discounts / Offers / Scratch card
-  if (/\b(discounts?|offers?|vouchers?|coupons?|promos?|welcome20|review10|scratch)\b|\b(?:20|10)\s*%/i.test(lower)) {
+  if (/\b(discounts?|offers?|vouchers?|coupons?|promos?|newdomain|welcome20|review10|scratch|giveaway)\b|\b(?:40|20|10)\s*%/i.test(lower)) {
     const reply = concise
-      ? 'We offer two single-use vouchers: WELCOME20 for 20 percent off via the Welcome Offer Scratch Card on the Packages page, and REVIEW10 for 10 percent off after leaving a review. Only one promo code applies per order.'
-      : 'We have two single-use promo offers (one code per order):\n• WELCOME20 (20% off): Scratch the Welcome Offer Scratch Card on the Packages page and click Redeem.\n• REVIEW10 (10% off): Submit an honest review on the Reviews page to unlock a 10% code for your cart.';
+      ? 'Use promo code NEWDOMAIN for 40 percent off your existing or first website as we launch on shivamwebdesigns.online. We also offer WELCOME20 for 20 percent off via the scratch card and REVIEW10 for 10 percent off after a review. Only one promo code applies per order.'
+      : 'We currently have three single-use promo codes (one code per order):\n• NEWDOMAIN (40% off — Domain Launch Offer): 40% off your existing or first website on shivamwebdesigns.online.\n• WELCOME20 (20% off): Scratch the Welcome Offer card on /packages and click Redeem.\n• REVIEW10 (10% off): Submit an honest review on /reviews to unlock a 10% reward.';
     return {
       reply,
       spokenReply: toSpokenText(reply),
@@ -439,7 +439,7 @@ export function generateStudioEngineReply(query: string, mode: AssistantMode): S
   // Default helpful work-scope response
   const reply = concise
     ? 'I can help with ShivamWebDesigns packages, modular add-ons, discounts, projects, or starting a website build. What would you like to know?'
-    : 'I can help with anything related to working with ShivamWebDesigns—such as package pricing (₹999–₹2,999), modular add-ons, promo codes (WELCOME20 / REVIEW10), live projects, timelines, or starting your build.';
+    : 'I can help with anything related to working with ShivamWebDesigns—such as package pricing (₹999–₹2,999), modular add-ons, promo codes (NEWDOMAIN 40% off / WELCOME20 / REVIEW10), live projects, timelines, or starting your build.';
   return {
     reply,
     spokenReply: toSpokenText(reply),

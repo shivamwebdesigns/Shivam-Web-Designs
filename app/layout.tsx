@@ -74,6 +74,9 @@ export const metadata: Metadata = {
     'full-stack web applications',
     'AnimeSenpai',
     'custom Next.js web agency',
+    'shivamwebdesigns.online',
+    'NEWDOMAIN 40% off offer',
+    'ShivamWebDesigns AI',
     'ShivamWebDesigns reviews',
     'verified client reviews web agency',
   ],
@@ -231,6 +234,13 @@ const jsonLd = {
             priceCurrency: 'INR',
             url: `${siteConfig.url}/packages`,
           })),
+          {
+            '@type': 'Offer',
+            name: 'NEWDOMAIN Launch Offer — 40% Off',
+            description:
+              'Celebrating shivamwebdesigns.online — apply promo code NEWDOMAIN for 40% off your existing or first website package.',
+            url: `${siteConfig.url}/packages`,
+          },
         ],
       },
       address: {
