@@ -11,6 +11,7 @@ import {
 import { PACKAGES, ADDONS, FAQS } from '@/data/packages';
 import { OffersShowcase } from '@/components/OffersShowcase';
 import { WelcomeScratchCard } from '@/components/WelcomeScratchCard';
+import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 
 interface PackagesSectionProps {
   isPage?: boolean;
@@ -148,11 +149,13 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
             const isRecommended = Boolean(pkg.recommended);
 
             return (
-              <article
+              <Spatial3DCard
                 key={pkg.id}
+                as="article"
+                intensity={4}
                 data-reveal-item
                 style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
-                className={`relative flex flex-col rounded-2xl p-6 sm:p-7 border transition-colors ${
+                className={`flex flex-col rounded-2xl p-6 sm:p-7 border ${
                   isSelected
                     ? 'border-[#FFFFFF] bg-white/[0.04]'
                     : isRecommended
@@ -240,7 +243,7 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                     Ask on WhatsApp &rarr;
                   </a>
                 </div>
-              </article>
+              </Spatial3DCard>
             );
           })}
         </div>

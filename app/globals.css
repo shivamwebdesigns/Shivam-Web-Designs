@@ -360,17 +360,16 @@ html.lenis, html.lenis body {
 }
 
 /* ==========================================================
-   Section Reveals On Page Scroll (3D Spatial Depth Reveal)
+   Section Reveals On Page Scroll (3D Desktop Depth / Crisp Mobile)
    ========================================================== */
 section[data-reveal-section] {
-  transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.52s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+  transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 section[data-reveal-section]:not([data-revealed="true"]) {
   opacity: 0;
-  transform: translate3d(0, 12px, 0);
+  transform: translate3d(0, 10px, 0);
 }
 
 section[data-reveal-section][data-revealed="true"] {
@@ -378,11 +377,20 @@ section[data-reveal-section][data-revealed="true"] {
   transform: translate3d(0, 0, 0);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  section[data-reveal-section]:not([data-revealed="true"]) {
+    transform: perspective(1200px) rotateX(2.5deg) translate3d(0, 16px, -18px);
+  }
+  section[data-reveal-section][data-revealed="true"] {
+    transform: perspective(1200px) rotateX(0deg) translate3d(0, 0, 0);
+  }
+}
+
 section[data-reveal-section]:not([data-revealed="true"]) h1:not(.scroll-scrub-text),
 section[data-reveal-section]:not([data-revealed="true"]) h2:not(.scroll-scrub-text),
 section[data-reveal-section]:not([data-revealed="true"]) h3:not(.scroll-scrub-text) {
   opacity: 0;
-  transform: translate3d(0, 8px, 0);
+  transform: translate3d(0, 6px, 0);
 }
 
 section[data-reveal-section][data-revealed="true"] h1:not(.scroll-scrub-text),
@@ -390,37 +398,69 @@ section[data-reveal-section][data-revealed="true"] h2:not(.scroll-scrub-text),
 section[data-reveal-section][data-revealed="true"] h3:not(.scroll-scrub-text) {
   opacity: 1;
   transform: translate3d(0, 0, 0);
-  transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.46s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 section[data-reveal-section][data-revealed="true"] h1 {
-  transition-delay: 0.03s;
+  transition-delay: 0.02s;
 }
 section[data-reveal-section][data-revealed="true"] h2 {
-  transition-delay: 0.06s;
+  transition-delay: 0.04s;
 }
 section[data-reveal-section][data-revealed="true"] h3 {
-  transition-delay: 0.09s;
+  transition-delay: 0.06s;
 }
 
 /* Staggered card & block reveals on mobile & desktop scroll */
 [data-reveal-item] {
-  transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
-              transform 0.5s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+  transition: opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+              transform 0.42s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
               border-color 0.2s ease,
               background-color 0.2s ease;
-  will-change: opacity, transform;
 }
 
 [data-reveal-item][data-revealed="false"] {
   opacity: 0;
-  transform: translate3d(0, 12px, 0) scale(0.99);
+  transform: translate3d(0, 10px, 0);
 }
 
 [data-reveal-item][data-revealed="true"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: translate3d(0, 0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-reveal-item][data-revealed="false"] {
+    transform: perspective(1000px) rotateX(3deg) translate3d(0, 14px, -12px) scale(0.985);
+  }
+  [data-reveal-item][data-revealed="true"] {
+    transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0) scale(1);
+  }
+}
+
+/* Mobile native momentum scrolling without CSS smooth-scroll fighting */
+@media (pointer: coarse) {
+  html {
+    scroll-behavior: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* Subtle 3D orbital ambient ring in Hero */
+@keyframes heroOrbitSlow {
+  0% {
+    transform: perspective(1200px) rotateX(70deg) rotateZ(0deg);
+  }
+  100% {
+    transform: perspective(1200px) rotateX(70deg) rotateZ(360deg);
+  }
+}
+
+.hero-3d-orbit {
+  transform: perspective(1200px) rotateX(70deg);
+  animation: heroOrbitSlow 28s linear infinite;
+  will-change: transform;
 }
 
 @keyframes foilSheenSweep {

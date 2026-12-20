@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react';
 import Link from 'next/link';
 import {
   PlusSymbol as Plus,
@@ -133,15 +133,14 @@ export function GlobalCart() {
     } catch (_) { }
   };
 
-  useEffect(() => {
-    syncCartFromStorage();
-    const onChange = () => syncCartFromStorage();
-    const onOpen = () => setCartOpen(true);
-    const onClose = () => setCartOpen(false);
-    const onApplyExternalCoupon = async (ev: Event) => {
-      const code = ((ev as CustomEvent<{ code?: string }>).detail?.code || '').trim().toUpperCase();
-      if (!code) return;
+  const applyCouponCode = useCallback(
+    async (rawCode: string, emailValue = '') => {
       setCouponError('');
+      const code = rawCode.trim().toUpperCase();
+      if (!code) {
+        setCouponError('Please enter a promo code.');
+        return;
+      }
       try {
         const usedRaw = localStorage.getItem('swd-used-coupons');
         const usedList: string[] = usedRaw ? JSON.parse(usedRaw) : [];
@@ -152,25 +151,38 @@ export function GlobalCart() {
       } catch {
         // Ignore storage error
       }
+
       setValidatingCoupon(true);
       try {
         const res = await fetch('/api/coupons/validate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ codes: [code], email: '' }),
+          body: JSON.stringify({ codes: [code], email: emailValue.trim() }),
         });
         const data = await res.json();
-        if (res.ok && Array.isArray(data.discounts) && data.discounts.length > 0) {
-          setAppliedCoupon(data.discounts[0]);
-          setCouponInput('');
-        } else if (data?.error) {
-          setCouponError(data.error);
+        if (!res.ok || !Array.isArray(data.discounts) || data.discounts.length === 0) {
+          setCouponError(data.error || 'Could not validate promo code.');
+          return;
         }
+        setAppliedCoupon(data.discounts[0]);
+        setCouponInput('');
       } catch {
-        // Ignore network error
+        setCouponError('Network error validating promo code.');
       } finally {
         setValidatingCoupon(false);
       }
+    },
+    []
+  );
+
+  useEffect(() => {
+    syncCartFromStorage();
+    const onChange = () => syncCartFromStorage();
+    const onOpen = () => setCartOpen(true);
+    const onClose = () => setCartOpen(false);
+    const onApplyExternalCoupon = (ev: Event) => {
+      const code = (ev as CustomEvent<{ code?: string }>).detail?.code || '';
+      if (code) applyCouponCode(code);
     };
     window.addEventListener('swd-cart-change', onChange);
     window.addEventListener('storage', onChange);
@@ -184,7 +196,7 @@ export function GlobalCart() {
       window.removeEventListener('swd-close-cart', onClose);
       window.removeEventListener('swd-apply-coupon', onApplyExternalCoupon);
     };
-  }, []);
+  }, [applyCouponCode]);
 
   /* ── Background scroll lock (iOS & desktop safe) + Escape key ── */
   useEffect(() => {
@@ -252,47 +264,12 @@ export function GlobalCart() {
   }, [selectedPkg, addons, appliedCoupon]);
 
   /* ── Single-use, one-code-per-order Promo Code handlers ── */
-  const handleApplyCoupon = async () => {
-    setCouponError('');
-    const code = couponInput.trim().toUpperCase();
-    if (!code) {
-      setCouponError('Please enter a promo code.');
-      return;
-    }
+  const handleApplyCoupon = async (overrideCode?: string) => {
     if (appliedCoupon) {
       setCouponError('Only one promo code can be applied per order. Remove the current code first.');
       return;
     }
-    try {
-      const usedRaw = localStorage.getItem('swd-used-coupons');
-      const usedList: string[] = usedRaw ? JSON.parse(usedRaw) : [];
-      if (usedList.includes(code)) {
-        setCouponError('This promo code has already been used.');
-        return;
-      }
-    } catch {
-      // Ignore storage error
-    }
-
-    setValidatingCoupon(true);
-    try {
-      const res = await fetch('/api/coupons/validate', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ codes: [code], email: clientEmail.trim() }),
-      });
-      const data = await res.json();
-      if (!res.ok || !Array.isArray(data.discounts) || data.discounts.length === 0) {
-        setCouponError(data.error || 'Could not validate promo code.');
-        return;
-      }
-      setAppliedCoupon(data.discounts[0]);
-      setCouponInput('');
-    } catch {
-      setCouponError('Network error validating promo code.');
-    } finally {
-      setValidatingCoupon(false);
-    }
+    await applyCouponCode(overrideCode ?? couponInput, clientEmail);
   };
 
   const removeCoupon = () => {
@@ -817,54 +794,67 @@ export function GlobalCart() {
               </div>
             )}
 
-            {/* ── Single-Use Promo Code Card (After Your Details) ── */}
+            {/* ── Redesigned Promo Code Section (After Your Details) ── */}
             {calc.itemCount > 0 && (
               <div
-                className={`relative overflow-hidden rounded-2xl border p-3.5 sm:p-4 transition-all duration-300 ${appliedCoupon
-                    ? 'bg-[#FFFFFF]/[0.04] border-[#777777]/50 shadow-lg shadow-black/50'
-                    : 'bg-[#080808] border-[#777777]/30 hover:border-[#777777]/60'
-                  }`}
+                className={`relative overflow-hidden rounded-2xl border p-4 transition-colors duration-200 ${
+                  appliedCoupon
+                    ? 'bg-[#19191b] border-white/[0.2] shadow-lg shadow-black/40'
+                    : 'bg-[#141415] border-white/[0.1] hover:border-white/[0.18]'
+                }`}
               >
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-[#777777]/60 to-transparent"
+                  className="pointer-events-none absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent"
                 />
 
-                <div className="flex items-center justify-between gap-2 mb-2.5">
-                  <span className="text-xs font-medium text-[#FFFFFF] flex items-center gap-1.5">
-                    <Tag className="w-3.5 h-3.5 text-[#85858b]" />
+                <div className="flex items-center justify-between gap-2 mb-3">
+                  <span className="text-xs font-medium text-[#ededed] inline-flex items-center gap-1.5">
+                    <Tag className="w-3.5 h-3.5 text-[#a1a1a6]" />
                     <span>Promo code</span>
+                  </span>
+                  <span className="text-[11px] font-mono text-[#85858b]">
+                    {appliedCoupon ? 'Applied' : '1 per order'}
                   </span>
                 </div>
 
                 {appliedCoupon ? (
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <span className="text-xs font-mono font-medium text-[#FFFFFF] flex items-center gap-1.5">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#ededed]" />
-                        <span>{appliedCoupon.code}</span>
-                        <span className="text-[#85858b]">(-{appliedCoupon.percent}%)</span>
+                  <div className="rounded-xl bg-[#0f0f10] border border-white/[0.1] p-3 flex items-center justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="w-8 h-8 rounded-lg bg-[#232325] border border-white/[0.12] flex items-center justify-center flex-shrink-0 text-[#ededed]">
+                        <Check className="w-4 h-4" />
                       </span>
-                      <span className="text-[11px] font-mono text-[#777777] block truncate mt-0.5">
-                        {appliedCoupon.label}
-                      </span>
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-xs font-mono font-semibold text-white">
+                            {appliedCoupon.code}
+                          </span>
+                          <span className="px-1.5 py-0.5 rounded bg-white text-[#0f0f10] text-[10px] font-mono font-semibold tabular-nums">
+                            {appliedCoupon.percent}% OFF
+                          </span>
+                        </div>
+                        <span className="text-[11px] text-[#85858b] block truncate mt-0.5">
+                          {appliedCoupon.label}
+                        </span>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2 flex-shrink-0">
-                      <span className="text-xs font-mono font-semibold text-[#FFFFFF] tabular-nums">
+
+                    <div className="flex items-center gap-2.5 flex-shrink-0">
+                      <span className="text-xs font-mono font-semibold text-[#ededed] tabular-nums">
                         -{fmt(calc.discountAmount)}
                       </span>
                       <button
                         type="button"
                         onClick={removeCoupon}
-                        className="min-h-[36px] px-2.5 rounded-lg border border-[#777777]/40 hover:border-[#FFFFFF] text-[11px] font-mono text-[#FFFFFF] transition-colors active:scale-95"
+                        className="min-h-[34px] px-2.5 rounded-lg border border-white/[0.14] hover:border-white/40 text-[11px] font-mono text-[#ededed] transition-colors active:scale-95"
                       >
                         Remove
                       </button>
                     </div>
                   </div>
                 ) : (
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2">
+                  <div className="space-y-3">
+                    <div className="flex items-center gap-1.5 rounded-xl bg-[#080808] border border-white/[0.12] p-1 focus-within:border-white/50 transition-colors">
                       <input
                         id="cart-promo-code"
                         type="text"
@@ -879,33 +869,51 @@ export function GlobalCart() {
                             handleApplyCoupon();
                           }
                         }}
-                        placeholder=""
+                        placeholder="Enter promo code"
                         autoCapitalize="characters"
                         autoComplete="off"
-                        className="flex-1 min-w-0 min-h-[44px] px-3 rounded-lg bg-[#080808] border border-[#777777]/35 text-[16px] sm:text-sm font-mono uppercase tracking-wider text-[#FFFFFF] placeholder:text-[#777777] placeholder:normal-case placeholder:tracking-normal focus:outline-none focus:border-[#FFFFFF] transition-colors"
+                        className="flex-1 min-w-0 min-h-[40px] px-3 bg-transparent text-[16px] sm:text-sm font-mono uppercase tracking-wide text-[#FFFFFF] placeholder:text-[#85858b] placeholder:normal-case placeholder:tracking-normal focus:outline-none"
                       />
                       <button
                         type="button"
-                        onClick={handleApplyCoupon}
+                        onClick={() => handleApplyCoupon()}
                         disabled={validatingCoupon}
-                        className="min-h-[44px] px-4 rounded-lg bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] font-mono text-xs font-semibold transition-all active:scale-95 disabled:opacity-50 flex-shrink-0"
+                        className="min-h-[40px] px-4 rounded-lg bg-[#ededed] hover:bg-white text-[#0f0f10] font-mono text-xs font-semibold transition-transform active:scale-95 disabled:opacity-50 flex-shrink-0"
                       >
                         {validatingCoupon ? 'Checking…' : 'Apply'}
                       </button>
                     </div>
+
                     {couponError && (
                       <p className="text-[11px] font-mono text-red-400">{couponError}</p>
                     )}
-                    <div className="flex items-center justify-between gap-2 pt-0.5">
-                      <span className="text-[11px] font-mono text-[#777777]">
-                        Need a code? Leave a review for 10% off
-                      </span>
+
+                    {/* Quick-apply offers strip */}
+                    <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                      <button
+                        type="button"
+                        disabled={validatingCoupon}
+                        onClick={() => handleApplyCoupon('NEWDOMAIN')}
+                        className="inline-flex items-center gap-1.5 min-h-[34px] px-2.5 rounded-lg bg-[#19191b] hover:bg-[#232325] border border-white/[0.12] hover:border-white/30 text-[11px] font-mono text-[#ededed] transition-colors active:scale-95 disabled:opacity-50"
+                      >
+                        <span className="font-semibold text-white">NEWDOMAIN</span>
+                        <span className="text-[#a1a1a6]">40% off</span>
+                      </button>
+                      <button
+                        type="button"
+                        disabled={validatingCoupon}
+                        onClick={() => handleApplyCoupon('WELCOME20')}
+                        className="inline-flex items-center gap-1.5 min-h-[34px] px-2.5 rounded-lg bg-[#19191b] hover:bg-[#232325] border border-white/[0.12] hover:border-white/30 text-[11px] font-mono text-[#ededed] transition-colors active:scale-95 disabled:opacity-50"
+                      >
+                        <span className="font-semibold text-white">WELCOME20</span>
+                        <span className="text-[#a1a1a6]">20% off</span>
+                      </button>
                       <Link
                         href="/reviews#write-review"
                         onClick={() => setCartOpen(false)}
-                        className="text-[11px] font-mono text-[#FFFFFF] hover:underline flex-shrink-0"
+                        className="ml-auto inline-flex items-center min-h-[34px] px-2 text-[11px] font-mono text-[#a1a1a6] hover:text-white transition-colors"
                       >
-                        Review →
+                        Review 10% &rarr;
                       </Link>
                     </div>
                   </div>

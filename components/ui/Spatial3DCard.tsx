@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from 'react';
 
-interface Spatial3DCardProps {
+interface Spatial3DCardProps extends React.HTMLAttributes<HTMLElement> {
   children: React.ReactNode;
   className?: string;
   intensity?: number;
@@ -11,6 +11,7 @@ interface Spatial3DCardProps {
   as?: 'div' | 'article';
   id?: string;
   style?: React.CSSProperties;
+  'data-reveal-item'?: boolean | string;
 }
 
 /**
@@ -25,16 +26,20 @@ export function Spatial3DCard({
   as: Component = 'div',
   id,
   style,
+  ...rest
 }: Spatial3DCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const reducedMotionRef = useRef(false);
+  const isTouchRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     reducedMotionRef.current = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    isTouchRef.current = window.matchMedia('(pointer: coarse)').matches;
   }, []);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType === 'touch' || isTouchRef.current) return;
     const el = cardRef.current;
     if (!el || reducedMotionRef.current) return;
 
@@ -78,6 +83,7 @@ export function Spatial3DCard({
     <Component
       ref={cardRef}
       id={id}
+      {...rest}
       onPointerDown={handlePointerMove}
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerLeave}

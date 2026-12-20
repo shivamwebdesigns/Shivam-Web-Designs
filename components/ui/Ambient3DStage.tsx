@@ -5,6 +5,7 @@ import React, { useEffect, useRef } from 'react';
 interface Star {
   x: number;
   y: number;
+  z: number;
   size: number;
   alpha: number;
   phase: number;
@@ -26,15 +27,20 @@ export function Ambient3DStage() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: true });
     if (!ctx) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const isMobile = window.innerWidth < 768;
-    const dpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.5 : 2);
+    const isCoarse = window.matchMedia('(pointer: coarse)').matches;
+    const isMobile = window.innerWidth < 768 || isCoarse;
+    // Cap mobile DPR at 1 to keep touch scrolling locked at native 60-120fps
+    const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
 
     let width = window.innerWidth;
     let height = window.innerHeight;
+    let scrollY = window.scrollY || 0;
+    let isActivelyScrolling = false;
+    let scrollIdleTimer: number | undefined;
 
     const resize = () => {
       width = window.innerWidth;
@@ -45,14 +51,18 @@ export function Ambient3DStage() {
     };
     resize();
 
-    const starCount = isMobile ? 55 : 110;
-    const stars: Star[] = Array.from({ length: starCount }, () => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      size: 0.7 + Math.random() * 1.3,
-      alpha: 0.2 + Math.random() * 0.55,
-      phase: Math.random() * Math.PI * 2,
-    }));
+    const starCount = isMobile ? 38 : 105;
+    const stars: Star[] = Array.from({ length: starCount }, () => {
+      const z = 0.25 + Math.random() * 0.75; // 3D depth plane
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        z,
+        size: (0.65 + Math.random() * 1.15) * (0.6 + z * 0.6),
+        alpha: (0.16 + Math.random() * 0.5) * (0.55 + z * 0.45),
+        phase: Math.random() * Math.PI * 2,
+      };
+    });
 
     const shootingStars: ShootingStar[] = [];
     const spawnShootingStar = () => {
@@ -71,31 +81,73 @@ export function Ambient3DStage() {
       });
     };
 
-    if (!prefersReducedMotion) {
+    if (!prefersReducedMotion && !isMobile) {
       spawnShootingStar();
     }
 
+    const handleScroll = () => {
+      scrollY = window.scrollY || 0;
+      if (isMobile) {
+        isActivelyScrolling = true;
+        window.clearTimeout(scrollIdleTimer);
+        scrollIdleTimer = window.setTimeout(() => {
+          isActivelyScrolling = false;
+        }, 120);
+      }
+    };
+
     let rafId = 0;
     let tick = 0;
+    let lastDraw = 0;
 
-    const render = () => {
+    const render = (now: number) => {
       rafId = requestAnimationFrame(render);
       if (document.hidden) return;
 
+      // Throttle background redraws on phones & skip during active swipe bursts
+      if (isMobile) {
+        if (isActivelyScrolling) return;
+        if (now - lastDraw < 34) return;
+      }
+      lastDraw = now;
       tick += 1;
+
       ctx.clearRect(0, 0, width, height);
 
+      // Subtle 3D perspective horizon plane on desktop
+      if (!isMobile) {
+        const horizonY = height * 0.62;
+        const vanishX = width * 0.5;
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.028)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let i = -6; i <= 6; i++) {
+          ctx.moveTo(vanishX + i * 36, horizonY);
+          ctx.lineTo(vanishX + i * 240, height + 20);
+        }
+        const rowOffsets = [0.06, 0.14, 0.26, 0.44, 0.68, 0.98];
+        for (const r of rowOffsets) {
+          const y = horizonY + (height - horizonY) * r;
+          ctx.moveTo(0, y);
+          ctx.lineTo(width, y);
+        }
+        ctx.stroke();
+      }
+
+      // Multi-depth 3D parallax starfield
       for (const s of stars) {
-        const twinkle = prefersReducedMotion ? 1 : 0.7 + 0.3 * Math.sin(tick * 0.025 + s.phase);
+        const parallaxOffset = ((scrollY * 0.08 * s.z) % height + height) % height;
+        const drawY = (s.y - parallaxOffset + height) % height;
+        const twinkle = prefersReducedMotion ? 1 : 0.72 + 0.28 * Math.sin(tick * 0.024 + s.phase);
         ctx.fillStyle = `rgba(255, 255, 255, ${(s.alpha * twinkle).toFixed(3)})`;
         ctx.beginPath();
-        ctx.arc(s.x, s.y, s.size, 0, Math.PI * 2);
+        ctx.arc(s.x, drawY, s.size, 0, Math.PI * 2);
         ctx.fill();
       }
 
-      if (prefersReducedMotion) return;
+      if (prefersReducedMotion || isMobile) return;
 
-      if (tick % 85 === 0 && shootingStars.length < 3) {
+      if (tick % 95 === 0 && shootingStars.length < 2) {
         spawnShootingStar();
       }
 
@@ -106,7 +158,7 @@ export function Ambient3DStage() {
         sh.life += 1;
 
         const progress = sh.life / sh.maxLife;
-        const alpha = Math.sin(progress * Math.PI) * 0.9;
+        const alpha = Math.sin(progress * Math.PI) * 0.85;
 
         const norm = Math.hypot(sh.vx, sh.vy) || 1;
         const tailX = sh.x - (sh.vx / norm) * sh.length;
@@ -117,7 +169,7 @@ export function Ambient3DStage() {
         grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
 
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.5;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(sh.x, sh.y);
@@ -137,10 +189,13 @@ export function Ambient3DStage() {
 
     rafId = requestAnimationFrame(render);
     window.addEventListener('resize', resize, { passive: true });
+    window.addEventListener('scroll', handleScroll, { passive: true });
 
     return () => {
       cancelAnimationFrame(rafId);
+      window.clearTimeout(scrollIdleTimer);
       window.removeEventListener('resize', resize);
+      window.removeEventListener('scroll', handleScroll);
     };
   }, []);
 

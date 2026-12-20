@@ -118,14 +118,13 @@ export function ScrollAnimationProvider() {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             entry.target.setAttribute('data-revealed', 'true');
-          } else if (entry.boundingClientRect.top > window.innerHeight) {
-            entry.target.setAttribute('data-revealed', 'false');
+            observer?.unobserve(entry.target);
           }
         });
       },
       {
-        threshold: [0, 0.04],
-        rootMargin: '0px 0px -16px 0px',
+        threshold: [0, 0.02],
+        rootMargin: '80px 0px -8px 0px',
       }
     );
 
@@ -133,8 +132,9 @@ export function ScrollAnimationProvider() {
     scanRaf = requestAnimationFrame(registerElements);
 
     const rootTarget = document.getElementById('main-content') || document.body;
-    mutationObserver = new MutationObserver(() => {
-      scheduleScan();
+    mutationObserver = new MutationObserver((mutations) => {
+      const hasRelevantNodes = mutations.some((m) => m.addedNodes.length > 0);
+      if (hasRelevantNodes) scheduleScan();
     });
     mutationObserver.observe(rootTarget, { childList: true, subtree: true });
 

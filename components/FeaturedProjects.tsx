@@ -2,6 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRightSymbol, ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
+import { Spatial3DCard } from '@/components/ui/Spatial3DCard';
 import { PROJECTS } from '@/data/projects';
 
 export function FeaturedProjects() {
@@ -32,11 +33,13 @@ export function FeaturedProjects() {
           }`}
         >
           {PROJECTS.map((project, idx) => (
-            <article
+            <Spatial3DCard
               key={project.id}
+              as="article"
+              intensity={4.5}
               data-reveal-item
               style={{ '--reveal-delay': `${idx * 75}ms` } as React.CSSProperties}
-              className="group rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/35 hover:border-[#FFFFFF]/60 overflow-hidden transition-all duration-300 hover:-translate-y-1 shadow-xl shadow-black/40 flex flex-col"
+              className="group rounded-2xl bg-[#FFFFFF]/[0.02] border border-[#777777]/35 hover:border-[#FFFFFF]/60 shadow-xl shadow-black/40 flex flex-col"
             >
               {/* Card Banner */}
               <Link
@@ -97,7 +100,7 @@ export function FeaturedProjects() {
                   </Link>
                 </div>
               </div>
-            </article>
+            </Spatial3DCard>
           ))}
         </div>
 

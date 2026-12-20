@@ -10,7 +10,15 @@ export function Hero() {
       id="hero"
       className="relative flex items-center justify-center min-h-[100svh] pt-24 pb-28 sm:pt-28 sm:pb-24 md:py-24 overflow-hidden"
     >
-      <div className="w-full px-5 sm:px-10 lg:px-14 relative z-10 text-center flex flex-col items-center">
+      {/* Subtle 3D orbital depth stage */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 flex items-center justify-center overflow-hidden"
+      >
+        <div className="hero-3d-orbit hidden sm:block w-[760px] h-[760px] rounded-full border border-white/[0.06] [mask-image:radial-gradient(circle,black_30%,transparent_72%)]" />
+      </div>
+
+      <div className="w-full px-5 sm:px-10 lg:px-14 relative z-10 text-center flex flex-col items-center [perspective:1200px]">
         <div className="w-full max-w-5xl mx-auto space-y-5 sm:space-y-7">
           <h1 className="text-[clamp(2.15rem,9vw,4.25rem)] font-medium tracking-[-0.03em] text-[#FFFFFF] leading-[1.06] text-balance animate-slide-up">
             {siteConfig.headline}
