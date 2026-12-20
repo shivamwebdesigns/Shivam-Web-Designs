@@ -40,12 +40,12 @@ export function FounderPreview() {
             </h2>
 
             <blockquote className="border-l-2 border-[#777777]/60 pl-5 py-1">
-              <p className="text-base sm:text-lg text-[#FFFFFF]/90 leading-relaxed">
+              <p data-speakable="true" className="text-base sm:text-lg text-[#FFFFFF]/90 leading-relaxed">
                 &ldquo;{founderData.founderNote.quote}&rdquo;
               </p>
             </blockquote>
 
-            <p className="text-sm sm:text-base text-[#777777] leading-relaxed max-w-2xl">
+            <p data-speakable="true" className="text-sm sm:text-base text-[#777777] leading-relaxed max-w-2xl">
               {founderData.intro}
             </p>
 

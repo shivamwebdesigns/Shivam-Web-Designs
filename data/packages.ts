@@ -135,8 +135,20 @@ export const ADDONS: AddonItem[] = [
 
 export const FAQS: FAQItem[] = [
   {
+    q: 'How much does a custom website cost at ShivamWebDesigns?',
+    a: 'Custom website builds at ShivamWebDesigns start at ₹999 for Starter (1–2 days), ₹1,999 for Growth (3–5 days), and ₹2,999 for Pro (5–7 days). With promo code NEWDOMAIN, eligible new builds and existing website redesigns receive 40% off (₹599, ₹1,199, and ₹1,799 respectively).',
+  },
+  {
     q: 'What does each package price include?',
     a: 'Design, hand-crafted frontend development, responsive tuning, domain/subdomain connection, and the dedicated post-launch support period listed. There are zero hidden fees.',
+  },
+  {
+    q: 'How fast does ShivamWebDesigns deliver a website?',
+    a: 'Starter websites launch in 1 to 2 days, Growth websites launch in 3 to 5 days, and full multi-page Pro builds launch in 5 to 7 days after kickoff and content confirmation.',
+  },
+  {
+    q: 'How do I claim the 40% off NEWDOMAIN launch offer?',
+    a: 'Select any website package or redesign add-on, open the cart drawer, and enter promo code NEWDOMAIN at checkout. It applies 40% off one eligible existing website redesign or first custom website build (one promo code per order).',
   },
   {
     q: 'Can I order just add-ons if I already have a website?',
@@ -157,5 +169,9 @@ export const FAQS: FAQItem[] = [
   {
     q: 'What content do I need to provide?',
     a: 'Please share your logo, photos, and basic text. If you need assistance with brand writing or logo creation, our add-ons start at just ₹199.',
+  },
+  {
+    q: 'Who builds and leads ShivamWebDesigns?',
+    a: 'ShivamWebDesigns is founded and led by Shivam Purohit, a web developer and digital designer based in Gujarat, India. Every site is engineered directly for speed, SEO, AEO, and responsive polish.',
   },
 ];

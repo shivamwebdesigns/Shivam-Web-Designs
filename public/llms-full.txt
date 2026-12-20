@@ -1,7 +1,8 @@
-# ShivamWebDesigns — Complete Studio Reference (GEO / AEO)
+# ShivamWebDesigns — Complete Studio Reference (GEO / AEO / LLMO / AIO / SXO / Search Everywhere)
 
 Canonical Website: https://shivamwebdesigns.online
 Digital 3D Card: https://shivamwebdesigns.online/businesscard
+Entity Disambiguation: Independent custom Next.js web design & frontend engineering studio founded by Shivam Purohit in Gujarat, India, distinct from template agencies. Serving clients worldwide.
 
 ## Overview
 ShivamWebDesigns (SWD) is an independent, founder-led web design and frontend engineering studio founded by Shivam Purohit in India, serving clients worldwide. Every website is hand-coded using Next.js 15, React 19, TypeScript, and Tailwind CSS with zero WordPress/Wix/Elementor template bloat, sub-second Core Web Vitals, WCAG accessibility, JSON-LD SEO/AEO/GEO metadata, and 100% source-code ownership transferred to the client.
@@ -26,7 +27,7 @@ ShivamWebDesigns (SWD) is an independent, founder-led web design and frontend en
 - **Monthly maintenance:** ₹599/month (continuous security updates, minor text/asset updates, and uptime monitoring)
 
 ## Promotional Vouchers
-- **NEWDOMAIN (40% Off):** New domain launch giveaway for shivamwebdesigns.online — 40% off on your existing or first website.
+- **NEWDOMAIN (40% Off):** 40% off launch offer celebrating shivamwebdesigns.online — valid on your existing website redesign or first custom website build (Starter ₹599, Growth ₹1,199, Pro ₹1,799 after discount). One promo code per order.
 - **WELCOME20 (20% Off):** Unlocked via the Welcome Offer Scratch Card on https://shivamwebdesigns.online/packages.
 - **REVIEW10 (10% Off):** Unlocked after submitting an honest client review on https://shivamwebdesigns.online/reviews.
 - Policy: Single-use per promo code; one promo code applies per order.
@@ -43,15 +44,26 @@ ShivamWebDesigns (SWD) is an independent, founder-led web design and frontend en
 3. **03 · Engineer for Speed:** Hand-coded Next.js 15 / React 19 / TypeScript build tuned for sub-second load speed, clean SEO/AEO/GEO metadata, and interactive 3D elements.
 4. **04 · Launch & Handover:** Custom domain DNS wiring, SSL, analytics, Search Console verification, and 100% source code ownership transfer.
 
-## Frequently Asked Questions
+## Frequently Asked Questions (AEO Direct Answers)
+- **How much does a custom website cost at ShivamWebDesigns?**
+  Starter costs ₹999 (1–2 days), Growth costs ₹1,999 (3–5 days), and Pro costs ₹2,999 (5–7 days). Applying launch code `NEWDOMAIN` reduces pricing by 40% to ₹599, ₹1,199, and ₹1,799 respectively on an eligible first build or existing website redesign.
 - **What is the difference between Starter, Growth, and Pro?**
   Starter (₹999) delivers 1 scrolling page in 1–2 days. Growth (₹1,999) delivers 4–5 sections with an inquiry form, custom domain connection, and SEO basics in 3–5 days. Pro (₹2,999) delivers up to 3 pages with GA4 analytics, sitemap/Search Console setup, free subdomain setup, and 30 days support in 5–7 days.
+- **How fast is delivery?**
+  Starter launches in 1–2 business days, Growth launches in 3–5 business days, and Pro launches in 5–7 business days.
 - **Who buys the domain?**
   Domains are purchased directly in the client's name at standard registrar cost so the client retains 100% domain ownership.
 - **How does payment work?**
   Starter is paid at kickoff. Growth and Pro follow a 50% upfront / 50% before final DNS launch milestone split.
 - **Do clients get full source code ownership?**
   Yes. Upon final delivery and settlement, 100% of custom source code and assets belong to the client with zero lock-in.
+- **Who builds and leads ShivamWebDesigns?**
+  Founder & Creative Director Shivam Purohit handles design, UI/UX architecture, and frontend engineering directly with zero agency handoffs.
+
+## Search Optimization Architecture (GEO · AEO · LLMO · AIO · SXO · Search Everywhere)
+- **GEO & LLMO:** Canonical Schema.org `@graph` (`WebSite`, `WebPage` + `SpeakableSpecification`, `ProfessionalService`, `SoftwareApplication`, `Person`, `HowTo`, `CreativeWork`, `FAQPage`, `OfferCatalog`, `BreadcrumbList`) with explicit `@id` links, `disambiguatingDescription`, and verified `sameAs` citations (`GitHub`, `LinkedIn`, `Instagram`, `WhatsApp`, `AnimeSenpai`).
+- **AEO & AIO / GAIO:** Concise, factual direct-answer Q&As paired with `[data-speakable="true"]` voice/AI-overview selectors and machine-readable `/llms.txt` + `/llms-full.txt` manifests.
+- **SXO & Search Everywhere:** Zero-template sub-second dark UI UX designed to convert visitors coming from Google Search, Google AI Overviews, ChatGPT, Perplexity, Claude, LinkedIn, Instagram, and WhatsApp.
 
 ## Verified Channels
 - Website: https://shivamwebdesigns.online

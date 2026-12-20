@@ -360,12 +360,12 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
             </div>
 
             {/* FAQs */}
-            <div>
+            <div id="faq">
               <h2 className="text-2xl font-medium tracking-tight text-white mb-2">
                 Frequently asked questions
               </h2>
-              <p className="text-sm text-[#777777] mb-6">
-                Everything you need to know about our packages, delivery, and deliverables.
+              <p data-speakable="true" className="text-sm text-[#777777] mb-6">
+                Direct answers on custom website pricing (₹999–₹2,999), NEWDOMAIN 40% off launch terms, 1–7 day delivery, and 100% ownership.
               </p>
 
               <div className="divide-y divide-white/10 border-y border-white/10">
@@ -379,9 +379,9 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                         className="w-full py-4 px-2 min-h-[52px] flex items-center justify-between text-left gap-4 cursor-pointer select-none group"
                         aria-expanded={isOpen}
                       >
-                        <span className="text-sm font-medium text-white group-hover:text-[#D0D0D0] transition-colors">
+                        <h3 className="text-sm font-medium text-white group-hover:text-[#D0D0D0] transition-colors">
                           {faq.q}
-                        </span>
+                        </h3>
                         <span
                           className={`font-mono text-[#D0D0D0] text-base flex-shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                             isOpen ? 'rotate-45' : 'rotate-0'
@@ -397,7 +397,10 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
                         }`}
                       >
                         <div className="overflow-hidden">
-                          <div className="px-2 pb-4 text-xs sm:text-sm text-[#D0D0D0] leading-relaxed">
+                          <div
+                            data-speakable="true"
+                            className="px-2 pb-4 text-xs sm:text-sm text-[#D0D0D0] leading-relaxed"
+                          >
                             {faq.a}
                           </div>
                         </div>

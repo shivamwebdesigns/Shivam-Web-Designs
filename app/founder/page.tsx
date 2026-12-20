@@ -9,7 +9,7 @@ import {
   ChatBubbleSymbol,
 } from '@/components/ui/StudioSymbols';
 import { founderData } from '@/data/founder';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Founder — Shivam Purohit',
@@ -28,8 +28,17 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function FounderPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Founder', path: '/founder' },
+  ]);
+
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+      />
       {/* Founder Hero */}
       <section className="pt-28 pb-14 sm:pt-32 sm:pb-16 border-b border-white/[0.08]">
         <div className="w-full px-5 sm:px-10 lg:px-14">

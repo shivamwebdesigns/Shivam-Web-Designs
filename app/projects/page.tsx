@@ -4,7 +4,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRightSymbol, ArrowUpRightSymbol } from '@/components/ui/StudioSymbols';
 import { PROJECTS } from '@/data/projects';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Projects',
@@ -20,8 +20,17 @@ export const metadata: Metadata = buildPageMetadata({
 });
 
 export default function ProjectsPage() {
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Projects', path: '/projects' },
+  ]);
+
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+      />
       {/* Header */}
       <section className="pt-28 pb-12 sm:pt-32 sm:pb-14 border-b border-[#777777]/25">
         <div className="w-full px-5 sm:px-10 lg:px-14 space-y-4">

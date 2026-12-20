@@ -72,3 +72,25 @@ export function buildPageMetadata({
     },
   };
 }
+
+export interface BreadcrumbItem {
+  name: string;
+  path: string;
+}
+
+/**
+ * Generates Schema.org BreadcrumbList JSON-LD for SXO and AI overview hierarchy clarity.
+ */
+export function buildBreadcrumbJsonLd(items: BreadcrumbItem[]): string {
+  const data = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: item.name,
+      item: item.path.startsWith('/') ? `${siteConfig.url}${item.path}` : `${siteConfig.url}/${item.path}`,
+    })),
+  };
+  return JSON.stringify(data).replace(/</g, '\\u003c');
+}

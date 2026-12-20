@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import { PackagesSection } from '@/components/PackagesSection';
 import { siteConfig } from '@/data/siteConfig';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Website Packages Starting at ₹999',
@@ -90,11 +90,20 @@ export default function PackagesPage() {
     ],
   };
 
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'Packages', path: '/packages' },
+  ]);
+
   return (
     <>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
       />
       <div className="flex flex-col min-h-screen">
         <PackagesSection isPage={true} />

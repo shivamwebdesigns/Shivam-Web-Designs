@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRightSymbol, CheckSealSymbol } from '@/components/ui/StudioSymbols';
 import { founderData } from '@/data/founder';
-import { buildPageMetadata } from '@/lib/seo';
+import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'About Us',
@@ -64,9 +64,17 @@ const reasons = [
 
 export default function AboutPage() {
   const principles = founderData?.philosophy?.principles ?? [];
+  const breadcrumbJsonLd = buildBreadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: 'About', path: '/about' },
+  ]);
 
   return (
     <div className="flex flex-col">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: breadcrumbJsonLd }}
+      />
       {/* Header */}
       <section className="border-b border-[#777777]/25 pb-12 pt-28 sm:pb-14 sm:pt-32">
         <div className={`${CONTAINER} space-y-4`}>

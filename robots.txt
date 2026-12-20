@@ -55,6 +55,14 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /orders
 
+User-agent: Perplexity-User
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
 User-agent: ClaudeBot
 Allow: /
 Allow: /llms.txt
@@ -71,7 +79,31 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /orders
 
+User-agent: Claude-SearchBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
 User-agent: Google-Extended
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
+User-agent: GoogleOther
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
+User-agent: Applebot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
@@ -87,12 +119,72 @@ Disallow: /api/
 Disallow: /admin
 Disallow: /orders
 
+User-agent: DuckAssistBot
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
+User-agent: Meta-ExternalAgent
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
 User-agent: bingbot
 Allow: /
 Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
 Disallow: /admin
+Disallow: /orders
+
+User-agent: LinkedInBot
+Allow: /
+Allow: /assets/
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
+User-agent: Twitterbot
+Allow: /
+Allow: /assets/
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
+User-agent: WhatsApp
+Allow: /
+Allow: /assets/
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
+User-agent: Slackbot
+Allow: /
+Allow: /assets/
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
+User-agent: Pinterest
+Allow: /
+Allow: /assets/
+Allow: /llms.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
+
+Host: https://shivamwebdesigns.online
+Sitemap: https://shivamwebdesigns.online/sitemap.xml
 Disallow: /orders
 
 Host: https://shivamwebdesigns.online

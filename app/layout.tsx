@@ -79,6 +79,9 @@ export const metadata: Metadata = {
     'ShivamWebDesigns AI',
     'ShivamWebDesigns reviews',
     'verified client reviews web agency',
+    'GEO optimization studio',
+    'AEO structured web design',
+    'SXO conversion-focused websites',
   ],
   authors: [{ name: 'Shivam Purohit', url: siteConfig.url }],
   creator: 'Shivam Purohit',
@@ -182,16 +185,19 @@ const jsonLd = {
       description: siteConfig.seo.description,
       isPartOf: { '@id': `${siteConfig.url}/#website` },
       about: { '@id': `${siteConfig.url}/#organization` },
+      mainEntity: { '@id': `${siteConfig.url}/#organization` },
       speakable: {
         '@type': 'SpeakableSpecification',
-        cssSelector: ['h1', 'h2', '[data-speakable="true"]'],
+        cssSelector: ['h1', 'h2', 'h3', '[data-speakable="true"]', '#faq'],
       },
     },
     {
       '@type': 'ProfessionalService',
       '@id': `${siteConfig.url}/#organization`,
       name: siteConfig.name,
-      alternateName: [siteConfig.shortName, 'Shivam Web Designs'],
+      alternateName: [siteConfig.shortName, 'Shivam Web Designs', 'SWD'],
+      disambiguatingDescription:
+        'Independent custom Next.js web engineering studio founded by Shivam Purohit in Gujarat, India, specializing in high-speed websites, 3D interactive digital business cards, and SEO/AEO/GEO architecture.',
       slogan: siteConfig.headline,
       description: siteConfig.description,
       url: siteConfig.url,
@@ -207,7 +213,12 @@ const jsonLd = {
         'Bespoke Next.js Web Engineering',
         'Custom Responsive UI/UX Architecture',
         'Core Web Vitals Optimization',
-        'SEO, AEO, and GEO Optimization',
+        'Search Engine Optimization (SEO)',
+        'Answer Engine Optimization (AEO)',
+        'Generative Engine Optimization (GEO)',
+        'Large Language Model Optimization (LLMO)',
+        'Search Experience Optimization (SXO)',
+        'Search Everywhere Optimization',
         'Interactive 3D Digital Business Cards',
       ],
       hasOfferCatalog: {
@@ -382,6 +393,12 @@ export default function RootLayout({
           type="text/plain"
           title="ShivamWebDesigns LLMs.txt"
           href={`${siteConfig.url}/llms.txt`}
+        />
+        <link
+          rel="alternate"
+          type="text/plain"
+          title="ShivamWebDesigns LLMs Full Specification"
+          href={`${siteConfig.url}/llms-full.txt`}
         />
         <script
           async
