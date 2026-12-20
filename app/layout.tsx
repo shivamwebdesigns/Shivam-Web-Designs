@@ -181,6 +181,14 @@ const jsonLd = {
       publisher: {
         '@id': `${siteConfig.url}/#organization`,
       },
+      potentialAction: {
+        '@type': 'SearchAction',
+        target: {
+          '@type': 'EntryPoint',
+          urlTemplate: `${siteConfig.url}/search?q={search_term_string}`,
+        },
+        'query-input': 'required name=search_term_string',
+      },
       inLanguage: 'en-US',
     },
     {
@@ -376,6 +384,32 @@ const jsonLd = {
       creator: { '@id': `${siteConfig.url}/#organization` },
     })),
     {
+      '@type': 'SiteNavigationElement',
+      '@id': `${siteConfig.url}/#navigation`,
+      name: [
+        'Packages',
+        'Projects',
+        'About Us',
+        'Founder',
+        'Reviews',
+        '3D Business Card',
+        'Start a Project',
+        'Contact',
+        'Search',
+      ],
+      url: [
+        `${siteConfig.url}/packages`,
+        `${siteConfig.url}/projects`,
+        `${siteConfig.url}/about`,
+        `${siteConfig.url}/founder`,
+        `${siteConfig.url}/reviews`,
+        `${siteConfig.url}/businesscard`,
+        `${siteConfig.url}/start-project`,
+        `${siteConfig.url}/contact`,
+        `${siteConfig.url}/search`,
+      ],
+    },
+    {
       '@type': 'FAQPage',
       '@id': `${siteConfig.url}/#faq`,
       mainEntity: FAQS.map((faq) => ({
@@ -421,6 +455,12 @@ export default function RootLayout({
           type="application/xml"
           title="ShivamWebDesigns XML Sitemap"
           href={`${siteConfig.url}/sitemap.xml`}
+        />
+        <link
+          rel="search"
+          type="application/opensearchdescription+xml"
+          title="ShivamWebDesigns Search"
+          href={`${siteConfig.url}/opensearch.xml`}
         />
         <link rel="author" href={`${siteConfig.url}/founder`} />
         <link rel="me" href={siteConfig.social.linkedin} />

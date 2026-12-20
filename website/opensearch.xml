@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OpenSearchDescription xmlns="http://a9.com/-/spec/opensearch/1.1/">
+  <ShortName>ShivamWebDesigns</ShortName>
+  <Description>Search custom website packages, add-ons, promo offers, FAQs, and projects on ShivamWebDesigns.</Description>
+  <InputEncoding>UTF-8</InputEncoding>
+  <Image width="48" height="48" type="image/png">https://shivamwebdesigns.online/favicon-48x48.png</Image>
+  <Url type="text/html" method="get" template="https://shivamwebdesigns.online/search?q={searchTerms}" />
+  <SearchForm>https://shivamwebdesigns.online/search</SearchForm>
+</OpenSearchDescription>

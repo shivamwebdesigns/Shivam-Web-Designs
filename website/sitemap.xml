@@ -20,14 +20,14 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
-    <image:image><image:loc>https://shivamwebdesigns.online/assets/projects/animesenpai.svg</image:loc></image:image>
+    <image:image><image:loc>https://shivamwebdesigns.online/assets/projects/animesenpai-banner.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://shivamwebdesigns.online/projects/animesenpai</loc>
     <lastmod>2026-12-20</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://shivamwebdesigns.online/assets/projects/animesenpai.svg</image:loc></image:image>
+    <image:image><image:loc>https://shivamwebdesigns.online/assets/projects/animesenpai-banner.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://shivamwebdesigns.online/about</loc>
@@ -59,6 +59,12 @@
     <lastmod>2026-12-20</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://shivamwebdesigns.online/search</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
     <loc>https://shivamwebdesigns.online/businesscard</loc>

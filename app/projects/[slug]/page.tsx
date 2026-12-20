@@ -75,9 +75,7 @@ export default async function ProjectDetailPage({
         image: `${siteConfig.url}${project.bannerSrc}`,
         keywords: project.tags.join(', '),
         creator: {
-          '@type': 'Organization',
-          name: siteConfig.name,
-          url: siteConfig.url,
+          '@id': `${siteConfig.url}/#organization`,
         },
       },
     ],
