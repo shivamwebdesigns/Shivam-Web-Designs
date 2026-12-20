@@ -28,8 +28,8 @@ const ARROW_SVG = `<svg viewBox="0 0 20 20" width="13" height="13" fill="none" s
 function buildSlideHtml(slide) {
   const isInterface = slide.type === 'interface';
   const tiltTransform = isInterface
-    ? 'perspective(1750px) rotateX(10deg) rotateY(-14deg) rotateZ(1.8deg) scale(1.07)'
-    : 'perspective(1750px) rotateX(9deg) rotateY(13deg) rotateZ(-1.8deg) scale(1.07)';
+    ? 'perspective(1750px) rotateX(10deg) rotateY(-14deg) rotateZ(1.8deg) scale(1.01)'
+    : 'perspective(1750px) rotateX(9deg) rotateY(13deg) rotateZ(-1.8deg) scale(1.01)';
 
   const deviceBody = isInterface
     ? `
@@ -96,7 +96,7 @@ function buildSlideHtml(slide) {
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 1080px;
-    height: 1440px;
+    height: 1350px;
     overflow: hidden;
     background: #0f0f10;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -104,7 +104,7 @@ function buildSlideHtml(slide) {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 68px 72px;
+    padding: 58px 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
@@ -500,7 +500,7 @@ for (const slide of slides) {
   const outputPng = path.join(outDir, slide.filename);
   fs.writeFileSync(tempHtml, buildSlideHtml(slide));
   execSync(
-    `"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`
+    `"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1080,1350 --default-background-color=0f0f10 "${tempHtml}"`
   );
   fs.unlinkSync(tempHtml);
   console.log(`Generated ${outputPng}`);

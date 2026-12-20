@@ -28,8 +28,8 @@ const ARROW_SVG = `<svg viewBox="0 0 20 20" width="16" height="16" fill="none" s
 function buildIg3dSlideHtml(mode) {
   const isLaunch = mode === 'launch';
   const tiltTransform = isLaunch
-    ? 'perspective(1750px) rotateX(10deg) rotateY(-13deg) rotateZ(1.6deg) scale(1.06)'
-    : 'perspective(1750px) rotateX(9deg) rotateY(13deg) rotateZ(-1.6deg) scale(1.06)';
+    ? 'perspective(1750px) rotateX(10deg) rotateY(-13deg) rotateZ(1.6deg) scale(1.01)'
+    : 'perspective(1750px) rotateX(9deg) rotateY(13deg) rotateZ(-1.6deg) scale(1.01)';
 
   const headline = isLaunch
     ? 'New Domain Live.<br>40% Off Builds'
@@ -134,7 +134,7 @@ function buildIg3dSlideHtml(mode) {
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 1080px;
-    height: 1440px;
+    height: 1350px;
     overflow: hidden;
     background: #0f0f10;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
@@ -142,7 +142,7 @@ function buildIg3dSlideHtml(mode) {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding: 68px 72px;
+    padding: 58px 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
@@ -719,8 +719,8 @@ function buildLinkedIn3dHtml() {
 }
 
 const jobs = [
-  { outPath: path.join(igDir, 'post-8-newdomain-launch-3d.png'), width: 1080, height: 1440, html: buildIg3dSlideHtml('launch') },
-  { outPath: path.join(igDir, 'post-9-newdomain-cart-3d.png'), width: 1080, height: 1440, html: buildIg3dSlideHtml('cart') },
+  { outPath: path.join(igDir, 'post-8-newdomain-launch-3d.png'), width: 1080, height: 1350, html: buildIg3dSlideHtml('launch') },
+  { outPath: path.join(igDir, 'post-9-newdomain-cart-3d.png'), width: 1080, height: 1350, html: buildIg3dSlideHtml('cart') },
   { outPath: path.join(liDir, 'newdomain-40off-launch-3d.png'), width: 1200, height: 630, html: buildLinkedIn3dHtml() },
 ];
 

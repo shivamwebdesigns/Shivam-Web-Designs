@@ -118,14 +118,14 @@ function generateHtml(post) {
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 1080px;
-    height: 1440px;
+    height: 1350px;
     overflow: hidden;
     background-color: #0f0f10;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #ededed;
     display: flex;
     flex-direction: column;
-    padding: 68px 72px;
+    padding: 58px 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
@@ -141,13 +141,13 @@ function generateHtml(post) {
   .header-zone {
     position: relative;
     z-index: 10;
-    margin-bottom: 36px;
+    margin-bottom: 28px;
   }
   .brand-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
   .logo-group {
     display: flex;
@@ -247,11 +247,11 @@ function generateHtml(post) {
   .footer-zone {
     position: relative;
     z-index: 10;
-    margin-top: 36px;
+    margin-top: 28px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding-top: 24px;
+    padding-top: 20px;
     border-top: 1px solid rgba(237, 237, 237, 0.08);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -304,7 +304,7 @@ function generateHtml(post) {
 </html>`;
 }
 
-console.log('Generating 3 Unslopped Instagram Posts (1080x1440)...');
+console.log('Generating 3 Unslopped Instagram Posts (1080x1350)...');
 
 for (const post of posts) {
   const tempHtml = path.join(rootDir, `.temp_ig_${post.filename}.html`);
@@ -313,7 +313,7 @@ for (const post of posts) {
   const outputPng = path.join(outDir, post.filename);
   console.log(`Rendering ${post.filename}...`);
   execSync(
-    `"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1080,1440 --default-background-color=0f0f10 "${tempHtml}"`
+    `"${chromePath}" --headless --disable-gpu --force-device-scale-factor=2 --screenshot="${outputPng}" --window-size=1080,1350 --default-background-color=0f0f10 "${tempHtml}"`
   );
 
   fs.unlinkSync(tempHtml);

@@ -32,14 +32,14 @@ function buildFeedGiveawayHtml() {
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 1080px;
-    height: 1440px;
+    height: 1350px;
     overflow: hidden;
     background: #0f0f10;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #ededed;
     display: flex;
     flex-direction: column;
-    padding: 68px 72px;
+    padding: 56px 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
@@ -54,13 +54,13 @@ function buildFeedGiveawayHtml() {
   .header-zone {
     position: relative;
     z-index: 10;
-    margin-bottom: 36px;
+    margin-bottom: 26px;
   }
   .brand-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
   .logo-group {
     display: flex;
@@ -221,11 +221,11 @@ function buildFeedGiveawayHtml() {
   .footer-zone {
     position: relative;
     z-index: 10;
-    margin-top: 36px;
+    margin-top: 26px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding-top: 24px;
+    padding-top: 20px;
     border-top: 1px solid rgba(237, 237, 237, 0.08);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -343,14 +343,14 @@ function buildAdPosterHtml() {
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body {
     width: 1080px;
-    height: 1440px;
+    height: 1350px;
     overflow: hidden;
     background: #0f0f10;
     font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     color: #ededed;
     display: flex;
     flex-direction: column;
-    padding: 68px 72px;
+    padding: 56px 72px;
     position: relative;
     -webkit-font-smoothing: antialiased;
   }
@@ -364,13 +364,13 @@ function buildAdPosterHtml() {
   .header-zone {
     position: relative;
     z-index: 10;
-    margin-bottom: 36px;
+    margin-bottom: 26px;
   }
   .brand-row {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
   .logo-group { display: flex; align-items: center; gap: 16px; }
   .logo-img { height: 44px; width: auto; object-fit: contain; }
@@ -452,11 +452,11 @@ function buildAdPosterHtml() {
   .footer-zone {
     position: relative;
     z-index: 10;
-    margin-top: 36px;
+    margin-top: 26px;
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    padding-top: 24px;
+    padding-top: 20px;
     border-top: 1px solid rgba(237, 237, 237, 0.08);
     font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   }
@@ -772,8 +772,8 @@ function buildStoryPosterHtml() {
 }
 
 const outputs = [
-  { filename: 'post-6-newdomain-giveaway.png', width: 1080, height: 1440, html: buildFeedGiveawayHtml() },
-  { filename: 'post-7-website-ad-poster.png', width: 1080, height: 1440, html: buildAdPosterHtml() },
+  { filename: 'post-6-newdomain-giveaway.png', width: 1080, height: 1350, html: buildFeedGiveawayHtml() },
+  { filename: 'post-7-website-ad-poster.png', width: 1080, height: 1350, html: buildAdPosterHtml() },
   { filename: 'story-newdomain-40off.png', width: 1080, height: 1920, html: buildStoryPosterHtml() },
 ];
 
