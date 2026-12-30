@@ -375,7 +375,7 @@ section[data-reveal-section][data-revealed="true"] {
   transform: translate3d(0, 0, 0);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
   section[data-reveal-section]:not([data-revealed="true"]) {
     transform: perspective(1200px) rotateX(2.5deg) translate3d(0, 16px, -18px);
   }
@@ -428,7 +428,7 @@ section[data-reveal-section][data-revealed="true"] h3 {
   transform: translate3d(0, 0, 0);
 }
 
-@media (hover: hover) and (pointer: fine) {
+@media (hover: hover) and (pointer: fine) and (min-width: 640px) {
   [data-reveal-item][data-revealed="false"] {
     transform: perspective(1000px) rotateX(3deg) translate3d(0, 14px, -12px) scale(0.985);
   }
@@ -437,10 +437,9 @@ section[data-reveal-section][data-revealed="true"] h3 {
   }
 }
 
-/* Mobile native momentum scrolling without CSS smooth-scroll fighting */
+/* Keep native touch momentum while allowing smooth programmatic/anchor scrolling. */
 @media (pointer: coarse) {
   html {
-    scroll-behavior: auto !important;
     -webkit-overflow-scrolling: touch;
   }
 }

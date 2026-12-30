@@ -116,11 +116,11 @@ export function PackagesSection({ isPage = false }: PackagesSectionProps) {
         <div className="flex flex-col gap-5 sm:gap-6 mb-8 sm:mb-12">
           <div className="w-full space-y-2.5">
             {isPage ? (
-              <h1 className="text-[clamp(1.125rem,4.9vw,3rem)] font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight whitespace-nowrap">
+              <h1 className="text-balance text-[clamp(1.25rem,5vw,3rem)] font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
                 Website packages starting at ₹999
               </h1>
             ) : (
-              <h2 className="text-[clamp(1.125rem,4.9vw,3rem)] font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight whitespace-nowrap">
+              <h2 className="text-balance text-[clamp(1.25rem,5vw,3rem)] font-medium tracking-[-0.025em] text-[#FFFFFF] leading-tight">
                 Website packages starting at ₹999
               </h2>
             )}
