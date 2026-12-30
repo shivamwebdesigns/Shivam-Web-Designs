@@ -20,7 +20,7 @@ export function FounderPreview() {
             <div className="relative aspect-[3/4] w-full rounded-2xl overflow-hidden border border-[#777777]/35 bg-[#080808]">
               <Image
                 src={founderData.image}
-                alt={founderData.name}
+                alt={`${founderData.name}, ${founderData.role} of ${founderData.company}`}
                 fill
                 className="object-cover"
                 sizes="(max-width: 1024px) 100vw, 33vw"

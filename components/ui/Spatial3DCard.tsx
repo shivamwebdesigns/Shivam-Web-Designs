@@ -16,7 +16,7 @@ interface Spatial3DCardProps extends React.HTMLAttributes<HTMLElement> {
 
 /**
  * Spatial3DCard - Unslopped GPU 3D Euler Tilt & Subtle Metallic Rim Sheen Card.
- * Updates CSS variables directly on DOM ref for 120fps motion with zero React re-renders.
+ * Applies pointer tilt directly to the DOM and promotes only the active card.
  */
 export function Spatial3DCard({
   children,
@@ -56,6 +56,9 @@ export function Spatial3DCard({
     const rx = -((y - centerY) / centerY) * intensity;
     const ry = ((x - centerX) / centerX) * intensity;
 
+    el.style.willChange = 'transform';
+    el.style.transformStyle = 'preserve-3d';
+    el.style.transform = `perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px))`;
     el.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
     el.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
     el.style.setProperty('--tz', '4px');
@@ -68,6 +71,9 @@ export function Spatial3DCard({
     const el = cardRef.current;
     if (!el) return;
 
+    el.style.removeProperty('transform');
+    el.style.removeProperty('transform-style');
+    el.style.removeProperty('will-change');
     el.style.setProperty('--rx', '0deg');
     el.style.setProperty('--ry', '0deg');
     el.style.setProperty('--tz', '0px');
@@ -90,15 +96,11 @@ export function Spatial3DCard({
       onPointerCancel={handlePointerLeave}
       onPointerLeave={handlePointerLeave}
       style={{
-        transform:
-          'perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px))',
         transition:
           'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s cubic-bezier(0.22, 1, 0.36, 1)',
-        transformStyle: 'preserve-3d',
-        willChange: 'transform',
         ...style,
       }}
-      className={`relative overflow-hidden transform-gpu active:scale-[0.985] ${className}`}
+      className={`relative overflow-hidden active:scale-[0.985] ${className}`}
     >
       {/* Subtle Light Rim Reflection */}
       <div

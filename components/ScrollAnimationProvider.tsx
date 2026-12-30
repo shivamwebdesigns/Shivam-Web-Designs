@@ -78,10 +78,10 @@ export function ScrollAnimationProvider() {
       import('lenis').then(({ default: Lenis }) => {
         if (cancelled) return;
         const lenis = new Lenis({
-          duration: 0.92,
+          duration: 0.72,
           easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
           orientation: 'vertical',
-          wheelMultiplier: 1.0,
+          wheelMultiplier: 0.9,
           smoothWheel: true,
         });
 

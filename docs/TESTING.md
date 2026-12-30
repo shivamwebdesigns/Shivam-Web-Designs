@@ -12,6 +12,8 @@
 - Check the homepage and packages page at 320px, 375px, tablet, and desktop widths; confirm headings and controls stay within the viewport and horizontal card tracks remain swipeable.
 - Verify smooth anchor scrolling on touch and desktop devices, and confirm `prefers-reduced-motion` disables decorative animation.
 - Confirm the reading progress indicator follows page scroll, resets on route navigation, and does not intercept pointer input.
+- On desktop, confirm canvas drawing pauses during active scroll, resumes after scrolling, and idles when the tab is hidden.
+- Verify founder image, page title/description, Open Graph metadata, and sitemap image URL use the current founder asset.
 - 3D Business Card: Drag to rotate 360°, tap to flip, click Front/Back buttons, toggle Portrait/Landscape mode, and verify vCard download.
 - Project Brief Form: Submit valid details and verify Firestore persistence; verify the user is not told that email was sent unless Resend accepts it.
 - Contact Form: Submit valid details and verify Firestore persistence; verify the server no longer logs message contents.

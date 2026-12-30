@@ -54,17 +54,17 @@ export const siteConfig: SiteConfig = {
   supportingText:
     'We design and develop thoughtful digital experiences that help businesses move forward.',
   description:
-    'Every move has a purpose. Every detail has a strategy. Every website has a goal. Hand-built monochrome digital flagships engineered for clarity, speed, and conversion.',
+    'Founder-led web design and development studio in India building custom, responsive websites and fast Next.js experiences for ambitious businesses worldwide.',
   seo: {
-    title: 'ShivamWebDesigns | Custom Websites & Digital Flagships',
+    title: 'Custom Web Design Studio in India | ShivamWebDesigns',
     description:
-      'Independent web design studio crafting bespoke, sub-second websites, interactive 3D identities, and high-converting digital flagships for ambitious founders and brands.',
-    ogTitle: 'ShivamWebDesigns | Digital Craftsmanship & Flagship Websites',
+      'Founder-led web design studio in India creating custom, responsive websites and fast Next.js experiences. Transparent website packages start at ₹999.',
+    ogTitle: 'ShivamWebDesigns | Web Design & Development Studio',
     ogDescription:
-      'Hand-built, lightning-fast websites and 3D digital experiences engineered for credibility, speed, and growth.',
-    twitterTitle: 'ShivamWebDesigns | Web Design & Engineering Studio',
+      'Custom websites and Next.js development from an independent, founder-led studio in India. Packages from ₹999.',
+    twitterTitle: 'Custom Web Design Studio in India | ShivamWebDesigns',
     twitterDescription:
-      'Bespoke websites, interactive 3D cards, and transparent packages starting at ₹999.',
+      'Founder-led custom web design and development in India. Responsive, high-performance websites with transparent pricing.',
   },
   url: 'https://shivamwebdesigns.online',
   assets: {
@@ -72,7 +72,7 @@ export const siteConfig: SiteConfig = {
     favicon: '/assets/favicon-512.png',
     bannerDesktop: '/assets/banner-desktop.png',
     bannerMobile: '/assets/banner-mobile.png',
-    founderImage: '/assets/founder-hd.jpg',
+    founderImage: '/assets/founder.jpg',
     socialPreview: '/assets/github-social-preview.png',
   },
   contact: {

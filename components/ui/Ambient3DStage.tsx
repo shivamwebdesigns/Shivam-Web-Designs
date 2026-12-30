@@ -33,25 +33,28 @@ export function Ambient3DStage() {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const isCoarse = window.matchMedia('(pointer: coarse)').matches;
     const isMobile = window.innerWidth < 768 || isCoarse;
-    // Cap mobile DPR at 1 to keep touch scrolling locked at native 60-120fps
-    const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = isMobile ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
     let width = window.innerWidth;
     let height = window.innerHeight;
     let scrollY = window.scrollY || 0;
     let isActivelyScrolling = false;
     let scrollIdleTimer: number | undefined;
+    let rafId = 0;
+    let tick = 0;
+    let lastDraw = 0;
+    const frameInterval = 1000 / 30;
 
-    const resize = () => {
+    const resizeCanvas = () => {
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    resize();
+    resizeCanvas();
 
-    const starCount = isMobile ? 38 : 105;
+    const starCount = isMobile ? 38 : 80;
     const stars: Star[] = Array.from({ length: starCount }, () => {
       const z = 0.25 + Math.random() * 0.75; // 3D depth plane
       return {
@@ -85,29 +88,33 @@ export function Ambient3DStage() {
       spawnShootingStar();
     }
 
-    const handleScroll = () => {
-      scrollY = window.scrollY || 0;
-      if (isMobile) {
-        isActivelyScrolling = true;
-        window.clearTimeout(scrollIdleTimer);
-        scrollIdleTimer = window.setTimeout(() => {
-          isActivelyScrolling = false;
-        }, 120);
+    let render: FrameRequestCallback;
+    const scheduleRender = () => {
+      if (!rafId && !document.hidden) {
+        rafId = requestAnimationFrame(render);
       }
     };
 
-    let rafId = 0;
-    let tick = 0;
-    let lastDraw = 0;
+    const handleScroll = () => {
+      scrollY = window.scrollY || 0;
+      isActivelyScrolling = true;
+      window.clearTimeout(scrollIdleTimer);
+      if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+      scrollIdleTimer = window.setTimeout(() => {
+        isActivelyScrolling = false;
+        scheduleRender();
+      }, 120);
+    };
 
-    const render = (now: number) => {
-      rafId = requestAnimationFrame(render);
-      if (document.hidden) return;
-
-      // Throttle background redraws on phones & skip during active swipe bursts
-      if (isMobile) {
-        if (isActivelyScrolling) return;
-        if (now - lastDraw < 34) return;
+    render = (now) => {
+      rafId = 0;
+      if (document.hidden || isActivelyScrolling) return;
+      if (now - lastDraw < frameInterval) {
+        scheduleRender();
+        return;
       }
       lastDraw = now;
       tick += 1;
@@ -145,7 +152,10 @@ export function Ambient3DStage() {
         ctx.fill();
       }
 
-      if (prefersReducedMotion || isMobile) return;
+      if (prefersReducedMotion || isMobile) {
+        if (!prefersReducedMotion) scheduleRender();
+        return;
+      }
 
       if (tick % 95 === 0 && shootingStars.length < 2) {
         spawnShootingStar();
@@ -185,17 +195,35 @@ export function Ambient3DStage() {
           shootingStars.splice(i, 1);
         }
       }
+
+      scheduleRender();
     };
 
-    rafId = requestAnimationFrame(render);
-    window.addEventListener('resize', resize, { passive: true });
+    const handleResize = () => {
+      resizeCanvas();
+      scheduleRender();
+    };
+
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        if (rafId) cancelAnimationFrame(rafId);
+        rafId = 0;
+      } else {
+        scheduleRender();
+      }
+    };
+
+    scheduleRender();
+    window.addEventListener('resize', handleResize, { passive: true });
     window.addEventListener('scroll', handleScroll, { passive: true });
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     return () => {
       cancelAnimationFrame(rafId);
       window.clearTimeout(scrollIdleTimer);
-      window.removeEventListener('resize', resize);
+      window.removeEventListener('resize', handleResize);
       window.removeEventListener('scroll', handleScroll);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
     };
   }, []);
 

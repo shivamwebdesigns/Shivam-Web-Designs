@@ -12,19 +12,21 @@ import { founderData } from '@/data/founder';
 import { buildPageMetadata, buildRoutePageJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Founder — Shivam Purohit',
-  description: `${founderData.name}, ${founderData.role} of ${founderData.company}. Explore his background, capabilities, and direct channels.`,
+  title: 'Shivam Purohit | Founder & Web Designer',
+  description:
+    'Meet Shivam Purohit, founder of ShivamWebDesigns, an independent web design and development studio in India focused on custom websites, performance, and thoughtful UX.',
   path: '/founder',
   type: 'profile',
   image: founderData.image,
   imageAlt: `${founderData.name} — ${founderData.role} of ${founderData.company}`,
-  imageWidth: 1200,
-  imageHeight: 1600,
+  imageWidth: 800,
+  imageHeight: 1101,
   keywords: [
     'Shivam Purohit',
+    'web designer India',
+    'web developer India',
     'ShivamWebDesigns founder',
-    'frontend architect India',
-    'Next.js UI UX engineer',
+    'Next.js developer',
   ],
 });
 
@@ -58,7 +60,7 @@ export default function FounderPage() {
                 <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-[#080808]">
                   <Image
                     src={founderData.image}
-                    alt={founderData.name}
+                    alt={`${founderData.name}, ${founderData.role} of ${founderData.company}`}
                     fill
                     className="object-cover"
                     sizes="(max-width: 1024px) 100vw, 40vw"

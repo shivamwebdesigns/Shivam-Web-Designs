@@ -134,8 +134,9 @@ Shivam-Web-Designs/
 
 ## 10. Performance Considerations
 - Critical CSS inlined where appropriate or loaded asynchronously.
-- Responsive images with lazy-loading and hardware acceleration (`will-change: transform`).
-- RequestAnimationFrame throttled physics simulation that sleeps during idle states.
+- Responsive images with lazy-loading; 3D card layers are promoted only during pointer interaction.
+- Ambient canvas draws at up to 30fps, caps desktop DPR at 1.5, pauses during active scrolling, and stops while the tab is hidden or reduced motion is preferred.
+- Scroll reveals use lightweight opacity and translate transitions; full-section perspective transforms are avoided during page scrolling.
 
 ## 11. Scalability Considerations
 - Public content scales through the Vercel edge; inquiry storage and reads use Firebase Firestore server-side.
