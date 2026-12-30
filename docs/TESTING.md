@@ -10,6 +10,7 @@
 ## 2. Test Types
 ### Manual & Visual Verification
 - Check the homepage, founder, and packages pages at 320px, 375px, tablet, and wide desktop widths; confirm headings and controls stay within the viewport, there is no document-level horizontal overflow, and horizontal card tracks remain swipeable.
+- Verify the static header collapses to its drawer before desktop navigation overflows, and that the 320px project CTA remains icon-only but accessible.
 - Verify the cookie notice clears the mobile navigation dock and back-to-top control, button/link hover and press states remain smooth, and all controls retain 44px touch targets.
 - Verify the route loading skeleton is visible during navigation, announces its loading state to assistive technology, and stops shimmering when reduced motion is enabled.
 - Verify the founder page displays and opens the external portfolio link, with the portfolio included in founder metadata/structured data.

@@ -34,6 +34,7 @@ Performance scores vary by deployment, device, and network. Run Lighthouse again
 - **Reading Progress & Route Motion:** A lightweight, frame-scheduled top progress indicator follows page scroll; route changes use a short fade-and-rise transition.
 - **Founder Profile:** The founder page and structured data use the high-resolution portrait at `/assets/founder.png`, mirrored in `website/assets/founder.png` for static deployments. The profile links to [purohitbhagyesh.devs.li](https://purohitbhagyesh.devs.li).
 - **Search Metadata:** Canonical `en-IN` page metadata, route-scoped structured data, image sitemap entries, and synchronized crawler files support search discovery. `/search` is crawlable with `noindex` and excluded from the sitemap; language alternates are omitted until localized pages exist.
+- **Responsive Header:** Full navigation collapses to the mobile drawer before the header runs out of room; the brief action becomes an accessible icon control on very narrow screens.
 - **Responsive Verification:** Check the homepage and package page at 320px, 375px, tablet, and desktop widths, including reduced-motion mode.
 - **Strict Color Contrast:** All body, badge, and muted UI text calibrated to > 4.5:1 contrast ratio against `#050505` backgrounds.
 - **Hierarchical Heading Order:** Clean semantic `h1` &rarr; `h2` &rarr; `h3` heading hierarchy across all page sections and the global footer.
