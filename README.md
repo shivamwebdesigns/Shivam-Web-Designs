@@ -8,7 +8,7 @@ Founder-led web design and frontend engineering studio based in India. This repo
 
 ## Application
 
-The primary application uses Next.js App Router, React, TypeScript, and Tailwind CSS. The standalone business card and a small set of static-host compatibility files are maintained separately; the Next.js application is the source of truth for App Router pages.
+The primary application uses Next.js App Router, React, TypeScript, and Tailwind CSS. Public page headings use a direct, overline-free hierarchy. The standalone business card and a small set of static-host compatibility files are maintained separately; the Next.js application is the source of truth for App Router pages.
 
 ### Public routes
 

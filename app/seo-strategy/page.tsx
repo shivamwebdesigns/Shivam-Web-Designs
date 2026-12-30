@@ -224,9 +224,6 @@ export default function SearchStrategyPage() {
               </li>
             </ol>
           </nav>
-          <p className="text-xs font-mono uppercase tracking-[0.16em] text-[#9A9A9A]">
-            Search &amp; growth framework
-          </p>
           <h1 className="max-w-4xl text-balance text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.03em] text-white">
             A practical guide to 15 search and growth disciplines.
           </h1>
