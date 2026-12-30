@@ -35,6 +35,7 @@ Audited directly via Google Lighthouse across mobile and desktop environments:
 - **Responsive Package Heading:** Package titles wrap naturally on narrow viewports instead of overflowing; fluid type scales from mobile to desktop.
 - **Viewport-Aware Reveals:** Restrained 3D perspective reveals activate only above 640px; compact layouts use lighter opacity and vertical motion to prevent horizontal overflow.
 - **Smooth Native Scrolling:** Touch devices retain native momentum scrolling while anchor and programmatic scrolling honor smooth-scroll preferences; reduced-motion settings disable decorative motion.
+- **Reading Progress & Route Motion:** A lightweight, frame-scheduled top progress indicator follows page scroll; route changes use a short fade-and-rise transition.
 - **Responsive Verification:** Check the homepage and package page at 320px, 375px, tablet, and desktop widths, including reduced-motion mode.
 - **Strict Color Contrast:** All body, badge, and muted UI text calibrated to > 4.5:1 contrast ratio against `#050505` backgrounds.
 - **Hierarchical Heading Order:** Clean semantic `h1` &rarr; `h2` &rarr; `h3` heading hierarchy across all page sections and the global footer.

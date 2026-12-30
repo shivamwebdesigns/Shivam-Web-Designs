@@ -25,6 +25,39 @@ export function ScrollAnimationProvider() {
   const pathname = usePathname();
   const lenisRef = useRef<LenisInstance | null>(null);
 
+  useEffect(() => {
+    let rafId = 0;
+    const indicator = document.querySelector<HTMLElement>('.reading-progress');
+
+    const updateProgress = () => {
+      rafId = 0;
+      const scrollableHeight =
+        document.documentElement.scrollHeight - window.innerHeight;
+      const progress =
+        scrollableHeight > 0
+          ? Math.min(1, Math.max(0, window.scrollY / scrollableHeight))
+          : 0;
+      if (indicator) {
+        indicator.style.transform = `scaleX(${progress})`;
+        indicator.style.opacity = progress > 0 ? '1' : '0';
+      }
+    };
+
+    const scheduleProgressUpdate = () => {
+      if (!rafId) rafId = requestAnimationFrame(updateProgress);
+    };
+
+    updateProgress();
+    window.addEventListener('scroll', scheduleProgressUpdate, { passive: true });
+    window.addEventListener('resize', scheduleProgressUpdate, { passive: true });
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', scheduleProgressUpdate);
+      window.removeEventListener('resize', scheduleProgressUpdate);
+    };
+  }, []);
+
   // Reset scroll to top on client-side route navigation
   useEffect(() => {
     if (lenisRef.current) {
@@ -145,5 +178,10 @@ export function ScrollAnimationProvider() {
     };
   }, [pathname]);
 
-  return null;
+  return (
+    <div
+      className="reading-progress"
+      aria-hidden="true"
+    />
+  );
 }
