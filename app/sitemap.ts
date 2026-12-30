@@ -29,6 +29,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       images: [`${baseUrl}${siteConfig.assets.founderImage}`],
     },
     {
+      url: `${baseUrl}/seo-strategy`,
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: `${baseUrl}/reviews`,
       changeFrequency: 'weekly',
       priority: 0.85,

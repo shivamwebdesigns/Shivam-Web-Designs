@@ -19,6 +19,7 @@
 - On desktop, confirm canvas drawing pauses during active scroll, resumes after scrolling, and idles when the tab is hidden.
 - Verify founder image, page title/description, Open Graph metadata, and sitemap image URL use the current founder asset.
 - Verify each route has one canonical URL and `en-IN` metadata, and that page-specific JSON-LD appears only on routes with matching visible content.
+- Verify `/seo-strategy` presents the 15 strategy areas as educational content, clearly distinguishes them from package offerings, and appears in search discovery and the sitemap.
 - Verify `/search` returns a `noindex` directive, remains crawlable in `robots.txt`, and is absent from both generated and static sitemaps.
 - Parse generated and static sitemap XML, confirm image URLs and routes are current, and compare root/`website/` static metadata and crawler-file mirrors.
 - 3D Business Card: Drag to rotate 360°, tap to flip, click Front/Back buttons, toggle Portrait/Landscape mode, and verify vCard download.

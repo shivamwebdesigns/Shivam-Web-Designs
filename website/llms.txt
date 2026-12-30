@@ -23,6 +23,7 @@ WhatsApp / Phone: +91 78619 65480
 - [Projects](https://shivamwebdesigns.online/projects): Portfolio showcase featuring AnimeSenpai ([Case Study](https://shivamwebdesigns.online/projects/animesenpai)).
 - [3D Business Card](https://shivamwebdesigns.online/businesscard): Interactive 3D metallic digital business card with gyroscope physics, 1-tap vCard 3.0 download, and QR sharing.
 - [About](https://shivamwebdesigns.online/about): Studio manifesto, operating principles, engineering philosophy, and leadership.
+- [Search Strategy Framework](https://shivamwebdesigns.online/seo-strategy): Educational overview of 15 search and growth disciplines; not a service menu or package promise.
 - [Founder](https://shivamwebdesigns.online/founder): Direct collaboration model with Shivam Purohit.
 - [Founder Portfolio](https://purohitbhagyesh.devs.li): Shivam Purohit's personal portfolio.
 - [Reviews](https://shivamwebdesigns.online/reviews): Verified client testimonials and 10% REVIEW10 voucher reward.

@@ -71,6 +71,15 @@ const STUDIO_PAGES: SearchEntry[] = [
     keywords: 'about studio manifesto philosophy performance security',
   },
   {
+    id: 'page-seo-strategy',
+    category: 'Page',
+    title: 'Search Strategy Framework',
+    subtitle: 'Educational guide to 15 organic search, AI-answer, conversion, feed, and paid-search disciplines.',
+    href: '/seo-strategy',
+    keywords:
+      'technical on-page off-page digital pr local lseo ecommerce international programmatic pseo enterprise geo aeo sxo cro lpo dfo sea ppc seo strategy framework',
+  },
+  {
     id: 'page-reviews',
     category: 'Page',
     title: 'Client Reviews & REVIEW10 Voucher',

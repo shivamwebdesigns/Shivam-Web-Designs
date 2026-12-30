@@ -33,6 +33,7 @@ export function Footer() {
     { label: 'Contact', href: '/contact' },
     { label: 'Reviews', href: '/reviews' },
     { label: 'About Us', href: '/about' },
+    { label: 'Search Strategy', href: '/seo-strategy' },
     { label: 'Search', href: '/search' },
   ];
 
