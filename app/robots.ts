@@ -12,7 +12,7 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ['Mediapartners-Google', 'AdsBot-Google', 'Googlebot'],
         allow: ['/', '/ads.txt', '/llms.txt', '/llms-full.txt'],
-        disallow: ['/api/', '/admin'],
+        disallow: ['/api/', '/admin', '/orders'],
       },
       {
         userAgent: [

@@ -7,7 +7,7 @@
 [![React](https://img.shields.io/badge/React-19.0-black?style=flat&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-black?style=flat&logo=typescript)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-black?style=flat&logo=tailwindcss)](https://tailwindcss.com/)
-[![PageSpeed](https://img.shields.io/badge/Lighthouse-95%2B%20Performance-emerald?style=flat&logo=lighthouse)](https://pagespeed.web.dev/)
+[![Lighthouse](https://img.shields.io/badge/Lighthouse-Audit-emerald?style=flat&logo=lighthouse)](https://pagespeed.web.dev/)
 [![Vercel](https://img.shields.io/badge/Deploy-Vercel-black?style=flat&logo=vercel)](https://vercel.com/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-black.svg)](LICENSE)
 
@@ -16,20 +16,12 @@
 
 ---
 
-## 1. PageSpeed & Core Web Vitals Benchmarks
+## 1. Core Web Vitals & Responsive Experience
 
-Audited directly via Google Lighthouse across mobile and desktop environments:
-
-| Audit Category | Desktop Score | Mobile Score | Notes |
-| :--- | :---: | :---: | :--- |
-| **Performance** | **94 / 100** | **95 / 100** | Sub-second LCP, zero Cumulative Layout Shift |
-| **Accessibility** | **100 / 100** | **100 / 100** | Full WCAG AA/AAA compliance, 7:1 contrast ratios |
-| **Best Practices** | **100 / 100** | **100 / 100** | Modern security headers, HTTPS, zero deprecations |
-| **SEO** | **100 / 100** | **100 / 100** | JSON-LD Schema, Google Search Console verification |
+Performance scores vary by deployment, device, and network. Run Lighthouse against the deployed site for current measurements rather than treating unverified scores as guarantees.
 
 ### Optimization & Motion Highlights
 - **Zero Reflow Stacking:** Refined `SpatialStack` 3D card deck using `transform-gpu` and `will-change-transform` for fluid 60fps mobile scrolling without layout thrashing.
-- **Quantitative Lighthouse Auditing:** Embedded audit metrics panel on Layer 04 highlighting verified 100/100 performance, 100/100 accessibility, sub-0.8s LCP, and zero CLS.
 - **Hardware-Accelerated Motion:** GPU-accelerated cubic-bezier curves (`cubic-bezier(0.16, 1, 0.3, 1)`), smooth entrance keyframes (`fadeIn`, `slideUp`, `scaleUp`), and silky `.hover-elevate` physical micro-interactions.
 - **Harmonized Vertical Rhythm:** Responsive section padding (`py-14 sm:py-20 lg:py-24`) across all studio routes eliminating abrupt dead whitespace on mobile viewports.
 - **Responsive Package Heading:** Package titles wrap naturally on narrow viewports instead of overflowing; fluid type scales from mobile to desktop.
@@ -41,7 +33,7 @@ Audited directly via Google Lighthouse across mobile and desktop environments:
 - **Overlay-Safe Mobile Layout:** The cookie notice clears the mobile dock and back-to-top control, with desktop placement kept clear of floating actions.
 - **Reading Progress & Route Motion:** A lightweight, frame-scheduled top progress indicator follows page scroll; route changes use a short fade-and-rise transition.
 - **Founder Portfolio:** The founder profile links to [purohitbhagyesh.devs.li](https://purohitbhagyesh.devs.li), with the link included in founder structured data and profile search metadata.
-- **Search Metadata:** Homepage and founder titles/descriptions target web design and development intent; generated sitemap and robots routes avoid conflicting public-file copies.
+- **Search Metadata:** Canonical `en-IN` page metadata, route-scoped structured data, image sitemap entries, and synchronized crawler files support search discovery. `/search` is crawlable with `noindex` and excluded from the sitemap; language alternates are omitted until localized pages exist.
 - **Responsive Verification:** Check the homepage and package page at 320px, 375px, tablet, and desktop widths, including reduced-motion mode.
 - **Strict Color Contrast:** All body, badge, and muted UI text calibrated to > 4.5:1 contrast ratio against `#050505` backgrounds.
 - **Hierarchical Heading Order:** Clean semantic `h1` &rarr; `h2` &rarr; `h3` heading hierarchy across all page sections and the global footer.
@@ -58,7 +50,7 @@ ShivamWebDesigns operates on a strict **60-30-10 Monochromatic Design System** g
 - **10% Accent (Grey `#777777`):** Subtle borders, dividers, secondary copy, muted labels, and hover/focus highlights (with `#FACC15` yellow reserved strictly for review stars).
 - **Zero Slop:** No gratuitous purple gradients, no fake counters or inflated vanity metrics, no generic AI-generated templates.
 - **Micro-Interactions:** Subtle, high-framerate animations and physics-driven 3D transforms that enhance readability rather than distract.
-- **Engineered Performance:** Sub-second Core Web Vitals, fully responsive across mobile, tablet, and desktop viewports.
+- **Engineered Performance:** Core Web Vitals optimization and responsive layouts across mobile, tablet, and desktop viewports.
 
 ---
 
@@ -191,8 +183,8 @@ Authoritative GitHub engineering specifications maintained under [`docs/`](docs/
   - **Native Momentum Touch Scroll:** Equipped with `-webkit-overflow-scrolling: touch` and `overflow-y: auto`, enabling natural smooth scrolling if device keyboard or landscape orientation restricts viewport height.
   - **Pure CSS 3D Transform Matrix:** Interactive 360-degree rotation, lighting reflections, gyroscope responsiveness, vCard 3.0 generation, and **Share Card** high-resolution vertical portrait PNG combining both card sides for instant client outreach.
 - **Enhanced Search, SEO & Knowledge Graph Architecture:**
-  - **Schema.org Rich Results & Sitelinks:** Unified JSON-LD `@graph` integrating `WebSite` (with `SearchAction` `/search?q={search_term_string}`), `WebPage` + `SpeakableSpecification`, `ProfessionalService` (Gujarat, India `PostalAddress` & `ContactPoint`), `Person` (Founder), `SoftwareApplication` (`ShivamWebDesigns AI`), `HowTo`, `SiteNavigationElement`, `OfferCatalog`, `FAQPage`, and per-route `BreadcrumbList` / `AboutPage` / `ProfilePage` / `CollectionPage` / `ContactPage`.
-  - **Multi-Surface Search Coverage:** Combines Technical, On-Page, Local, International (`hreflang`), Image Sitemap (`<image:image>`), Voice/AEO (`[data-speakable="true"]`), GEO/LLMO (`llms.txt` & `llms-full.txt`), AIO/GAIO, SXO, and Search Everywhere crawler rules (`robots.ts`, `robots.txt`, `opensearch.xml`).
+  - **Schema.org & Entity Context:** The global JSON-LD graph describes the `WebSite`, `ProfessionalService`, founder, assistant, and navigation. Page-level `WebPage`/`HowTo`, `OfferCatalog`/`FAQPage`, and route/breadcrumb entities are emitted only where their content is visible.
+  - **Multi-Surface Search Coverage:** Combines canonical `en-IN` metadata, image sitemap entries, Voice/AEO (`[data-speakable="true"]`), GEO/LLMO (`llms.txt` & `llms-full.txt`), and crawler rules (`robots.ts`, `robots.txt`, `opensearch.xml`). The internal search route stays crawlable to expose `noindex` but is absent from the sitemap.
 - **Live Client Reviews & Real-Time Endorsement Engine (`components/LiveReviewsSection.tsx` & `/about`):**
   - **Strategic Placement on `/about`:** Embedded cleanly between section `05 // Leadership` and the bottom `InquiryCTA` to maximize conversion authority and social proof.
   - **60-30-10 Color Execution:** 60% Deep Black canvas, 30% Stark White quotes and client names, and 10% Emerald Green (`text-emerald-400`) glowing star ratings, verified badges, and live telemetry pulses.
@@ -252,7 +244,7 @@ To preserve operational professionalism, company channels and personal founder c
   - Studio Website (`site.webmanifest`): Standalone mobile web application with name `ShivamWebDesigns` (`SWD`) and crisp 512×512 / 180×180 maskable icons.
   - Digital Business Card (`businesscard.webmanifest`): Dedicated standalone card launcher named `SWD Card` with direct start URL `/businesscard` and custom icon set.
   - Offline Service Worker (`sw.js`) and cross-platform "Add to Home Screen" prompts (`IOSInstallPrompt.tsx`).
-- **SEO & Discovery:** Search-intent-focused page titles and descriptions, localized canonical alternates, Schema.org JSON-LD, image sitemap generation in `app/sitemap.ts`, and crawler rules in `app/robots.ts`. The root and `website/` sitemap and robots files remain synchronized for static hosts; Next.js serves the generated routes without conflicting `public/` copies.
+- **SEO & Discovery:** Search-intent-focused titles and descriptions, canonical URLs, `en-IN` language metadata, route-scoped Schema.org JSON-LD, image sitemap generation in `app/sitemap.ts`, and crawler rules in `app/robots.ts`. The root and `website/` static sitemap and robots mirrors stay synchronized; `/search` is `noindex` and omitted from the sitemap.
 - **Google AdSense Verification & Compliance:** Pre-configured `<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7916799992208650" crossorigin="anonymous"></script>`, `google-adsense-account` metadata (`ca-pub-7916799992208650`), `public/ads.txt` (`google.com, pub-7916799992208650, DIRECT, f08c47fec0942fa0`), and explicit Google AdSense / DART cookie opt-out disclosures in `/privacy` (`components/LegalHub.tsx`, `public/privacy.html`).
 - **Visual Craft & Asset Auditing (`unslop`):** UI, generated banners, social previews, Instagram slides, and project mockups audited against [`unslop`](https://github.com/heydamir/unslop) by Damir Sokolovsky ([`@heydamir`](https://x.com/heydamir), CC BY 4.0).
 
@@ -304,7 +296,7 @@ npm run build
   - **GEO, LLMO & Entity Authority (`app/layout.tsx`, `public/llms.txt`, `public/llms-full.txt`, `website/llms*.txt`):** Added `<link rel="alternate" type="text/plain">` discovery for both `/llms.txt` and `/llms-full.txt`, expanded `ProfessionalService` (`disambiguatingDescription`, `knowsAbout`, verified `sameAs` citations), updated `/llms.txt` with concise LLM citation facts and `NEWDOMAIN` pricing, and added structured Entity Disambiguation, AEO Q&As, and Search Everywhere sections to `/llms-full.txt`.
   - **SXO & Multi-Page `BreadcrumbList` (`lib/seo.ts`, `app/packages/page.tsx`, `app/about/page.tsx`, `app/founder/page.tsx`, `app/projects/page.tsx`, `app/reviews/page.tsx`):** Added `buildBreadcrumbJsonLd()` and `BreadcrumbList` JSON-LD across core studio routes so search and AI visitors navigate cleanly into offers and conversion flows.
   - **On-Site Search, OpenSearch & Google Rich Results (`app/search/page.tsx`, `components/SiteSearch.tsx`, `public/opensearch.xml`, `app/layout.tsx`, `components/Footer.tsx`):** Added an interactive `/search` route (`?q=` query hydration + keyboard `/` focus) indexing Packages, Modular Add-ons, Promos (`NEWDOMAIN`, `WELCOME20`, `REVIEW10`), Projects (`AnimeSenpai`), FAQs, and Studio pages; added `WebSite.potentialAction` (`SearchAction`), `SiteNavigationElement` for Google Sitelinks, `public/opensearch.xml` (`<link rel="search">`), and a Footer `Search` discovery link.
-  - **Local, International, Image, Technical & Route Schema SEO (`lib/seo.ts`, `app/layout.tsx`, `app/page.tsx`, `app/sitemap.ts`, `next.config.ts`, `website/index.html`, `public/businesscard.html`):** Added `hreflang` alternates (`en-IN`, `en-US`, `x-default`), `openGraph.alternateLocale`, Local SEO `PostalAddress` (`Gujarat`, `IN`) and `ContactPoint` in `ProfessionalService`, semantic route JSON-LD (`AboutPage`, `ProfilePage` + `og:type="profile"`, `CollectionPage` + `ItemList`, `ContactPage`, `OrderAction`, `BreadcrumbList` on legal/inner routes), Google Image Sitemap `<image:image>` entries across `app/sitemap.ts` & `public/sitemap.xml`, HTTP `X-Robots-Tag: noindex, nofollow, noarchive` on `/admin/*`, `/orders`, and `/api/*`, `X-Content-Type-Options` / `Referrer-Policy` headers, `<link rel="sitemap">` / `author` / `rel="me"`, and aligned static `index.html` verification & pricing metadata.
+  - **Canonical, Image & Route Schema SEO (`lib/seo.ts`, `app/layout.tsx`, `app/page.tsx`, `app/sitemap.ts`, `website/index.html`):** Uses one canonical URL with `en-IN` metadata and no same-URL language alternates; keeps site/entity schema global while scoping page schema to visible route content; adds image sitemap entries, crawlable `noindex` handling for `/search`, and synchronized static metadata and crawler files.
   - **Search Everywhere Crawler Matrix (`app/robots.ts`, `public/robots.txt`, `website/robots.txt`, `robots.txt`):** Expanded bot allowlists to cover AI search engines (`Perplexity-User`, `Claude-SearchBot`, `DuckAssistBot`, `Meta-ExternalAgent`, `GoogleOther`, `Applebot`) and social discovery crawlers (`LinkedInBot`, `Twitterbot`, `WhatsApp`, `Slackbot`, `Pinterest`).
 - **Standard 4:5 Instagram Portrait Aspect Ratio (`1080×1350` / `2160×2700` 2x HD), 3D Launch Assets & Mobile Smoothness (December 2026):**
   - **4:5 Instagram Standard Format (`scripts/generate-instagram-posts.mjs`, `scripts/generate-ai-instagram-post.mjs`, `scripts/generate-newdomain-posters.mjs`, `scripts/generate-launch-social-3d.mjs`):** Updated all Instagram feed posts (`post-1`–`post-9`) to `1080×1350` (`4:5`, exported 2x HD at `2160×2700`) while keeping the 9:16 Story (`2160×3840`) and LinkedIn 1.91:1 graphic (`2400×1260`).

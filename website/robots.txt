@@ -10,10 +10,16 @@ Disallow: /orders
 User-agent: Mediapartners-Google
 Allow: /
 Allow: /ads.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
 
 User-agent: AdsBot-Google
 Allow: /
 Allow: /ads.txt
+Disallow: /api/
+Disallow: /admin
+Disallow: /orders
 
 User-agent: Googlebot
 Allow: /
@@ -22,6 +28,7 @@ Allow: /llms.txt
 Allow: /llms-full.txt
 Disallow: /api/
 Disallow: /admin
+Disallow: /orders
 
 User-agent: GPTBot
 Allow: /
@@ -181,10 +188,6 @@ Allow: /assets/
 Allow: /llms.txt
 Disallow: /api/
 Disallow: /admin
-Disallow: /orders
-
-Host: https://shivamwebdesigns.online
-Sitemap: https://shivamwebdesigns.online/sitemap.xml
 Disallow: /orders
 
 Host: https://shivamwebdesigns.online

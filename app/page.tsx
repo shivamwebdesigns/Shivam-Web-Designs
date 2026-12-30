@@ -7,7 +7,40 @@ import { PackagesSection } from '@/components/PackagesSection';
 import { FounderPreview } from '@/components/FounderPreview';
 import { LiveReviewsSection } from '@/components/LiveReviewsSection';
 import { InquiryCTA } from '@/components/InquiryCTA';
+import { STRATEGY_STAGES } from '@/components/WorkingProcess';
 import { siteConfig } from '@/data/siteConfig';
+import { buildRoutePageJsonLd } from '@/lib/seo';
+
+const homePageJsonLd = buildRoutePageJsonLd({
+  pageType: 'WebPage',
+  name: siteConfig.seo.title,
+  description: siteConfig.seo.description,
+  path: '/',
+  breadcrumbs: [{ name: 'Home', path: '/' }],
+  extra: {
+    mainEntity: { '@id': `${siteConfig.url}/#organization` },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['#hero h1', '#strategy h2', '[data-speakable="true"]'],
+    },
+  },
+});
+
+const homeProcessJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'HowTo',
+  '@id': `${siteConfig.url}/#process`,
+  name: 'How ShivamWebDesigns Builds a Custom Website',
+  description:
+    'A four-step process from business positioning and interface design through engineering, launch, and source-code handover.',
+  inLanguage: 'en-IN',
+  step: STRATEGY_STAGES.map((stage, index) => ({
+    '@type': 'HowToStep',
+    position: index + 1,
+    name: stage.title,
+    text: stage.description,
+  })),
+}).replace(/</g, '\\u003c');
 
 export const metadata: Metadata = {
   title: siteConfig.seo.title,
@@ -35,28 +68,31 @@ export const metadata: Metadata = {
     description: siteConfig.seo.twitterDescription,
     images: [siteConfig.assets.bannerDesktop],
   },
-  alternates: {
-    canonical: '/',
-    languages: {
-      'en-IN': '/',
-      'en-US': '/',
-      'x-default': '/',
-    },
-  },
+  alternates: { canonical: '/' },
 };
 
 export default function HomePage() {
   return (
-    <div className="relative flex flex-col">
-      <div className="relative z-10 flex flex-col">
-        <Hero />
-        <WorkingProcess />
-        <FeaturedProjects />
-        <PackagesSection />
-        <FounderPreview />
-        <LiveReviewsSection limit={3} />
-        <InquiryCTA />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: homePageJsonLd }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: homeProcessJsonLd }}
+      />
+      <div className="relative flex flex-col">
+        <div className="relative z-10 flex flex-col">
+          <Hero />
+          <WorkingProcess />
+          <FeaturedProjects />
+          <PackagesSection />
+          <FounderPreview />
+          <LiveReviewsSection limit={3} />
+          <InquiryCTA />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

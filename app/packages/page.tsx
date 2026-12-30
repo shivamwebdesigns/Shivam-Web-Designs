@@ -1,13 +1,14 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { PackagesSection } from '@/components/PackagesSection';
+import { ADDONS, FAQS, PACKAGES } from '@/data/packages';
 import { siteConfig } from '@/data/siteConfig';
 import { buildBreadcrumbJsonLd, buildPageMetadata } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
   title: 'Website Packages Starting at ₹999',
   description:
-    'Website Packages Starting at ₹999. Flexible solutions for businesses, creators and growing brands. Choose a package that fits your goals.',
+    'Compare Starter (₹999), Growth (₹1,999), and Pro (₹2,999) website packages, delivery times, and optional add-ons from a founder-led studio in India.',
   path: '/packages',
   image: siteConfig.assets.socialPreview,
   imageAlt: 'ShivamWebDesigns Packages & Transparent Pricing',
@@ -28,67 +29,56 @@ export const metadata: Metadata = buildPageMetadata({
 export default function PackagesPage() {
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'OfferCatalog',
-    name: 'ShivamWebDesigns Website Packages & Transparent Pricing',
-    description:
-      'Hand-crafted website packages and modular add-ons with transparent, fixed pricing and zero hidden fees.',
-    url: `${siteConfig.url}/packages`,
-    itemListElement: [
+    '@graph': [
       {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Starter Package',
-          description:
-            'A digital profile page with 1 scrolling page, mobile-first custom design, live on free subdomain.',
-        },
-        price: '999',
-        priceCurrency: 'INR',
+        '@type': 'OfferCatalog',
+        '@id': `${siteConfig.url}/packages/#catalog`,
+        name: 'ShivamWebDesigns Website Packages & Transparent Pricing',
+        description:
+          'Website packages and modular add-ons with clear prices, scopes, and delivery estimates.',
+        url: `${siteConfig.url}/packages`,
+        itemListElement: [
+          ...PACKAGES.map((pkg) => ({
+            '@type': 'Offer',
+            name: `${pkg.name} Website Package`,
+            itemOffered: {
+              '@type': 'Service',
+              name: `${pkg.name} Website Package`,
+              description: `${pkg.tagline}. ${pkg.scope}; delivery in ${pkg.delivery}.`,
+            },
+            price: String(pkg.price),
+            priceCurrency: 'INR',
+            url: `${siteConfig.url}/packages`,
+          })),
+          ...ADDONS.map((addon) => ({
+            '@type': 'Offer',
+            name: addon.name,
+            itemOffered: {
+              '@type': 'Service',
+              name: addon.name,
+              description: addon.desc,
+            },
+            price: String(addon.price),
+            priceCurrency: 'INR',
+            url: `${siteConfig.url}/packages`,
+          })),
+        ],
       },
       {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Growth Package',
-          description:
-            'A complete one-page website with 4–5 sections, custom domain connection, inquiry form, and basic SEO.',
-        },
-        price: '1999',
-        priceCurrency: 'INR',
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Pro Package',
-          description:
-            'A high-performance multi-page website up to 3 pages with Next.js 15 architecture, analytics, and speed optimization.',
-        },
-        price: '2999',
-        priceCurrency: 'INR',
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Free Subdomain and Setup',
-          description: 'Configure DNS, SSL, and launch on a free subdomain.',
-        },
-        price: '299',
-        priceCurrency: 'INR',
-      },
-      {
-        '@type': 'Offer',
-        itemOffered: {
-          '@type': 'Service',
-          name: 'Logo Design',
-          description: 'A clean, modern brand logo and vector identity for your business.',
-        },
-        price: '199',
-        priceCurrency: 'INR',
+        '@type': 'FAQPage',
+        '@id': `${siteConfig.url}/packages/#faq`,
+        mainEntity: FAQS.map((faq) => ({
+          '@type': 'Question',
+          name: faq.q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: faq.a,
+          },
+        })),
       },
     ],
   };
+  const jsonLdString = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
 
   const breadcrumbJsonLd = buildBreadcrumbJsonLd([
     { name: 'Home', path: '/' },
@@ -99,7 +89,7 @@ export default function PackagesPage() {
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdString }}
       />
       <script
         type="application/ld+json"

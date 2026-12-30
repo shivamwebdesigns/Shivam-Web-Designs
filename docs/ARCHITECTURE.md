@@ -17,7 +17,7 @@ Shivam Web Designs combines its high-performance public site with Next.js server
 - Owner Authentication: Firebase Google Authentication with server-verified ID tokens and an email allowlist
 - Email Notifications: Resend as a separate optional notification channel
 - Routing: `vercel.json` declarative rewrites and clean URLs
-- Standards: vCard 3.0 specification for digital business cards, Schema.org JSON-LD
+- Standards: vCard 3.0 specification for digital business cards, route-scoped Schema.org JSON-LD, canonical URLs, and XML sitemaps
 
 ## 4. System Components
 ### Component 1: Core Flagship Shell (`index.html`, `styles.css`)
@@ -37,6 +37,10 @@ Shivam Web Designs combines its high-performance public site with Next.js server
 
 ### Component 6: Route Loading State (`app/loading.tsx`)
 - Responsibilities: Provides an accessible responsive skeleton fallback while App Router content is loading; a shared neutral shimmer is defined in `app/globals.css` and respects reduced-motion preferences.
+
+### Component 7: Search Discovery (`app/sitemap.ts`, `app/robots.ts`, `lib/seo.ts`)
+- Responsibilities: Generates canonical route metadata, a sitemap with relevant image URLs, and crawl rules. The global JSON-LD graph contains site/entity facts; page-specific schema is emitted only on routes whose visible content supports it. The internal `/search` route remains crawlable with `noindex` and is excluded from the sitemap.
+- Static-host mirrors in root and `website/` (`index.html`, `sitemap.xml`, `robots.txt`, and machine-readable `llms*.txt`) must remain synchronized.
 
 ## 5. Architecture Diagram
 ```mermaid

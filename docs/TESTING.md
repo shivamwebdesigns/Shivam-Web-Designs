@@ -17,6 +17,9 @@
 - Confirm the reading progress indicator follows page scroll, resets on route navigation, and does not intercept pointer input.
 - On desktop, confirm canvas drawing pauses during active scroll, resumes after scrolling, and idles when the tab is hidden.
 - Verify founder image, page title/description, Open Graph metadata, and sitemap image URL use the current founder asset.
+- Verify each route has one canonical URL and `en-IN` metadata, and that page-specific JSON-LD appears only on routes with matching visible content.
+- Verify `/search` returns a `noindex` directive, remains crawlable in `robots.txt`, and is absent from both generated and static sitemaps.
+- Parse generated and static sitemap XML, confirm image URLs and routes are current, and compare root/`website/` static metadata and crawler-file mirrors.
 - 3D Business Card: Drag to rotate 360°, tap to flip, click Front/Back buttons, toggle Portrait/Landscape mode, and verify vCard download.
 - Project Brief Form: Submit valid details and verify Firestore persistence; verify the user is not told that email was sent unless Resend accepts it.
 - Contact Form: Submit valid details and verify Firestore persistence; verify the server no longer logs message contents.

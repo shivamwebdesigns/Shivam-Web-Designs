@@ -7,7 +7,7 @@ interface StrategyStage {
   description: string;
 }
 
-const STRATEGY_STAGES: StrategyStage[] = [
+export const STRATEGY_STAGES: StrategyStage[] = [
   {
     step: '01',
     phase: 'Discovery & Architecture',

@@ -56,7 +56,7 @@ export default function ProjectsPage() {
             Engineering that speaks in production
           </h1>
           <p className="text-base sm:text-lg text-[#777777] max-w-2xl leading-relaxed">
-            Bespoke full-stack applications and interactive digital products—hand-coded from the ground up for sub-second speed, architectural clarity, and real-world scale.
+            Bespoke full-stack applications and interactive digital products—hand-coded from the ground up for responsive performance, architectural clarity, and real-world scale.
           </p>
         </div>
       </section>

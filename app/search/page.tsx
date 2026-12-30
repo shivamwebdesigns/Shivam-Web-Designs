@@ -14,6 +14,7 @@ export const metadata: Metadata = buildPageMetadata({
     'NEWDOMAIN 40% off',
     'web development FAQ India',
   ],
+  noIndex: true,
 });
 
 export default function SearchPage() {

@@ -10,8 +10,6 @@ import { ClientOverlays } from '@/components/ClientOverlays';
 import { Ambient3DStage } from '@/components/ui/Ambient3DStage';
 import { siteConfig } from '@/data/siteConfig';
 import { founderData } from '@/data/founder';
-import { PACKAGES, ADDONS, FAQS } from '@/data/packages';
-import { PROJECTS } from '@/data/projects';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -78,11 +76,6 @@ export const metadata: Metadata = {
   // canonical. A fixed siteConfig.url here would point every page at the homepage.
   alternates: {
     canonical: './',
-    languages: {
-      'en-IN': './',
-      'en-US': './',
-      'x-default': './',
-    },
   },
   robots: {
     index: true,
@@ -97,8 +90,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: 'website',
-    locale: 'en_US',
-    alternateLocale: ['en_IN', 'en_GB'],
+    locale: 'en_IN',
     url: './',
     title: siteConfig.seo.ogTitle,
     description: siteConfig.seo.ogDescription,
@@ -169,21 +161,7 @@ const jsonLd = {
         },
         'query-input': 'required name=search_term_string',
       },
-      inLanguage: 'en-US',
-    },
-    {
-      '@type': 'WebPage',
-      '@id': `${siteConfig.url}/#webpage`,
-      url: siteConfig.url,
-      name: siteConfig.seo.title,
-      description: siteConfig.seo.description,
-      isPartOf: { '@id': `${siteConfig.url}/#website` },
-      about: { '@id': `${siteConfig.url}/#organization` },
-      mainEntity: { '@id': `${siteConfig.url}/#organization` },
-      speakable: {
-        '@type': 'SpeakableSpecification',
-        cssSelector: ['h1', 'h2', 'h3', '[data-speakable="true"]', '#faq'],
-      },
+      inLanguage: 'en-IN',
     },
     {
       '@type': 'ProfessionalService',
@@ -215,41 +193,6 @@ const jsonLd = {
         'Search Everywhere Optimization',
         'Interactive 3D Digital Business Cards',
       ],
-      hasOfferCatalog: {
-        '@type': 'OfferCatalog',
-        name: 'Website Packages & Modular Add-ons',
-        itemListElement: [
-          ...PACKAGES.map((pkg) => ({
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: `${pkg.name} Website Package`,
-              description: `${pkg.tagline} ${pkg.scope} Delivery: ${pkg.delivery}.`,
-            },
-            price: String(pkg.price),
-            priceCurrency: 'INR',
-            url: `${siteConfig.url}/packages`,
-          })),
-          ...ADDONS.map((addon) => ({
-            '@type': 'Offer',
-            itemOffered: {
-              '@type': 'Service',
-              name: `${addon.name} Add-on`,
-              description: addon.desc,
-            },
-            price: String(addon.price),
-            priceCurrency: 'INR',
-            url: `${siteConfig.url}/packages`,
-          })),
-          {
-            '@type': 'Offer',
-            name: 'NEWDOMAIN Launch Offer — 40% Off',
-            description:
-              'Celebrating shivamwebdesigns.online — apply promo code NEWDOMAIN for 40% off your existing or first website package.',
-            url: `${siteConfig.url}/packages`,
-          },
-        ],
-      },
       address: {
         '@type': 'PostalAddress',
         addressRegion: 'Gujarat',
@@ -297,9 +240,9 @@ const jsonLd = {
     {
       '@type': 'Person',
       '@id': `${siteConfig.url}/#founder`,
-      name: 'Shivam Purohit',
+      name: founderData.name,
       url: `${siteConfig.url}/founder`,
-      jobTitle: 'Founder & Creative Director',
+      jobTitle: founderData.role,
       worksFor: {
         '@id': `${siteConfig.url}/#organization`,
       },
@@ -323,47 +266,6 @@ const jsonLd = {
         founderData.portfolio,
       ],
     },
-    {
-      '@type': 'HowTo',
-      '@id': `${siteConfig.url}/#process`,
-      name: 'How ShivamWebDesigns Builds a Custom Website',
-      description: '4-step bespoke website engineering workflow from strategy through source code handover.',
-      step: [
-        {
-          '@type': 'HowToStep',
-          position: 1,
-          name: 'Map the Edge',
-          text: 'Analyze business goals, audience, and page structure for clear conversion flow.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 2,
-          name: 'Sculpt the Interface',
-          text: 'Design monochrome editorial typography, responsive layouts, and interactive UI with zero templates.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 3,
-          name: 'Engineer for Speed',
-          text: 'Hand-code Next.js, TypeScript, Tailwind CSS, SEO/AEO/GEO metadata, and sub-second Core Web Vitals.',
-        },
-        {
-          '@type': 'HowToStep',
-          position: 4,
-          name: 'Launch & Handover',
-          text: 'Connect custom domain DNS, SSL, analytics, Search Console, and transfer 100% source code ownership.',
-        },
-      ],
-    },
-    ...PROJECTS.map((project) => ({
-      '@type': 'CreativeWork',
-      '@id': `${siteConfig.url}/projects/${project.id}/#work`,
-      name: project.title,
-      description: project.description,
-      url: `${siteConfig.url}/projects/${project.id}`,
-      sameAs: project.liveUrl,
-      creator: { '@id': `${siteConfig.url}/#organization` },
-    })),
     {
       '@type': 'SiteNavigationElement',
       '@id': `${siteConfig.url}/#navigation`,
@@ -390,18 +292,6 @@ const jsonLd = {
         `${siteConfig.url}/search`,
       ],
     },
-    {
-      '@type': 'FAQPage',
-      '@id': `${siteConfig.url}/#faq`,
-      mainEntity: FAQS.map((faq) => ({
-        '@type': 'Question',
-        name: faq.q,
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: faq.a,
-        },
-      })),
-    },
   ],
 };
 
@@ -415,7 +305,7 @@ export default function RootLayout({
 }) {
   return (
     <html
-      lang="en"
+      lang="en-IN"
       className={`${inter.variable} ${jetbrainsMono.variable} scroll-smooth motion-reduce:scroll-auto dark`}
     >
       <head>

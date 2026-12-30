@@ -15,7 +15,7 @@ interface PageSeoOptions {
 }
 
 /**
- * Builds consistent canonical, hreflang, OpenGraph, and Twitter metadata for studio routes.
+ * Builds consistent canonical, Open Graph, and Twitter metadata for studio routes.
  * Uses short route titles so root layout's `| ShivamWebDesigns` template never duplicates.
  */
 export function buildPageMetadata({
@@ -40,11 +40,6 @@ export function buildPageMetadata({
     ...(keywords ? { keywords } : {}),
     alternates: {
       canonical: normalizedPath,
-      languages: {
-        'en-IN': normalizedPath,
-        'en-US': normalizedPath,
-        'x-default': normalizedPath,
-      },
     },
     ...(noIndex
       ? {
@@ -56,8 +51,7 @@ export function buildPageMetadata({
       : {}),
     openGraph: {
       type,
-      locale: 'en_US',
-      alternateLocale: ['en_IN', 'en_GB'],
+      locale: 'en_IN',
       url: canonicalUrl,
       siteName: siteConfig.name,
       title: fullTitle,
@@ -140,10 +134,11 @@ export function buildRoutePageJsonLd({
       buildBreadcrumbListNode(breadcrumbs),
       {
         '@type': pageType,
-        '@id': `${pageUrl}/#webpage`,
+        '@id': `${pageUrl}#webpage`,
         url: pageUrl,
         name,
         description,
+        inLanguage: 'en-IN',
         isPartOf: { '@id': `${siteConfig.url}/#website` },
         about: { '@id': `${siteConfig.url}/#organization` },
         ...(extra ?? {}),
