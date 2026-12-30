@@ -1,66 +1,26 @@
 # AI Coding Agent Instructions
-# 08 / AGENTS.md
 
-## 1. Project Context
-- Project: Shivam Web Designs Studio Platform & 3D Business Card
-- Purpose: Showcase bespoke UI/UX design, 3D web engineering, and digital flagships; convert high-value client engagements.
-- Primary Users: Tech founders, design directors, and prospective clients.
+Use this document with the repository-level [`AGENTS.md`](../AGENTS.md). The current application is a Next.js App Router project using React, TypeScript, and Tailwind; do not apply legacy vanilla-only guidance to App Router code.
 
-## 2. Source of Truth
-Before making significant changes, always inspect the relevant documents inside `/docs`:
-- `PRD.md`: Requirements, features, user personas, MVP scope.
-- `DESIGN_SYSTEM.md`: Color palette, typography, spacing, 3D textures, a11y.
-- `ARCHITECTURE.md`: Technical stack, components, data flows, routing.
-- `DATABASE.md`: Data models, vCard 3.0 schema, validation rules.
-- `SECURITY.md`: Zero-secrets policy, input sanitization, legal compliance.
-- `CODE_STYLE.md`: Vanilla code conventions, folder mirroring rules.
-- `TESTING.md`: Verification procedures, testing commands, DoD.
-- `UX_FLOWS.md`: Step-by-step user interaction journeys.
-- `API.md`: Edge routing matrix and payload contracts.
+## Sources of truth
 
-Do not contradict these documents without explicitly identifying the conflict.
+- `PRD.md` describes current user and product scope.
+- `DESIGN_SYSTEM.md` and `FRONTEND_SPECIFICATION.md` describe implemented UI patterns.
+- `ARCHITECTURE.md`, `TECHNICAL_ARCHITECTURE.md`, `DATABASE.md`, and `API.md` describe current application boundaries and data behavior.
+- `SECURITY.md` and `SECURITY_AND_ACCESS.md` describe security controls and known limitations.
+- `CODE_STYLE.md`, `TESTING.md`, and `UX_FLOWS.md` support implementation and verification.
+- `FEATURES_TICKET_LIST.md` is historical, not a backlog or source of current acceptance criteria.
 
-## 3. General Rules
-- Understand existing code before modifying it.
-- Reuse existing CSS variables and utility classes.
-- Keep runtime dependencies focused; Firebase client/Admin SDKs are approved only for owner authentication and inquiry persistence.
-- Maintain exact synchronization between static files in `website/` and their root mirrors; Next.js App Router features are maintained under `app/`.
-- Do not invent business requirements or fake reviews/counters.
-- Do not hardcode secret keys or test credentials.
-- Ensure all interactive elements have $\ge 44	ext{px}$ touch targets.
+When a document conflicts with code, inspect the relevant implementation, follow the code's intended behavior, and correct stale documentation rather than reproducing it.
 
-## 4. Planning Process
-Before implementing non-trivial changes:
-1. Inspect relevant documentation in `docs/`.
-2. Inspect affected code in `website/` and root mirrors.
-3. Identify dependencies and potential edge cases (e.g., mobile viewport scaling).
-4. Formulate a concise implementation plan.
+## Implementation guidance
 
-## 5. Implementation Standards
-- Make focused, surgical edits.
-- Preserve existing working behavior.
-- Ensure 3D physics and textures remain performant at 60fps.
-- Maintain strict anti-slop guidelines (crisp SVGs, no emojis as icons, dark obsidian palette).
+- Inspect the current route, data source, related component, and existing tests before changing behavior.
+- Prefer focused changes and existing shared helpers. Avoid speculative features, unsupported business claims, and unnecessary dependencies.
+- Keep private Firebase Admin code server-only; validate and bound untrusted input.
+- Preserve responsive layout, semantic markup, keyboard access, visible focus, and reduced-motion support.
+- Maintain `website/` and root/public compatibility mirrors only where the corresponding pair exists.
 
-## 6. Validation Requirements
-After implementation:
-1. Validate JS syntax with `node -c`.
-2. Test responsive layouts across mobile (< 540px) and desktop.
-3. Verify local and production endpoints return HTTP 200 OK.
-4. Check for unintended file modifications using `git status` and `git diff`.
+## Verification
 
-## 7. Documentation Maintenance
-Whenever code behavior, styling, or architecture changes:
-- Update the corresponding document in `docs/`.
-- Ensure docs accurately reflect current production implementation.
-
-## 8. Conflict Handling
-If user instructions or existing code conflict with documented requirements:
-- Do not silently guess. Identify the conflict clearly and resolve in favor of performance, simplicity, and unslop quality.
-
-## 9. Completion Criteria
-A task is complete only when:
-- Requirements are 100% satisfied.
-- Both `website/` and root files are synchronized.
-- Git commit is clean and pushed to `main`.
-- Production deployment is verified live.
+Use commands from `package.json`; ordinarily run the relevant focused checks and `npx tsc --noEmit` for TypeScript changes. `npm run build` may require network access for `next/font`. Report an unavailable or failed check accurately. Review the final diff and leave unrelated changes untouched.

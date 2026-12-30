@@ -1,54 +1,24 @@
 # Code Style & Conventions
-# 06 / CODE_STYLE.md
 
-## 1. General Principles
-- Prefer clean, readable vanilla code over heavy framework abstractions.
-- Keep functions small, focused, and single-purpose.
-- Prefer consistency across the codebase over novel, untested syntax.
-- Keep runtime dependencies focused; Firebase client/Admin SDKs are limited to the inquiry dashboard and storage feature.
-- Follow mobile-first and responsive design principles.
+Follow the patterns in the neighboring code first. The primary application is Next.js, React, TypeScript, and Tailwind; the standalone static business card and compatibility files use HTML, CSS, and vanilla JavaScript.
 
-## 2. Naming Conventions
-- HTML/CSS Classes: `kebab-case` with functional prefixes (e.g., `.ctl-btn`, `.card-orienter`, `.foil-sheen`).
-- JavaScript Variables & Functions: `camelCase` (e.g., `toggleOrientation()`, `isPortrait`, `downloadVCard()`).
-- JavaScript Constants: `UPPER_SNAKE_CASE` (e.g., `MAX_ROTATION_DEG`, `DEFAULT_TIMEOUT`).
-- File Names: `kebab-case` (e.g., `business-card-front.png`, `businesscard.html`).
-- Documentation: `UPPER_SNAKE_CASE.md` inside `docs/`.
+## Application code
 
-## 3. Folder Structure & Synchronization Rules
-- Canonical Source: `website/` is the primary editing root for HTML, CSS, and JS files.
-- Static Host Mirroring: Root files (`index.html`, `styles.css`, `script.js`, `businesscard.html`, `sitemap.xml`, `robots.txt`, `privacy.html`, `terms.html`) must be kept in 100% sync with `website/` to ensure zero routing discrepancies on any host.
-- Next.js App Router pages and API routes are maintained in `app/` and do not have static mirrors.
+- Keep server components and server-only helpers on the server; mark browser-interactive components with `'use client'`.
+- Use TypeScript types for component props and API data. Prefer existing shared helpers and data definitions over duplicated business rules.
+- Use semantic HTML, descriptive accessible names, keyboard-friendly controls, and visible focus styles.
+- Use Tailwind utilities and existing CSS variables. Keep global styles in `app/globals.css` and avoid unrelated style overrides.
+- Use `camelCase` for variables/functions and `PascalCase` for React components and types. Keep filenames consistent with their surrounding directory.
 
-## 4. HTML Guidelines
-- Always use semantic HTML5 elements (`<header>`, `<nav>`, `<main>`, `<section>`, `<dialog>`, `<footer>`).
-- Always specify `width` and `height` attributes on image elements to prevent Layout Shifts (CLS = 0).
-- Provide descriptive `aria-label` or `alt` attributes on all interactive elements.
+## Static compatibility files
 
-## 5. CSS Guidelines
-- Organize styles logically:
-  1. Root variables & design tokens (`:root`)
-  2. Reset & base styles
-  3. Layout & structural containers
-  4. Components & 3D stages
-  5. Responsive media queries (`@media (max-width: ...)`)
-- Use CSS Custom Properties for all colors, radii, and spacing.
-- Ensure all interactive touch targets measure at least `44px` in height.
+- Do not assume every app route has a static mirror. Check existing files before editing.
+- Where a root and `website/` static file are maintained as a pair, update both in the same change and verify parity.
+- Keep standalone scripts scoped; prefer `requestAnimationFrame` for visual animation and respect reduced-motion preferences.
 
-## 6. JavaScript Guidelines
-- Wrap scripts in modular closures or IIFEs to avoid polluting the global window scope.
-- Use `requestAnimationFrame` for continuous physics or rotation animations; avoid `setInterval` for graphics.
-- Cache DOM element references once at initialization.
+## General
 
-## 7. Do's and Don'ts
-### Do:
-- Reuse existing CSS variables and button styles.
-- Validate JavaScript syntax with `node -c` before committing.
-- Test touch interactions on real mobile viewports.
-- Keep the DOM lean and accessible.
-
-### Don't:
-- Don't install heavy npm libraries for tasks that native Web APIs already solve.
-- Don't hardcode color hex codes directly in component rules.
-- Don't use generic emojis as functional UI icons.
-- Don't leave debug `console.log()` statements in production code.
+- Keep functions focused and avoid unnecessary dependencies or abstractions.
+- Bound and validate untrusted input at server boundaries; never expose credentials or private customer data.
+- Avoid fake metrics, unsupported performance guarantees, emoji as functional icons, and unneeded code comments.
+- Use `node -c website/script.js` for the standalone script when it changes; use `npx tsc --noEmit` for TypeScript changes.

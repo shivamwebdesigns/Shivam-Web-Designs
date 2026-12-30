@@ -1,58 +1,40 @@
-# UX Flows
-# 09 / UX_FLOWS.md
+# User Experience Flows
 
-## Flow 1: Client Landing & Hero Inspection
-1. User navigates to `https://shivamwebdesigns.online/`.
-2. Page loads instantly (< 1.8s) displaying the obsidian studio aesthetic, brand monogram `S/WD`, and Hero value proposition.
-3. User moves cursor or touches screen: hero badge and interactive spatial elements respond with subtle perspective tilt.
-4. User clicks "Initiate Project Brief" or scrolls down to explore selected works.
+Flows describe current product intent. Confirm labels, available controls, and backend outcomes in the implementation before changing behavior.
 
-## Flow 2: 3D Scroll Stack Exploration
-1. User scrolls to Section 02 (`#stack` — The 3D Stack).
-2. Stack visualization displays layered architecture: Layer 01 (Creative Direction), Layer 02 (3D Spatial Canvas), Layer 03 (Frontend Engineering), Layer 04 (Performance Hardening).
-3. User taps stack layers to inspect engineering details and architectural rationale.
+## Explore the studio
 
-## Flow 3: Interactive 3D Business Card Orbit & Flipping
-1. User arrives at `/businesscard` or scrolls to Section 08 (`#contact`).
-2. Card renders in 3D perspective with realistic paper core thickness, dynamic specular foil sheen, and micro-grain paper texture.
-3. User drags with mouse or finger: card orbits in 360° with momentum and physics inertia.
-4. User clicks "Front" button: card smoothly rotates to $0^\circ$.
-5. User clicks "Back" button: card smoothly rotates to $180^\circ$.
-6. User clicks "Flip" button or taps card face: card flips $180^\circ$ to reveal interactive hotspots.
-7. User taps links on back face (Website, LinkedIn, GitHub, Instagram, QR code) to open official channels.
+1. A visitor opens the home page and navigates the work, packages, founder information, and reviews.
+2. The visitor opens a project detail page or the standalone business card to inspect the studio's work.
+3. Internal search helps find site content; `/search` is not intended as a search-engine landing page.
 
-## Flow 4: Mobile Portrait / Landscape Orientation Switching
-1. User opens `/businesscard` on a smartphone held vertically.
-2. User clicks "Portrait" button in the controls dock.
-3. Card stage transitions to vertical dimensions (`340px` $	imes$ `595px`), rotating the card $90^\circ$ into an upright portrait format.
-4. All text, logos, QR code, and hotspot links rotate seamlessly for full-screen readability.
-5. User taps "Landscape" to switch back anytime.
+## Select a package
 
-## Flow 5: vCard Contact Saving
-1. User clicks "Add to Contacts" button (`#btn-contact`).
-2. Client-side JavaScript synthesizes standard vCard 3.0 string for Shivam Purohit.
-3. Browser downloads `Shivam_WebDesigns.vcf`.
-4. iOS / Android / macOS prompts user to "Add to Contacts", instantly importing the founder's email, phone, website, and social links.
+1. The visitor compares current packages and add-ons on `/packages`.
+2. The visitor chooses a package or add-ons; the order summary reflects the selection in browser state.
+3. The visitor may apply an eligible offer and proceeds to `/orders` or the inquiry flow.
+4. Browser-stored order details are not proof of server persistence or payment.
 
-## Flow 6: Case Study Deep-Dive Dialog
-1. User clicks "Inspect Architecture & Metrics" on any selected work item in Section 01 (`#works`).
-2. Native `<dialog>` modal opens smoothly with backdrop blur.
-3. Case study visual, challenge, engineering solution, stack pills, and verified deliverables are presented.
-4. User clicks "Start Similar Project" to open pre-filled project brief modal, or presses Escape / close icon to dismiss.
+## Submit a project inquiry or message
 
-## Flow 7: Project Brief Formulation & Dispatch
-1. User opens `/start-project` from a project CTA.
-2. User enters contact details, service, estimated budget in INR, timeline, and project description.
-3. On submission, the server validates the brief and saves it to Firestore.
-4. The page confirms the brief was saved; optional Resend notification status is recorded separately and can be checked in the private dashboard.
+1. The visitor opens `/start-project` or `/contact` and enters the required details.
+2. The browser validates for usability; the API repeats validation on the server.
+3. The API saves the inquiry to Firestore before reporting success. An optional Resend email is reported separately.
+4. If persistence fails, the user receives an error and should retry or use the direct contact options provided by the site.
 
-## Flow 8: Contact Form Without Public Direct Details
-1. User opens `/contact`; the personal email address and phone number are not displayed, while Direct Email and WhatsApp actions remain available.
-2. User submits their name, reply email, and message through the contact form.
-3. The message is saved to Firestore and the contact form confirms it was received; optional email status is tracked separately.
+## Submit a review
 
-## Flow 9: Owner Inquiry Dashboard
-1. The studio owner opens `/admin` (not linked in public navigation).
-2. The owner signs in with the authorized Google account.
-3. The dashboard sends the Firebase ID token to `GET /api/admin/inquiries`; the server requires a verified owner email and Google sign-in provider before returning records.
-4. Each inquiry shows its creation time and whether its separate email notification was sent, failed, or not configured.
+1. The visitor submits a name, email, rating, and review through `/reviews`.
+2. The public review response omits the email, and the flow may return review-discount information.
+3. Review storage includes an in-memory fallback; do not promise persistence if Firestore is unavailable.
+
+## Manage inquiries
+
+1. The owner opens `/admin` and authenticates with the configured Google account through Firebase.
+2. The browser sends the ID token to an admin API.
+3. The server verifies token validity, verified email, configured owner email, and Google sign-in provider before returning data.
+4. The owner can page through inquiries and mark them done. Authorization is enforced by the server, not the unlinked route.
+
+## Use the standalone business card
+
+The visitor opens `/businesscard`, interacts with the separate card experience, and can follow its available contact/social links or download its generated vCard. Confirm the card's current contact fields in its source before describing exported details.

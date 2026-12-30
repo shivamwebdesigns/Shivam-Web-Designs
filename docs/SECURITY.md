@@ -1,49 +1,35 @@
 # Security Guidelines
-# 05 / SECURITY.md
 
-## 1. Authentication & Authorization
-- Public Access: All studio portfolio pages and business card features are accessible publicly without login barriers.
-- Admin Protection: `/admin` is a private owner dashboard, unlinked from public navigation and marked `noindex`; obscurity is not an access control.
-- Authorization: The server verifies Firebase ID tokens and allows only the configured, verified owner email (`shivamwebdesigns23@gmail.com`) authenticated through Google. Client-side state never grants access to inquiry data.
-- Admin MFA: The dashboard does not enforce a separate MFA factor. Security relies on Google account authentication and the server-side owner email allowlist.
-- Data Access: Admin SDK reads and writes run server-side. Firestore client rules deny all direct client reads and writes.
+This document describes repository-level controls, not a security certification. Verify deployed configuration independently before making operational or compliance claims.
 
-## 2. Secrets Management
-- Zero Secrets in Frontend: No private API tokens, database passwords, or secret keys are stored in the client codebase or git repository.
-- Public Configuration: Only public constants (e.g., domain `https://shivamwebdesigns.online`, contact email `shivamwebdesigns23@gmail.com`) are embedded.
-- Environment Variables: Firebase Admin service-account values, the owner allowlist, and Resend credentials are configured only in local ignored `.env.local` and Vercel server environment settings.
-- Public Firebase web configuration may use `NEXT_PUBLIC_FIREBASE_*`; private key and client email must never use the `NEXT_PUBLIC_` prefix.
+## Authentication and data access
 
-## 3. Input Validation & XSS Prevention
-- Project and contact inputs are validated on the server and saved to Firestore before notification dispatch.
-- Inquiry field values and secret values are not written to application logs. Firebase diagnostics may include error codes and boolean configuration-presence indicators only.
-- Resend API credentials are stored in server environment variables and are never exposed to client code.
-- Inquiry API reads require a verified Firebase ID token and exact owner email match; responses are private and non-cacheable.
-- Firestore rules deny all browser reads and writes. The Firebase Admin SDK bypasses those rules and is used only in server routes.
-- No Dangerous DOM APIs: Disallow `eval()`, `document.write()`, and unvalidated `innerHTML`. Use `textContent` and `createElement` for DOM updates.
+- Public site routes do not require sign-in. Admin APIs require a Firebase ID token verified server-side.
+- `lib/admin-auth.ts` requires a verified email matching `FIREBASE_ADMIN_EMAIL` and the Google sign-in provider. Client-side UI state is not authorization.
+- `firestore.rules` denies direct browser reads and writes. Firebase Admin code belongs only in server-side modules and routes.
+- Inquiry API responses are not public; admin inquiry responses use `private, no-store`.
 
-## 4. Content Security & Headers
-- HTTPS Enforcement: Strict Transport Security (HSTS) enforced by Vercel.
-- Clickjacking Defense: `X-Frame-Options: SAMEORIGIN` applied across all web endpoints.
-- Content Type Protection: `X-Content-Type-Options: nosniff`.
-- Referrer Policy: `strict-origin-when-cross-origin`.
+## Secrets and inputs
 
-## 5. Privacy & Legal Compliance
-- DPDP Act 2023 (India), GDPR & Google AdSense Compliance:
-  - Transparent Privacy Policy published at `/privacy`, including Google AdSense (`ca-pub-7916799992208650`) advertising cookie disclosures and opt-out links (`adssettings.google.com` & `aboutads.info`).
-  - `ads.txt` published at `/ads.txt` (`google.com, pub-7916799992208650, DIRECT, f08c47fec0942fa0`).
-  - Terms of Service published at `/terms`.
-  - Project briefs and contact messages are processed by Firebase Firestore and, when configured, Resend; retention is limited to follow-up and legal needs.
-  - Direct email line to Studio Data Officer (`shivamwebdesigns23@gmail.com`).
+- Keep Firebase Admin credentials, Resend credentials, and other private keys in server runtime environment variables; never commit them or prefix them with `NEXT_PUBLIC_`.
+- Public Firebase web configuration may use `NEXT_PUBLIC_FIREBASE_*`.
+- Validate, normalize, and length-bound untrusted inputs at API boundaries. Treat all browser-provided data as untrusted.
+- Do not log inquiry content, credentials, or personal information. Keep diagnostic logging limited to error metadata.
+- Resend notification is optional and separate from Firestore persistence. Do not report notification success unless delivery succeeds.
 
-## 6. Security Checklist
-- [x] No API keys or private secrets in frontend repository.
-- [x] Project inquiry inputs validated server-side and sent as plain text.
-- [x] Zero sensitive data logged to `console.log`.
-- [x] Admin inquiry API requires server-side Firebase authentication and owner allowlist authorization.
-- [x] Admin inquiry API requires a verified owner ID token authenticated with Google.
-- [x] Firestore client rules deny direct browser access.
-- [x] HTTPS enforced globally on `shivamwebdesigns.online`.
-- [x] Error handling displays user-friendly notices without leaking stack traces.
-- [x] Dependencies audited after Firebase SDK installation; patched transitive gRPC and PostCSS versions are pinned without a major framework upgrade.
-- [x] File downloads restricted to safe MIME type (`text/vcard`).
+## Headers and browser integrations
+
+`next.config.ts` currently sets `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin`, plus route-specific caching and `X-Robots-Tag` headers. Do not claim HSTS, CSP, frame protections, or other headers unless verified in the deployed response.
+
+The app loads Google AdSense and displays a cookie notice that records the user's choice in local storage. Review `app/layout.tsx`, `components/CookieConsent.tsx`, and the privacy page when changing ads, consent behavior, or privacy language. Do not describe this as zero tracking or as a consent system that blocks scripts unless the implementation does so.
+
+## Data handling
+
+Contact and project inquiries are sent to server-side Firestore and may be sent through Resend when configured. Reviews and coupon workflows have in-memory fallback paths; those are not durable. Do not claim a retention period, deletion schedule, or regulatory compliance guarantee unless supported by the deployed policy and process.
+
+## Security checklist for changes
+
+- No secrets, real customer data, or service-account material added to tracked files.
+- Server-side authorization and validation remain enforced for protected operations.
+- Errors do not disclose credentials, personal data, or stack traces to public clients.
+- Dependencies are kept focused and reviewed when changed.

@@ -1,80 +1,54 @@
-# API Contracts & Protocols
-# 10 / API.md
+# API Contracts
 
-## 1. Conventions
-- Base URL: `https://shivamwebdesigns.online`
-- Architecture: Next.js App Router APIs + Vercel static edge rewrites
-- Data Formats: MIME `text/vcard; charset=utf-8` (vCard), MIME `application/ld+json` (Schema.org), RFC 6068 `mailto:` URI scheme
-- Clean URLs: Enforced by Vercel (`cleanUrls: true`)
+The route handlers are the source of truth for field validation and response details. These are same-origin Next.js App Router endpoints on the production site.
 
-## 2. Edge Routing Matrix (`vercel.json`)
-| Route Source | Destination Target | Status | Purpose |
-| :--- | :--- | :--- | :--- |
-| `/` | `/website/index.html` | 200 OK | Studio Flagship Landing Page |
-| `/businesscard` | `/website/businesscard.html` | 200 OK | Dedicated 3D Business Card |
-| `/card` | `/website/businesscard.html` | 200 OK | Short alias for business card |
-| `/business-card` | `/website/businesscard.html` | 200 OK | Hyphenated alias for business card |
-| `/privacy` | `/website/privacy.html` | 200 OK | Privacy Policy (DPDP / GDPR) |
-| `/terms` | `/website/terms.html` | 200 OK | Terms of Service & Engagement |
-| `/sitemap.xml` | `/website/sitemap.xml` | 200 OK | XML Sitemap for search engines |
-| `/robots.txt` | `/website/robots.txt` | 200 OK | Bot crawling directives |
+## Public endpoints
 
-## 3. Protocol 1: vCard Download Contract
-- MIME Type: `text/vcard;charset=utf-8;`
-- Trigger: Client click on `#btn-contact`
-- File Name: `Shivam_WebDesigns.vcf`
-- Payload Schema: RFC 2426 vCard v3.0
+| Method and route | Purpose | Rate limit |
+| --- | --- | --- |
+| `POST /api/contact` | Contact form submission | 8 requests/minute |
+| `POST /api/inquiry` | Project brief submission | 6 requests/minute |
+| `GET /api/reviews` | Public reviews; `?email=` checks review-discount eligibility | — |
+| `POST /api/reviews` | Submit a review | 5 requests/minute |
+| `POST /api/coupons/validate` | Validate or redeem a single promotion code | 15 requests/minute |
+| `POST /api/chat` | Studio assistant text/voice request | 15 requests/5 hours |
 
-## 4. Protocol 2: Project Brief Persistence & Notification
-- Endpoint: `POST /api/inquiry`
-- Persistence: Firestore `inquiries` collection through Firebase Admin SDK; requires server-side Firebase service-account configuration
-- Notification: Optional Resend notification to `CONTACT_EMAIL` (defaults to the studio inbox); requires `RESEND_API_KEY` and a Resend-verified `CONTACT_FROM_EMAIL`
-- Reply-To: The inquiring client's validated email address
-- Budget: INR-denominated ranges
-- Success: Returned only after Firestore saves the inquiry; email outcome is stored separately as `sent`, `failed`, or `not_configured`
-- Storage Error: `503` when the inquiry cannot be saved; no success response is returned
-- Subject Line: `[Project Quotation Request] [Inquiry ID]`
-- Body Structure:
-  ```
-  New Project Quotation Request
-  Inquiry ID: [Inquiry ID]
-  Client: [Name]
-  Email: [Email]
-  Company: [Company Name]
-  Service: [Selected Service]
-  Estimated investment (INR): [Selected Budget]
-  Timeline: [Selected Timeline]
-  Reference URL: [Optional URL]
+Rate limits are process-local implementation limits, not a guarantee of a globally coordinated quota.
 
-  Project description:
-  [User's project description]
+### `POST /api/contact`
 
-  Additional notes:
-  [Optional notes]
+Required JSON fields: `name` (1–120 characters), `email` (up to 254 characters, valid email shape), and `message` (5–3,000 characters). `subject` is optional and limited to 150 characters; `honeypot` is optional.
 
-  Submitted via https://shivamwebdesigns.online/start-project
-  ```
+Valid submissions are saved to Firestore before success is returned. Resend notification is optional and appears as `emailSent` in the response. Invalid payloads return `400`; storage failure returns `503`. A non-empty honeypot receives a generic success-shaped response and is not a real saved message.
 
-## 5. Protocol 3: Contact Message Persistence & Notification
-- Endpoint: `POST /api/contact`
-- Persistence: Same Firestore `inquiries` collection with `kind: "contact"`
-- Notification: Optional Resend email; result is stored on the inquiry record
-- Success: Returned only after Firestore saves the message
-- Validation: Name (1–120), email, subject (up to 150), message (5–3,000 characters)
+### `POST /api/inquiry`
 
-## 6. Protocol 4: Private Inquiry Read API
-- Endpoint: `GET /api/admin/inquiries`
-- Authentication: `Authorization: Bearer <Firebase ID token>`
-- Authorization: Server verifies the token, requires a verified email matching `FIREBASE_ADMIN_EMAIL` (configured as `shivamwebdesigns23@gmail.com`), and requires `firebase.sign_in_provider` to be `google.com`
-- Pagination: 50 newest records per request; pass the returned `nextCursor` as `?cursor=...`
-- Cache: `Cache-Control: private, no-store`
-- Errors: `401` missing/invalid token, `403` unauthorized account, `400` invalid cursor, `503` missing Firebase configuration or storage failure
+Required JSON fields: `fullName`, `email`, and `description` (10–2,000 characters). Optional fields are `company`, `projectType`, `budget`, `timeline`, `referenceUrl`, and `additionalRequirements`, each length-limited in the route handler. A supplied reference URL must use HTTP or HTTPS.
 
-## 7. Protocol 5: Schema.org JSON-LD Knowledge Graph
-- Location: `<script type="application/ld+json">` in `app/layout.tsx`, `app/packages/page.tsx`, and `app/projects/[slug]/page.tsx`
-- Entities:
-  - `@type: ["ProfessionalService"]`
-  - `@type: "WebSite"` & `"WebPage"` (`SpeakableSpecification`)
-  - `@type: "OfferCatalog"` & `"SoftwareApplication"` (`ShivamWebDesigns AI`)
-  - `@type: "BreadcrumbList"` & `"CreativeWork"`
-  - `@type: "FAQPage"` (with structured answers)
+Valid submissions are saved to Firestore before success is returned. The response includes an `inquiryId` and `emailSent`; optional email delivery is separate from persistence. Invalid input returns `400`, storage failure returns `503`. A non-empty honeypot receives a generic success-shaped response and a non-persisted placeholder ID.
+
+### Reviews
+
+- `GET /api/reviews` returns up to 50 public reviews and summary fields. Supplying `email` requests discount eligibility instead.
+- `POST /api/reviews` requires a name, email, rating from 1 to 5, and comment. Public review responses omit the email address.
+- Review storage currently has an in-memory fallback when Firestore is unavailable. A success-shaped response in that fallback is not evidence of durable persistence.
+- `GET /api/admin/reviews` and `DELETE /api/admin/reviews?id=...` require a Firebase bearer token accepted by the admin verifier.
+
+### `POST /api/coupons/validate`
+
+Request fields: `codes` (array containing exactly one distinct code), optional `email`, and optional `redeem` boolean. Supported codes are `NEWDOMAIN`, `WELCOME20`, and `REVIEW10`; `REVIEW10` requires an email with an eligible review. The route returns the validated code, percentage, and label. Redemption state is only marked when `redeem` is true and an email is provided. The current store includes a process-memory fallback; do not treat it as durable when Firestore is unavailable.
+
+### `POST /api/chat`
+
+Accepts `messages` (non-empty array of user/assistant turns) and optional `mode` (`chat` or `voice`). The handler keeps at most the latest eight turns, caps user messages at 800 characters and assistant turns at 1,200, and requires the latest valid turn to be from the user. The response includes the assistant result and rate-limit headers.
+
+## Private inquiry endpoints
+
+Both endpoints require `Authorization: Bearer <Firebase ID token>`. The server verifies identity and configured owner authorization; hiding UI controls is not access control.
+
+- `GET /api/admin/inquiries`: returns up to 50 newest records and an optional `nextCursor`. Invalid cursors return `400`; missing/invalid authentication returns `401`; a non-owner returns `403`; unavailable Firebase configuration/storage returns `503`. Responses are `private, no-store`.
+- `PATCH /api/admin/inquiries`: accepts `{ "id": string, "isDone": boolean }`; invalid payload returns `400`, missing inquiry `404`. Updates `isDone` and `completedAt`.
+
+## SEO and static resources
+
+The sitemap and robots rules are generated by `app/sitemap.ts` and `app/robots.ts`. `/search` is `noindex` and omitted from the sitemap; `/seo-strategy` is an educational content page. The standalone business card exports a vCard 3.0 file; its implementation is maintained separately from these JSON APIs.
