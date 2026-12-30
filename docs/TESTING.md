@@ -9,7 +9,10 @@
 
 ## 2. Test Types
 ### Manual & Visual Verification
-- Check the homepage and packages page at 320px, 375px, tablet, and desktop widths; confirm headings and controls stay within the viewport and horizontal card tracks remain swipeable.
+- Check the homepage, founder, and packages pages at 320px, 375px, tablet, and wide desktop widths; confirm headings and controls stay within the viewport, there is no document-level horizontal overflow, and horizontal card tracks remain swipeable.
+- Verify the cookie notice clears the mobile navigation dock and back-to-top control, button/link hover and press states remain smooth, and all controls retain 44px touch targets.
+- Verify the route loading skeleton is visible during navigation, announces its loading state to assistive technology, and stops shimmering when reduced motion is enabled.
+- Verify the founder page displays and opens the external portfolio link, with the portfolio included in founder metadata/structured data.
 - Verify smooth anchor scrolling on touch and desktop devices, and confirm `prefers-reduced-motion` disables decorative animation.
 - Confirm the reading progress indicator follows page scroll, resets on route navigation, and does not intercept pointer input.
 - On desktop, confirm canvas drawing pauses during active scroll, resumes after scrolling, and idles when the tab is hidden.

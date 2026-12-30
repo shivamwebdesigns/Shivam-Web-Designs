@@ -87,6 +87,7 @@
 - Secondary Action: Glass background `rgba(22, 22, 26, 0.85)`, border `1px solid var(--line)`, text `var(--ink)`.
 - Touch Targets: Minimum `44px` height and width for accessibility compliance.
 - Focus States: Visible `2px solid var(--accent)` outline with `3px` offset.
+- Motion: Links and controls transition color, background, border, shadow, opacity, and transform over 200ms; reduced-motion preferences disable transitions.
 
 ## 9. Inputs & Forms
 - Background: `rgba(16, 16, 18, 0.8)`
@@ -106,7 +107,7 @@
 - Mobile: Smooth sliding drawer with safe area padding and large touch targets.
 
 ## 12. States
-- Loading: Smooth pulse animations with subtle shimmer.
+- Loading: Responsive neutral skeletons with a subtle shimmer and an accessible loading status.
 - Empty: Structured informational state with clear recovery action.
 - Error: High-contrast error message with red border accent.
 - Success: Green confirmation pill with instant action feedback.

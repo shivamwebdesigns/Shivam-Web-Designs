@@ -2,7 +2,7 @@ import React from 'react';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { Github, Instagram, Linkedin, Mail } from 'lucide-react';
+import { ExternalLink, Github, Instagram, Linkedin, Mail } from 'lucide-react';
 import {
   ArrowRightSymbol,
   CreditCard3DSymbol,
@@ -12,9 +12,9 @@ import { founderData } from '@/data/founder';
 import { buildPageMetadata, buildRoutePageJsonLd } from '@/lib/seo';
 
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Shivam Purohit | Founder & Web Designer',
+  title: 'Shivam Purohit | Founder & Web Developer',
   description:
-    'Meet Shivam Purohit, founder of ShivamWebDesigns, an independent web design and development studio in India focused on custom websites, performance, and thoughtful UX.',
+    'Meet Shivam Purohit, founder and web developer at ShivamWebDesigns. Explore his portfolio, engineering approach, and custom website work in India.',
   path: '/founder',
   type: 'profile',
   image: founderData.image,
@@ -23,6 +23,8 @@ export const metadata: Metadata = buildPageMetadata({
   imageHeight: 1101,
   keywords: [
     'Shivam Purohit',
+    'Shivam Purohit portfolio',
+    'Purohit Bhagyesh portfolio',
     'web designer India',
     'web developer India',
     'ShivamWebDesigns founder',
@@ -92,7 +94,7 @@ export default function FounderPage() {
                 </p>
               </blockquote>
 
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-1 sm:justify-end">
                 <Link
                   href="/start-project"
                   className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl bg-[#FFFFFF] hover:bg-[#FFFFFF]/90 text-[#080808] text-xs font-medium transition-colors"
@@ -108,9 +110,18 @@ export default function FounderPage() {
                   <CreditCard3DSymbol className="w-4 h-4 text-[#FFFFFF]" />
                   <span>3D Business Card</span>
                 </Link>
+                <a
+                  href={founderData.portfolio}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 min-h-[44px] px-5 rounded-xl border border-white/15 hover:border-white/35 text-white text-xs font-medium transition-colors"
+                >
+                  <span>Explore Portfolio</span>
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </a>
               </div>
 
-              <div className="flex flex-wrap items-center gap-2.5 pt-1">
+              <div className="flex flex-wrap items-center justify-center gap-2.5 pt-1 sm:justify-start">
                 <a
                   href={founderData.social.linkedin}
                   target="_blank"

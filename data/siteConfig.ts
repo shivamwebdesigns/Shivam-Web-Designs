@@ -54,17 +54,17 @@ export const siteConfig: SiteConfig = {
   supportingText:
     'We design and develop thoughtful digital experiences that help businesses move forward.',
   description:
-    'Founder-led web design and development studio in India building custom, responsive websites and fast Next.js experiences for ambitious businesses worldwide.',
+    'Founder-led web design and development studio in India creating responsive custom websites and modern Next.js products for growing businesses worldwide.',
   seo: {
-    title: 'Custom Web Design Studio in India | ShivamWebDesigns',
+    title: 'Custom Web Design & Development Studio in India | ShivamWebDesigns',
     description:
-      'Founder-led web design studio in India creating custom, responsive websites and fast Next.js experiences. Transparent website packages start at ₹999.',
+      'Custom, responsive websites and Next.js development from a founder-led studio in India. Thoughtful UX, fast builds, and transparent packages from ₹999.',
     ogTitle: 'ShivamWebDesigns | Web Design & Development Studio',
     ogDescription:
-      'Custom websites and Next.js development from an independent, founder-led studio in India. Packages from ₹999.',
-    twitterTitle: 'Custom Web Design Studio in India | ShivamWebDesigns',
+      'Responsive custom websites and Next.js development from an independent, founder-led studio in India. Packages from ₹999.',
+    twitterTitle: 'Custom Web Design & Development Studio in India | ShivamWebDesigns',
     twitterDescription:
-      'Founder-led custom web design and development in India. Responsive, high-performance websites with transparent pricing.',
+      'Founder-led web design and development in India. Responsive websites, thoughtful UX, and transparent pricing.',
   },
   url: 'https://shivamwebdesigns.online',
   assets: {

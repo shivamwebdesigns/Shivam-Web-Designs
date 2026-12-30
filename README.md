@@ -36,8 +36,11 @@ Audited directly via Google Lighthouse across mobile and desktop environments:
 - **Viewport-Aware Reveals:** Sections use lightweight opacity and vertical transitions; pointer-driven 3D tilt is limited to the card under interaction.
 - **Desktop Scroll Performance:** The ambient canvas is capped at 30fps, reduced to 1.5x DPR on desktop, and paused during active scrolling; background drawing also pauses for hidden tabs.
 - **Smooth Native Scrolling:** Touch devices retain native momentum scrolling while anchor and programmatic scrolling honor smooth-scroll preferences; reduced-motion settings disable decorative motion.
+- **Consistent Control Motion:** Links and buttons use shared 200ms color, border, shadow, opacity, and transform transitions, with reduced-motion preferences respected.
+- **Route Loading Skeleton:** An accessible page-shaped skeleton with a subtle graphite shimmer provides feedback during App Router navigation.
+- **Overlay-Safe Mobile Layout:** The cookie notice clears the mobile dock and back-to-top control, with desktop placement kept clear of floating actions.
 - **Reading Progress & Route Motion:** A lightweight, frame-scheduled top progress indicator follows page scroll; route changes use a short fade-and-rise transition.
-- **Founder Profile:** The founder page and social metadata use the closer-cropped portrait asset and relevant web-design search descriptions.
+- **Founder Portfolio:** The founder profile links to [purohitbhagyesh.devs.li](https://purohitbhagyesh.devs.li), with the link included in founder structured data and profile search metadata.
 - **Search Metadata:** Homepage and founder titles/descriptions target web design and development intent; generated sitemap and robots routes avoid conflicting public-file copies.
 - **Responsive Verification:** Check the homepage and package page at 320px, 375px, tablet, and desktop widths, including reduced-motion mode.
 - **Strict Color Contrast:** All body, badge, and muted UI text calibrated to > 4.5:1 contrast ratio against `#050505` backgrounds.
@@ -69,7 +72,7 @@ ShivamWebDesigns operates on a strict **60-30-10 Monochromatic Design System** g
 | **`/contact`** | `app/contact/page.tsx` | **Contact Studio:** Direct studio contact hub featuring Email, WhatsApp/Phone, LinkedIn/Instagram/GitHub/3D Card channels, `ContactPage` JSON-LD, and the enquiry form. |
 | **`/packages`** | `app/packages/page.tsx` &amp; `public/packages.html` | **Packages &amp; Pricing:** Fixed-price tiers (Starter ₹999, Growth ₹1,999, Pro ₹2,999), unbundled modular add-ons (₹199–₹599/mo), **`NEWDOMAIN` (40% off Launch Offer)**, **`WELCOME20` (20% Scratch Card)**, **`REVIEW10` (10% Review Reward)**, 10 direct-answer AEO FAQs, and dual dispatch to WhatsApp and studio admin. |
 | **`/pricing`** | `app/packages/page.tsx` | Native rewrite alias to `/packages`. |
-| **`/founder`** | `app/founder/page.tsx` | **Founder Profile:** Direct collaboration model with Shivam Purohit, engineering principles, and verified founder channels (`ProfilePage` JSON-LD). |
+| **`/founder`** | `app/founder/page.tsx` | **Founder Profile:** Direct collaboration model with Shivam Purohit, engineering principles, founder channels, and his personal portfolio (`ProfilePage` JSON-LD). |
 | **`/search`** | `app/search/page.tsx` | **Studio Search:** Instant `?q=` search across Packages, Add-ons, Promos (`NEWDOMAIN`, `WELCOME20`, `REVIEW10`), Projects (`AnimeSenpai`), FAQs, and studio routes (`SearchAction` + `opensearch.xml`). |
 | **`/about`** | `app/about/page.tsx` | **About the Studio:** Origin narrative, mission/vision bento grid, operating principles, and `AboutPage` JSON-LD. |
 | **`/reviews`** | `app/reviews/page.tsx` | **Client Reviews Hub:** Full review submission form (with centered yellow stars, `Publish your review` CTA, and 10% `REVIEW10` cart discount) alongside all published client review messages. |
@@ -228,6 +231,7 @@ To preserve operational professionalism, company channels and personal founder c
 - **Public Title:** Founder &amp; CEO of ShivamWebDesigns
 - **LinkedIn:** [https://www.linkedin.com/in/purohitbhgyesh?utm_source=share_via&utm_content=profile&utm_medium=member_ios](https://www.linkedin.com/in/purohitbhgyesh?utm_source=share_via&utm_content=profile&utm_medium=member_ios)
 - **GitHub:** [https://github.com/PurohitBhagyesh](https://github.com/PurohitBhagyesh)
+- **Portfolio:** [https://purohitbhagyesh.devs.li](https://purohitbhagyesh.devs.li)
 - **Instagram:** [https://www.instagram.com/purohitshivam23/](https://www.instagram.com/purohitshivam23/)
 - **WhatsApp:** [https://wa.me/917861965480?s=p](https://wa.me/917861965480?s=p)
 - **Email:** `purohitunofficialbhagyesh@gmail.com`

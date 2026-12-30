@@ -320,6 +320,7 @@ const jsonLd = {
         founderData.social.github,
         founderData.social.instagram,
         founderData.social.whatsapp,
+        founderData.portfolio,
       ],
     },
     {

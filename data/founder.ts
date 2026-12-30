@@ -3,6 +3,7 @@ export interface FounderProfile {
   role: string;
   company: string;
   image: string;
+  portfolio: string;
   intro: string;
   story: {
     title: string;
@@ -40,6 +41,7 @@ export const founderData: FounderProfile = {
   role: 'Founder & CEO',
   company: 'ShivamWebDesigns',
   image: '/assets/founder.jpg',
+  portfolio: 'https://purohitbhagyesh.devs.li',
   intro:
     'Founder, designer, and frontend engineer building fast, clean custom websites and interactive web products by hand—with zero templates or bloat.',
   story: {

@@ -35,6 +35,9 @@ Shivam Web Designs combines its high-performance public site with Next.js server
 ### Component 5: Edge Routing & File Mirrors
 - Responsibilities: `vercel.json` maps friendly routes (`/businesscard`, `/card`, `/privacy`, `/terms`, `/sitemap.xml`, `/robots.txt`) to optimized canonical resources.
 
+### Component 6: Route Loading State (`app/loading.tsx`)
+- Responsibilities: Provides an accessible responsive skeleton fallback while App Router content is loading; a shared neutral shimmer is defined in `app/globals.css` and respects reduced-motion preferences.
+
 ## 5. Architecture Diagram
 ```mermaid
 flowchart TD
@@ -137,6 +140,7 @@ Shivam-Web-Designs/
 - Responsive images with lazy-loading; 3D card layers are promoted only during pointer interaction.
 - Ambient canvas draws at up to 30fps, caps desktop DPR at 1.5, pauses during active scrolling, and stops while the tab is hidden or reduced motion is preferred.
 - Scroll reveals use lightweight opacity and translate transitions; full-section perspective transforms are avoided during page scrolling.
+- Links and controls share short transitions for interactive properties; mobile notices clear the fixed navigation dock and floating controls.
 
 ## 11. Scalability Considerations
 - Public content scales through the Vercel edge; inquiry storage and reads use Firebase Firestore server-side.
