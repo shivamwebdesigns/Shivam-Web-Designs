@@ -40,7 +40,7 @@ Shivam Web Designs combines its high-performance public site with Next.js server
 
 ### Component 7: Search Discovery (`app/sitemap.ts`, `app/robots.ts`, `lib/seo.ts`)
 - Responsibilities: Generates canonical route metadata, a sitemap with relevant image URLs, and crawl rules. The global JSON-LD graph contains site/entity facts; page-specific schema is emitted only on routes whose visible content supports it. The internal `/search` route remains crawlable with `noindex` and is excluded from the sitemap.
-- The `/seo-strategy` route is an educational guide to 15 search and growth disciplines, with visible breadcrumb data and an explicit distinction from package offerings.
+- The `/seo-strategy` route is an educational guide to 15 search and growth disciplines, with best-fit cues, scenario-based starting points, visible section anchors, breadcrumb data, and an explicit distinction from package offerings.
 - Static-host mirrors in root and `website/` (`index.html`, `sitemap.xml`, `robots.txt`, and machine-readable `llms*.txt`) must remain synchronized.
 
 ## 5. Architecture Diagram

@@ -63,7 +63,7 @@ ShivamWebDesigns (SWD) is an independent, founder-led web design and frontend en
   Founder & CEO Shivam Purohit handles design, UI/UX architecture, and frontend engineering directly with zero agency handoffs.
 
 ## Search Strategy Framework (Educational Content)
-This framework explains search and growth disciplines without claiming they are all offered services or included in current packages. See the Packages page for the studio's published scope. No tactic guarantees rankings, traffic, paid campaign results, or AI citations.
+This framework explains search and growth disciplines without claiming they are all offered services or included in current packages. See the [Search Strategy guide](https://shivamwebdesigns.online/seo-strategy) for best-fit cues and scenario-based starting points, and the Packages page for the studio's published scope. No tactic guarantees rankings, traffic, paid campaign results, or AI citations.
 - **Technical SEO:** Maintain crawlability, indexation, rendering, canonical URLs, redirects, structured data, and performance.
 - **On-Page SEO:** Align a page's visible content, metadata, headings, links, and media with one user intent.
 - **Off-Page SEO / Digital PR:** Earn relevant editorial coverage and brand references; prioritize trust and relevance over link volume.

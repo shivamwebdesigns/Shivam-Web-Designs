@@ -6,9 +6,11 @@ import { buildPageMetadata, buildRoutePageJsonLd } from '@/lib/seo';
 interface StrategyArea {
   name: string;
   description: string;
+  bestFit: string;
 }
 
 interface StrategyGroup {
+  id: string;
   title: string;
   description: string;
   areas: StrategyArea[];
@@ -16,6 +18,7 @@ interface StrategyGroup {
 
 const groups: StrategyGroup[] = [
   {
+    id: 'organic-foundations',
     title: 'Organic search foundations',
     description:
       'Make useful pages discoverable, relevant, credible, and eligible to appear in the markets they actually serve.',
@@ -24,30 +27,36 @@ const groups: StrategyGroup[] = [
         name: 'Technical SEO',
         description:
           'Keep crawling, indexing, rendering, canonical URLs, redirects, structured data, and performance healthy. Resolve access and indexation problems before scaling content.',
+        bestFit: 'A new site, redesign, migration, or crawl and indexation issue.',
       },
       {
         name: 'On-Page SEO',
         description:
           'Align each page title, headings, visible copy, links, and media with one clear search intent. Write for the visitor first; use metadata to describe the page accurately.',
+        bestFit: 'Important pages do not match the searches or questions they should answer.',
       },
       {
         name: 'Off-Page SEO / Digital PR',
         description:
           'Build reputation through relevant editorial coverage, useful partnerships, and genuinely earned references. Prioritize relevance and trust over link volume.',
+        bestFit: 'A credible site has useful work but few relevant independent mentions.',
       },
       {
         name: 'Local SEO (LSEO)',
         description:
           'Help people find a real local business with consistent contact details, an accurate Business Profile, helpful location pages, and policy-compliant review practices. Never invent locations.',
+        bestFit: 'Customers search nearby and the business serves a verifiable local area.',
       },
       {
         name: 'International SEO',
         description:
           'Plan market-specific URL structures and genuinely localized content. Use hreflang only when equivalent localized pages exist; do not label one English page as several locales.',
+        bestFit: 'The business serves distinct language or country markets with localized pages.',
       },
     ],
   },
   {
+    id: 'site-models-and-scale',
     title: 'Site models and scale',
     description:
       'Adapt search architecture to catalog size, data quality, business model, and the teams responsible for maintaining it.',
@@ -56,20 +65,24 @@ const groups: StrategyGroup[] = [
         name: 'eCommerce SEO',
         description:
           'Make category and product discovery clear, keep product details and availability accurate, and manage structured data, filters, and canonical rules so duplicate variants do not overwhelm the index.',
+        bestFit: 'Products, variants, filters, and categories form a searchable catalog.',
       },
       {
         name: 'Programmatic SEO (pSEO)',
         description:
           'Create pages from reliable structured data only when each page answers a distinct need with useful, original information. Thin location or keyword swaps add URLs, not value.',
+        bestFit: 'Repeated search demand and trustworthy data support genuinely distinct pages.',
       },
       {
         name: 'Enterprise SEO',
         description:
           'Coordinate technical governance, large-site templates, migrations, ownership, and prioritization across teams. At scale, clear change control matters as much as individual fixes.',
+        bestFit: 'Many teams, templates, locales, or large migrations need shared governance.',
       },
     ],
   },
   {
+    id: 'ai-and-experience',
     title: 'AI answers and search experience',
     description:
       'Improve clarity for people and systems that interpret, summarize, or recommend web content without promising placement in any result.',
@@ -78,20 +91,24 @@ const groups: StrategyGroup[] = [
         name: 'Generative Engine Optimization (GEO)',
         description:
           'Make entities, claims, authorship, and supporting evidence easy to understand and verify. Helpful structure can aid interpretation; it cannot guarantee citations or mentions from generative systems.',
+        bestFit: 'Important brand information should be clear, attributable, and evidence-supported.',
       },
       {
         name: 'Answer Engine Optimization (AEO)',
         description:
           'Answer real audience questions directly, then provide the context and evidence needed to act. Use question-and-answer markup only when the same content is visible on the page.',
+        bestFit: 'People ask recurring questions that have concise, well-supported answers.',
       },
       {
         name: 'Search Experience Optimization (SXO)',
         description:
           'Connect the promise in a search result to a fast, accessible page that satisfies the visitor’s intent. Clear navigation and useful next steps matter after the click.',
+        bestFit: 'Visitors arrive from search but struggle to find relevant information or next steps.',
       },
     ],
   },
   {
+    id: 'conversion-and-paid',
     title: 'Conversion, feeds, and paid search',
     description:
       'Treat acquisition and conversion as connected but distinct: measure outcomes honestly and apply channel-specific rules.',
@@ -100,30 +117,62 @@ const groups: StrategyGroup[] = [
         name: 'Conversion Rate Optimization (CRO)',
         description:
           'Find friction in an important user journey, form a testable hypothesis, and evaluate changes against a meaningful conversion goal and guardrails—not vanity metrics.',
+        bestFit: 'Qualified visitors arrive, but important actions are unclear or uncommon.',
       },
       {
         name: 'Landing Page Optimization (LPO)',
         description:
           'Match a landing page to the visitor’s query or campaign promise. Make the offer, proof, action, and next step easy to understand on every screen size.',
+        bestFit: 'A campaign or query needs a focused page that matches its specific promise.',
       },
       {
         name: 'Data Feed Optimization (DFO)',
         description:
           'For product catalogs, keep identifiers, titles, categories, pricing, availability, and policy details complete and consistent with the destination pages.',
+        bestFit: 'Shopping listings contain missing, inaccurate, or inconsistent product data.',
       },
       {
         name: 'Search Engine Advertising (SEA / PPC)',
         description:
           'Paid search uses campaign structure, budgets, bids, negative keywords, and conversion tracking. Keep it distinct from organic SEO and judge it with paid-channel costs and outcomes.',
+        bestFit: 'Paid demand needs testing and budget, a clear offer, and reliable conversion tracking.',
       },
     ],
   },
 ];
 
+const decisionPaths = [
+  {
+    title: 'Launching or changing a site',
+    description:
+      'Start with technical SEO, then align key pages to search intent. Check indexation, canonicals, and redirects before expanding the page count.',
+  },
+  {
+    title: 'Serving a local area',
+    description:
+      'Prioritize Local SEO and useful service pages. Represent only real locations and keep business details consistent.',
+  },
+  {
+    title: 'Selling a product catalog',
+    description:
+      'Pair eCommerce SEO with accurate product feeds. Consider paid search or conversion tests only when product data and measurement are dependable.',
+  },
+  {
+    title: 'Getting visits but few actions',
+    description:
+      'Review SXO, landing-page message match, and conversion friction. Separate organic and paid traffic before deciding what to test.',
+  },
+  {
+    title: 'Serving multiple markets or teams',
+    description:
+      'Plan international SEO or enterprise governance around real locales, ownership, and migration needs—not duplicate pages or process for its own sake.',
+  },
+];
+
 export const metadata: Metadata = buildPageMetadata({
-  title: 'Search Strategy Framework: 15 SEO & Growth Disciplines',
+  title: 'Search Strategy: SEO, AI & Growth',
   description:
-    'An educational guide to technical, on-page, local, international, eCommerce, GEO, AEO, CRO, paid search, and 6 other search disciplines—plus when each applies.',
+    'Explore 15 search disciplines, when each fits, and where to start across SEO, AI answers, eCommerce, conversion, feeds, and paid search.',
   path: '/seo-strategy',
   keywords: [
     'SEO strategy framework',
@@ -140,9 +189,9 @@ export const metadata: Metadata = buildPageMetadata({
 export default function SearchStrategyPage() {
   const pageJsonLd = buildRoutePageJsonLd({
     pageType: 'WebPage',
-    name: 'Search Strategy Framework',
+    name: 'Search Strategy: SEO, AI & Growth',
     description:
-      'An educational framework for selecting relevant organic search, AI-answer, conversion, product-feed, and paid-search disciplines.',
+      'An educational guide to 15 search disciplines with practical starting points and applicability cues.',
     path: '/seo-strategy',
     breadcrumbs: [
       { name: 'Home', path: '/' },
@@ -157,7 +206,10 @@ export default function SearchStrategyPage() {
         dangerouslySetInnerHTML={{ __html: pageJsonLd }}
       />
 
-      <section className="border-b border-[#777777]/25 pb-12 pt-28 sm:pb-14 sm:pt-32">
+      <section
+        data-no-reveal
+        className="border-b border-[#777777]/25 pb-12 pt-28 sm:pb-14 sm:pt-32"
+      >
         <div className="w-full px-5 sm:px-10 lg:px-14 space-y-5">
           <nav aria-label="Breadcrumb" className="text-xs text-[#8A8A8A]">
             <ol className="flex items-center gap-2">
@@ -176,7 +228,7 @@ export default function SearchStrategyPage() {
             Search &amp; growth framework
           </p>
           <h1 className="max-w-4xl text-balance text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.08] tracking-[-0.03em] text-white">
-            Choose the search disciplines your audience actually needs.
+            A practical guide to 15 search and growth disciplines.
           </h1>
           <p className="max-w-3xl text-base leading-relaxed text-[#B8B8B8] sm:text-lg">
             SEO, AI answers, paid search, and conversion work are related, but they solve different
@@ -196,7 +248,11 @@ export default function SearchStrategyPage() {
         </div>
       </section>
 
-      <section className="py-12 sm:py-16 lg:py-20" aria-labelledby="framework-heading">
+      <section
+        data-no-reveal
+        className="py-12 sm:py-16 lg:py-20"
+        aria-labelledby="framework-heading"
+      >
         <div className="w-full px-5 sm:px-10 lg:px-14 space-y-12 sm:space-y-16">
           <div className="max-w-3xl space-y-3">
             <h2
@@ -212,15 +268,59 @@ export default function SearchStrategyPage() {
             </p>
           </div>
 
-          {groups.map((group, groupIndex) => (
+          <nav aria-label="Guide sections" className="flex flex-wrap gap-2">
+            {groups.map((group) => (
+              <a
+                key={group.id}
+                href={`#${group.id}`}
+                className="inline-flex min-h-11 items-center rounded-full border border-white/15 px-4 text-sm text-[#C8C8C8] transition-colors hover:border-white/40 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                {group.title}
+              </a>
+            ))}
+          </nav>
+
+          <section
+            data-no-reveal
+            aria-labelledby="starting-point-heading"
+            className="space-y-5"
+          >
+            <div className="max-w-3xl space-y-2">
+              <h2
+                id="starting-point-heading"
+                className="text-xl font-medium tracking-tight text-white sm:text-2xl"
+              >
+                Find a sensible starting point
+              </h2>
+              <p className="text-sm leading-relaxed text-[#9A9A9A]">
+                Use the situation as a guide, then validate it with site data and the people
+                responsible for the outcome.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {decisionPaths.map((path) => (
+                <article
+                  key={path.title}
+                  className="rounded-2xl border border-white/10 bg-white/[0.02] p-5 sm:p-6"
+                >
+                  <h3 className="text-base font-medium text-white sm:text-lg">{path.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-[#9A9A9A]">{path.description}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {groups.map((group) => (
             <section
-              key={group.title}
-              aria-labelledby={`strategy-group-${groupIndex}`}
-              className="space-y-5"
+              key={group.id}
+              id={group.id}
+              data-no-reveal
+              aria-labelledby={`${group.id}-heading`}
+              className="scroll-mt-24 space-y-5"
             >
               <div className="max-w-3xl space-y-2">
                 <h2
-                  id={`strategy-group-${groupIndex}`}
+                  id={`${group.id}-heading`}
                   className="text-xl font-medium tracking-tight text-white sm:text-2xl"
                 >
                   {group.title}
@@ -236,6 +336,10 @@ export default function SearchStrategyPage() {
                     <h3 className="text-base font-medium text-white sm:text-lg">{area.name}</h3>
                     <p className="mt-2 text-sm leading-relaxed text-[#9A9A9A]">
                       {area.description}
+                    </p>
+                    <p className="mt-4 border-t border-white/10 pt-3 text-xs leading-relaxed text-[#B8B8B8]">
+                      <span className="font-medium text-white">Best fit: </span>
+                      {area.bestFit}
                     </p>
                   </article>
                 ))}

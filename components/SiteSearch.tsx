@@ -74,7 +74,7 @@ const STUDIO_PAGES: SearchEntry[] = [
     id: 'page-seo-strategy',
     category: 'Page',
     title: 'Search Strategy Framework',
-    subtitle: 'Educational guide to 15 organic search, AI-answer, conversion, feed, and paid-search disciplines.',
+    subtitle: 'Educational guide to 15 search and growth disciplines, with best-fit cues and practical starting points.',
     href: '/seo-strategy',
     keywords:
       'technical on-page off-page digital pr local lseo ecommerce international programmatic pseo enterprise geo aeo sxo cro lpo dfo sea ppc seo strategy framework',
