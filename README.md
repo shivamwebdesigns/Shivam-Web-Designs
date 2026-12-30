@@ -32,7 +32,7 @@ Performance scores vary by deployment, device, and network. Run Lighthouse again
 - **Route Loading Skeleton:** An accessible page-shaped skeleton with a subtle graphite shimmer provides feedback during App Router navigation.
 - **Overlay-Safe Mobile Layout:** The cookie notice clears the mobile dock and back-to-top control, with desktop placement kept clear of floating actions.
 - **Reading Progress & Route Motion:** A lightweight, frame-scheduled top progress indicator follows page scroll; route changes use a short fade-and-rise transition.
-- **Founder Portfolio:** The founder profile links to [purohitbhagyesh.devs.li](https://purohitbhagyesh.devs.li), with the link included in founder structured data and profile search metadata.
+- **Founder Profile:** The founder page and structured data use the high-resolution portrait at `/assets/founder.png`, mirrored in `website/assets/founder.png` for static deployments. The profile links to [purohitbhagyesh.devs.li](https://purohitbhagyesh.devs.li).
 - **Search Metadata:** Canonical `en-IN` page metadata, route-scoped structured data, image sitemap entries, and synchronized crawler files support search discovery. `/search` is crawlable with `noindex` and excluded from the sitemap; language alternates are omitted until localized pages exist.
 - **Responsive Verification:** Check the homepage and package page at 320px, 375px, tablet, and desktop widths, including reduced-motion mode.
 - **Strict Color Contrast:** All body, badge, and muted UI text calibrated to > 4.5:1 contrast ratio against `#050505` backgrounds.

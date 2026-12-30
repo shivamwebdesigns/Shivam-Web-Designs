@@ -40,7 +40,7 @@ export const founderData: FounderProfile = {
   name: 'Shivam Purohit',
   role: 'Founder & CEO',
   company: 'ShivamWebDesigns',
-  image: '/assets/founder.jpg',
+  image: '/assets/founder.png',
   portfolio: 'https://purohitbhagyesh.devs.li',
   intro:
     'Founder, designer, and frontend engineer building fast, clean custom websites and interactive web products by hand—with zero templates or bloat.',

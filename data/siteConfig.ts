@@ -72,7 +72,7 @@ export const siteConfig: SiteConfig = {
     favicon: '/assets/favicon-512.png',
     bannerDesktop: '/assets/banner-desktop.png',
     bannerMobile: '/assets/banner-mobile.png',
-    founderImage: '/assets/founder.jpg',
+    founderImage: '/assets/founder.png',
     socialPreview: '/assets/github-social-preview.png',
   },
   contact: {

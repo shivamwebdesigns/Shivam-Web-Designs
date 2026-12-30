@@ -29,7 +29,7 @@
   <url>
     <loc>https://shivamwebdesigns.online/about</loc>
     <changefreq>weekly</changefreq>
-    <image:image><image:loc>https://shivamwebdesigns.online/assets/founder.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shivamwebdesigns.online/assets/founder.png</image:loc></image:image>
     <priority>0.85</priority>
   </url>
   <url>
@@ -41,7 +41,7 @@
     <loc>https://shivamwebdesigns.online/founder</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
-    <image:image><image:loc>https://shivamwebdesigns.online/assets/founder.jpg</image:loc></image:image>
+    <image:image><image:loc>https://shivamwebdesigns.online/assets/founder.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://shivamwebdesigns.online/contact</loc>
